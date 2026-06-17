@@ -1,14 +1,14 @@
 {
-	"bundle_id": "ph.telegra.Telegraph",
-	"api_id": "8",
-	"api_hash": "7245de8e747a0d6fbe11f7cc14fcc0bb",
-	"team_id": "C67CF9S4VU",
+	"bundle_id": "com.usefulapps.flowgram",
+	"api_id": "35682167",
+	"api_hash": "c6cf10c0ea80bd7490ad3d2e1d4d7575",
+	"team_id": "DCXKK5MK35",
 	"app_center_id": "0",
 	"is_internal_build": "false",
 	"is_appstore_build": "true",
-	"appstore_id": "686449807",
+	"appstore_id": "6780497663",
 	"app_specific_url_scheme": "tg",
-	"premium_iap_product_id": "org.telegram.telegramPremium.monthly",
+	"premium_iap_product_id": "",
 	"enable_siri": true,
 	"enable_icloud": true
 }
