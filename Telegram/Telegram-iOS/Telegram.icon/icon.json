@@ -7,116 +7,61 @@
       "layers" : [
         {
           "blend-mode-specializations" : [
-            {
-              "value" : "normal"
-            },
-            {
-              "appearance" : "dark",
-              "value" : "normal"
-            }
+            { "value" : "normal" },
+            { "appearance" : "dark", "value" : "normal" }
           ],
           "fill-specializations" : [
-            {
-              "appearance" : "dark",
-              "value" : "automatic"
-            }
+            { "appearance" : "dark", "value" : "automatic" }
           ],
           "glass" : true,
           "image-name" : "Plane.svg",
           "name" : "Plane",
           "position-specializations" : [
-            {
-              "idiom" : "watchOS",
-              "value" : {
-                "scale" : 1.35,
-                "translation-in-points" : [
-                  0,
-                  0
-                ]
-              }
-            }
+            { "idiom" : "watchOS", "value" : { "scale" : 1.35, "translation-in-points" : [ 0, 0 ] } }
           ]
         },
         {
           "blend-mode-specializations" : [
-            {
-              "value" : "normal"
-            },
-            {
-              "appearance" : "dark",
-              "value" : "normal"
-            }
+            { "value" : "normal" },
+            { "appearance" : "dark", "value" : "normal" }
           ],
           "fill-specializations" : [
             {
               "value" : {
                 "linear-gradient" : [
-                  "display-p3:0.21569,0.68627,0.89020,1.00000",
-                  "srgb:0.11373,0.57647,0.82353,1.00000"
+                  "display-p3:0.36078,0.90980,0.58824,1.00000",
+                  "srgb:0.03137,0.58824,0.32941,1.00000"
                 ]
               }
             },
             {
               "appearance" : "dark",
-              "value" : {
-                "automatic-gradient" : "srgb:0.00000,0.47843,1.00000,1.00000"
-              }
+              "value" : { "automatic-gradient" : "srgb:0.06275,0.66667,0.37647,1.00000" }
             }
           ],
           "glass" : true,
           "hidden-specializations" : [
-            {
-              "value" : false
-            },
-            {
-              "idiom" : "watchOS",
-              "value" : false
-            }
+            { "value" : false },
+            { "idiom" : "watchOS", "value" : false }
           ],
           "image-name" : "Oval.svg",
           "name" : "Oval",
           "position-specializations" : [
-            {
-              "idiom" : "watchOS",
-              "value" : {
-                "scale" : 2,
-                "translation-in-points" : [
-                  0,
-                  0
-                ]
-              }
-            }
+            { "idiom" : "watchOS", "value" : { "scale" : 2, "translation-in-points" : [ 0, 0 ] } }
           ]
         }
       ],
       "lighting" : "combined",
       "position-specializations" : [
-        {
-          "idiom" : "watchOS",
-          "value" : {
-            "scale" : 1,
-            "translation-in-points" : [
-              0,
-              0
-            ]
-          }
-        }
+        { "idiom" : "watchOS", "value" : { "scale" : 1, "translation-in-points" : [ 0, 0 ] } }
       ],
-      "shadow" : {
-        "kind" : "layer-color",
-        "opacity" : 1
-      },
+      "shadow" : { "kind" : "layer-color", "opacity" : 1 },
       "specular" : true,
-      "translucency" : {
-        "enabled" : false,
-        "value" : 1
-      }
+      "translucency" : { "enabled" : false, "value" : 1 }
     }
   ],
   "supported-platforms" : {
-    "circles" : [
-      "watchOS"
-    ],
+    "circles" : [ "watchOS" ],
     "squares" : "shared"
   }
 }
