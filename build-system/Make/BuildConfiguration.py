@@ -332,7 +332,12 @@ class XcodeManagedCodesigningSource(CodesigningSource):
         pass
 
     def resolve_aps_environment(self):
-        return ""
+        # Xcode-managed signing is used for local Xcode "Run" on device (development
+        # signing), so emit the development (sandbox) APNS environment. TestFlight /
+        # App Store builds use directory codesigning (--codesigningInformationPath),
+        # which reads the production aps-environment from the App Store profile, so
+        # this value does not affect them.
+        return "development"
 
     def use_xcode_managed_codesigning(self):
         return True
