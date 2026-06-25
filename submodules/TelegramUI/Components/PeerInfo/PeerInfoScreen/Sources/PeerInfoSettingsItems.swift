@@ -249,6 +249,9 @@ func settingsItems(data: PeerInfoScreenData?, context: AccountContext, presentat
         interaction.openSettings(.language)
     }))
     
+    // Flowgram: payment/monetization settings (Telegram Premium, My Stars, My TON, Telegram Business, Send a Gift)
+    // are hidden for App Store compliance (Guideline 3.1.1 — in-app digital purchases must use Apple IAP).
+    if false {
     let premiumConfiguration = PremiumConfiguration.with(appConfiguration: context.currentAppConfiguration.with { $0 })
     let isPremiumDisabled = premiumConfiguration.isPremiumDisabled
     if !isPremiumDisabled || context.isPremium {
@@ -302,7 +305,8 @@ func settingsItems(data: PeerInfoScreenData?, context: AccountContext, presentat
             }))
         }
     }
-    
+    } // Flowgram: end hidden payment/monetization section
+
     if let settings = data.globalSettings {
         if settings.hasPassport {
             items[.extra]!.append(PeerInfoScreenDisclosureItem(id: 0, text: presentationData.strings.Settings_Passport, icon: PresentationResourcesSettings.passport, action: {

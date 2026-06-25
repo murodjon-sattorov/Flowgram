@@ -53,7 +53,7 @@ public func dateFillNeedsBlur(theme: PresentationTheme, wallpaper: TelegramWallp
 
 public let defaultServiceBackgroundColor = UIColor(rgb: 0x000000, alpha: 0.2)
 public let defaultPresentationTheme = makeDefaultDayPresentationTheme(serviceBackgroundColor: defaultServiceBackgroundColor, day: false, preview: false)
-public let defaultDayAccentColor = UIColor(rgb: 0x0088ff)
+public let defaultDayAccentColor = UIColor(rgb: 0x12B25A)
 
 public func customizeDefaultDayTheme(theme: PresentationTheme, editing: Bool, title: String?, accentColor: UIColor?, outgoingAccentColor: UIColor?, backgroundColors: [UInt32], bubbleColors: [UInt32], animateBubbleColors: Bool?, wallpaper forcedWallpaper: TelegramWallpaper? = nil, serviceBackgroundColor: UIColor?) -> PresentationTheme {
     if (theme.referenceTheme != .day && theme.referenceTheme != .dayClassic) {
@@ -204,7 +204,7 @@ public func customizeDefaultDayTheme(theme: PresentationTheme, editing: Bool, ti
                 let outgoingBubbleMixedColor = lightnessColor
                 outgoingSecondaryTextColor = outgoingBubbleFillColors?.first?.withMultiplied(hue: 1.344 * hueFactor, saturation: 4.554 * saturationFactor, brightness: 0.549).withAlphaComponent(0.8)
                 outgoingAccentTextColor = outgoingBubbleMixedColor.withMultiplied(hue: 1.302 * hueFactor, saturation: 4.554 * saturationFactor, brightness: 0.655)
-                outgoingLinkTextColor = UIColor(rgb: 0x004bad)
+                outgoingLinkTextColor = UIColor(rgb: 0x0A7A43)
                 outgoingScamColor = UIColor(rgb: 0xff3b30)
                 outgoingControlColor = outgoingBubbleMixedColor.withMultiplied(hue: 1.283 * hueFactor, saturation: 3.176, brightness: 0.765)
                 outgoingInactiveControlColor = outgoingBubbleMixedColor.withMultiplied(hue: 1.207 * hueFactor, saturation: 1.721, brightness: 0.851)
@@ -400,12 +400,12 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
         primaryTextColor: UIColor(rgb: 0x000000),
         accentTextColor: defaultDayAccentColor,
         disabledTextColor: UIColor(rgb: 0xd0d0d0),
-        startButtonColor: UIColor(rgb: 0x2ca5e0),
+        startButtonColor: UIColor(rgb: 0x22B070),
         dotColor: UIColor(rgb: 0xd9d9d9)
     )
     
     let passcode = PresentationThemePasscode(
-        backgroundColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0x46739e), bottomColor: UIColor(rgb: 0x2a5982)),
+        backgroundColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0x3E8A66), bottomColor: UIColor(rgb: 0x2A6E50)),
         buttonColor: .clear
     )
     
@@ -494,7 +494,7 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
         freeMonoIconColor: UIColor(rgb: 0x7e7e87),
         itemSwitchColors: switchColors,
         itemDisclosureActions: PresentationThemeItemDisclosureActions(
-            neutral1: PresentationThemeFillForeground(fillColor: UIColor(rgb: 0x4892f2), foregroundColor: UIColor(rgb: 0xffffff)),
+            neutral1: PresentationThemeFillForeground(fillColor: UIColor(rgb: 0x3EB06E), foregroundColor: UIColor(rgb: 0xffffff)),
             neutral2: PresentationThemeFillForeground(fillColor: UIColor(rgb: 0xf09a37), foregroundColor: UIColor(rgb: 0xffffff)),
             destructive: PresentationThemeFillForeground(fillColor: UIColor(rgb: 0xff3824), foregroundColor: UIColor(rgb: 0xffffff)),
             constructive: PresentationThemeFillForeground(fillColor: UIColor(rgb: 0x00c900), foregroundColor: UIColor(rgb: 0xffffff)),
@@ -569,10 +569,10 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
         verifiedIconFillColor: defaultDayAccentColor,
         verifiedIconForegroundColor: UIColor(rgb: 0xffffff),
         secretIconColor: UIColor(rgb: 0x00b12c),
-        pinnedArchiveAvatarColor: PresentationThemeArchiveAvatarColors(backgroundColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0x72d5fd), bottomColor: UIColor(rgb: 0x2a9ef1)), foregroundColor: UIColor(rgb: 0xffffff)),
+        pinnedArchiveAvatarColor: PresentationThemeArchiveAvatarColors(backgroundColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0x72E0B0), bottomColor: UIColor(rgb: 0x22B870)), foregroundColor: UIColor(rgb: 0xffffff)),
         unpinnedArchiveAvatarColor: PresentationThemeArchiveAvatarColors(backgroundColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0xdedee5), bottomColor: UIColor(rgb: 0xc5c6cc)), foregroundColor: UIColor(rgb: 0xffffff)),
         onlineDotColor: UIColor(rgb: 0x4cc91f),
-        storyUnseenColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0x34C76F), bottomColor: UIColor(rgb: 0x3DA1FD)),
+        storyUnseenColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0x34C76F), bottomColor: UIColor(rgb: 0x3DD08A)),
         storyUnseenPrivateColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0x7CD636), bottomColor: UIColor(rgb: 0x26B470)),
         storySeenColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0xD8D8E1), bottomColor: UIColor(rgb: 0xD8D8E1))
     )
@@ -622,7 +622,7 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
             ),
             primaryTextColor: UIColor(rgb: 0x000000),
             secondaryTextColor: UIColor(rgb: 0x525252, alpha: 0.6),
-            linkTextColor: UIColor(rgb: 0x004bad),
+            linkTextColor: UIColor(rgb: 0x0A7A43),
             linkHighlightColor: defaultDayAccentColor.withAlphaComponent(0.3),
             scamColor: UIColor(rgb: 0xff3b30),
             textHighlightColor: UIColor(rgb: 0xffe438),
@@ -633,12 +633,12 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
             mediaInactiveControlColor: UIColor(rgb: 0xcacaca),
             mediaControlInnerBackgroundColor: UIColor(rgb: 0xffffff),
             pendingActivityColor: UIColor(rgb: 0x525252, alpha: 0.6),
-            fileTitleColor: UIColor(rgb: 0x0b8bed),
+            fileTitleColor: UIColor(rgb: 0x0AA858),
             fileDescriptionColor: UIColor(rgb: 0x999999),
             fileDurationColor: UIColor(rgb: 0x525252, alpha: 0.6),
             mediaPlaceholderColor: UIColor(rgb: 0xe8ecf0),
             polls: PresentationThemeChatBubblePolls(radioButton: UIColor(rgb: 0xc8c7cc), radioProgress: defaultDayAccentColor, highlight: defaultDayAccentColor.withAlphaComponent(0.08), separator: UIColor(rgb: 0xc8c7cc), bar: defaultDayAccentColor, barIconForeground: .white, barPositive: UIColor(rgb: 0x2dba45), barNegative: UIColor(rgb: 0xFE3824)),
-            actionButtonsFillColor: PresentationThemeVariableColor(withWallpaper: serviceBackgroundColor, withoutWallpaper: UIColor(rgb: 0x596e89, alpha: 0.35)), actionButtonsStrokeColor: PresentationThemeVariableColor(color: .clear),
+            actionButtonsFillColor: PresentationThemeVariableColor(withWallpaper: serviceBackgroundColor, withoutWallpaper: UIColor(rgb: 0x5E7D6E, alpha: 0.35)), actionButtonsStrokeColor: PresentationThemeVariableColor(color: .clear),
             actionButtonsTextColor: PresentationThemeVariableColor(color: UIColor(rgb: 0xffffff)), textSelectionColor: defaultDayAccentColor.withAlphaComponent(0.2), textSelectionKnobColor: defaultDayAccentColor),
         outgoing: PresentationThemePartedColors(
             bubble: PresentationThemeBubbleColor(
@@ -677,7 +677,7 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
             ),
             primaryTextColor: UIColor(rgb: 0x000000),
             secondaryTextColor: UIColor(rgb: 0x008c09, alpha: 0.8),
-            linkTextColor: UIColor(rgb: 0x004bad),
+            linkTextColor: UIColor(rgb: 0x0A7A43),
             linkHighlightColor: defaultDayAccentColor.withAlphaComponent(0.3),
             scamColor: UIColor(rgb: 0xff3b30),
             textHighlightColor: UIColor(rgb: 0xffe438),
@@ -693,7 +693,7 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
             fileDurationColor: UIColor(rgb: 0x008c09, alpha: 0.8),
             mediaPlaceholderColor: UIColor(rgb: 0xd2f2b6),
             polls: PresentationThemeChatBubblePolls(radioButton: UIColor(rgb: 0x93d987), radioProgress: UIColor(rgb: 0x3fc33b), highlight: UIColor(rgb: 0x3fc33b).withAlphaComponent(0.08), separator: UIColor(rgb: 0x93d987), bar: UIColor(rgb: 0x00A700), barIconForeground: .white, barPositive: UIColor(rgb: 0x00A700), barNegative: UIColor(rgb: 0x00A700)),
-            actionButtonsFillColor: PresentationThemeVariableColor(withWallpaper: serviceBackgroundColor, withoutWallpaper: UIColor(rgb: 0x596e89, alpha: 0.35)),
+            actionButtonsFillColor: PresentationThemeVariableColor(withWallpaper: serviceBackgroundColor, withoutWallpaper: UIColor(rgb: 0x5E7D6E, alpha: 0.35)),
             actionButtonsStrokeColor: PresentationThemeVariableColor(color: .clear),
             actionButtonsTextColor: PresentationThemeVariableColor(color: UIColor(rgb: 0xffffff)),
             textSelectionColor: UIColor(rgb: 0xbbde9f),
@@ -702,7 +702,7 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
             withWallpaper: PresentationThemeBubbleColorComponents(
                 fill: [UIColor(rgb: 0xffffff)],
                 highlightedFill: UIColor(rgb: 0xd9f4ff),
-                stroke: UIColor(rgb: 0x86a9c9, alpha: 0.5),
+                stroke: UIColor(rgb: 0x9AC4AE, alpha: 0.5),
                 shadow: nil,
                 reactionInactiveBackground: UIColor(rgb: 0xffffff),
                 reactionInactiveForeground: UIColor(rgb: 0xffffff),
@@ -718,7 +718,7 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
             withoutWallpaper: PresentationThemeBubbleColorComponents(
                 fill: [UIColor(rgb: 0xffffff)],
                 highlightedFill: UIColor(rgb: 0xd9f4ff),
-                stroke: UIColor(rgb: 0x86a9c9, alpha: 0.5),
+                stroke: UIColor(rgb: 0x9AC4AE, alpha: 0.5),
                 shadow: nil,
                 reactionInactiveBackground: UIColor(rgb: 0xffffff),
                 reactionInactiveForeground: UIColor(rgb: 0xffffff),
@@ -733,7 +733,7 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
             )
         ),
         infoPrimaryTextColor: UIColor(rgb: 0x000000),
-        infoLinkTextColor: UIColor(rgb: 0x004bad),
+        infoLinkTextColor: UIColor(rgb: 0x0A7A43),
         outgoingCheckColor: UIColor(rgb: 0x19c700),
         mediaDateAndStatusFillColor: UIColor(white: 0.0, alpha: 0.3),
         mediaDateAndStatusTextColor: UIColor(rgb: 0xffffff),
@@ -786,7 +786,7 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
             ),
             primaryTextColor: UIColor(rgb: 0x000000),
             secondaryTextColor: UIColor(rgb: 0x525252, alpha: 0.6),
-            linkTextColor: UIColor(rgb: 0x004bad),
+            linkTextColor: UIColor(rgb: 0x0A7A43),
             linkHighlightColor: defaultDayAccentColor.withAlphaComponent(0.3),
             scamColor: UIColor(rgb: 0xff3b30),
             textHighlightColor: UIColor(rgb: 0xffc738),
@@ -810,8 +810,8 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
         outgoing: PresentationThemePartedColors(
             bubble: PresentationThemeBubbleColor(
                 withWallpaper: PresentationThemeBubbleColorComponents(
-                    fill: [UIColor(rgb: 0x57b2e0), defaultDayAccentColor],
-                    highlightedFill: UIColor(rgb: 0x57b2e0).withMultipliedBrightnessBy(0.7),
+                    fill: [UIColor(rgb: 0x5BC78A), defaultDayAccentColor],
+                    highlightedFill: UIColor(rgb: 0x5BC78A).withMultipliedBrightnessBy(0.7),
                     stroke: .clear,
                     shadow: nil,
                     reactionInactiveBackground: UIColor(rgb: 0xffffff, alpha: 0.12),
@@ -826,8 +826,8 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
                     reactionActiveMediaPlaceholder: UIColor(rgb: 0xffffff, alpha: 0.2)
                 ),
                 withoutWallpaper: PresentationThemeBubbleColorComponents(
-                    fill: [UIColor(rgb: 0x57b2e0), defaultDayAccentColor],
-                    highlightedFill: UIColor(rgb: 0x57b2e0).withMultipliedBrightnessBy(0.7),
+                    fill: [UIColor(rgb: 0x5BC78A), defaultDayAccentColor],
+                    highlightedFill: UIColor(rgb: 0x5BC78A).withMultipliedBrightnessBy(0.7),
                     stroke: .clear,
                     shadow: nil,
                     reactionInactiveBackground: UIColor(rgb: 0xffffff, alpha: 0.12),
@@ -858,7 +858,7 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
             fileTitleColor: UIColor(rgb: 0xffffff),
             fileDescriptionColor: UIColor(rgb: 0xffffff, alpha: 0.65),
             fileDurationColor: UIColor(rgb: 0xffffff, alpha: 0.65),
-            mediaPlaceholderColor: UIColor(rgb: 0x0077d9),
+            mediaPlaceholderColor: UIColor(rgb: 0x009C50),
             polls: PresentationThemeChatBubblePolls(radioButton: UIColor(rgb: 0xffffff, alpha: 0.65), radioProgress: UIColor(rgb: 0xffffff), highlight: UIColor(rgb: 0xffffff, alpha: 0.12), separator: UIColor(rgb: 0xffffff, alpha: 0.65), bar: UIColor(rgb: 0xffffff), barIconForeground: .clear, barPositive: UIColor(rgb: 0xffffff), barNegative: UIColor(rgb: 0xffffff)),
             actionButtonsFillColor: PresentationThemeVariableColor(withWallpaper: serviceBackgroundColor, withoutWallpaper: UIColor(rgb: 0xffffff, alpha: 0.8)),
             actionButtonsStrokeColor: PresentationThemeVariableColor(withWallpaper: .clear, withoutWallpaper: defaultDayAccentColor),
@@ -900,7 +900,7 @@ public func makeDefaultDayPresentationTheme(extendingThemeReference: Presentatio
             )
         ),
         infoPrimaryTextColor: UIColor(rgb: 0x000000),
-        infoLinkTextColor: UIColor(rgb: 0x004bad),
+        infoLinkTextColor: UIColor(rgb: 0x0A7A43),
         outgoingCheckColor: UIColor(rgb: 0xffffff),
         mediaDateAndStatusFillColor: UIColor(rgb: 0x000000, alpha: 0.3),
         mediaDateAndStatusTextColor: UIColor(rgb: 0xffffff),

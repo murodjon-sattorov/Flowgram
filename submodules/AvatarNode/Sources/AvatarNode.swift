@@ -334,7 +334,7 @@ public final class AvatarNode: ASDisplayNode {
     ]
     
     static let savedMessagesColors: [UIColor] = [
-        UIColor(rgb: 0x2a9ef1), UIColor(rgb: 0x72d5fd)
+        UIColor(rgb: 0x12B25A), UIColor(rgb: 0x079653)
     ]
     
     static let repostColors: [UIColor] = [

@@ -1,0 +1,1 @@
+Drop your 6 app screenshots here (PNG/JPG). Claude will read them from this folder.

@@ -52,6 +52,34 @@ if [ -z "$APPLE_ID" ] || [ -z "$APP_SPECIFIC_PASSWORD" ]; then
   exit 1
 fi
 
+# --- Keep Xcode "Run" (development signing) working across this production build ---
+# Building for TestFlight reconfigures the project to App Store / production signing
+# (build-input/configuration-repository: variables.bzl + provisioning). That would
+# otherwise break "Run" in Xcode afterwards. So we snapshot the current development
+# config now and AUTO-RESTORE it when the script exits (success, failure, or Ctrl-C).
+# => You can keep using Xcode → Run on device; this script never leaves it broken.
+#
+# One-time bootstrap of the dev config (so "Run" works in the first place):
+#   python3 build-system/Make/Make.py --overrideXcodeVersion --cacheDir ~/telegram-bazel-cache \
+#       generateProject --configurationPath build-system/appstore-configuration.json \
+#       --xcodeManagedCodesigning --buildNumber=1
+CONFIG_REPO="$REPO_DIR/build-input/configuration-repository"
+__CFG_SNAPSHOT=""
+restore_dev_config() {
+  if [ -n "$__CFG_SNAPSHOT" ] && [ -d "$__CFG_SNAPSHOT/cfg" ]; then
+    rm -rf "$CONFIG_REPO"
+    cp -R "$__CFG_SNAPSHOT/cfg" "$CONFIG_REPO"
+    rm -rf "$__CFG_SNAPSHOT" 2>/dev/null || true
+    echo "==> Restored development signing config — Xcode \"Run\" works again."
+  fi
+}
+if [ -d "$CONFIG_REPO" ]; then
+  __CFG_SNAPSHOT="$(mktemp -d)"
+  cp -R "$CONFIG_REPO" "$__CFG_SNAPSHOT/cfg"
+  trap restore_dev_config EXIT
+  echo "==> Snapshotted current (dev) signing config; will auto-restore it after the build."
+fi
+
 echo "============================================================"
 echo " Flowgram TestFlight build (full, with extensions)"
 echo "   repo:         $REPO_DIR"

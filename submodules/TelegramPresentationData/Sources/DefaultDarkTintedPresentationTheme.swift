@@ -3,7 +3,7 @@ import UIKit
 import TelegramCore
 import TelegramUIPreferences
 
-private let defaultDarkTintedAccentColor = UIColor(rgb: 0x2ea6ff)
+private let defaultDarkTintedAccentColor = UIColor(rgb: 0x2AC46E)
 public let defaultDarkTintedPresentationTheme = makeDefaultDarkTintedPresentationTheme(preview: false)
 
 private extension PresentationThemeBaseColor {
@@ -718,10 +718,10 @@ public func makeDefaultDarkTintedPresentationTheme(extendingThemeReference: Pres
         verifiedIconFillColor: accentColor,
         verifiedIconForegroundColor: .white,
         secretIconColor: UIColor(rgb: 0x89df9e),
-        pinnedArchiveAvatarColor: PresentationThemeArchiveAvatarColors(backgroundColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0x72d5fd), bottomColor: UIColor(rgb: 0x2a9ef1)), foregroundColor: .white),
+        pinnedArchiveAvatarColor: PresentationThemeArchiveAvatarColors(backgroundColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0x72E0B0), bottomColor: UIColor(rgb: 0x22B870)), foregroundColor: .white),
         unpinnedArchiveAvatarColor: PresentationThemeArchiveAvatarColors(backgroundColors: PresentationThemeGradientColors(topColor: accentColor.withMultiplied(hue: 0.985, saturation: 0.268, brightness: 0.47), bottomColor: accentColor.withMultiplied(hue: 0.98, saturation: 0.268, brightness: 0.39)), foregroundColor: additionalBackgroundColor),
         onlineDotColor: UIColor(rgb: 0x4cc91f),
-        storyUnseenColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0x34C76F), bottomColor: UIColor(rgb: 0x3DA1FD)),
+        storyUnseenColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0x34C76F), bottomColor: UIColor(rgb: 0x3DD08A)),
         storyUnseenPrivateColors: PresentationThemeGradientColors(topColor: UIColor(rgb: 0x7CD636), bottomColor: UIColor(rgb: 0x26B470)),
         storySeenColors: PresentationThemeGradientColors(topColor: mainForegroundColor, bottomColor: mainForegroundColor)
     )
@@ -1001,10 +1001,10 @@ public func makeDefaultDarkTintedPresentationTheme(extendingThemeReference: Pres
     )
         
     let chart = PresentationThemeChart(
-        labelsColor: UIColor(rgb: 0xbacce1, alpha: 0.6),
-        helperLinesColor: UIColor(rgb: 0xbacce1, alpha: 0.35),
-        strongLinesColor: UIColor(rgb: 0xbacce1, alpha: 0.35),
-        barStrongLinesColor: UIColor(rgb: 0xbacce1, alpha: 0.45),
+        labelsColor: UIColor(rgb: 0xBAD2C4, alpha: 0.6),
+        helperLinesColor: UIColor(rgb: 0xBAD2C4, alpha: 0.35),
+        strongLinesColor: UIColor(rgb: 0xBAD2C4, alpha: 0.35),
+        barStrongLinesColor: UIColor(rgb: 0xBAD2C4, alpha: 0.45),
         detailsTextColor: UIColor(rgb: 0xffffff),
         detailsArrowColor: UIColor(rgb: 0xffffff),
         detailsViewColor: UIColor(rgb: 0x19232f),

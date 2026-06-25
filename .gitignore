@@ -22,7 +22,10 @@ DerivedData
 .DS_Store
 *.dSYM
 *.dSYM.zip
+*.DSYMs.zip
 *.ipa
+/build-artifacts/
+bazel-*
 */xcuserdata/*
 buck-out/*
 .buckd/*
