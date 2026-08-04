@@ -4,6 +4,7 @@ import SwiftSignalKit
 import Postbox
 import FlowgramCore
 import BuildConfig
+import LocalizationBranding
 import OpenSSLEncryptionProvider
 import FlowgramUIPreferences
 import WebPBinding
@@ -1156,18 +1157,18 @@ private final class NotificationServiceHandler {
                             if let alert = aps["alert"] as? [String: Any] {
                                 if let topicTitleValue = payloadJson["topic_title"] as? String {
                                     topicTitle = topicTitleValue
-                                    if let title = alert["title"] as? String {
+                                    if let title = (alert["title"] as? String).map({ rebrandedLocalizedValue($0) }) {
                                         content.title = "\(topicTitleValue) (\(title))"
                                     } else {
                                         content.title = topicTitleValue
                                     }
                                 } else {
-                                    content.title = alert["title"] as? String
+                                    content.title = (alert["title"] as? String).map({ rebrandedLocalizedValue($0) })
                                 }
-                                content.subtitle = alert["subtitle"] as? String
-                                content.body = alert["body"] as? String
+                                content.subtitle = (alert["subtitle"] as? String).map({ rebrandedLocalizedValue($0) })
+                                content.body = (alert["body"] as? String).map({ rebrandedLocalizedValue($0) })
                             } else if let alert = aps["alert"] as? String {
-                                content.body = alert
+                                content.body = rebrandedLocalizedValue(alert)
                             } else {
                                 completed()
                                 return
@@ -1311,18 +1312,18 @@ private final class NotificationServiceHandler {
                             if let alert = aps["alert"] as? [String: Any] {
                                 if let topicTitleValue = payloadJson["topic_title"] as? String {
                                     topicTitle = topicTitleValue
-                                    if let title = alert["title"] as? String {
+                                    if let title = (alert["title"] as? String).map({ rebrandedLocalizedValue($0) }) {
                                         content.title = "\(topicTitleValue) (\(title))"
                                     } else {
                                         content.title = topicTitleValue
                                     }
                                 } else {
-                                    content.title = alert["title"] as? String
+                                    content.title = (alert["title"] as? String).map({ rebrandedLocalizedValue($0) })
                                 }
-                                content.subtitle = alert["subtitle"] as? String
-                                content.body = alert["body"] as? String
+                                content.subtitle = (alert["subtitle"] as? String).map({ rebrandedLocalizedValue($0) })
+                                content.body = (alert["body"] as? String).map({ rebrandedLocalizedValue($0) })
                             } else if let alert = aps["alert"] as? String {
-                                content.body = alert
+                                content.body = rebrandedLocalizedValue(alert)
                             } else {
                                 content.body = "You have a new message"
                             }

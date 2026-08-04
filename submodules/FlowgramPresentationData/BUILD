@@ -11,6 +11,7 @@ swift_library(
     ],
     deps = [
         "//submodules/FlowgramCore:FlowgramCore",
+        "//submodules/LocalizationBranding:LocalizationBranding",
         "//submodules/Postbox:Postbox",
         "//submodules/Display:Display",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",

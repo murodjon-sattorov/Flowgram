@@ -9,6 +9,7 @@ import FlowgramUIPreferences
 import AppBundle
 import Sunrise
 import PresentationStrings
+import LocalizationBranding
 
 public struct PresentationDateTimeFormat: Equatable {
     public let timeFormat: PresentationTimeFormat
@@ -129,24 +130,24 @@ public func dictFromLocalization(_ value: Localization) -> [String: String] {
     for entry in value.entries {
         switch entry {
             case let .string(key, value):
-                dict[key] = value
+                dict[key] = rebrandedLocalizedValue(value)
             case let .pluralizedString(key, zero, one, two, few, many, other):
                 if let zero = zero {
-                    dict["\(key)_zero"] = zero
+                    dict["\(key)_zero"] = rebrandedLocalizedValue(zero)
                 }
                 if let one = one {
-                    dict["\(key)_1"] = one
+                    dict["\(key)_1"] = rebrandedLocalizedValue(one)
                 }
                 if let two = two {
-                    dict["\(key)_2"] = two
+                    dict["\(key)_2"] = rebrandedLocalizedValue(two)
                 }
                 if let few = few {
-                    dict["\(key)_3_10"] = few
+                    dict["\(key)_3_10"] = rebrandedLocalizedValue(few)
                 }
                 if let many = many {
-                    dict["\(key)_many"] = many
+                    dict["\(key)_many"] = rebrandedLocalizedValue(many)
                 }
-                dict["\(key)_any"] = other
+                dict["\(key)_any"] = rebrandedLocalizedValue(other)
         }
     }
     return dict

@@ -9,6 +9,7 @@ swift_library(
     deps = [
         "//submodules/Postbox:Postbox",
         "//submodules/FlowgramCore:FlowgramCore",
+        "//submodules/LocalizationBranding:LocalizationBranding",
         "//submodules/BuildConfig:BuildConfig",
         "//submodules/MtProtoKit:MtProtoKit",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
