@@ -4,7 +4,7 @@ This file provides guidance to AI assistants when working with code in this repo
 
 ## Build
 
-The app is built using Bazel via the `Make.py` wrapper. There is no selective per-module build — the only supported invocation builds the full `//Flowgram:Flowgram` target (the app target was renamed from `Flowgram` to `Flowgram`; the `Flowgram/` package directory is unchanged). `Make.py` already targets this internally, so the command below is unchanged.
+The app is built using Bazel via the `Make.py` wrapper. There is no selective per-module build — the only supported invocation builds the full `//Flowgram:Flowgram` target (the app target and its package directory were both renamed from `Telegram` to `Flowgram` as part of the project-wide rebrand). `Make.py` already targets this internally, so the command below is unchanged.
 
 **Command:**
 
@@ -19,7 +19,7 @@ python3 build-system/Make/Make.py --overrideXcodeVersion \
 
 Add `--continueOnError` after `build` (forwards to bazel's `--keep_going`) when verifying changes that may surface errors in many files at once — it lets the full set of errors land in one pass instead of stopping at the first failing target.
 
-The build needs `FLOWGRAM_CODESIGNING_GIT_PASSWORD` in the environment. It is set in `~/.zshrc` but Claude Code's bash tool does NOT source shell config by default. Prefix build commands with `source ~/.zshrc 2>/dev/null;` to pick it up.
+The build needs `FLOWGRAM_CODESIGNING_GIT_PASSWORD` in the environment (the legacy `TELEGRAM_CODESIGNING_GIT_PASSWORD` name is still accepted as a fallback). It is set in `~/.zshrc` but Claude Code's bash tool does NOT source shell config by default. Prefix build commands with `source ~/.zshrc 2>/dev/null;` to pick it up.
 
 ## Code Style Guidelines
 - **Naming**: PascalCase for types, camelCase for variables/methods

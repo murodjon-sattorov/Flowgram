@@ -442,7 +442,9 @@ def clean(bazel, arguments):
 def resolve_codesigning(arguments, base_path, build_configuration, provisioning_profiles_path, additional_codesigning_output_path) -> ResolvedCodesigningData:
     profile_source = None
     if arguments.gitCodesigningRepository is not None:
-        password = os.getenv('FLOWGRAM_CODESIGNING_GIT_PASSWORD')
+        # Accept the legacy TELEGRAM_-prefixed name so existing shell profiles and
+        # CI secrets keep working after the Flowgram rebrand.
+        password = os.getenv('FLOWGRAM_CODESIGNING_GIT_PASSWORD') or os.getenv('TELEGRAM_CODESIGNING_GIT_PASSWORD')
         if password is None:
             print('FLOWGRAM_CODESIGNING_GIT_PASSWORD environment variable is not set')
             sys.exit(1)
@@ -451,7 +453,7 @@ def resolve_codesigning(arguments, base_path, build_configuration, provisioning_
             print('--gitCodesigningType is required if --gitCodesigningRepository is set')
             sys.exit(1)
 
-        private_key = os.getenv('FLOWGRAM_CODESIGNING_PRIVATE_KEY')
+        private_key = os.getenv('FLOWGRAM_CODESIGNING_PRIVATE_KEY') or os.getenv('TELEGRAM_CODESIGNING_PRIVATE_KEY')
 
         profile_source = GitCodesigningSource(
             repo_url=arguments.gitCodesigningRepository,
