@@ -1,7 +1,7 @@
 import Foundation
 import TelegramCore
 import SwiftSignalKit
-import TelegramPermissions
+import FlowgramPermissions
 
 public final class ApplicationSpecificBoolNotice: Codable {
     public init() {

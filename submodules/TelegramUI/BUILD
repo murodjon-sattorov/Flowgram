@@ -124,7 +124,7 @@ swift_library(
         "//submodules/TinyThumbnail:TinyThumbnail",
         "//submodules/ImageTransparency:ImageTransparency",
         "//submodules/TelegramNotices:TelegramNotices",
-        "//submodules/TelegramPermissions:TelegramPermissions",
+        "//submodules/FlowgramPermissions:FlowgramPermissions",
         "//submodules/GameUI:GameUI",
         "//submodules/WebUI:WebUI",
         "//submodules/PassportUI:PassportUI",

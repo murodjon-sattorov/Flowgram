@@ -13,7 +13,7 @@ import TelegramUpdateUI
 import AccountContext
 import AlertUI
 import PresentationDataUtils
-import TelegramPermissions
+import FlowgramPermissions
 import TelegramNotices
 import LegacyUI
 import TelegramPermissionsUI

@@ -286,7 +286,7 @@ class BazelCommandLine:
         if self.custom_target is not None:
             combined_arguments += [self.custom_target]
         else:
-            combined_arguments += ['Telegram/Telegram']
+            combined_arguments += ['//Telegram:Flowgram']
 
         if self.continue_on_error:
             combined_arguments += ['--keep_going']

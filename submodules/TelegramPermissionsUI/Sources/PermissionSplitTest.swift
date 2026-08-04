@@ -3,7 +3,7 @@ import UIKit
 import SwiftSignalKit
 import Postbox
 import TelegramCore
-import TelegramPermissions
+import FlowgramPermissions
 
 extension PermissionKind {
     fileprivate static var defaultOrder: [PermissionKind] {

@@ -6,7 +6,7 @@ import SwiftSignalKit
 import TelegramCore
 import TelegramPresentationData
 import AccountContext
-import TelegramPermissions
+import FlowgramPermissions
 import AppBundle
 
 public struct PermissionControllerCustomIcon: Equatable {

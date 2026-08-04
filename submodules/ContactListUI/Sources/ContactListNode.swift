@@ -12,7 +12,7 @@ import ItemListUI
 import PresentationDataUtils
 import MediaResources
 import AccountContext
-import TelegramPermissions
+import FlowgramPermissions
 import TelegramNotices
 import ContactsPeerItem
 import ChatListSearchItemHeader

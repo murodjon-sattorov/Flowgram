@@ -4,7 +4,7 @@ This file provides guidance to AI assistants when working with code in this repo
 
 ## Build
 
-The app is built using Bazel via the `Make.py` wrapper. There is no selective per-module build — the only supported invocation builds the full `Telegram/Telegram` target.
+The app is built using Bazel via the `Make.py` wrapper. There is no selective per-module build — the only supported invocation builds the full `//Telegram:Flowgram` target (the app target was renamed from `Telegram` to `Flowgram`; the `Telegram/` package directory is unchanged). `Make.py` already targets this internally, so the command below is unchanged.
 
 **Command:**
 

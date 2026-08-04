@@ -5,7 +5,7 @@ import AsyncDisplayKit
 import TelegramCore
 import TelegramPresentationData
 import TextFormat
-import TelegramPermissions
+import FlowgramPermissions
 import ComponentFlow
 import ButtonComponent
 import ComponentDisplayAdapters

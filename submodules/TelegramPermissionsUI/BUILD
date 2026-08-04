@@ -21,7 +21,7 @@ swift_library(
         "//submodules/Components/ComponentDisplayAdapters",
         "//submodules/TextFormat:TextFormat",
         "//submodules/Markdown:Markdown",
-        "//submodules/TelegramPermissions:TelegramPermissions",
+        "//submodules/FlowgramPermissions:FlowgramPermissions",
         "//submodules/DeviceAccess:DeviceAccess",
         "//submodules/AppBundle:AppBundle",
         "//submodules/AnimatedStickerNode:AnimatedStickerNode",

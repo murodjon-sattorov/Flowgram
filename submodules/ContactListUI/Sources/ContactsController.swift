@@ -10,7 +10,7 @@ import DeviceAccess
 import AccountContext
 import AlertUI
 import PresentationDataUtils
-import TelegramPermissions
+import FlowgramPermissions
 import TelegramNotices
 import ContactsPeerItem
 import SearchUI

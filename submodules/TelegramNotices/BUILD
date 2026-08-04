@@ -12,7 +12,7 @@ swift_library(
     deps = [
         "//submodules/TelegramCore:TelegramCore",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
-        "//submodules/TelegramPermissions:TelegramPermissions",
+        "//submodules/FlowgramPermissions:FlowgramPermissions",
     ],
     visibility = [
         "//visibility:public",
