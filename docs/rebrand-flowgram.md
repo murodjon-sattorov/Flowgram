@@ -36,12 +36,40 @@ Asosiy papka o'zgarishlari:
 | `ph.telegra.Telegraph*` | rasmiy bundle ID taqqoslashi (`Flowgram/BUILD`) |
 | `telegram_channel`, `telegram_chat`, `telegram_theme`, `telegram_background`, `telegram_antispam_*`, … | serverdan keladigan webpage type / deep-link / appconfig qiymatlari |
 | `telegrampassport`, `telegram-contacts`, `private.telegramtext` | URL scheme / UTI |
-| `Localizable.strings` **kalitlari** (40 ta) va ulardan generatsiya qilinadigan Swift identifikatorlari (`Contacts_InviteToTelegram` va h.k.) | langpack kalitlari serverdan yuklanadi — o'zgarsa tarjimalar buziladi |
+| `Localizable.strings` **kalitlari** (40 ta) va ulardan generatsiya qilinadigan Swift identifikatorlari (`Contacts_InviteToTelegram` va h.k.) | langpack kalitlari serverdan yuklanadi — o'zgarsa tarjimalar buziladi (pastdagi bo'limga qarang) |
 | `.mobileprovision`, `.cer` | binar imzo materiallari |
 | `third-party/` | vendor qilingan tashqi kod (TDLib, boringssl, webrtc, …) |
 
 Localizable.strings **qiymatlari** o'zgartirildi ("Invite to Telegram" →
 "Invite to Flowgram"). Faqat kalitlar saqlab qolindi.
+
+## Langpack matnlari (`submodules/LocalizationBranding`)
+
+Ilovadagi matnlar bundled `en.lproj/Localizable.strings` dan emas, API'dan
+yuklanadigan **langpack**'dan olinadi (`dictFromLocalization` → `getSingle`).
+Bundled fayl faqat langpack'da kalit topilmasa ishlatiladi. Shuning uchun
+`.strings` qiymatlarini tahrirlash yetarli emas — login qilingandan keyin server
+qiymatlari ustun keladi.
+
+Kalit nomlarini o'zgartirish yechim emas: brend bor 586 ta yozuvdan atigi 21
+tasining kalitida "Telegram" bor, va kalit o'zgarsa o'sha matn hamma tilda
+tarjimasini yo'qotib, ingliz tiliga tushadi.
+
+Buning o'rniga `LocalizationBranding` moduli har bir qiymatni yuklanish paytida
+qayta yozadi:
+
+- lotin `Telegram` / `telegram` / `TELEGRAM` (registr saqlanadi);
+- transliteratsiyalar: `Телеграм`, `تليجرام`, `تلغرام`, `تلگرام`, `טלגרם`,
+  `टेलीग्राम`, `テレグラム`, `텔레그램`;
+- **chetlab o'tiladi:** `telegram.org` / `.me` / `.dog` / `.com` hostlari,
+  `@username` mention'lari, `/` dan keyingi yo'llar — havolalar buzilmasligi uchun.
+  (Xitoycha `电报` ataylab kiritilmagan: u umumiy so'z.)
+
+Qo'llanadigan joylar: `dictFromLocalization` (barcha `PresentationStrings`
+qurilishi) va NotificationService'dagi server tayyorlagan push matnlari.
+
+Simulyatsiya natijasi: 586 ta brendli qiymatdan 551 tasi almashtiriladi, qolgan
+40 tasi — faqat URL'lar (ataylab tegilmagan). URL bo'lmagan qoldiq: 0.
 
 ## E'tibor berish kerak
 
