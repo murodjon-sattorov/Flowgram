@@ -6,8 +6,8 @@ import ButtonComponent
 import ComponentFlow
 import EdgeEffect
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import PresentationDataUtils
 import LegacyComponents
 import MergeLists
@@ -665,7 +665,7 @@ final class StickerPaneSearchContentNode: ASDisplayNode, PaneSearchContentNode {
                 )
             }
 
-            let installedPackIds = context.engine.data.subscribe(TelegramEngine.EngineData.Item.ItemCollections.InstalledPackInfos(namespace: Namespaces.ItemCollection.CloudStickerPacks))
+            let installedPackIds = context.engine.data.subscribe(FlowgramEngine.EngineData.Item.ItemCollections.InstalledPackInfos(namespace: Namespaces.ItemCollection.CloudStickerPacks))
             |> map { entries -> Set<EngineItemCollectionId> in
                 var installedPacks = Set<EngineItemCollectionId>()
                 for entry in entries {

@@ -14,9 +14,9 @@ swift_library(
         "//submodules/AsyncDisplayKit:AsyncDisplayKit",
         "//submodules/Display:Display",
         "//submodules/TextFormat:TextFormat",
-        "//submodules/TelegramUI/Components/EmojiTextAttachmentView:EmojiTextAttachmentView",
-        "//submodules/TelegramUI/Components/AnimationCache:AnimationCache",
-        "//submodules/TelegramUI/Components/MultiAnimationRenderer:MultiAnimationRenderer",
+        "//submodules/FlowgramUI/Components/EmojiTextAttachmentView:EmojiTextAttachmentView",
+        "//submodules/FlowgramUI/Components/AnimationCache:AnimationCache",
+        "//submodules/FlowgramUI/Components/MultiAnimationRenderer:MultiAnimationRenderer",
         "//submodules/InvisibleInkDustNode:InvisibleInkDustNode",
     ],
     visibility = [

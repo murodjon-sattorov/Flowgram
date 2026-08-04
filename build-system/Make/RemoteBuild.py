@@ -101,7 +101,7 @@ def remote_build_darwin_containers(darwin_containers_path, darwin_containers_hos
         os.remove(source_archive_path)
 
     print('Compressing source code...')
-    os.system('find . -type f -a -not -regex "\\." -a -not -regex ".*\\./git" -a -not -regex ".*\\./git/.*" -a -not -regex "\\./bazel-bin" -a -not -regex "\\./bazel-bin/.*" -a -not -regex "\\./bazel-out" -a -not -regex "\\./bazel-out/.*" -a -not -regex "\\./bazel-testlogs" -a -not -regex "\\./bazel-testlogs/.*" -a -not -regex "\\./bazel-telegram-ios" -a -not -regex "\\./bazel-telegram-ios/.*" -a -not -regex "\\./buildbox" -a -not -regex "\\./buildbox/.*" -a -not -regex "\\./buck-out" -a -not -regex "\\./buck-out/.*" -a -not -regex "\\./\\.buckd" -a -not -regex "\\./\\.buckd/.*" -a -not -regex "\\./build" -a -not -regex "\\./build/.*" -print0 | tar cf "{buildbox_dir}/transient-data/source.tar" --null -T -'.format(buildbox_dir=buildbox_dir))
+    os.system('find . -type f -a -not -regex "\\." -a -not -regex ".*\\./git" -a -not -regex ".*\\./git/.*" -a -not -regex "\\./bazel-bin" -a -not -regex "\\./bazel-bin/.*" -a -not -regex "\\./bazel-out" -a -not -regex "\\./bazel-out/.*" -a -not -regex "\\./bazel-testlogs" -a -not -regex "\\./bazel-testlogs/.*" -a -not -regex "\\./bazel-flowgram-ios" -a -not -regex "\\./bazel-flowgram-ios/.*" -a -not -regex "\\./buildbox" -a -not -regex "\\./buildbox/.*" -a -not -regex "\\./buck-out" -a -not -regex "\\./buck-out/.*" -a -not -regex "\\./\\.buckd" -a -not -regex "\\./\\.buckd/.*" -a -not -regex "\\./build" -a -not -regex "\\./build/.*" -print0 | tar cf "{buildbox_dir}/transient-data/source.tar" --null -T -'.format(buildbox_dir=buildbox_dir))
 
     print('Opening container session...')
 
@@ -109,19 +109,19 @@ def remote_build_darwin_containers(darwin_containers_path, darwin_containers_hos
         with DarwinContainers.ContainerSession(credentials=credentials) as session:
             print('Uploading data to container {}...'.format(session.ip_address))
 
-            session_scp_upload(session=session, source_path=build_input_data_path, destination_path='telegram-build-input')
+            session_scp_upload(session=session, source_path=build_input_data_path, destination_path='flowgram-build-input')
             session_scp_upload(session=session, source_path='{base_dir}/{buildbox_dir}/transient-data/source.tar'.format(base_dir=base_dir, buildbox_dir=buildbox_dir), destination_path='')
 
             guest_build_sh = '''
                 set -x
                 set -e
 
-                mkdir /Users/Shared/telegram-ios
-                cd /Users/Shared/telegram-ios
+                mkdir /Users/Shared/flowgram-ios
+                cd /Users/Shared/flowgram-ios
 
                 tar -xf $HOME/source.tar
 
-                python3 build-system/Make/ImportCertificates.py --path $HOME/telegram-build-input/certs
+                python3 build-system/Make/ImportCertificates.py --path $HOME/flowgram-build-input/certs
 
             '''
 
@@ -132,9 +132,9 @@ def remote_build_darwin_containers(darwin_containers_path, darwin_containers_hos
             guest_build_sh += ''
             guest_build_sh += '--buildNumber={} \\'.format(build_number)
             guest_build_sh += '--configuration={} \\'.format(configuration)
-            guest_build_sh += '--configurationPath=$HOME/telegram-build-input/configuration.json \\'
-            guest_build_sh += '--codesigningInformationPath=$HOME/telegram-build-input \\'
-            guest_build_sh += '--outputBuildArtifactsPath=/Users/Shared/telegram-ios/build/artifacts \\'
+            guest_build_sh += '--configurationPath=$HOME/flowgram-build-input/configuration.json \\'
+            guest_build_sh += '--codesigningInformationPath=$HOME/flowgram-build-input \\'
+            guest_build_sh += '--outputBuildArtifactsPath=/Users/Shared/flowgram-ios/build/artifacts \\'
             if embed_watch_app:
                 guest_build_sh += '--embedWatchApp \\'
                 guest_build_sh += '--watchApiId="{}" \\'.format(watch_api_id)
@@ -147,12 +147,12 @@ def remote_build_darwin_containers(darwin_containers_path, darwin_containers_hos
             guest_build_file_path = tempfile.mktemp()
             with open(guest_build_file_path, 'w+') as file:
                 file.write(guest_build_sh)
-            session_scp_upload(session=session, source_path=guest_build_file_path, destination_path='guest-build-telegram.sh')
+            session_scp_upload(session=session, source_path=guest_build_file_path, destination_path='guest-build-flowgram.sh')
             os.unlink(guest_build_file_path)
 
             print('Executing remote build...')
 
-            session_ssh(session=session, command='bash -l guest-build-telegram.sh')
+            session_ssh(session=session, command='bash -l guest-build-flowgram.sh')
 
             print('Retrieving build artifacts...')
 
@@ -161,13 +161,13 @@ def remote_build_darwin_containers(darwin_containers_path, darwin_containers_hos
                 shutil.rmtree(artifacts_path)
             os.makedirs(artifacts_path, exist_ok=True)
 
-            session_scp_download(session=session, source_path='/Users/Shared/telegram-ios/build/artifacts/*', destination_path='{artifacts_path}/'.format(artifacts_path=artifacts_path))
+            session_scp_download(session=session, source_path='/Users/Shared/flowgram-ios/build/artifacts/*', destination_path='{artifacts_path}/'.format(artifacts_path=artifacts_path))
 
-            if os.path.exists(artifacts_path + '/Telegram.ipa'):
+            if os.path.exists(artifacts_path + '/Flowgram.ipa'):
                 print('Artifacts have been stored at {}'.format(artifacts_path))
                 sys.exit(0)
             else:
-                print('Telegram.ipa not found')
+                print('Flowgram.ipa not found')
                 sys.exit(1)
 
         DarwinContainers.run_remote_ssh(credentials=credentials, command='')
@@ -219,17 +219,17 @@ def remote_deploy_testflight(darwin_containers_path, darwin_containers_host, mac
                 set -e
 
                 export DELIVER_ITMSTRANSPORTER_ADDITIONAL_UPLOAD_PARAMETERS="-t DAV"
-                FASTLANE_PASSWORD="{password}" xcrun altool --upload-app --type ios --file "Telegram.ipa" --username "{username}" --password "@env:FASTLANE_PASSWORD"
+                FASTLANE_PASSWORD="{password}" xcrun altool --upload-app --type ios --file "Flowgram.ipa" --username "{username}" --password "@env:FASTLANE_PASSWORD"
             '''.format(username=username, password=password)
 
             guest_upload_file_path = tempfile.mktemp()
             with open(guest_upload_file_path, 'w+') as file:
                 file.write(guest_upload_sh)
-            session_scp_upload(session=session, source_path=guest_upload_file_path, destination_path='guest-upload-telegram.sh')
+            session_scp_upload(session=session, source_path=guest_upload_file_path, destination_path='guest-upload-flowgram.sh')
             os.unlink(guest_upload_file_path)
 
             print('Executing remote upload...')
-            session_ssh(session=session, command='bash -l guest-upload-telegram.sh')
+            session_ssh(session=session, command='bash -l guest-upload-flowgram.sh')
         sys.exit(0)
 
     def handle_stopped():

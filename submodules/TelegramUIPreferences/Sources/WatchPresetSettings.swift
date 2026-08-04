@@ -1,5 +1,5 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 
 public struct WatchPresetSettings: Codable, Equatable {
@@ -49,7 +49,7 @@ public struct WatchPresetSettings: Codable, Equatable {
     }
 }
 
-public func updateWatchPresetSettingsInteractively(accountManager: AccountManager<TelegramAccountManagerTypes>, _ f: @escaping (WatchPresetSettings) -> WatchPresetSettings) -> Signal<Void, NoError> {
+public func updateWatchPresetSettingsInteractively(accountManager: AccountManager<FlowgramAccountManagerTypes>, _ f: @escaping (WatchPresetSettings) -> WatchPresetSettings) -> Signal<Void, NoError> {
     return accountManager.transaction { transaction -> Void in
         transaction.updateSharedData(ApplicationSpecificSharedDataKeys.watchPresetSettings, { entry in
             let currentSettings: WatchPresetSettings

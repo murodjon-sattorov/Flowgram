@@ -3,16 +3,16 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import LegacyComponents
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import ItemListUI
 import PresentationDataUtils
 import AccountContext
 import ItemListPeerActionItem
 import AttachmentUI
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ListMessageItem
 import ComponentFlow
 import GlassBarButtonComponent
@@ -625,8 +625,8 @@ public func makeAttachmentFileControllerImpl(
         },
         send: { message in
             if message.id.namespace == Namespaces.Message.Local {
-                if let file = message.media.first(where: { $0 is TelegramMediaFile }) as? TelegramMediaFile {
-                    let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
+                if let file = message.media.first(where: { $0 is FlowgramMediaFile }) as? FlowgramMediaFile {
+                    let _ = (context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
                     |> deliverOnMainQueue).start(next: { peer in
                         guard let peer, let peerReference = PeerReference(peer) else {
                             return
@@ -647,7 +647,7 @@ public func makeAttachmentFileControllerImpl(
                     return .single(result)
                 }
                 |> deliverOnMainQueue).startStandalone(next: { messages in
-                    if let message = messages.first, let file = message.media.first(where: { $0 is TelegramMediaFile }) as? TelegramMediaFile {
+                    if let message = messages.first, let file = message.media.first(where: { $0 is FlowgramMediaFile }) as? FlowgramMediaFile {
                         send([.message(message: MessageReference(message), media: file)], false, nil, nil)
                     }
                     dismissImpl?()
@@ -968,7 +968,7 @@ public func makeAttachmentFileControllerImpl(
                     }
                 }
                 let _ = combineLatest(queue: Queue.mainQueue(),
-                    context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId)),
+                    context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId)),
                     context.engine.messages.getMessagesLoadIfNecessary(remoteMessageIds, strategy: .cloud(skipLocal: true))
                     |> `catch` { _ in
                         return .single(.result([]))
@@ -995,7 +995,7 @@ public func makeAttachmentFileControllerImpl(
                             if message.id.namespace == Namespaces.Message.Cloud, let remoteMessage = messageMap[message.id] {
                                 message = remoteMessage
                             }
-                            if let file = message.media.first(where: { $0 is TelegramMediaFile}) as? TelegramMediaFile {
+                            if let file = message.media.first(where: { $0 is FlowgramMediaFile}) as? FlowgramMediaFile {
                                 if message.id.namespace == Namespaces.Message.Cloud {
                                     mediaReferences.append(.message(message: MessageReference(message), media: file))
                                 } else {

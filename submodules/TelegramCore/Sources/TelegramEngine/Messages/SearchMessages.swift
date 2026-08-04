@@ -1,12 +1,12 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 
 public enum SearchMessagesLocation: Equatable {
-    case general(scope: TelegramSearchPeersScope, groupId: PeerGroupId?, tags: MessageTags?, minDate: Int32?, maxDate: Int32?, folderId: Int32?)
+    case general(scope: FlowgramSearchPeersScope, groupId: PeerGroupId?, tags: MessageTags?, minDate: Int32?, maxDate: Int32?, folderId: Int32?)
     case peer(peerId: PeerId, fromId: PeerId?, tags: MessageTags?, reactions: [MessageReaction.Reaction]?, threadId: Int64?, minDate: Int32?, maxDate: Int32?)
     case sentMedia(tags: MessageTags?)
 }
@@ -121,13 +121,13 @@ private func mergedState(transaction: Transaction, seedConfiguration: SeedConfig
     var peers: [PeerId: Peer] = [:]
     
     for user in users {
-        if let user = TelegramUser.merge(transaction.getPeer(user.peerId) as? TelegramUser, rhs: user) {
+        if let user = FlowgramUser.merge(transaction.getPeer(user.peerId) as? FlowgramUser, rhs: user) {
             peers[user.id] = user
         }
     }
     
     for chat in chats {
-        if let groupOrChannel = parseTelegramGroupOrChannel(chat: chat) {
+        if let groupOrChannel = parseFlowgramGroupOrChannel(chat: chat) {
             peers[groupOrChannel.id] = groupOrChannel
         }
     }
@@ -255,7 +255,7 @@ func _internal_getSearchMessageCount(account: Account, location: SearchMessagesL
             }
         }
         
-        if let threadId, let channel = chatPeer as? TelegramChannel, channel.isMonoForum {
+        if let threadId, let channel = chatPeer as? FlowgramChannel, channel.isMonoForum {
             savedPeer = transaction.getPeer(PeerId(threadId)).flatMap(apiInputPeer)
         }
         
@@ -369,7 +369,7 @@ func _internal_searchMessages(account: Account, location: SearchMessagesLocation
                     return nil
                 }
                 var additionalPeer: Peer?
-                if let _ = peer as? TelegramChannel, let cachedData = transaction.getPeerCachedData(peerId: peerId) as? CachedChannelData, let migrationReference = cachedData.migrationReference {
+                if let _ = peer as? FlowgramChannel, let cachedData = transaction.getPeerCachedData(peerId: peerId) as? CachedChannelData, let migrationReference = cachedData.migrationReference {
                     additionalPeer = transaction.getPeer(migrationReference.maxMessageId.peerId)
                 }
                 var subPeer: Peer?
@@ -618,7 +618,7 @@ func _internal_searchMessages(account: Account, location: SearchMessagesLocation
                             switch searchFlood {
                             case let .searchPostsFlood(searchPostsFloodData):
                                 let (_, totalDaily, remains, waitTill, starsAmount) = (searchPostsFloodData.flags, searchPostsFloodData.totalDaily, searchPostsFloodData.remains, searchPostsFloodData.waitTill, searchPostsFloodData.starsAmount)
-                                return PreferencesEntry(TelegramGlobalPostSearchState(
+                                return PreferencesEntry(FlowgramGlobalPostSearchState(
                                     totalFreeSearches: totalDaily,
                                     remainingFreeSearches: remains,
                                     price: StarsAmount(value: starsAmount, nanos: 0),
@@ -730,7 +730,7 @@ func _internal_downloadMessage(accountPeerId: PeerId, postbox: Postbox, network:
                         var peers: [PeerId: Peer] = [:]
                         
                         for user in users {
-                            if let user = TelegramUser.merge(transaction.getPeer(user.peerId) as? TelegramUser, rhs: user) {
+                            if let user = FlowgramUser.merge(transaction.getPeer(user.peerId) as? FlowgramUser, rhs: user) {
                                 peers[user.id] = user
                             }
                         }
@@ -1141,7 +1141,7 @@ func _internal_refreshGlobalPostSearchState(account: Account) -> Signal<Never, N
                 switch result {
                 case let .searchPostsFlood(searchPostsFloodData):
                     let (_, totalDaily, remains, waitTill, starsAmount) = (searchPostsFloodData.flags, searchPostsFloodData.totalDaily, searchPostsFloodData.remains, searchPostsFloodData.waitTill, searchPostsFloodData.starsAmount)
-                    return PreferencesEntry(TelegramGlobalPostSearchState(
+                    return PreferencesEntry(FlowgramGlobalPostSearchState(
                         totalFreeSearches: totalDaily,
                         remainingFreeSearches: remains,
                         price: StarsAmount(value: starsAmount, nanos: 0),

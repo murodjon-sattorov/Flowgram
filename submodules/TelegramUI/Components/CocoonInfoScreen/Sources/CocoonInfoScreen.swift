@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import PresentationDataUtils
 import ComponentFlow
 import ViewControllerComponent
@@ -15,7 +15,7 @@ import BalancedTextComponent
 import BundleIconComponent
 import Markdown
 import TextFormat
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import GlassBarButtonComponent
 import ButtonComponent
 import LottieComponent
@@ -270,11 +270,11 @@ private final class CocoonInfoSheetContent: CombinedComponent {
                         iconName: "Chat/Input/Accessory Panels/Gift",
                         iconColor: linkColor,
                         action: { attributes, _ in
-                            guard let link = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] as? String, let controller = environment.controller() else {
+                            guard let link = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] as? String, let controller = environment.controller() else {
                                 return
                             }
                             switch link {
-                            case "telegram":
+                            case "flowgram":
                                 component.context.sharedContext.handleTextLinkAction(context: component.context, peerId: nil, navigateDisposable: navigateDisposable, controller: controller, action: .tap, itemLink: .url(url: "https://t.me/cocoon", concealed: false))
                             case "web":
                                 component.context.sharedContext.openExternalUrl(context: component.context, urlContext: .generic, url: "https://cocoon.org", forceExternal: true, presentationData: component.context.sharedContext.currentPresentationData.with { $0 }, navigationController: nil, dismissInput: {})
@@ -304,7 +304,7 @@ private final class CocoonInfoSheetContent: CombinedComponent {
                     bold: MarkdownAttributeSet(font: Font.semibold(13.0), textColor: secondaryTextColor),
                     link: MarkdownAttributeSet(font: Font.regular(13.0), textColor: linkColor),
                     linkAttribute: { contents in
-                        return (TelegramTextAttributes.URL, contents)
+                        return (FlowgramTextAttributes.URL, contents)
                     }
                 )
             )
@@ -316,8 +316,8 @@ private final class CocoonInfoSheetContent: CombinedComponent {
                     lineSpacing: 0.2,
                     highlightColor: linkColor.withAlphaComponent(0.1),
                     highlightAction: { attributes in
-                        if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                            return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                        if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                            return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                         } else {
                             return nil
                         }
@@ -666,7 +666,7 @@ private final class ParagraphComponent: CombinedComponent {
                 bold: MarkdownAttributeSet(font: boldTextFont, textColor: textColor),
                 link: MarkdownAttributeSet(font: textFont, textColor: accentColor),
                 linkAttribute: { contents in
-                    return (TelegramTextAttributes.URL, contents)
+                    return (FlowgramTextAttributes.URL, contents)
                 }
             )
                         
@@ -678,8 +678,8 @@ private final class ParagraphComponent: CombinedComponent {
                     lineSpacing: 0.2,
                     highlightColor: accentColor.withAlphaComponent(0.1),
                     highlightAction: { attributes in
-                        if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                            return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                        if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                            return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                         } else {
                             return nil
                         }

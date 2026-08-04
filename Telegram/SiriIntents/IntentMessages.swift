@@ -1,7 +1,7 @@
 import Foundation
 import SwiftSignalKit
 import Postbox
-import TelegramCore
+import FlowgramCore
 import Contacts
 import Intents
 
@@ -21,7 +21,7 @@ func getMessages(account: Account, ids: [MessageId]) -> Signal<[INMessage], NoEr
     return account.postbox.transaction { transaction -> [INMessage] in
         var messages: [INMessage] = []
         for id in ids {
-            if let message = transaction.getMessage(id).flatMap(messageWithTelegramMessage) {
+            if let message = transaction.getMessage(id).flatMap(messageWithFlowgramMessage) {
                 messages.append(message)
             }
         }
@@ -64,7 +64,7 @@ func unreadMessages(account: Account) -> Signal<[INMessage], NoError> {
                             }
                             
                             if !isRead {
-                                if let message = messageWithTelegramMessage(entry.message) {
+                                if let message = messageWithFlowgramMessage(entry.message) {
                                     messages.append(message)
                                 }
                             }
@@ -110,7 +110,7 @@ func missedCalls(account: Account) -> Signal<[CallRecord], NoError> {
             switch entry {
                 case let .message(_, messages):
                     for message in messages {
-                        if let call = callWithTelegramMessage(message, account: account) {
+                        if let call = callWithFlowgramMessage(message, account: account) {
                             calls.append(call)
                         }
                     }
@@ -123,12 +123,12 @@ func missedCalls(account: Account) -> Signal<[CallRecord], NoError> {
 }
 
 @available(iOSApplicationExtension 10.0, iOS 10.0, *)
-private func callWithTelegramMessage(_ telegramMessage: Message, account: Account) -> CallRecord? {
-    guard let author = telegramMessage.author, let user = telegramMessage.peers[author.id] as? TelegramUser else {
+private func callWithFlowgramMessage(_ flowgramMessage: Message, account: Account) -> CallRecord? {
+    guard let author = flowgramMessage.author, let user = flowgramMessage.peers[author.id] as? FlowgramUser else {
         return nil
     }
     
-    let identifier = "\(telegramMessage.id.peerId.toInt64())_\(telegramMessage.id.namespace)_\(telegramMessage.id.id)"
+    let identifier = "\(flowgramMessage.id.peerId.toInt64())_\(flowgramMessage.id.namespace)_\(flowgramMessage.id.id)"
     let personHandle: INPersonHandle
     if #available(iOSApplicationExtension 10.2, iOS 10.2, *) {
         var type: INPersonHandleType
@@ -149,11 +149,11 @@ private func callWithTelegramMessage(_ telegramMessage: Message, account: Accoun
     }
     
     let caller = INPerson(personHandle: personHandle, nameComponents: nil, displayName: user.nameOrPhone, image: nil, contactIdentifier: nil, customIdentifier: "tg\(user.id.toInt64())")
-    let date = Date(timeIntervalSince1970: TimeInterval(telegramMessage.timestamp))
+    let date = Date(timeIntervalSince1970: TimeInterval(flowgramMessage.timestamp))
     
     var duration: Int32?
-    for media in telegramMessage.media {
-        if let action = media as? TelegramMediaAction, case let .phoneCall(_, _, callDuration, _) = action.action {
+    for media in flowgramMessage.media {
+        if let action = media as? FlowgramMediaAction, case let .phoneCall(_, _, callDuration, _) = action.action {
             duration = callDuration
         }
     }
@@ -162,12 +162,12 @@ private func callWithTelegramMessage(_ telegramMessage: Message, account: Accoun
 }
 
 @available(iOSApplicationExtension 10.0, iOS 10.0, *)
-private func messageWithTelegramMessage(_ telegramMessage: Message) -> INMessage? {
-    guard let author = telegramMessage.author, let user = telegramMessage.peers[author.id] as? TelegramUser, user.id.id._internalGetInt64Value() != 777000 else {
+private func messageWithFlowgramMessage(_ flowgramMessage: Message) -> INMessage? {
+    guard let author = flowgramMessage.author, let user = flowgramMessage.peers[author.id] as? FlowgramUser, user.id.id._internalGetInt64Value() != 777000 else {
         return nil
     }
     
-    let identifier = "\(telegramMessage.id.peerId.toInt64())_\(telegramMessage.id.namespace)_\(telegramMessage.id.id)"
+    let identifier = "\(flowgramMessage.id.peerId.toInt64())_\(flowgramMessage.id.namespace)_\(flowgramMessage.id.id)"
     let personHandle: INPersonHandle
     if #available(iOSApplicationExtension 10.2, iOS 10.2, *) {
         var type: INPersonHandleType
@@ -189,17 +189,17 @@ private func messageWithTelegramMessage(_ telegramMessage: Message) -> INMessage
     
     let personIdentifier = "tg\(user.id.toInt64())"
     let sender = INPerson(personHandle: personHandle, nameComponents: nil, displayName: user.nameOrPhone, image: nil, contactIdentifier: personIdentifier, customIdentifier: personIdentifier)
-    let date = Date(timeIntervalSince1970: TimeInterval(telegramMessage.timestamp))
+    let date = Date(timeIntervalSince1970: TimeInterval(flowgramMessage.timestamp))
     
     let message: INMessage
     if #available(iOSApplicationExtension 11.0, iOS 11.0, *) {
         var messageType: INMessageType = .text
-        loop: for media in telegramMessage.media {
-            if media is TelegramMediaImage {
+        loop: for media in flowgramMessage.media {
+            if media is FlowgramMediaImage {
                 messageType = .mediaImage
                 break loop
             }
-            else if let file = media as? TelegramMediaFile {
+            else if let file = media as? FlowgramMediaFile {
                 if file.isVideo {
                     messageType = .mediaVideo
                     break loop
@@ -219,25 +219,25 @@ private func messageWithTelegramMessage(_ telegramMessage: Message) -> INMessage
                     messageType = .file
                     break loop
                 }
-            } else if media is TelegramMediaMap {
+            } else if media is FlowgramMediaMap {
                 messageType = .mediaLocation
                 break loop
-            } else if media is TelegramMediaContact {
+            } else if media is FlowgramMediaContact {
                 messageType = .mediaAddressCard
                 break loop
             }
         }
         
-        if telegramMessage.text.isEmpty && messageType == .text {
+        if flowgramMessage.text.isEmpty && messageType == .text {
             return nil
         }
     
-        message = INMessage(identifier: identifier, conversationIdentifier: "\(telegramMessage.id.peerId.toInt64())", content: telegramMessage.text, dateSent: date, sender: sender, recipients: [], groupName: nil, messageType: messageType)
+        message = INMessage(identifier: identifier, conversationIdentifier: "\(flowgramMessage.id.peerId.toInt64())", content: flowgramMessage.text, dateSent: date, sender: sender, recipients: [], groupName: nil, messageType: messageType)
     } else {
-        if telegramMessage.text.isEmpty {
+        if flowgramMessage.text.isEmpty {
             return nil
         }
-        message = INMessage(identifier: identifier, content: telegramMessage.text, dateSent: date, sender: sender, recipients: [])
+        message = INMessage(identifier: identifier, content: flowgramMessage.text, dateSent: date, sender: sender, recipients: [])
     }
     
     return message

@@ -9,15 +9,15 @@ import TextFormat
 import AccountContext
 import AnimationCache
 import MultiAnimationRenderer
-import TelegramCore
+import FlowgramCore
 import EmojiTextAttachmentView
 
 private final class InlineStickerItem: Hashable {
     let emoji: ChatTextInputTextCustomEmojiAttribute
-    let file: TelegramMediaFile?
+    let file: FlowgramMediaFile?
     let fontSize: CGFloat
     
-    init(emoji: ChatTextInputTextCustomEmojiAttribute, file: TelegramMediaFile?, fontSize: CGFloat) {
+    init(emoji: ChatTextInputTextCustomEmojiAttribute, file: FlowgramMediaFile?, fontSize: CGFloat) {
         self.emoji = emoji
         self.file = file
         self.fontSize = fontSize

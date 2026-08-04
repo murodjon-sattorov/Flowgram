@@ -2,13 +2,13 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import Display
 import UniversalMediaPlayer
-import TelegramPresentationData
+import FlowgramPresentationData
 import RangeSet
 import ShimmerEffect
-import TelegramUniversalVideoContent
+import FlowgramUniversalVideoContent
 import ComponentFlow
 import ComponentDisplayAdapters
 import GlassBackgroundComponent

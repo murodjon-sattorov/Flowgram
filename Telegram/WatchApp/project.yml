@@ -1,6 +1,6 @@
 # Embedded-build variant of project.yml.
 #
-# Used by tools/export-sources.sh to generate the xcodeproj that the Telegram
+# Used by tools/export-sources.sh to generate the xcodeproj that the Flowgram
 # iOS Bazel build (apple_prebuilt_watchos_application) compiles with
 # `xcodebuild -configuration Release`. Differs from project.yml deliberately:
 #   - watchOS app target only (no watchapp2-container, no test/snapshot targets)
@@ -11,7 +11,7 @@
 # with project.yml. Do NOT add the container target or SnapshotPreviews here.
 name: tgwatch
 options:
-  bundleIdPrefix: ph.telegra   # ph.telegra.Telegraph.watchkitapp, child of the main Telegram app id
+  bundleIdPrefix: ph.telegra   # ph.telegra.Telegraph.watchkitapp, child of the main Flowgram app id
   developmentLanguage: en
   deploymentTarget:
     watchOS: "26.0"
@@ -51,14 +51,14 @@ targets:
     info:
       path: tgwatch Watch App/Info.plist
       properties:
-        CFBundleDisplayName: Telegram
+        CFBundleDisplayName: Flowgram
         CFBundleIconName: AppIcon
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         WKApplication: true
         WKCompanionAppBundleIdentifier: ph.telegra.Telegraph
         # Intentional: keeps the watch app independently installable on the watch
-        # while still shipping inside the Telegram IPA. Do not change to false.
+        # while still shipping inside the Flowgram IPA. Do not change to false.
         WKRunsIndependentlyOfCompanionApp: true
         TG_API_ID: $(TG_API_ID)
         TG_API_HASH: $(TG_API_HASH)

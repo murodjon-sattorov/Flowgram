@@ -1,6 +1,6 @@
 import Foundation
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 
 public struct DeepLinkInfo {

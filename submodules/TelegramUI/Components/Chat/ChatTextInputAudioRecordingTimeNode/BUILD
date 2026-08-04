@@ -13,7 +13,7 @@ swift_library(
         "//submodules/AsyncDisplayKit",
         "//submodules/Display",
         "//submodules/SSignalKit/SwiftSignalKit",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
         "//submodules/AccountContext",
         "//submodules/ChatPresentationInterfaceState",
     ],

@@ -7,7 +7,7 @@ import AccountContext
 import SwiftSignalKit
 import AppBundle
 import MessageInputPanelComponent
-import TelegramCore
+import FlowgramCore
 import UndoUI
 import ReactionSelectionNode
 import EntityKeyboard
@@ -18,7 +18,7 @@ import VolumeButtons
 import TooltipUI
 import ChatEntityKeyboardInputNode
 import notify
-import TelegramNotices
+import FlowgramNotices
 
 func hasFirstResponder(_ view: UIView) -> Bool {
     if view.isFirstResponder {
@@ -1295,7 +1295,7 @@ private final class StoryContainerScreenComponent: Component {
                 })
                 
                 self.stealthModeDisposable = (component.context.engine.data.subscribe(
-                    TelegramEngine.EngineData.Item.Configuration.StoryConfigurationState()
+                    FlowgramEngine.EngineData.Item.Configuration.StoryConfigurationState()
                 )
                 |> deliverOnMainQueue).start(next: { [weak self] state in
                     guard let self else {
@@ -1358,7 +1358,7 @@ private final class StoryContainerScreenComponent: Component {
                     )
                     
                     self.closeFriendsPromise.set(
-                        component.context.engine.data.get(TelegramEngine.EngineData.Item.Contacts.CloseFriends())
+                        component.context.engine.data.get(FlowgramEngine.EngineData.Item.Contacts.CloseFriends())
                     )
                     
                     self.blockedPeers = BlockedPeersContext(account: component.context.account, subject: .stories)
@@ -2291,7 +2291,7 @@ public class StoryContainerScreen: ViewControllerComponentContainer, KeyShortcut
 }
 
 func allowedStoryReactions(context: AccountContext) -> Signal<[ReactionItem], NoError> {
-    let topReactions = context.engine.data.subscribe(TelegramEngine.EngineData.Item.OrderedLists.ListItems(collectionId: Namespaces.OrderedItemList.CloudTopReactions))
+    let topReactions = context.engine.data.subscribe(FlowgramEngine.EngineData.Item.OrderedLists.ListItems(collectionId: Namespaces.OrderedItemList.CloudTopReactions))
     |> map { items -> [RecentReactionItem] in
         return items.compactMap { item -> RecentReactionItem? in
             return item.contents.get(RecentReactionItem.self)

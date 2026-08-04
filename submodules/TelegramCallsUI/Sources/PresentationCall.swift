@@ -1,13 +1,13 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
 import AVFoundation
-import TelegramVoip
-import TelegramAudio
-import TelegramUIPreferences
-import TelegramPresentationData
+import FlowgramVoip
+import FlowgramAudio
+import FlowgramUIPreferences
+import FlowgramPresentationData
 import DeviceAccess
 import UniversalMediaPlayer
 import AccountContext
@@ -264,7 +264,7 @@ public final class PresentationCallImpl: PresentationCall {
             self.sessionStateDisposable = (combineLatest(queue: .mainQueue(),
                 isRinging,
                 context.engine.data.subscribe(
-                    TelegramEngine.EngineData.Item.Messages.Message(id: incomingConferenceSource)
+                    FlowgramEngine.EngineData.Item.Messages.Message(id: incomingConferenceSource)
                 )
             )
             |> deliverOnMainQueue).startStrict(next: { [weak self] isRinging, message in
@@ -274,9 +274,9 @@ public final class PresentationCallImpl: PresentationCall {
 
                 let state: CallSessionState
                 if let message {
-                    var foundAction: TelegramMediaAction?
+                    var foundAction: FlowgramMediaAction?
                     for media in message.media {
-                        if let action = media as? TelegramMediaAction {
+                        if let action = media as? FlowgramMediaAction {
                             foundAction = action
                             break
                         }
@@ -856,7 +856,7 @@ public final class PresentationCallImpl: PresentationCall {
                     guard let self else {
                         return
                     }
-                    let keyPair: TelegramKeyPair? = TelegramE2EEncryptionProviderImpl.shared.generateKeyPair()
+                    let keyPair: FlowgramKeyPair? = FlowgramE2EEncryptionProviderImpl.shared.generateKeyPair()
                     guard let keyPair, let groupCall else {
                         self.sessionStateDisposable?.dispose()
                         self.updateSessionState(
@@ -1043,7 +1043,7 @@ public final class PresentationCallImpl: PresentationCall {
                                     guard let self else {
                                         return
                                     }
-                                    let keyPair: TelegramKeyPair? = TelegramE2EEncryptionProviderImpl.shared.generateKeyPair()
+                                    let keyPair: FlowgramKeyPair? = FlowgramE2EEncryptionProviderImpl.shared.generateKeyPair()
                                     guard let keyPair, let groupCall else {
                                         self.sessionStateDisposable?.dispose()
                                         self.updateSessionState(

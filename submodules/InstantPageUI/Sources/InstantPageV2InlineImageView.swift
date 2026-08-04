@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import PhotoResources
 import MediaResources
@@ -27,7 +27,7 @@ final class InstantPageV2InlineImageView: UIView {
     private let fetchedDisposable = MetaDisposable()
 
     init(media: EngineMedia,
-         webpage: TelegramMediaWebpage?,
+         webpage: FlowgramMediaWebpage?,
          frame: CGRect,
          context: AccountContext,
          userLocation: MediaResourceUserLocation,
@@ -52,7 +52,7 @@ final class InstantPageV2InlineImageView: UIView {
         self.fetchedDisposable.dispose()
     }
 
-    private func bindSignal(webpage: TelegramMediaWebpage?,
+    private func bindSignal(webpage: FlowgramMediaWebpage?,
                             context: AccountContext,
                             userLocation: MediaResourceUserLocation) {
         // Without a webpage we can't form a `WebpageReference` for the standard

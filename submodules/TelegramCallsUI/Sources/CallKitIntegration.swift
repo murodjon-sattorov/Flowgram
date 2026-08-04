@@ -3,12 +3,12 @@ import UIKit
 import CallKit
 import Intents
 import AVFoundation
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AppBundle
 import AccountContext
-import TelegramAudio
-import TelegramVoip
+import FlowgramAudio
+import FlowgramVoip
 
 private let sharedProviderDelegate: CallKitProviderDelegate? = {
     return CallKitProviderDelegate()
@@ -158,7 +158,7 @@ class CallKitProviderDelegate: NSObject, CXProviderDelegate {
     }
     
     private static func providerConfiguration() -> CXProviderConfiguration {
-        let providerConfiguration = CXProviderConfiguration(localizedName: "Telegram")
+        let providerConfiguration = CXProviderConfiguration(localizedName: "Flowgram")
         
         providerConfiguration.supportsVideo = true
         providerConfiguration.maximumCallsPerCallGroup = 1

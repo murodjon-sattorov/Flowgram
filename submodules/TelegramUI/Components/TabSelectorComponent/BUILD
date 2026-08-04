@@ -13,11 +13,11 @@ swift_library(
         "//submodules/AsyncDisplayKit",
         "//submodules/Display",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramUI/Components/PlainButtonComponent",
+        "//submodules/FlowgramUI/Components/PlainButtonComponent",
         "//submodules/Components/MultilineTextWithEntitiesComponent",
         "//submodules/TextFormat",
         "//submodules/AccountContext",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
     ],
     visibility = [
         "//visibility:public",

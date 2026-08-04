@@ -2,7 +2,7 @@ import Postbox
 import FlatBuffers
 import FlatSerialization
 
-private enum TelegramMediaWebpageAttributeTypes: Int32 {
+private enum FlowgramMediaWebpageAttributeTypes: Int32 {
     case unsupported
     case theme
     case stickerPack
@@ -12,29 +12,29 @@ private enum TelegramMediaWebpageAttributeTypes: Int32 {
     case aiTextStyle
 }
 
-public enum TelegramMediaWebpageAttribute: PostboxCoding, Equatable {
+public enum FlowgramMediaWebpageAttribute: PostboxCoding, Equatable {
     case unsupported
-    case theme(TelegraMediaWebpageThemeAttribute)
-    case stickerPack(TelegramMediaWebpageStickerPackAttribute)
-    case starGift(TelegramMediaWebpageStarGiftAttribute)
-    case giftCollection(TelegramMediaWebpageGiftCollectionAttribute)
-    case giftAuction(TelegramMediaWebpageGiftAuctionAttribute)
-    case aiTextStyle(TelegramMediaWebpageAITextStyleAttribute)
+    case theme(FlowgraMediaWebpageThemeAttribute)
+    case stickerPack(FlowgramMediaWebpageStickerPackAttribute)
+    case starGift(FlowgramMediaWebpageStarGiftAttribute)
+    case giftCollection(FlowgramMediaWebpageGiftCollectionAttribute)
+    case giftAuction(FlowgramMediaWebpageGiftAuctionAttribute)
+    case aiTextStyle(FlowgramMediaWebpageAITextStyleAttribute)
     
     public init(decoder: PostboxDecoder) {
         switch decoder.decodeInt32ForKey("r", orElse: 0) {
-        case TelegramMediaWebpageAttributeTypes.theme.rawValue:
-            self = .theme(decoder.decodeObjectForKey("a", decoder: { TelegraMediaWebpageThemeAttribute(decoder: $0) }) as! TelegraMediaWebpageThemeAttribute)
-        case TelegramMediaWebpageAttributeTypes.stickerPack.rawValue:
-            self = .stickerPack(decoder.decodeObjectForKey("a", decoder: { TelegramMediaWebpageStickerPackAttribute(decoder: $0) }) as! TelegramMediaWebpageStickerPackAttribute)
-        case TelegramMediaWebpageAttributeTypes.starGift.rawValue:
-            self = .starGift(decoder.decodeObjectForKey("a", decoder: { TelegramMediaWebpageStarGiftAttribute(decoder: $0) }) as! TelegramMediaWebpageStarGiftAttribute)
-        case TelegramMediaWebpageAttributeTypes.giftCollection.rawValue:
-            self = .giftCollection(decoder.decodeObjectForKey("a", decoder: { TelegramMediaWebpageGiftCollectionAttribute(decoder: $0) }) as! TelegramMediaWebpageGiftCollectionAttribute)
-        case TelegramMediaWebpageAttributeTypes.giftAuction.rawValue:
-            self = .giftAuction(decoder.decodeObjectForKey("a", decoder: { TelegramMediaWebpageGiftAuctionAttribute(decoder: $0) }) as! TelegramMediaWebpageGiftAuctionAttribute)
-        case TelegramMediaWebpageAttributeTypes.aiTextStyle.rawValue:
-            self = .aiTextStyle(decoder.decodeObjectForKey("a", decoder: { TelegramMediaWebpageAITextStyleAttribute(decoder: $0) }) as! TelegramMediaWebpageAITextStyleAttribute)
+        case FlowgramMediaWebpageAttributeTypes.theme.rawValue:
+            self = .theme(decoder.decodeObjectForKey("a", decoder: { FlowgraMediaWebpageThemeAttribute(decoder: $0) }) as! FlowgraMediaWebpageThemeAttribute)
+        case FlowgramMediaWebpageAttributeTypes.stickerPack.rawValue:
+            self = .stickerPack(decoder.decodeObjectForKey("a", decoder: { FlowgramMediaWebpageStickerPackAttribute(decoder: $0) }) as! FlowgramMediaWebpageStickerPackAttribute)
+        case FlowgramMediaWebpageAttributeTypes.starGift.rawValue:
+            self = .starGift(decoder.decodeObjectForKey("a", decoder: { FlowgramMediaWebpageStarGiftAttribute(decoder: $0) }) as! FlowgramMediaWebpageStarGiftAttribute)
+        case FlowgramMediaWebpageAttributeTypes.giftCollection.rawValue:
+            self = .giftCollection(decoder.decodeObjectForKey("a", decoder: { FlowgramMediaWebpageGiftCollectionAttribute(decoder: $0) }) as! FlowgramMediaWebpageGiftCollectionAttribute)
+        case FlowgramMediaWebpageAttributeTypes.giftAuction.rawValue:
+            self = .giftAuction(decoder.decodeObjectForKey("a", decoder: { FlowgramMediaWebpageGiftAuctionAttribute(decoder: $0) }) as! FlowgramMediaWebpageGiftAuctionAttribute)
+        case FlowgramMediaWebpageAttributeTypes.aiTextStyle.rawValue:
+            self = .aiTextStyle(decoder.decodeObjectForKey("a", decoder: { FlowgramMediaWebpageAITextStyleAttribute(decoder: $0) }) as! FlowgramMediaWebpageAITextStyleAttribute)
         default:
             self = .unsupported
         }
@@ -43,24 +43,24 @@ public enum TelegramMediaWebpageAttribute: PostboxCoding, Equatable {
     public func encode(_ encoder: PostboxEncoder) {
         switch self {
         case .unsupported:
-            encoder.encodeInt32(TelegramMediaWebpageAttributeTypes.unsupported.rawValue, forKey: "r")
+            encoder.encodeInt32(FlowgramMediaWebpageAttributeTypes.unsupported.rawValue, forKey: "r")
         case let .theme(attribute):
-            encoder.encodeInt32(TelegramMediaWebpageAttributeTypes.theme.rawValue, forKey: "r")
+            encoder.encodeInt32(FlowgramMediaWebpageAttributeTypes.theme.rawValue, forKey: "r")
             encoder.encodeObject(attribute, forKey: "a")
         case let .stickerPack(attribute):
-            encoder.encodeInt32(TelegramMediaWebpageAttributeTypes.stickerPack.rawValue, forKey: "r")
+            encoder.encodeInt32(FlowgramMediaWebpageAttributeTypes.stickerPack.rawValue, forKey: "r")
             encoder.encodeObject(attribute, forKey: "a")
         case let .starGift(attribute):
-            encoder.encodeInt32(TelegramMediaWebpageAttributeTypes.starGift.rawValue, forKey: "r")
+            encoder.encodeInt32(FlowgramMediaWebpageAttributeTypes.starGift.rawValue, forKey: "r")
             encoder.encodeObject(attribute, forKey: "a")
         case let .giftCollection(attribute):
-            encoder.encodeInt32(TelegramMediaWebpageAttributeTypes.giftCollection.rawValue, forKey: "r")
+            encoder.encodeInt32(FlowgramMediaWebpageAttributeTypes.giftCollection.rawValue, forKey: "r")
             encoder.encodeObject(attribute, forKey: "a")
         case let .giftAuction(attribute):
-            encoder.encodeInt32(TelegramMediaWebpageAttributeTypes.giftAuction.rawValue, forKey: "r")
+            encoder.encodeInt32(FlowgramMediaWebpageAttributeTypes.giftAuction.rawValue, forKey: "r")
             encoder.encodeObject(attribute, forKey: "a")
         case let .aiTextStyle(attribute):
-            encoder.encodeInt32(TelegramMediaWebpageAttributeTypes.aiTextStyle.rawValue, forKey: "r")
+            encoder.encodeInt32(FlowgramMediaWebpageAttributeTypes.aiTextStyle.rawValue, forKey: "r")
             encoder.encodeObject(attribute, forKey: "a")
         }
     }
@@ -74,8 +74,8 @@ public enum TelegramMediaWebpageAttribute: PostboxCoding, Equatable {
     }
 }
 
-public final class TelegraMediaWebpageThemeAttribute: PostboxCoding, Equatable {
-    public static func == (lhs: TelegraMediaWebpageThemeAttribute, rhs: TelegraMediaWebpageThemeAttribute) -> Bool {
+public final class FlowgraMediaWebpageThemeAttribute: PostboxCoding, Equatable {
+    public static func == (lhs: FlowgraMediaWebpageThemeAttribute, rhs: FlowgraMediaWebpageThemeAttribute) -> Bool {
         if lhs.settings != rhs.settings {
             return false
         }
@@ -91,17 +91,17 @@ public final class TelegraMediaWebpageThemeAttribute: PostboxCoding, Equatable {
         return true
     }
     
-    public let files: [TelegramMediaFile]
-    public let settings: TelegramThemeSettings?
+    public let files: [FlowgramMediaFile]
+    public let settings: FlowgramThemeSettings?
     
-    public init(files: [TelegramMediaFile], settings: TelegramThemeSettings?) {
+    public init(files: [FlowgramMediaFile], settings: FlowgramThemeSettings?) {
         self.files = files
         self.settings = settings
     }
     
     public init(decoder: PostboxDecoder) {
         self.files = decoder.decodeObjectArrayForKey("files")
-        self.settings = decoder.decode(TelegramThemeSettings.self, forKey: "settings")
+        self.settings = decoder.decode(FlowgramThemeSettings.self, forKey: "settings")
     }
     
     public func encode(_ encoder: PostboxEncoder) {
@@ -114,7 +114,7 @@ public final class TelegraMediaWebpageThemeAttribute: PostboxCoding, Equatable {
     }
 }
 
-public final class TelegramMediaWebpageStickerPackAttribute: PostboxCoding, Equatable {
+public final class FlowgramMediaWebpageStickerPackAttribute: PostboxCoding, Equatable {
     public struct Flags: OptionSet {
         public var rawValue: Int32
         
@@ -130,7 +130,7 @@ public final class TelegramMediaWebpageStickerPackAttribute: PostboxCoding, Equa
         public static let isTemplate = Flags(rawValue: 1 << 1)
     }
     
-    public static func == (lhs: TelegramMediaWebpageStickerPackAttribute, rhs: TelegramMediaWebpageStickerPackAttribute) -> Bool {
+    public static func == (lhs: FlowgramMediaWebpageStickerPackAttribute, rhs: FlowgramMediaWebpageStickerPackAttribute) -> Bool {
         if lhs.flags != rhs.flags {
             return false
         }
@@ -147,9 +147,9 @@ public final class TelegramMediaWebpageStickerPackAttribute: PostboxCoding, Equa
     }
     
     public let flags: Flags
-    public let files: [TelegramMediaFile]
+    public let files: [FlowgramMediaFile]
     
-    public init(flags: Flags, files: [TelegramMediaFile]) {
+    public init(flags: Flags, files: [FlowgramMediaFile]) {
         self.flags = flags
         self.files = files
     }
@@ -165,8 +165,8 @@ public final class TelegramMediaWebpageStickerPackAttribute: PostboxCoding, Equa
     }
 }
 
-public final class TelegramMediaWebpageStarGiftAttribute: PostboxCoding, Equatable {
-    public static func == (lhs: TelegramMediaWebpageStarGiftAttribute, rhs: TelegramMediaWebpageStarGiftAttribute) -> Bool {
+public final class FlowgramMediaWebpageStarGiftAttribute: PostboxCoding, Equatable {
+    public static func == (lhs: FlowgramMediaWebpageStarGiftAttribute, rhs: FlowgramMediaWebpageStarGiftAttribute) -> Bool {
         if lhs.gift != rhs.gift {
             return false
         }
@@ -188,8 +188,8 @@ public final class TelegramMediaWebpageStarGiftAttribute: PostboxCoding, Equatab
     }
 }
 
-public final class TelegramMediaWebpageGiftCollectionAttribute: PostboxCoding, Equatable {
-    public static func == (lhs: TelegramMediaWebpageGiftCollectionAttribute, rhs: TelegramMediaWebpageGiftCollectionAttribute) -> Bool {
+public final class FlowgramMediaWebpageGiftCollectionAttribute: PostboxCoding, Equatable {
+    public static func == (lhs: FlowgramMediaWebpageGiftCollectionAttribute, rhs: FlowgramMediaWebpageGiftCollectionAttribute) -> Bool {
         if lhs.files.count != rhs.files.count {
             return false
         } else {
@@ -202,9 +202,9 @@ public final class TelegramMediaWebpageGiftCollectionAttribute: PostboxCoding, E
         return true
     }
     
-    public let files: [TelegramMediaFile]
+    public let files: [FlowgramMediaFile]
     
-    public init(files: [TelegramMediaFile]) {
+    public init(files: [FlowgramMediaFile]) {
         self.files = files
     }
     
@@ -217,8 +217,8 @@ public final class TelegramMediaWebpageGiftCollectionAttribute: PostboxCoding, E
     }
 }
 
-public final class TelegramMediaWebpageGiftAuctionAttribute: PostboxCoding, Equatable {
-    public static func == (lhs: TelegramMediaWebpageGiftAuctionAttribute, rhs: TelegramMediaWebpageGiftAuctionAttribute) -> Bool {
+public final class FlowgramMediaWebpageGiftAuctionAttribute: PostboxCoding, Equatable {
+    public static func == (lhs: FlowgramMediaWebpageGiftAuctionAttribute, rhs: FlowgramMediaWebpageGiftAuctionAttribute) -> Bool {
         if lhs.gift != rhs.gift {
             return false
         }
@@ -250,8 +250,8 @@ public final class TelegramMediaWebpageGiftAuctionAttribute: PostboxCoding, Equa
     }
 }
 
-public final class TelegramMediaWebpageAITextStyleAttribute: PostboxCoding, Equatable {
-    public static func == (lhs: TelegramMediaWebpageAITextStyleAttribute, rhs: TelegramMediaWebpageAITextStyleAttribute) -> Bool {
+public final class FlowgramMediaWebpageAITextStyleAttribute: PostboxCoding, Equatable {
+    public static func == (lhs: FlowgramMediaWebpageAITextStyleAttribute, rhs: FlowgramMediaWebpageAITextStyleAttribute) -> Bool {
         if lhs.emojiFileId != rhs.emojiFileId {
             return false
         }
@@ -276,7 +276,7 @@ public final class TelegramMediaWebpageAITextStyleAttribute: PostboxCoding, Equa
 }
 
 
-public final class TelegramMediaWebpageLoadedContent: PostboxCoding, Equatable {
+public final class FlowgramMediaWebpageLoadedContent: PostboxCoding, Equatable {
     public let url: String
     public let displayUrl: String
     public let hash: Int32
@@ -292,10 +292,10 @@ public final class TelegramMediaWebpageLoadedContent: PostboxCoding, Equatable {
     public let isMediaLargeByDefault: Bool?
     public let imageIsVideoCover: Bool
     
-    public let image: TelegramMediaImage?
-    public let file: TelegramMediaFile?
-    public let story: TelegramMediaStory?
-    public let attributes: [TelegramMediaWebpageAttribute]
+    public let image: FlowgramMediaImage?
+    public let file: FlowgramMediaFile?
+    public let story: FlowgramMediaStory?
+    public let attributes: [FlowgramMediaWebpageAttribute]
     public let instantPage: InstantPage.Accessor?
     
     public init(
@@ -313,10 +313,10 @@ public final class TelegramMediaWebpageLoadedContent: PostboxCoding, Equatable {
         author: String?,
         isMediaLargeByDefault: Bool?,
         imageIsVideoCover: Bool,
-        image: TelegramMediaImage?,
-        file: TelegramMediaFile?,
-        story: TelegramMediaStory?,
-        attributes: [TelegramMediaWebpageAttribute],
+        image: FlowgramMediaImage?,
+        file: FlowgramMediaFile?,
+        story: FlowgramMediaStory?,
+        attributes: [FlowgramMediaWebpageAttribute],
         instantPage: InstantPage?
     ) {
         self.url = url
@@ -364,36 +364,36 @@ public final class TelegramMediaWebpageLoadedContent: PostboxCoding, Equatable {
         self.isMediaLargeByDefault = decoder.decodeOptionalBoolForKey("lbd")
         self.imageIsVideoCover = decoder.decodeBoolForKey("isvc", orElse: false)
         
-        if let image = decoder.decodeObjectForKey("im") as? TelegramMediaImage {
+        if let image = decoder.decodeObjectForKey("im") as? FlowgramMediaImage {
             self.image = image
         } else {
             self.image = nil
         }
         
-        if let file = decoder.decodeObjectForKey("fi") as? TelegramMediaFile {
+        if let file = decoder.decodeObjectForKey("fi") as? FlowgramMediaFile {
             self.file = file
         } else {
             self.file = nil
         }
         
-        if let story = decoder.decodeObjectForKey("stry") as? TelegramMediaStory {
+        if let story = decoder.decodeObjectForKey("stry") as? FlowgramMediaStory {
             self.story = story
         } else {
             self.story = nil
         }
         
-        var effectiveAttributes: [TelegramMediaWebpageAttribute] = []
-        if let attributes = decoder.decodeObjectArrayWithDecoderForKey("attr") as [TelegramMediaWebpageAttribute]? {
+        var effectiveAttributes: [FlowgramMediaWebpageAttribute] = []
+        if let attributes = decoder.decodeObjectArrayWithDecoderForKey("attr") as [FlowgramMediaWebpageAttribute]? {
             effectiveAttributes.append(contentsOf: attributes)
         }
-        if let legacyFiles = decoder.decodeOptionalObjectArrayWithDecoderForKey("fis") as [TelegramMediaFile]? {
-            effectiveAttributes.append(.theme(TelegraMediaWebpageThemeAttribute(files: legacyFiles, settings: nil)))
+        if let legacyFiles = decoder.decodeOptionalObjectArrayWithDecoderForKey("fis") as [FlowgramMediaFile]? {
+            effectiveAttributes.append(.theme(FlowgraMediaWebpageThemeAttribute(files: legacyFiles, settings: nil)))
         }
         self.attributes = effectiveAttributes
         
         if let serializedInstantPageData = decoder.decodeDataForKey("ipd") {
             var byteBuffer = ByteBuffer(data: serializedInstantPageData)
-            self.instantPage = InstantPage.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as TelegramCore_InstantPage, serializedInstantPageData)
+            self.instantPage = InstantPage.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as FlowgramCore_InstantPage, serializedInstantPageData)
         } else if let instantPage = decoder.decodeObjectForKey("ip", decoder: { InstantPage(decoder: $0) }) as? InstantPage {
             self.instantPage = InstantPage.Accessor(instantPage)
         } else {
@@ -494,7 +494,7 @@ public final class TelegramMediaWebpageLoadedContent: PostboxCoding, Equatable {
     }
 }
 
-public func ==(lhs: TelegramMediaWebpageLoadedContent, rhs: TelegramMediaWebpageLoadedContent) -> Bool {
+public func ==(lhs: FlowgramMediaWebpageLoadedContent, rhs: FlowgramMediaWebpageLoadedContent) -> Bool {
     if lhs.url != rhs.url
     || lhs.displayUrl != rhs.displayUrl
     || lhs.hash != rhs.hash
@@ -559,9 +559,9 @@ public func ==(lhs: TelegramMediaWebpageLoadedContent, rhs: TelegramMediaWebpage
     return true
 }
 
-public enum TelegramMediaWebpageContent {
+public enum FlowgramMediaWebpageContent {
     case Pending(Int32, String?)
-    case Loaded(TelegramMediaWebpageLoadedContent)
+    case Loaded(FlowgramMediaWebpageLoadedContent)
     
     public var url: String? {
         switch self {
@@ -573,7 +573,7 @@ public enum TelegramMediaWebpageContent {
     }
 }
 
-public final class TelegramMediaWebpage: Media, Equatable {
+public final class FlowgramMediaWebpage: Media, Equatable {
     public var id: MediaId? {
         return self.webpageId
     }
@@ -607,9 +607,9 @@ public final class TelegramMediaWebpage: Media, Equatable {
     }
     
     public let webpageId: MediaId
-    public let content: TelegramMediaWebpageContent
+    public let content: FlowgramMediaWebpageContent
     
-    public init(webpageId: MediaId, content: TelegramMediaWebpageContent) {
+    public init(webpageId: MediaId, content: FlowgramMediaWebpageContent) {
         self.webpageId = webpageId
         self.content = content
     }
@@ -620,7 +620,7 @@ public final class TelegramMediaWebpage: Media, Equatable {
         if decoder.decodeInt32ForKey("ct", orElse: 0) == 0 {
             self.content = .Pending(decoder.decodeInt32ForKey("pendingDate", orElse: 0), decoder.decodeOptionalStringForKey("pendingUrl"))
         } else {
-            self.content = .Loaded(TelegramMediaWebpageLoadedContent(decoder: decoder))
+            self.content = .Loaded(FlowgramMediaWebpageLoadedContent(decoder: decoder))
         }
     }
     
@@ -649,7 +649,7 @@ public final class TelegramMediaWebpage: Media, Equatable {
     }
     
     public func isEqual(to other: Media) -> Bool {
-        if let other = other as? TelegramMediaWebpage, self.webpageId == other.webpageId {
+        if let other = other as? FlowgramMediaWebpage, self.webpageId == other.webpageId {
             return self == other
         }
         return false
@@ -659,7 +659,7 @@ public final class TelegramMediaWebpage: Media, Equatable {
         return self.isEqual(to: other)
     }
     
-    public static func ==(lhs: TelegramMediaWebpage, rhs: TelegramMediaWebpage) -> Bool {
+    public static func ==(lhs: FlowgramMediaWebpage, rhs: FlowgramMediaWebpage) -> Bool {
         if lhs.webpageId != rhs.webpageId {
             return false
         }

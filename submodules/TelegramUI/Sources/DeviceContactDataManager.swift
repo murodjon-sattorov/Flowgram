@@ -1,8 +1,8 @@
 import Foundation
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import Contacts
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import DeviceAccess
 import AccountContext
 import PhoneNumberFormat
@@ -20,7 +20,7 @@ private protocol DeviceContactDataContext {
 
 private final class DeviceContactDataModernContext: DeviceContactDataContext {
     let queue: Queue
-    let accountManager: AccountManager<TelegramAccountManagerTypes>
+    let accountManager: AccountManager<FlowgramAccountManagerTypes>
     let store = CNContactStore()
     var updateHandle: NSObjectProtocol?
     var currentContacts: [DeviceContactStableId: DeviceContactBasicData] = [:]
@@ -28,7 +28,7 @@ private final class DeviceContactDataModernContext: DeviceContactDataContext {
     
     private var retrieveContactsDisposable: Disposable?
     
-    init(queue: Queue, accountManager: AccountManager<TelegramAccountManagerTypes>, updated: @escaping ([DeviceContactStableId: DeviceContactBasicData]) -> Void, appSpecificReferencesUpdated: @escaping ([EnginePeer.Id: DeviceContactBasicDataWithReference]) -> Void) {
+    init(queue: Queue, accountManager: AccountManager<FlowgramAccountManagerTypes>, updated: @escaping ([DeviceContactStableId: DeviceContactBasicData]) -> Void, appSpecificReferencesUpdated: @escaping ([EnginePeer.Id: DeviceContactBasicDataWithReference]) -> Void) {
         self.queue = queue
         self.accountManager = accountManager
         
@@ -125,31 +125,31 @@ private final class DeviceContactDataModernContext: DeviceContactDataContext {
                 ]
                 
                 var contacts: [DeviceContactStableId: DeviceContactBasicData] = currentData.contacts
-                var telegramReferences: [EnginePeer.Id: String] = currentData.telegramReferences
-                var reverseTelegramReferences: [String: Set<EnginePeer.Id>] = [:]
-                for (peerId, id) in telegramReferences {
-                    if reverseTelegramReferences[id] == nil {
-                        reverseTelegramReferences[id] = Set()
+                var flowgramReferences: [EnginePeer.Id: String] = currentData.flowgramReferences
+                var reverseFlowgramReferences: [String: Set<EnginePeer.Id>] = [:]
+                for (peerId, id) in flowgramReferences {
+                    if reverseFlowgramReferences[id] == nil {
+                        reverseFlowgramReferences[id] = Set()
                     }
-                    reverseTelegramReferences[id]?.insert(peerId)
+                    reverseFlowgramReferences[id]?.insert(peerId)
                 }
                 
                 let visitor = ChangeVisitor(
                     onDropEverything: {
                         contacts.removeAll()
-                        telegramReferences.removeAll()
-                        reverseTelegramReferences.removeAll()
+                        flowgramReferences.removeAll()
+                        reverseFlowgramReferences.removeAll()
                     },
                     onAdd: { contact in
                         let stableIdAndContact = DeviceContactDataModernContext.parseContact(contact)
                         contacts[stableIdAndContact.0] = stableIdAndContact.1
                         for address in contact.urlAddresses {
-                            if address.label == "Telegram", let peerId = parseAppSpecificContactReference(address.value as String) {
-                                telegramReferences[peerId] = stableIdAndContact.0
-                                if reverseTelegramReferences[stableIdAndContact.0] == nil {
-                                    reverseTelegramReferences[stableIdAndContact.0] = Set()
+                            if address.label == "Flowgram", let peerId = parseAppSpecificContactReference(address.value as String) {
+                                flowgramReferences[peerId] = stableIdAndContact.0
+                                if reverseFlowgramReferences[stableIdAndContact.0] == nil {
+                                    reverseFlowgramReferences[stableIdAndContact.0] = Set()
                                 }
-                                reverseTelegramReferences[stableIdAndContact.0]?.insert(peerId)
+                                reverseFlowgramReferences[stableIdAndContact.0]?.insert(peerId)
                             }
                         }
                     },
@@ -157,23 +157,23 @@ private final class DeviceContactDataModernContext: DeviceContactDataContext {
                         let stableIdAndContact = DeviceContactDataModernContext.parseContact(contact)
                         contacts[stableIdAndContact.0] = stableIdAndContact.1
                         for address in contact.urlAddresses {
-                            if address.label == "Telegram", let peerId = parseAppSpecificContactReference(address.value as String) {
-                                telegramReferences[peerId] = stableIdAndContact.0
-                                telegramReferences[peerId] = stableIdAndContact.0
-                                if reverseTelegramReferences[stableIdAndContact.0] == nil {
-                                    reverseTelegramReferences[stableIdAndContact.0] = Set()
+                            if address.label == "Flowgram", let peerId = parseAppSpecificContactReference(address.value as String) {
+                                flowgramReferences[peerId] = stableIdAndContact.0
+                                flowgramReferences[peerId] = stableIdAndContact.0
+                                if reverseFlowgramReferences[stableIdAndContact.0] == nil {
+                                    reverseFlowgramReferences[stableIdAndContact.0] = Set()
                                 }
-                                reverseTelegramReferences[stableIdAndContact.0]?.insert(peerId)
+                                reverseFlowgramReferences[stableIdAndContact.0]?.insert(peerId)
                             }
                         }
                     },
                     onDelete: { contactId in
                         contacts.removeValue(forKey: contactId)
-                        if let peerIds = reverseTelegramReferences[contactId] {
+                        if let peerIds = reverseFlowgramReferences[contactId] {
                             for peerId in peerIds {
-                                telegramReferences.removeValue(forKey: peerId)
+                                flowgramReferences.removeValue(forKey: peerId)
                             }
-                            reverseTelegramReferences.removeValue(forKey: contactId)
+                            reverseFlowgramReferences.removeValue(forKey: contactId)
                         }
                     }
                 )
@@ -183,12 +183,12 @@ private final class DeviceContactDataModernContext: DeviceContactDataContext {
                 let _ = self.accountManager.transaction({ transaction -> Void in
                     transaction.updateSharedData(SharedDataKeys.deviceContacts, { _ in
                         return EnginePreferencesEntry(DeviceContactDataState(
-                            contacts: contacts, telegramReferences: telegramReferences, stateToken: resultState?.stateToken))
+                            contacts: contacts, flowgramReferences: flowgramReferences, stateToken: resultState?.stateToken))
                     })
                 }).startStandalone()
                 
                 var references: [EnginePeer.Id: DeviceContactBasicDataWithReference] = [:]
-                for (peerId, id) in telegramReferences {
+                for (peerId, id) in flowgramReferences {
                     if let basicData = contacts[id] {
                         references[peerId] = DeviceContactBasicDataWithReference(stableId: id, basicData: basicData)
                     }
@@ -206,13 +206,13 @@ private final class DeviceContactDataModernContext: DeviceContactDataContext {
                 request.unifyResults = true
                 
                 var contacts: [String: DeviceContactBasicData] = [:]
-                var telegramReferences: [EnginePeer.Id: String] = [:]
+                var flowgramReferences: [EnginePeer.Id: String] = [:]
                 let resultState = ContactsEnumerateRequest(self.store, request, { contact in
                     let stableIdAndContact = DeviceContactDataModernContext.parseContact(contact)
                     contacts[stableIdAndContact.0] = stableIdAndContact.1
                     for address in contact.urlAddresses {
-                        if address.label == "Telegram", let peerId = parseAppSpecificContactReference(address.value as String) {
-                            telegramReferences[peerId] = stableIdAndContact.0
+                        if address.label == "Flowgram", let peerId = parseAppSpecificContactReference(address.value as String) {
+                            flowgramReferences[peerId] = stableIdAndContact.0
                         }
                     }
                 })
@@ -220,12 +220,12 @@ private final class DeviceContactDataModernContext: DeviceContactDataContext {
                 let _ = self.accountManager.transaction({ transaction -> Void in
                     transaction.updateSharedData(SharedDataKeys.deviceContacts, { _ in
                         return EnginePreferencesEntry(DeviceContactDataState(
-                            contacts: contacts, telegramReferences: telegramReferences, stateToken: resultState?.stateToken))
+                            contacts: contacts, flowgramReferences: flowgramReferences, stateToken: resultState?.stateToken))
                     })
                 }).startStandalone()
                 
                 var references: [EnginePeer.Id: DeviceContactBasicDataWithReference] = [:]
-                for (peerId, id) in telegramReferences {
+                for (peerId, id) in flowgramReferences {
                     if let basicData = contacts[id] {
                         references[peerId] = DeviceContactBasicDataWithReference(stableId: id, basicData: basicData)
                     }
@@ -484,7 +484,7 @@ private final class BasicDataForNormalizedNumberContext {
 
 private final class DeviceContactDataManagerPrivateImpl {
     private let queue: Queue
-    private let accountManager: AccountManager<TelegramAccountManagerTypes>
+    private let accountManager: AccountManager<FlowgramAccountManagerTypes>
     
     private var accessInitialized = false
     
@@ -507,7 +507,7 @@ private final class DeviceContactDataManagerPrivateImpl {
     private let importableContactsSubscribers = Bag<([DeviceContactNormalizedPhoneNumber: ImportableDeviceContactData]) -> Void>()
     private let appSpecificReferencesSubscribers = Bag<([EnginePeer.Id: DeviceContactBasicDataWithReference]) -> Void>()
     
-    init(queue: Queue, accountManager: AccountManager<TelegramAccountManagerTypes>) {
+    init(queue: Queue, accountManager: AccountManager<FlowgramAccountManagerTypes>) {
         self.queue = queue
         self.accountManager = accountManager
         self.accessDisposable = (DeviceAccess.authorizationStatus(subject: .contacts)
@@ -768,7 +768,7 @@ public final class DeviceContactDataManagerImpl: DeviceContactDataManager {
     private let queue = Queue()
     private let impl: QueueLocalObject<DeviceContactDataManagerPrivateImpl>
     
-    init(accountManager: AccountManager<TelegramAccountManagerTypes>) {
+    init(accountManager: AccountManager<FlowgramAccountManagerTypes>) {
         let queue = self.queue
         self.impl = QueueLocalObject(queue: queue, generate: {
             return DeviceContactDataManagerPrivateImpl(queue: queue, accountManager: accountManager)

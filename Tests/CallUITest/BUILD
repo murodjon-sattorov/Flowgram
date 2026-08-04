@@ -22,7 +22,7 @@ load("@build_bazel_rules_apple//apple:apple.bzl", "local_provisioning_profile")
 
 load(
     "@build_configuration//:variables.bzl",
-    "telegram_bazel_path",
+    "flowgram_bazel_path",
 )
 
 filegroup(
@@ -43,8 +43,8 @@ swift_library(
     deps = [
         "//submodules/Display",
         "//submodules/MetalEngine",
-        "//submodules/TelegramPresentationData",
-        "//submodules/TelegramUI/Components/Calls/CallScreen",
+        "//submodules/FlowgramPresentationData",
+        "//submodules/FlowgramUI/Components/Calls/CallScreen",
     ],
 )
 
@@ -92,7 +92,7 @@ plist_fragment(
     <key>CFBundleIdentifier</key>
     <string>org.telegram.Telegram-iOS</string>
     <key>CFBundleName</key>
-    <string>Telegram</string>
+    <string>Flowgram</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleSignature</key>
@@ -150,7 +150,7 @@ ios_application(
     bundle_id = "org.telegram.Telegram-iOS",
     families = ["iphone", "ipad"],
     minimum_os_version = "12.0",
-    provisioning_profile = "@build_configuration//provisioning:Telegram.mobileprovision",
+    provisioning_profile = "@build_configuration//provisioning:Flowgram.mobileprovision",
     infoplists = [
         ":AppInfoPlist",
         ":BuildNumberInfoPlist",
@@ -171,7 +171,7 @@ ios_application(
 xcodeproj(
     name = "CallUITest_xcodeproj",
     build_mode = "bazel",
-    bazel_path = telegram_bazel_path,
+    bazel_path = flowgram_bazel_path,
     project_name = "CallUITest",
     tags = ["manual"],
     top_level_targets = top_level_targets(

@@ -12,10 +12,10 @@ swift_library(
     deps = [
         "//submodules/Display",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
         "//submodules/AvatarNode",
         "//submodules/SSignalKit/SwiftSignalKit",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/PhotoResources",
         "//submodules/AccountContext",
     ],

@@ -1,6 +1,6 @@
 import SwiftSignalKit
 import Postbox
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 import Foundation
 
@@ -14,7 +14,7 @@ public struct EngineCallStreamState {
     public var channels: [Channel]
 }
 
-public extension TelegramEngine {
+public extension FlowgramEngine {
     final class Calls {
         private let account: Account
 

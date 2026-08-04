@@ -3,7 +3,7 @@ import UIKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import LottieAnimationComponent
 import AvatarNode

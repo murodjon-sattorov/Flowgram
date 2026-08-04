@@ -2,15 +2,15 @@ import Foundation
 import UIKit
 import SwiftSignalKit
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import Display
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import AccountContext
 import TextSelectionNode
 import ContextUI
 import ChatInterfaceState
 import UndoUI
-import TelegramPresentationData
+import FlowgramPresentationData
 import ChatPresentationInterfaceState
 import TextFormat
 import WallpaperBackgroundNode
@@ -190,8 +190,8 @@ public final class ChatControllerInteraction: ChatControllerInteractionProtocol 
     }
     
     public enum PollMediaSubject {
-        case option(TelegramMediaPollOption)
-        case solution(TelegramMediaPollResults.Solution)
+        case option(FlowgramMediaPollOption)
+        case solution(FlowgramMediaPollResults.Solution)
     }
     
     public let openMessage: (EngineRawMessage, OpenMessageParams) -> Bool
@@ -266,12 +266,12 @@ public final class ChatControllerInteraction: ChatControllerInteractionProtocol 
     public let openMessagePollResults: (EngineMessage.Id, Data) -> Void
     public let openPollCreation: (EngineMessage.Id?, Bool?) -> Void
     public let openPollMedia: (EngineRawMessage, PollMediaSubject) -> Void
-    public let displayPollSolution: (TelegramMediaPollResults.Solution?, ASDisplayNode?) -> Void
+    public let displayPollSolution: (FlowgramMediaPollResults.Solution?, ASDisplayNode?) -> Void
     public let displayPsa: (String, ASDisplayNode) -> Void
-    public let displayDiceTooltip: (TelegramMediaDice) -> Void
+    public let displayDiceTooltip: (FlowgramMediaDice) -> Void
     public let animateDiceSuccess: (Bool, Bool) -> Void
-    public let displayPremiumStickerTooltip: (TelegramMediaFile, EngineRawMessage) -> Void
-    public let displayEmojiPackTooltip: (TelegramMediaFile, EngineRawMessage) -> Void
+    public let displayPremiumStickerTooltip: (FlowgramMediaFile, EngineRawMessage) -> Void
+    public let displayEmojiPackTooltip: (FlowgramMediaFile, EngineRawMessage) -> Void
     public let openPeerContextMenu: (EngineRawPeer, EngineMessage.Id?, ASDisplayNode, CGRect, ContextGesture?) -> Void
     public let openMessageReplies: (EngineMessage.Id, Bool, Bool) -> Void
     public let openReplyThreadOriginalMessage: (EngineRawMessage) -> Void
@@ -282,8 +282,8 @@ public final class ChatControllerInteraction: ChatControllerInteractionProtocol 
     public let isAnimatingMessage: (UInt32) -> Bool
     public let getMessageTransitionNode: () -> ChatMessageTransitionProtocol?
     public let updateChoosingSticker: (Bool) -> Void
-    public let commitEmojiInteraction: (EngineMessage.Id, String, EmojiInteraction, TelegramMediaFile) -> Void
-    public let openLargeEmojiInfo: (String, String?, TelegramMediaFile) -> Void
+    public let commitEmojiInteraction: (EngineMessage.Id, String, EmojiInteraction, FlowgramMediaFile) -> Void
+    public let openLargeEmojiInfo: (String, String?, FlowgramMediaFile) -> Void
     public let openJoinLink: (String) -> Void
     public let openWebView: (String, String, Bool, ChatOpenWebViewSource) -> Void
     public let activateAdAction: (EngineMessage.Id, Promise<Bool>?, Bool, Bool) -> Void
@@ -446,12 +446,12 @@ public final class ChatControllerInteraction: ChatControllerInteractionProtocol 
         openMessagePollResults: @escaping (EngineMessage.Id, Data) -> Void,
         openPollCreation: @escaping (EngineMessage.Id?, Bool?) -> Void,
         openPollMedia: @escaping (EngineRawMessage, PollMediaSubject) -> Void,
-        displayPollSolution: @escaping (TelegramMediaPollResults.Solution?, ASDisplayNode?) -> Void,
+        displayPollSolution: @escaping (FlowgramMediaPollResults.Solution?, ASDisplayNode?) -> Void,
         displayPsa: @escaping (String, ASDisplayNode) -> Void,
-        displayDiceTooltip: @escaping (TelegramMediaDice) -> Void,
+        displayDiceTooltip: @escaping (FlowgramMediaDice) -> Void,
         animateDiceSuccess: @escaping (Bool, Bool) -> Void,
-        displayPremiumStickerTooltip: @escaping (TelegramMediaFile, EngineRawMessage) -> Void,
-        displayEmojiPackTooltip: @escaping (TelegramMediaFile, EngineRawMessage) -> Void,
+        displayPremiumStickerTooltip: @escaping (FlowgramMediaFile, EngineRawMessage) -> Void,
+        displayEmojiPackTooltip: @escaping (FlowgramMediaFile, EngineRawMessage) -> Void,
         openPeerContextMenu: @escaping (EngineRawPeer, EngineMessage.Id?, ASDisplayNode, CGRect, ContextGesture?) -> Void,
         openMessageReplies: @escaping (EngineMessage.Id, Bool, Bool) -> Void,
         openReplyThreadOriginalMessage: @escaping (EngineRawMessage) -> Void,
@@ -462,8 +462,8 @@ public final class ChatControllerInteraction: ChatControllerInteractionProtocol 
         isAnimatingMessage: @escaping (UInt32) -> Bool,
         getMessageTransitionNode: @escaping () -> ChatMessageTransitionProtocol?,
         updateChoosingSticker: @escaping (Bool) -> Void,
-        commitEmojiInteraction: @escaping (EngineMessage.Id, String, EmojiInteraction, TelegramMediaFile) -> Void,
-        openLargeEmojiInfo: @escaping (String, String?, TelegramMediaFile) -> Void,
+        commitEmojiInteraction: @escaping (EngineMessage.Id, String, EmojiInteraction, FlowgramMediaFile) -> Void,
+        openLargeEmojiInfo: @escaping (String, String?, FlowgramMediaFile) -> Void,
         openJoinLink: @escaping (String) -> Void,
         openWebView: @escaping (String, String, Bool, ChatOpenWebViewSource) -> Void,
         activateAdAction: @escaping (EngineMessage.Id, Promise<Bool>?, Bool, Bool) -> Void,

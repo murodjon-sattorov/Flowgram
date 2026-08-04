@@ -1,14 +1,14 @@
 import Foundation
 import AsyncDisplayKit
 import Postbox
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
 import DeviceAccess
-import TelegramPresentationData
-import TelegramAudio
-import TelegramVoip
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramAudio
+import FlowgramVoip
+import FlowgramUIPreferences
 import AccountContext
 import CallKit
 import PhoneNumberFormat
@@ -50,7 +50,7 @@ public final class PresentationCallManagerImpl: PresentationCallManager {
     private let isMediaPlaying: () -> Bool
     private let resumeMediaPlayback: () -> Void
 
-    private let accountManager: AccountManager<TelegramAccountManagerTypes>
+    private let accountManager: AccountManager<FlowgramAccountManagerTypes>
     private let audioSession: ManagedAudioSession
     private let callKitIntegration: CallKitIntegration?
     
@@ -122,7 +122,7 @@ public final class PresentationCallManagerImpl: PresentationCallManager {
     }
     
     public init(
-        accountManager: AccountManager<TelegramAccountManagerTypes>,
+        accountManager: AccountManager<FlowgramAccountManagerTypes>,
         getDeviceAccessData: @escaping () -> (presentationData: PresentationData, present: (ViewController, Any?) -> Void, openSettings: () -> Void),
         isMediaPlaying: @escaping () -> Bool,
         resumeMediaPlayback: @escaping () -> Void,
@@ -203,8 +203,8 @@ public final class PresentationCallManagerImpl: PresentationCallManager {
             } else {
                 return combineLatest(ringingStatesByAccount.map { context, state, networkType -> Signal<(AccountContext, Peer, CallSessionRingingState, Bool, NetworkType)?, NoError> in
                     return context.engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: state.peerId),
-                        TelegramEngine.EngineData.Item.Peer.IsContact(id: state.peerId)
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: state.peerId),
+                        FlowgramEngine.EngineData.Item.Peer.IsContact(id: state.peerId)
                     )
                     |> map { peer, isContact -> (AccountContext, Peer, CallSessionRingingState, Bool, NetworkType)? in
                         if let peer = peer {
@@ -321,8 +321,8 @@ public final class PresentationCallManagerImpl: PresentationCallManager {
             if self.currentCall == nil && self.currentGroupCall == nil {
                 self.currentCallDisposable.set((combineLatest(
                     firstState.0.engine.data.subscribe(
-                        TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.voipConfiguration),
-                        TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration)
+                        FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.voipConfiguration),
+                        FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration)
                     ) |> take(1),
                     accountManager.sharedData(keys: [SharedDataKeys.autodownloadSettings, ApplicationSpecificSharedDataKeys.experimentalUISettings]) |> take(1)
                 )
@@ -370,8 +370,8 @@ public final class PresentationCallManagerImpl: PresentationCallManager {
                 
                 self.currentCallDisposable.set((combineLatest(
                     firstState.0.engine.data.subscribe(
-                        TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.voipConfiguration),
-                        TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration)
+                        FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.voipConfiguration),
+                        FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration)
                     ) |> take(1),
                     accountManager.sharedData(keys: [SharedDataKeys.autodownloadSettings, ApplicationSpecificSharedDataKeys.experimentalUISettings]) |> take(1)
                 )
@@ -487,7 +487,7 @@ public final class PresentationCallManagerImpl: PresentationCallManager {
                     return postbox.transaction { transaction -> (Peer?, String?) in
                         var foundLocalId: String?
                         transaction.enumerateDeviceContactImportInfoItems({ _, value in
-                            if let value = value as? TelegramDeviceContactImportedData {
+                            if let value = value as? FlowgramDeviceContactImportedData {
                                 switch value {
                                 case let .imported(data, _, importedPeerId):
                                     if importedPeerId == peerId {
@@ -509,7 +509,7 @@ public final class PresentationCallManagerImpl: PresentationCallManager {
                         return
                     }
                     var phoneNumber: String?
-                    if let peer = peer as? TelegramUser, let phone = peer.phone {
+                    if let peer = peer as? FlowgramUser, let phone = peer.phone {
                         phoneNumber = formatPhoneNumber(context: context, number: phone)
                     }
                     strongSelf.callKitIntegration?.startCall(context: context, peerId: peerId, phoneNumber: phoneNumber, localContactId: localContactId, isVideo: isVideo, displayTitle: peer.debugDisplayTitle)
@@ -617,7 +617,7 @@ public final class PresentationCallManagerImpl: PresentationCallManager {
                 return .single(false)
             }
             
-            let areVideoCallsAvailable = context.engine.data.get(TelegramEngine.EngineData.Item.Peer.AreVideoCallsAvailable(id: peerId))
+            let areVideoCallsAvailable = context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.AreVideoCallsAvailable(id: peerId))
             
             let request = areVideoCallsAvailable
             |> mapToSignal { areVideoCallsAvailable -> Signal<CallSessionInternalId, NoError> in
@@ -635,8 +635,8 @@ public final class PresentationCallManagerImpl: PresentationCallManager {
                 }
                 |> take(1),
                 context.engine.data.subscribe(
-                    TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.voipConfiguration),
-                    TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration)
+                    FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.voipConfiguration),
+                    FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration)
                 ) |> take(1),
                 accountManager.sharedData(keys: [SharedDataKeys.autodownloadSettings, ApplicationSpecificSharedDataKeys.experimentalUISettings]) |> take(1),
                 areVideoCallsAvailable
@@ -865,7 +865,7 @@ public final class PresentationCallManagerImpl: PresentationCallManager {
         
         return combineLatest(queue: .mainQueue(),
             accessEnabledSignal,
-            accountContext.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+            accountContext.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
         )
         |> deliverOnMainQueue
         |> mapToSignal { [weak self, weak parentController] accessEnabled, peer -> Signal<Bool, NoError> in
@@ -1074,7 +1074,7 @@ public final class PresentationCallManagerImpl: PresentationCallManager {
         
         return combineLatest(queue: .mainQueue(),
             accessEnabledSignal,
-            accountContext.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+            accountContext.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
         )
         |> deliverOnMainQueue
         |> mapToSignal { [weak self] accessEnabled, peer -> Signal<Bool, NoError> in
@@ -1150,8 +1150,8 @@ public final class PresentationCallManagerImpl: PresentationCallManager {
                 return
             }
             
-            let keyPair: TelegramKeyPair
-            guard let keyPairValue = TelegramE2EEncryptionProviderImpl.shared.generateKeyPair() else {
+            let keyPair: FlowgramKeyPair
+            guard let keyPairValue = FlowgramE2EEncryptionProviderImpl.shared.generateKeyPair() else {
                 return
             }
             keyPair = keyPairValue

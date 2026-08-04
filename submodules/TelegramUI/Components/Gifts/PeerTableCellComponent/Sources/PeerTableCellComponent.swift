@@ -2,8 +2,8 @@ import Foundation
 import UIKit
 import ComponentFlow
 import Display
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import MultilineTextComponent
 import AvatarNode
 import AccountContext

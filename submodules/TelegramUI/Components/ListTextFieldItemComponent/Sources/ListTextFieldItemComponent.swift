@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramPresentationData
+import FlowgramPresentationData
 import MultilineTextComponent
 import ListSectionComponent
 import PlainButtonComponent

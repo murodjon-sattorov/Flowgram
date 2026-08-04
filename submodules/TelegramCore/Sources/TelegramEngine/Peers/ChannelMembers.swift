@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 
@@ -22,7 +22,7 @@ public enum ChannelMembersCategory {
 
 func _internal_channelMembers(postbox: Postbox, network: Network, accountPeerId: PeerId, peerId: PeerId, category: ChannelMembersCategory = .recent(.all), offset: Int32 = 0, limit: Int32 = 64, hash: Int64 = 0) -> Signal<[RenderedChannelParticipant]?, NoError> {
     return postbox.transaction { transaction -> Signal<[RenderedChannelParticipant]?, NoError> in
-        if let peer = transaction.getPeer(peerId) as? TelegramChannel, let inputChannel = apiInputChannel(peer) {
+        if let peer = transaction.getPeer(peerId) as? FlowgramChannel, let inputChannel = apiInputChannel(peer) {
             if case .broadcast = peer.info {
                 if let _ = peer.adminRights {
                 } else {

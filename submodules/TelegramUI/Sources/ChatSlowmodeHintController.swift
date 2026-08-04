@@ -1,8 +1,8 @@
 import Foundation
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import SwiftSignalKit
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ChatPresentationInterfaceState
 
 private func timeoutValue(strings: PresentationStrings, slowmodeState: ChatSlowmodeState) -> String {

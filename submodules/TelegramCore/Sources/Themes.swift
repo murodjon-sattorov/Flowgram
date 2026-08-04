@@ -1,25 +1,25 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 #if os(macOS)
-let telegramThemeFormat = "macos"
-let telegramThemeFileExtension = "palette"
+let flowgramThemeFormat = "macos"
+let flowgramThemeFileExtension = "palette"
 #else
-let telegramThemeFormat = "ios"
-let telegramThemeFileExtension = "tgios-theme"
+let flowgramThemeFormat = "ios"
+let flowgramThemeFileExtension = "tgios-theme"
 #endif
 
-func _internal_telegramThemes(postbox: Postbox, network: Network, accountManager: AccountManager<TelegramAccountManagerTypes>?, forceUpdate: Bool = false) -> Signal<[TelegramTheme], NoError> {
-    let fetch: ([TelegramTheme]?, Int64?) -> Signal<[TelegramTheme], NoError> = { current, hash in
-        network.request(Api.functions.account.getThemes(format: telegramThemeFormat, hash: hash ?? 0))
+func _internal_flowgramThemes(postbox: Postbox, network: Network, accountManager: AccountManager<FlowgramAccountManagerTypes>?, forceUpdate: Bool = false) -> Signal<[FlowgramTheme], NoError> {
+    let fetch: ([FlowgramTheme]?, Int64?) -> Signal<[FlowgramTheme], NoError> = { current, hash in
+        network.request(Api.functions.account.getThemes(format: flowgramThemeFormat, hash: hash ?? 0))
         |> retryRequest
-        |> mapToSignal { result -> Signal<([TelegramTheme], Int64), NoError> in
+        |> mapToSignal { result -> Signal<([FlowgramTheme], Int64), NoError> in
             switch result {
                 case let .themes(themesData):
                     let (hash, themes) = (themesData.hash, themesData.themes)
-                    let result = themes.compactMap { TelegramTheme(apiTheme: $0) }
+                    let result = themes.compactMap { FlowgramTheme(apiTheme: $0) }
                     if result == current {
                         return .complete()
                     } else {
@@ -29,7 +29,7 @@ func _internal_telegramThemes(postbox: Postbox, network: Network, accountManager
                     return .complete()
             }
         }
-        |> mapToSignal { items, hash -> Signal<[TelegramTheme], NoError> in
+        |> mapToSignal { items, hash -> Signal<[FlowgramTheme], NoError> in
             if let accountManager = accountManager {
                 let _ = accountManager.transaction { transaction in
                     transaction.updateSharedData(SharedDataKeys.themeSettings, { current in
@@ -45,12 +45,12 @@ func _internal_telegramThemes(postbox: Postbox, network: Network, accountManager
                 }.start()
             }
             
-            return postbox.transaction { transaction -> [TelegramTheme] in
+            return postbox.transaction { transaction -> [FlowgramTheme] in
                 var entries: [OrderedItemListEntry] = []
                 for item in items {
                     var intValue = Int32(entries.count)
                     let id = MemoryBuffer(data: Data(bytes: &intValue, count: 4))
-                    if let entry = CodableEntry(TelegramThemeNativeCodable(item)) {
+                    if let entry = CodableEntry(FlowgramThemeNativeCodable(item)) {
                         entries.append(OrderedItemListEntry(id: id, contents: entry))
                     }
                 }
@@ -62,9 +62,9 @@ func _internal_telegramThemes(postbox: Postbox, network: Network, accountManager
             }
         } |> then(
             postbox.combinedView(keys: [PostboxViewKey.orderedItemList(id: Namespaces.OrderedItemList.CloudThemes)])
-            |> map { view -> [TelegramTheme] in
+            |> map { view -> [FlowgramTheme] in
                 if let view = view.views[.orderedItemList(id: Namespaces.OrderedItemList.CloudThemes)] as? OrderedItemListView {
-                    return view.items.compactMap { $0.contents.get(TelegramThemeNativeCodable.self)?.value }
+                    return view.items.compactMap { $0.contents.get(FlowgramThemeNativeCodable.self)?.value }
                 } else {
                     return []
                 }
@@ -75,12 +75,12 @@ func _internal_telegramThemes(postbox: Postbox, network: Network, accountManager
     if forceUpdate {
         return fetch(nil, nil)
     } else {
-        return postbox.transaction { transaction -> ([TelegramTheme], Int64?) in
+        return postbox.transaction { transaction -> ([FlowgramTheme], Int64?) in
             let configuration = transaction.retrieveItemCacheEntry(id: ItemCacheEntryId(collectionId: Namespaces.CachedItemCollection.cachedThemesConfiguration, key: ValueBoxKey(length: 0)))?.get(CachedThemesConfiguration.self)
             let items = transaction.getOrderedListItems(collectionId: Namespaces.OrderedItemList.CloudThemes)
-            return (items.compactMap { $0.contents.get(TelegramThemeNativeCodable.self)?.value }, configuration?.hash)
+            return (items.compactMap { $0.contents.get(FlowgramThemeNativeCodable.self)?.value }, configuration?.hash)
         }
-        |> mapToSignal { current, hash -> Signal<[TelegramTheme], NoError> in
+        |> mapToSignal { current, hash -> Signal<[FlowgramTheme], NoError> in
             return .single(current)
             |> then(fetch(current, hash))
         }
@@ -93,8 +93,8 @@ public enum GetThemeError {
     case slugInvalid
 }
 
-public func getTheme(account: Account, slug: String) -> Signal<TelegramTheme, GetThemeError> {
-    return account.network.request(Api.functions.account.getTheme(format: telegramThemeFormat, theme: .inputThemeSlug(.init(slug: slug))))
+public func getTheme(account: Account, slug: String) -> Signal<FlowgramTheme, GetThemeError> {
+    return account.network.request(Api.functions.account.getTheme(format: flowgramThemeFormat, theme: .inputThemeSlug(.init(slug: slug))))
     |> mapError { error -> GetThemeError in
         if error.errorDescription == "THEME_FORMAT_INVALID" {
             return .unsupported
@@ -104,28 +104,28 @@ public func getTheme(account: Account, slug: String) -> Signal<TelegramTheme, Ge
         }
         return .generic
     }
-    |> mapToSignal { theme -> Signal<TelegramTheme, GetThemeError> in
-        return .single(TelegramTheme(apiTheme: theme))
+    |> mapToSignal { theme -> Signal<FlowgramTheme, GetThemeError> in
+        return .single(FlowgramTheme(apiTheme: theme))
     }
 }
 
 public enum ThemeUpdatedResult {
-    case updated(TelegramTheme)
+    case updated(FlowgramTheme)
     case notModified
 }
 
-private func checkThemeUpdated(network: Network, theme: TelegramTheme) -> Signal<ThemeUpdatedResult, GetThemeError> {
-    return network.request(Api.functions.account.getTheme(format: telegramThemeFormat, theme: .inputTheme(.init(id: theme.id, accessHash: theme.accessHash))))
+private func checkThemeUpdated(network: Network, theme: FlowgramTheme) -> Signal<ThemeUpdatedResult, GetThemeError> {
+    return network.request(Api.functions.account.getTheme(format: flowgramThemeFormat, theme: .inputTheme(.init(id: theme.id, accessHash: theme.accessHash))))
     |> mapError { _ -> GetThemeError in return .generic }
     |> map { theme -> ThemeUpdatedResult in
-        return .updated(TelegramTheme(apiTheme: theme))
+        return .updated(FlowgramTheme(apiTheme: theme))
     }
 }
 
-private func saveUnsaveTheme(account: Account, accountManager: AccountManager<TelegramAccountManagerTypes>, theme: TelegramTheme, unsave: Bool) -> Signal<Void, NoError> {
+private func saveUnsaveTheme(account: Account, accountManager: AccountManager<FlowgramAccountManagerTypes>, theme: FlowgramTheme, unsave: Bool) -> Signal<Void, NoError> {
     return account.postbox.transaction { transaction -> Signal<Void, NoError> in
         let entries = transaction.getOrderedListItems(collectionId: Namespaces.OrderedItemList.CloudThemes)
-        var items = entries.compactMap { $0.contents.get(TelegramThemeNativeCodable.self)?.value }
+        var items = entries.compactMap { $0.contents.get(FlowgramThemeNativeCodable.self)?.value }
         items = items.filter { $0.id != theme.id }
         if !unsave {
             items.insert(theme, at: 0)
@@ -134,7 +134,7 @@ private func saveUnsaveTheme(account: Account, accountManager: AccountManager<Te
         for item in items {
             var intValue = Int32(updatedEntries.count)
             let id = MemoryBuffer(data: Data(bytes: &intValue, count: 4))
-            if let entry = CodableEntry(TelegramThemeNativeCodable(item)) {
+            if let entry = CodableEntry(FlowgramThemeNativeCodable(item)) {
                 updatedEntries.append(OrderedItemListEntry(id: id, contents: entry))
             }
         }
@@ -145,7 +145,7 @@ private func saveUnsaveTheme(account: Account, accountManager: AccountManager<Te
             return .complete()
         }
         |> mapToSignal { _ -> Signal<Void, NoError> in
-            return _internal_telegramThemes(postbox: account.postbox, network: account.network, accountManager: accountManager, forceUpdate: true)
+            return _internal_flowgramThemes(postbox: account.postbox, network: account.network, accountManager: accountManager, forceUpdate: true)
             |> take(1)
             |> mapToSignal { _ -> Signal<Void, NoError> in
                 return .complete()
@@ -154,7 +154,7 @@ private func saveUnsaveTheme(account: Account, accountManager: AccountManager<Te
     } |> switchToLatest
 }
 
-private func installTheme(account: Account, theme: TelegramTheme?, baseTheme: TelegramBaseTheme? = nil, autoNight: Bool) -> Signal<Never, NoError> {
+private func installTheme(account: Account, theme: FlowgramTheme?, baseTheme: FlowgramBaseTheme? = nil, autoNight: Bool) -> Signal<Never, NoError> {
     var flags: Int32 = 0
     if autoNight {
         flags |= 1 << 0
@@ -177,7 +177,7 @@ private func installTheme(account: Account, theme: TelegramTheme?, baseTheme: Te
         inputBaseTheme = nil
     }
     
-    return account.network.request(Api.functions.account.installTheme(flags: flags, theme: inputTheme, format: telegramThemeFormat, baseTheme: inputBaseTheme))
+    return account.network.request(Api.functions.account.installTheme(flags: flags, theme: inputTheme, format: flowgramThemeFormat, baseTheme: inputBaseTheme))
     |> `catch` { _ -> Signal<Api.Bool, NoError> in
         return .complete()
     }
@@ -188,7 +188,7 @@ private func installTheme(account: Account, theme: TelegramTheme?, baseTheme: Te
 
 public enum UploadThemeResult {
     case progress(Float)
-    case complete(TelegramMediaFile)
+    case complete(FlowgramMediaFile)
 }
 
 public enum UploadThemeError {
@@ -205,7 +205,7 @@ private enum UploadedThemeDataContent {
 }
 
 private func uploadedTheme(postbox: Postbox, network: Network, resource: MediaResource) -> Signal<UploadedThemeData, NoError> {
-    return multipartUpload(network: network, postbox: postbox, source: .resource(.standalone(resource: resource)), encrypt: false, tag: TelegramMediaResourceFetchTag(statsCategory: .file, userContentType: .file), hintFileSize: nil, hintFileIsLarge: false, forceNoBigParts: false)
+    return multipartUpload(network: network, postbox: postbox, source: .resource(.standalone(resource: resource)), encrypt: false, tag: FlowgramMediaResourceFetchTag(statsCategory: .file, userContentType: .file), hintFileSize: nil, hintFileIsLarge: false, forceNoBigParts: false)
     |> map { result -> UploadedThemeData in
         return UploadedThemeData(content: .result(result))
     }
@@ -215,7 +215,7 @@ private func uploadedTheme(postbox: Postbox, network: Network, resource: MediaRe
 }
 
 private func uploadedThemeThumbnail(postbox: Postbox, network: Network, data: Data) -> Signal<UploadedThemeData, NoError> {
-    return multipartUpload(network: network, postbox: postbox, source: .data(data), encrypt: false, tag: TelegramMediaResourceFetchTag(statsCategory: .image, userContentType: .image), hintFileSize: nil, hintFileIsLarge: false, forceNoBigParts: false)
+    return multipartUpload(network: network, postbox: postbox, source: .data(data), encrypt: false, tag: FlowgramMediaResourceFetchTag(statsCategory: .image, userContentType: .image), hintFileSize: nil, hintFileIsLarge: false, forceNoBigParts: false)
     |> map { result -> UploadedThemeData in
         return UploadedThemeData(content: .result(result))
     }
@@ -225,8 +225,8 @@ private func uploadedThemeThumbnail(postbox: Postbox, network: Network, data: Da
 }
 
 private func uploadTheme(account: Account, resource: MediaResource, thumbnailData: Data? = nil) -> Signal<UploadThemeResult, UploadThemeError> {
-    let fileName = "theme.\(telegramThemeFileExtension)"
-    let mimeType = "application/x-tgtheme-\(telegramThemeFormat)"
+    let fileName = "theme.\(flowgramThemeFileExtension)"
+    let mimeType = "application/x-tgtheme-\(flowgramThemeFormat)"
     
     let uploadedThumbnail: Signal<UploadedThemeData?, UploadThemeError>
     if let thumbnailData = thumbnailData {
@@ -259,7 +259,7 @@ private func uploadTheme(account: Account, resource: MediaResource, thumbnailDat
                             return account.network.request(Api.functions.account.uploadTheme(flags: flags, file: file, thumb: thumbnailFile, fileName: fileName, mimeType: mimeType))
                             |> mapError { _ in return UploadThemeError.generic }
                             |> mapToSignal { document -> Signal<UploadThemeResult, UploadThemeError> in
-                                if let file = telegramMediaFileFromApiDocument(document, altDocuments: []) {
+                                if let file = flowgramMediaFileFromApiDocument(document, altDocuments: []) {
                                     return .single(.complete(file))
                                 } else {
                                     return .fail(.generic)
@@ -280,11 +280,11 @@ public enum CreateThemeError {
 }
 
 public enum CreateThemeResult {
-    case result(TelegramTheme)
+    case result(FlowgramTheme)
     case progress(Float)
 }
 
-public func createTheme(account: Account, title: String, resource: MediaResource? = nil, thumbnailData: Data? = nil, settings: [TelegramThemeSettings]?) -> Signal<CreateThemeResult, CreateThemeError> {
+public func createTheme(account: Account, title: String, resource: MediaResource? = nil, thumbnailData: Data? = nil, settings: [FlowgramThemeSettings]?) -> Signal<CreateThemeResult, CreateThemeError> {
     var flags: Int32 = 0
     
     var inputSettings: [Api.InputThemeSettings]?
@@ -313,16 +313,16 @@ public func createTheme(account: Account, title: String, resource: MediaResource
                             return .generic
                         }
                         |> mapToSignal { apiTheme -> Signal<CreateThemeResult, CreateThemeError> in
-                            let theme = TelegramTheme(apiTheme: apiTheme)
+                            let theme = FlowgramTheme(apiTheme: apiTheme)
                             return account.postbox.transaction { transaction -> CreateThemeResult in
                                 let entries = transaction.getOrderedListItems(collectionId: Namespaces.OrderedItemList.CloudThemes)
-                                var items = entries.compactMap { $0.contents.get(TelegramThemeNativeCodable.self)?.value }
+                                var items = entries.compactMap { $0.contents.get(FlowgramThemeNativeCodable.self)?.value }
                                 items.insert(theme, at: 0)
                                 var updatedEntries: [OrderedItemListEntry] = []
                                 for item in items {
                                     var intValue = Int32(updatedEntries.count)
                                     let id = MemoryBuffer(data: Data(bytes: &intValue, count: 4))
-                                    if let entry = CodableEntry(TelegramThemeNativeCodable(item)) {
+                                    if let entry = CodableEntry(FlowgramThemeNativeCodable(item)) {
                                         updatedEntries.append(OrderedItemListEntry(id: id, contents: entry))
                                     }
                                 }
@@ -350,18 +350,18 @@ public func createTheme(account: Account, title: String, resource: MediaResource
                 return .generic
             }
             |> mapToSignal { apiTheme -> Signal<CreateThemeResult, CreateThemeError> in
-                var theme = TelegramTheme(apiTheme: apiTheme)
-                theme = TelegramTheme(id: theme.id, accessHash: theme.accessHash, slug: theme.slug, emoticon: nil, title: theme.title, file: theme.file, settings: settings, isCreator: theme.isCreator, isDefault: theme.isDefault, installCount: theme.installCount)
+                var theme = FlowgramTheme(apiTheme: apiTheme)
+                theme = FlowgramTheme(id: theme.id, accessHash: theme.accessHash, slug: theme.slug, emoticon: nil, title: theme.title, file: theme.file, settings: settings, isCreator: theme.isCreator, isDefault: theme.isDefault, installCount: theme.installCount)
 
                 return account.postbox.transaction { transaction -> CreateThemeResult in
                     let entries = transaction.getOrderedListItems(collectionId: Namespaces.OrderedItemList.CloudThemes)
-                    var items = entries.compactMap { $0.contents.get(TelegramThemeNativeCodable.self)?.value }
+                    var items = entries.compactMap { $0.contents.get(FlowgramThemeNativeCodable.self)?.value }
                     items.insert(theme, at: 0)
                     var updatedEntries: [OrderedItemListEntry] = []
                     for item in items {
                         var intValue = Int32(updatedEntries.count)
                         let id = MemoryBuffer(data: Data(bytes: &intValue, count: 4))
-                        if let entry = CodableEntry(TelegramThemeNativeCodable(item)) {
+                        if let entry = CodableEntry(FlowgramThemeNativeCodable(item)) {
                             updatedEntries.append(OrderedItemListEntry(id: id, contents: entry))
                         }
                     }
@@ -373,7 +373,7 @@ public func createTheme(account: Account, title: String, resource: MediaResource
     }
 }
 
-public func updateTheme(account: Account, accountManager: AccountManager<TelegramAccountManagerTypes>, theme: TelegramTheme, title: String?, slug: String?, resource: MediaResource?, thumbnailData: Data? = nil, settings: [TelegramThemeSettings]?) -> Signal<CreateThemeResult, CreateThemeError> {
+public func updateTheme(account: Account, accountManager: AccountManager<FlowgramAccountManagerTypes>, theme: FlowgramTheme, title: String?, slug: String?, resource: MediaResource?, thumbnailData: Data? = nil, settings: [FlowgramThemeSettings]?) -> Signal<CreateThemeResult, CreateThemeError> {
     guard title != nil || slug != nil || resource != nil else {
         return .complete()
     }
@@ -420,7 +420,7 @@ public func updateTheme(account: Account, accountManager: AccountManager<Telegra
             inputDocument = nil
         }
         
-        return account.network.request(Api.functions.account.updateTheme(flags: flags, format: telegramThemeFormat, theme: .inputTheme(.init(id: theme.id, accessHash: theme.accessHash)), slug: slug, title: title, document: inputDocument, settings: inputSettings))
+        return account.network.request(Api.functions.account.updateTheme(flags: flags, format: flowgramThemeFormat, theme: .inputTheme(.init(id: theme.id, accessHash: theme.accessHash)), slug: slug, title: title, document: inputDocument, settings: inputSettings))
         |> mapError { error in
             if error.errorDescription == "THEME_SLUG_INVALID" {
                 return .slugInvalid
@@ -430,8 +430,8 @@ public func updateTheme(account: Account, accountManager: AccountManager<Telegra
             return .generic
         }
         |> mapToSignal { apiTheme -> Signal<CreateThemeResult, CreateThemeError> in
-            let theme = TelegramTheme(apiTheme: apiTheme)
-            let updatedTheme = TelegramTheme(id: theme.id, accessHash: theme.accessHash, slug: theme.slug, emoticon: nil, title: theme.title, file: theme.file, settings: settings, isCreator: theme.isCreator, isDefault: theme.isDefault, installCount: theme.installCount)
+            let theme = FlowgramTheme(apiTheme: apiTheme)
+            let updatedTheme = FlowgramTheme(id: theme.id, accessHash: theme.accessHash, slug: theme.slug, emoticon: nil, title: theme.title, file: theme.file, settings: settings, isCreator: theme.isCreator, isDefault: theme.isDefault, installCount: theme.installCount)
 
             let _ = accountManager.transaction { transaction in
                 transaction.updateSharedData(SharedDataKeys.themeSettings, { current in
@@ -444,8 +444,8 @@ public func updateTheme(account: Account, accountManager: AccountManager<Telegra
             }.start()
             return account.postbox.transaction { transaction -> CreateThemeResult in
                 let entries = transaction.getOrderedListItems(collectionId: Namespaces.OrderedItemList.CloudThemes)
-                let items = entries.map { entry -> TelegramTheme in
-                    let theme = entry.contents.get(TelegramThemeNativeCodable.self)!.value
+                let items = entries.map { entry -> FlowgramTheme in
+                    let theme = entry.contents.get(FlowgramThemeNativeCodable.self)!.value
                     if theme.id == updatedTheme.id {
                         return updatedTheme
                     } else {
@@ -456,7 +456,7 @@ public func updateTheme(account: Account, accountManager: AccountManager<Telegra
                 for item in items {
                     var intValue = Int32(updatedEntries.count)
                     let id = MemoryBuffer(data: Data(bytes: &intValue, count: 4))
-                    if let entry = CodableEntry(TelegramThemeNativeCodable(item)) {
+                    if let entry = CodableEntry(FlowgramThemeNativeCodable(item)) {
                         updatedEntries.append(OrderedItemListEntry(id: id, contents: entry))
                     }
                 }
@@ -468,15 +468,15 @@ public func updateTheme(account: Account, accountManager: AccountManager<Telegra
     }
 }
 
-public func saveThemeInteractively(account: Account, accountManager: AccountManager<TelegramAccountManagerTypes>, theme: TelegramTheme) -> Signal<Void, NoError> {
+public func saveThemeInteractively(account: Account, accountManager: AccountManager<FlowgramAccountManagerTypes>, theme: FlowgramTheme) -> Signal<Void, NoError> {
     return saveUnsaveTheme(account: account, accountManager: accountManager, theme: theme, unsave: false)
 }
 
-public func deleteThemeInteractively(account: Account, accountManager: AccountManager<TelegramAccountManagerTypes>, theme: TelegramTheme) -> Signal<Void, NoError> {
+public func deleteThemeInteractively(account: Account, accountManager: AccountManager<FlowgramAccountManagerTypes>, theme: FlowgramTheme) -> Signal<Void, NoError> {
     return saveUnsaveTheme(account: account, accountManager: accountManager, theme: theme, unsave: true)
 }
 
-public func applyTheme(accountManager: AccountManager<TelegramAccountManagerTypes>, account: Account, theme: TelegramTheme?, autoNight: Bool = false) -> Signal<Never, NoError> {
+public func applyTheme(accountManager: AccountManager<FlowgramAccountManagerTypes>, account: Account, theme: FlowgramTheme?, autoNight: Bool = false) -> Signal<Never, NoError> {
     return accountManager.transaction { transaction -> Signal<Never, NoError> in
         transaction.updateSharedData(SharedDataKeys.themeSettings, { _ in
             return PreferencesEntry(ThemeSettings(currentTheme: theme))
@@ -491,10 +491,10 @@ public func applyTheme(accountManager: AccountManager<TelegramAccountManagerType
     |> switchToLatest
 }
 
-func managedThemesUpdates(accountManager: AccountManager<TelegramAccountManagerTypes>, postbox: Postbox, network: Network) -> Signal<Void, NoError> {
-    let currentTheme = Atomic<TelegramTheme?>(value: nil)
+func managedThemesUpdates(accountManager: AccountManager<FlowgramAccountManagerTypes>, postbox: Postbox, network: Network) -> Signal<Void, NoError> {
+    let currentTheme = Atomic<FlowgramTheme?>(value: nil)
     return accountManager.sharedData(keys: [SharedDataKeys.themeSettings])
-    |> map { sharedData -> TelegramTheme? in
+    |> map { sharedData -> FlowgramTheme? in
         let themeSettings = sharedData.entries[SharedDataKeys.themeSettings]?.get(ThemeSettings.self) ?? ThemeSettings(currentTheme: nil)
         return themeSettings.currentTheme
     }
@@ -518,9 +518,9 @@ func managedThemesUpdates(accountManager: AccountManager<TelegramAccountManagerT
                             let entries = transaction.getOrderedListItems(collectionId: Namespaces.OrderedItemList.CloudThemes)
                             
                             var success = true
-                            var mappedItems: [TelegramTheme] = []
+                            var mappedItems: [FlowgramTheme] = []
                             for entry in entries {
-                                if let theme = entry.contents.get(TelegramThemeNativeCodable.self)?.value {
+                                if let theme = entry.contents.get(FlowgramThemeNativeCodable.self)?.value {
                                     if theme.id == updatedTheme.id {
                                         mappedItems.append(updatedTheme)
                                     } else {
@@ -536,13 +536,13 @@ func managedThemesUpdates(accountManager: AccountManager<TelegramAccountManagerT
                                 for item in mappedItems {
                                     var intValue = Int32(updatedEntries.count)
                                     let id = MemoryBuffer(data: Data(bytes: &intValue, count: 4))
-                                    if let entry = CodableEntry(TelegramThemeNativeCodable(item)) {
+                                    if let entry = CodableEntry(FlowgramThemeNativeCodable(item)) {
                                         updatedEntries.append(OrderedItemListEntry(id: id, contents: entry))
                                     }
                                 }
                                 transaction.replaceOrderedItemListItems(collectionId: Namespaces.OrderedItemList.CloudThemes, items: updatedEntries)
                             } else {
-                                let _ = (_internal_telegramThemes(postbox: postbox, network: network, accountManager: accountManager, forceUpdate: true)
+                                let _ = (_internal_flowgramThemes(postbox: postbox, network: network, accountManager: accountManager, forceUpdate: true)
                                 |> take(1)).start()
                             }
                         }.start()
@@ -557,7 +557,7 @@ func managedThemesUpdates(accountManager: AccountManager<TelegramAccountManagerT
     }
 }
 
-private func areThemesEqual(_ lhs: TelegramTheme, _ rhs: TelegramTheme) -> Bool {
+private func areThemesEqual(_ lhs: FlowgramTheme, _ rhs: FlowgramTheme) -> Bool {
     if lhs.title != rhs.title {
         return false
     }
@@ -573,10 +573,10 @@ private func areThemesEqual(_ lhs: TelegramTheme, _ rhs: TelegramTheme) -> Bool 
     return true
 }
 
-public func actualizedTheme(account: Account, accountManager: AccountManager<TelegramAccountManagerTypes>, theme: TelegramTheme) -> Signal<TelegramTheme, NoError> {
+public func actualizedTheme(account: Account, accountManager: AccountManager<FlowgramAccountManagerTypes>, theme: FlowgramTheme) -> Signal<FlowgramTheme, NoError> {
     var currentTheme = theme
     return accountManager.sharedData(keys: [SharedDataKeys.themeSettings])
-    |> mapToSignal { sharedData -> Signal<TelegramTheme, NoError> in
+    |> mapToSignal { sharedData -> Signal<FlowgramTheme, NoError> in
         let themeSettings = sharedData.entries[SharedDataKeys.themeSettings]?.get(ThemeSettings.self) ?? ThemeSettings(currentTheme: nil)
         if let updatedTheme = themeSettings.currentTheme, updatedTheme.id == theme.id {
             if !areThemesEqual(updatedTheme, currentTheme) {
@@ -587,14 +587,14 @@ public func actualizedTheme(account: Account, accountManager: AccountManager<Tel
             }
         } else {
             return account.postbox.combinedView(keys: [PostboxViewKey.orderedItemList(id: Namespaces.OrderedItemList.CloudThemes)])
-            |> map { view -> [TelegramTheme] in
+            |> map { view -> [FlowgramTheme] in
                 if let view = view.views[.orderedItemList(id: Namespaces.OrderedItemList.CloudThemes)] as? OrderedItemListView {
-                    return view.items.compactMap { $0.contents.get(TelegramThemeNativeCodable.self)?.value }
+                    return view.items.compactMap { $0.contents.get(FlowgramThemeNativeCodable.self)?.value }
                 } else {
                     return []
                 }
             }
-            |> map { themes -> TelegramTheme in
+            |> map { themes -> FlowgramTheme in
                 let updatedTheme = themes.first(where: { $0.id == theme.id })
                 if let updatedTheme = updatedTheme {
                     if !areThemesEqual(updatedTheme, currentTheme) {

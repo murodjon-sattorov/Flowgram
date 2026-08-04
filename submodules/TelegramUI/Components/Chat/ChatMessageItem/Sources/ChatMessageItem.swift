@@ -3,11 +3,11 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import ChatHistoryEntry
 import ChatControllerInteraction
-import TelegramPresentationData
+import FlowgramPresentationData
 import ChatMessageItemCommon
 
 public enum ChatMessageItemContent: Sequence {
@@ -148,7 +148,7 @@ public func hasCommentButton(item: ChatMessageItem) -> Bool {
     let firstMessage = item.content.firstMessage
     
     var hasDiscussion = false
-    if let channel = firstMessage.peers[firstMessage.id.peerId] as? TelegramChannel, case let .broadcast(info) = channel.info, info.flags.contains(.hasDiscussionGroup) {
+    if let channel = firstMessage.peers[firstMessage.id.peerId] as? FlowgramChannel, case let .broadcast(info) = channel.info, info.flags.contains(.hasDiscussionGroup) {
         hasDiscussion = true
     }
     if case let .replyThread(replyThreadMessage) = item.chatLocation, replyThreadMessage.effectiveTopId == firstMessage.id {

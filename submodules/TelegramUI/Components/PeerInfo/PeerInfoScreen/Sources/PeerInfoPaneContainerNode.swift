@@ -3,8 +3,8 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import AccountContext
 import ContextUI
 import ChatControllerInteraction
@@ -122,7 +122,7 @@ private final class GiftsTabItemComponent: Component {
                     if let current = self.iconLayers[id] {
                         animationLayer = current
                     } else {
-                        var file: TelegramMediaFile?
+                        var file: FlowgramMediaFile?
                         switch icon.gift {
                         case let .generic(gift):
                             file = gift.file
@@ -263,7 +263,7 @@ final class PeerInfoPaneTabsContainerPaneNode: ASDisplayNode {
                 if let _ = self.iconLayers[id] {
                     
                 } else {
-                    var file: TelegramMediaFile?
+                    var file: FlowgramMediaFile?
                     switch icon.gift {
                     case let .generic(gift):
                         file = gift.file

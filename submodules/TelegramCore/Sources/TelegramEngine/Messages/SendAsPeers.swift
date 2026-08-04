@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 public struct SendAsPeer: Equatable {
@@ -104,7 +104,7 @@ func _internal_peerSendAsAvailablePeers(accountPeerId: PeerId, network: Network,
             return .single([])
         }
         
-        if let channel = peer as? TelegramChannel {
+        if let channel = peer as? FlowgramChannel {
             if case .group = channel.info {
                 
             } else if channel.adminRights != nil || channel.flags.contains(.isCreator) {

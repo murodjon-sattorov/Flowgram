@@ -4,18 +4,18 @@ import AsyncDisplayKit
 import Display
 import SwiftSignalKit
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import TextFormat
 import LocalizedPeerData
 import UrlEscaping
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import WallpaperBackgroundNode
 import ReactionSelectionNode
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import ChatControllerInteraction
 import ShimmerEffect
 import Markdown
@@ -119,7 +119,7 @@ public class ChatMessageDisableCopyProtectionBubbleContentNode: ChatMessageBubbl
                 
                 var text: String = ""
                 var hasActionButtons = false
-                if let action = item.message.media.first(where: { $0 is TelegramMediaAction }) as? TelegramMediaAction, case let .copyProtectionRequest(hasExpired, _, _) = action.action {
+                if let action = item.message.media.first(where: { $0 is FlowgramMediaAction }) as? FlowgramMediaAction, case let .copyProtectionRequest(hasExpired, _, _) = action.action {
                     let currentTimestamp = Int32(CFAbsoluteTimeGetCurrent() + NSTimeIntervalSince1970)
                     
                     let appConfiguration = item.context.currentAppConfiguration.with { $0 }

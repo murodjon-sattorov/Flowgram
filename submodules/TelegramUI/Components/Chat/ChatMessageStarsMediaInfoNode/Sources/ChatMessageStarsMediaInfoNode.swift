@@ -2,13 +2,13 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import LocalizedPeerData
 import PhotoResources
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextFormat
 import TextNodeWithEntities
 import AnimationCache
@@ -178,7 +178,7 @@ public class ChatMessageStarsMediaInfoNode: ASDisplayNode {
         public let presentationData: ChatPresentationData
         public let context: AccountContext
         public let message: EngineMessage
-        public let media: TelegramMediaPaidContent
+        public let media: FlowgramMediaPaidContent
         public let constrainedSize: CGSize
         public let animationCache: AnimationCache?
         public let animationRenderer: MultiAnimationRenderer?
@@ -187,7 +187,7 @@ public class ChatMessageStarsMediaInfoNode: ASDisplayNode {
             presentationData: ChatPresentationData,
             context: AccountContext,
             message: EngineMessage,
-            media: TelegramMediaPaidContent,
+            media: FlowgramMediaPaidContent,
             constrainedSize: CGSize,
             animationCache: AnimationCache?,
             animationRenderer: MultiAnimationRenderer?
@@ -233,7 +233,7 @@ public class ChatMessageStarsMediaInfoNode: ASDisplayNode {
             let textFont = Font.regular(fontSize)
                         
             let text: NSMutableAttributedString
-            if let peer = arguments.message.peers[arguments.message.id.peerId] as? TelegramChannel, peer.flags.contains(.isCreator) || peer.adminRights != nil, arguments.message.forwardInfo == nil {
+            if let peer = arguments.message.peers[arguments.message.id.peerId] as? FlowgramChannel, peer.flags.contains(.isCreator) || peer.adminRights != nil, arguments.message.forwardInfo == nil {
                 let amountString = presentationStringsFormattedNumber(Int32(arguments.media.amount), arguments.presentationData.dateTimeFormat.groupingSeparator)
                 text = NSMutableAttributedString(string: "⭐️\(amountString)", font: textFont, textColor: .white)
             } else {

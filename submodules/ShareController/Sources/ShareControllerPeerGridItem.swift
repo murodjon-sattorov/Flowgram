@@ -1,11 +1,11 @@
 import Foundation
 import UIKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AsyncDisplayKit
-import TelegramPresentationData
-import TelegramStringFormatting
+import FlowgramPresentationData
+import FlowgramStringFormatting
 import SelectablePeerNode
 import PeerPresenceStatusManager
 import AccountContext

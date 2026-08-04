@@ -1,19 +1,19 @@
 //
-//  TelegramApi.h
-//  TelegramApi
+//  FlowgramApi.h
+//  FlowgramApi
 //
 //  Created by Peter on 6/16/19.
-//  Copyright © 2019 Telegram LLP. All rights reserved.
+//  Copyright © 2019 Flowgram LLP. All rights reserved.
 //
 
 #import <UIKit/UIKit.h>
 
-//! Project version number for TelegramApi.
-FOUNDATION_EXPORT double TelegramApiVersionNumber;
+//! Project version number for FlowgramApi.
+FOUNDATION_EXPORT double FlowgramApiVersionNumber;
 
-//! Project version string for TelegramApi.
-FOUNDATION_EXPORT const unsigned char TelegramApiVersionString[];
+//! Project version string for FlowgramApi.
+FOUNDATION_EXPORT const unsigned char FlowgramApiVersionString[];
 
-// In this header, you should import all the public headers of your framework using statements like #import <TelegramApi/PublicHeader.h>
+// In this header, you should import all the public headers of your framework using statements like #import <FlowgramApi/PublicHeader.h>
 
 

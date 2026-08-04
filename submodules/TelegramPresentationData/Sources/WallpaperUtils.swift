@@ -1,8 +1,8 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 
-public extension TelegramWallpaper {
+public extension FlowgramWallpaper {
     var isEmpty: Bool {
         switch self {
         case .image:

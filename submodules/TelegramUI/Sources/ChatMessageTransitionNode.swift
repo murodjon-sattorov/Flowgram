@@ -6,7 +6,7 @@ import ContextUI
 import AnimatedStickerNode
 import SwiftSignalKit
 import ContextUI
-import TelegramCore
+import FlowgramCore
 import ReactionSelectionNode
 import ChatControllerInteraction
 import FeaturedStickersScreen

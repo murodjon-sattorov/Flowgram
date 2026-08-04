@@ -12,7 +12,7 @@ swift_library(
     deps = [
         "//submodules/Display",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
         "//submodules/SSignalKit/SwiftSignalKit",
         "//submodules/AccountContext",
         "//submodules/Components/MultilineTextComponent",
@@ -20,10 +20,10 @@ swift_library(
         "//submodules/Components/BundleIconComponent",
         "//submodules/Components/ViewControllerComponent",
         "//submodules/Components/SheetComponent",
-        "//submodules/TelegramUI/Components/ButtonComponent",
-        "//submodules/TelegramUI/Components/LottieComponent",
-        "//submodules/TelegramCore",
-        "//submodules/TelegramUI/Components/GlassBarButtonComponent",
+        "//submodules/FlowgramUI/Components/ButtonComponent",
+        "//submodules/FlowgramUI/Components/LottieComponent",
+        "//submodules/FlowgramCore",
+        "//submodules/FlowgramUI/Components/GlassBarButtonComponent",
         
     ],
     visibility = [

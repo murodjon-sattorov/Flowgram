@@ -1,13 +1,13 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import SSignalKit
 import SwiftSignalKit
 import MtProtoKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import DeviceAccess
-import TelegramAudio
+import FlowgramAudio
 import LegacyComponents
 import AccountContext
 

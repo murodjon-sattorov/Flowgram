@@ -4,8 +4,8 @@ import AsyncDisplayKit
 import Display
 import SwiftSignalKit
 import WebKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AccountContext
 import RadialStatusNode
 
@@ -30,10 +30,10 @@ class ChatExternalFileGalleryItem: GalleryItem {
         let node = ChatExternalFileGalleryItemNode(context: self.context, presentationData: self.presentationData)
         
         for media in self.message.effectiveMedia {
-            if let file = media as? TelegramMediaFile {
+            if let file = media as? FlowgramMediaFile {
                 node.setFile(context: context, fileReference: .message(message: MessageReference(self.message), media: file))
                 break
-            } else if let webpage = media as? TelegramMediaWebpage, case let .Loaded(content) = webpage.content {
+            } else if let webpage = media as? FlowgramMediaWebpage, case let .Loaded(content) = webpage.content {
                 if let file = content.file {
                     node.setFile(context: context, fileReference: .message(message: MessageReference(self.message), media: file))
                     break

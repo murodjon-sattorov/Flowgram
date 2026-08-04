@@ -2,16 +2,16 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AvatarNode
 import AccountContext
 import LocalizedPeerData
 import StickerResources
 import PhotoResources
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextFormat
 import InvisibleInkDustNode
 import TextNodeWithEntities
@@ -67,7 +67,7 @@ public final class ChatMessageNotificationItem: NotificationItem {
 private let compactAvatarFont = avatarPlaceholderFont(size: 20.0)
 private let avatarFont = avatarPlaceholderFont(size: 24.0)
 
-private let telegramCodeRegex = try? NSRegularExpression(pattern: "(?<=: )\\b\\d{5,8}\\b(?=\\.)", options: [])
+private let flowgramCodeRegex = try? NSRegularExpression(pattern: "(?<=: )\\b\\d{5,8}\\b(?=\\.)", options: [])
 private let loginCodeRegex = try? NSRegularExpression(pattern: "\\b\\d{5,8}\\b", options: [])
 
 final class ChatMessageNotificationItemNode: NotificationItemNode {
@@ -180,7 +180,7 @@ final class ChatMessageNotificationItemNode: NotificationItemNode {
             if firstMessage.id.peerId.isRepliesOrVerificationCodes, let author = firstMessage.forwardInfo?.author {
                 avatarPeer = EnginePeer(author)
             }
-            if case let .channel(channel) = avatarPeer, channel.isMonoForum, let linkedMonoforumId = channel.linkedMonoforumId, let mainChannel = firstMessage.peers[linkedMonoforumId] as? TelegramChannel {
+            if case let .channel(channel) = avatarPeer, channel.isMonoForum, let linkedMonoforumId = channel.linkedMonoforumId, let mainChannel = firstMessage.peers[linkedMonoforumId] as? FlowgramChannel {
                 avatarPeer = .channel(mainChannel)
             }
             self.avatarNode.setPeer(context: item.context, theme: presentationData.theme, peer: avatarPeer, overrideImage: peer.id == item.context.account.peerId ? .savedMessagesIcon : nil, emptyColor: presentationData.theme.list.mediaPlaceholderColor)
@@ -196,13 +196,13 @@ final class ChatMessageNotificationItemNode: NotificationItemNode {
         } else if item.messages.count == 1 {
             let message = item.messages[0]
             for media in message.media {
-                if let image = media as? TelegramMediaImage {
+                if let image = media as? FlowgramMediaImage {
                     updatedMedia = image
                     if let representation = largestRepresentationForPhoto(image) {
                         imageDimensions = representation.dimensions.cgSize
                     }
                     break
-                } else if let file = media as? TelegramMediaFile {
+                } else if let file = media as? FlowgramMediaFile {
                     updatedMedia = file
                     if let representation = largestImageRepresentation(file.previewRepresentations) {
                         imageDimensions = representation.dimensions.cgSize
@@ -235,14 +235,14 @@ final class ChatMessageNotificationItemNode: NotificationItemNode {
             }
         } else if item.messages.count > 1, let peer = item.messages[0].peers[item.messages[0].id.peerId] {
             var displayAuthor = true
-            if let channel = peer as? TelegramChannel {
+            if let channel = peer as? FlowgramChannel {
                 switch channel.info {
                     case .group:
                         displayAuthor = true
                     case .broadcast:
                         displayAuthor = false
                 }
-            } else if let _ = peer as? TelegramUser {
+            } else if let _ = peer as? FlowgramUser {
                 displayAuthor = false
             }
             
@@ -267,7 +267,7 @@ final class ChatMessageNotificationItemNode: NotificationItemNode {
                 }
                 var isChannel = false
                 var isGroup = false
-                if let peer = peer as? TelegramChannel {
+                if let peer = peer as? FlowgramChannel {
                     if case .broadcast = peer.info {
                         isChannel = true
                     } else {
@@ -330,7 +330,7 @@ final class ChatMessageNotificationItemNode: NotificationItemNode {
         if let message = item.messages.first, let attribute = message.attributes.first(where: { $0 is NotificationInfoMessageAttribute }) as? NotificationInfoMessageAttribute, attribute.flags.contains(.muted), let currentTitle = title {
             var isAction = false
             for media in message.media {
-                if media is TelegramMediaAction {
+                if media is FlowgramMediaAction {
                     isAction = true
                     break
                 }
@@ -345,10 +345,10 @@ final class ChatMessageNotificationItemNode: NotificationItemNode {
         var attributedMessageText: NSAttributedString
         
         var customEntities: [MessageTextEntity] = []
-        if item.messages[0].id.peerId.isTelegramNotifications || item.messages[0].id.peerId.isVerificationCodes {
+        if item.messages[0].id.peerId.isFlowgramNotifications || item.messages[0].id.peerId.isVerificationCodes {
             let regex: NSRegularExpression?
-            if item.messages[0].id.peerId.isTelegramNotifications {
-                regex = telegramCodeRegex
+            if item.messages[0].id.peerId.isFlowgramNotifications {
+                regex = flowgramCodeRegex
             } else {
                 regex = loginCodeRegex
             }
@@ -389,9 +389,9 @@ final class ChatMessageNotificationItemNode: NotificationItemNode {
         
         var updateImageSignal: Signal<(TransformImageArguments) -> DrawingContext?, NoError>?
         if let firstMessage = item.messages.first, let updatedMedia = updatedMedia, imageDimensions != nil {
-            if let image = updatedMedia as? TelegramMediaImage {
+            if let image = updatedMedia as? FlowgramMediaImage {
                 updateImageSignal = mediaGridMessagePhoto(account: item.context.account, userLocation: .peer(firstMessage.id.peerId), photoReference: .message(message: MessageReference(firstMessage), media: image))
-            } else if let file = updatedMedia as? TelegramMediaFile {
+            } else if let file = updatedMedia as? FlowgramMediaFile {
                 if file.isSticker {
                     updateImageSignal = chatMessageSticker(account: item.context.account, userLocation: .peer(firstMessage.id.peerId), file: file, small: true, fetched: true)
                 } else if file.isVideo {

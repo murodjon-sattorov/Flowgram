@@ -6,13 +6,13 @@ import SwiftSignalKit
 import ViewControllerComponent
 import ComponentDisplayAdapters
 import ResizableSheetComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import ButtonComponent
 import PresentationDataUtils
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ListSectionComponent
 import ListActionItemComponent
 import GlassBarButtonComponent

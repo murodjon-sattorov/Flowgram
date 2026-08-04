@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import LocalizedPeerData
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextFormat
 import Markdown
 import ChatPresentationInterfaceState
@@ -13,7 +13,7 @@ import TextNodeWithEntities
 import AnimationCache
 import MultiAnimationRenderer
 import AccountContext
-import TelegramNotices
+import FlowgramNotices
 import LegacyChatHeaderPanelComponent
 
 final class ChatVerifiedPeerTitlePanelNode: ChatTitleAccessoryPanelNode {

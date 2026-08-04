@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 public final class NewSessionReview: Codable, Equatable {
     struct Id {

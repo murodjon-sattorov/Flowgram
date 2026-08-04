@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import UserNotifications
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
-import TelegramCallsUI
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
+import FlowgramCallsUI
 import AccountContext
 
 private final class PollStateContext {
@@ -39,7 +39,7 @@ public final class SharedNotificationManager {
     private var inForeground: Bool = false
     private var inForegroundDisposable: Disposable?
     
-    private var accountManager: AccountManager<TelegramAccountManagerTypes>?
+    private var accountManager: AccountManager<FlowgramAccountManagerTypes>?
     private var accountsAndKeys: [(Account, Bool, MasterNotificationKey)]?
     private var accountsAndKeysDisposable: Disposable?
     

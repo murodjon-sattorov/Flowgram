@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import AccountContext
 import StickerResources
 import AlertUI
@@ -79,7 +79,7 @@ public final class ImportStickerPackController: ViewController, StandalonePresen
             
             if case .image = self.stickerPack.type.contentType {
             } else {
-                let _ = (self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: self.context.account.peerId))
+                let _ = (self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: self.context.account.peerId))
                 |> mapToSignal { peer -> Signal<EnginePeer, NoError> in
                     if let peer {
                         return .single(peer)

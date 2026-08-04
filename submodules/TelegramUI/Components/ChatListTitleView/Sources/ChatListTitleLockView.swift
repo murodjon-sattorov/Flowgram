@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 
 public final class ChatListTitleLockView: UIView {
     private let topView: UIImageView

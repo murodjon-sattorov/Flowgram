@@ -1,12 +1,12 @@
-# Telegram iOS Source Code Compilation Guide
+# Flowgram iOS Source Code Compilation Guide
 
 We welcome all developers to use our API and source code to create applications on our platform.
 There are several things we require from **all developers** for the moment.
 
-# Creating your Telegram Application
+# Creating your Flowgram Application
 
 1. [**Obtain your own api_id**](https://core.telegram.org/api/obtaining_api_id) for your application.
-2. Please **do not** use the name Telegram for your app — or make sure your users understand that it is unofficial.
+2. Please **do not** use the name Flowgram for your app — or make sure your users understand that it is unofficial.
 3. Kindly **do not** use our standard logo (white paper plane in a blue circle) as your app's logo.
 3. Please study our [**security guidelines**](https://core.telegram.org/mtproto/security_guidelines) and take good care of your users' data and privacy.
 4. Please remember to publish **your** code too in order to comply with the licences.
@@ -16,7 +16,7 @@ There are several things we require from **all developers** for the moment.
 ## Get the Code
 
 ```
-git clone --recursive -j8 https://github.com/TelegramMessenger/Telegram-iOS.git
+git clone --recursive -j8 https://github.com/FlowgramMessenger/Flowgram-iOS.git
 ```
 
 ## Setup Xcode
@@ -29,7 +29,7 @@ Install Xcode (directly from https://developer.apple.com/download/applications o
 ```
 openssl rand -hex 8
 ```
-2. Create a new Xcode project. Use `Telegram` as the Product Name. Use `org.{identifier from step 1}` as the Organization Identifier.
+2. Create a new Xcode project. Use `Flowgram` as the Product Name. Use `org.{identifier from step 1}` as the Organization Identifier.
 3. Open `Keychain Access` and navigate to `Certificates`. Locate `Apple Development: your@email.address (XXXXXXXXXX)` and double tap the certificate. Under `Details`, locate `Organizational Unit`. This is the Team ID.
 4. Edit `build-system/template_minimal_development_configuration.json`. Use data from the previous steps.
 
@@ -37,7 +37,7 @@ openssl rand -hex 8
 
 ```
 python3 build-system/Make/Make.py \
-    --cacheDir="$HOME/telegram-bazel-cache" \
+    --cacheDir="$HOME/flowgram-bazel-cache" \
     generateProject \
     --configurationPath=build-system/template_minimal_development_configuration.json \
     --xcodeManagedCodesigning
@@ -52,7 +52,7 @@ python3 build-system/Make/Make.py \
 3. Generate an Xcode project:
 ```
 python3 build-system/Make/Make.py \
-    --cacheDir="$HOME/telegram-bazel-cache" \
+    --cacheDir="$HOME/flowgram-bazel-cache" \
     generateProject \
     --configurationPath=configuration_from_step_1.json \
     --codesigningInformationPath=directory_from_step_2
@@ -64,7 +64,7 @@ python3 build-system/Make/Make.py \
 2. Run:
 ```
 python3 build-system/Make/Make.py \
-    --cacheDir="$HOME/telegram-bazel-cache" \
+    --cacheDir="$HOME/flowgram-bazel-cache" \
     build \
     --configurationPath=...see previous section... \
     --codesigningInformationPath=...see previous section... \
@@ -78,16 +78,16 @@ python3 build-system/Make/Make.py \
 
 Occasionally, you might observe the following message in your build log:
 ```
-"/Users/xxx/Library/Developer/Xcode/DerivedData/Telegram-xxx/Build/Intermediates.noindex/XCBuildData/xxx.xcbuilddata/build-request.json" not updated yet, waiting...
+"/Users/xxx/Library/Developer/Xcode/DerivedData/Flowgram-xxx/Build/Intermediates.noindex/XCBuildData/xxx.xcbuilddata/build-request.json" not updated yet, waiting...
 ```
 
 Should this occur, simply cancel the ongoing build and initiate a new one.
 
-## Telegram_xcodeproj: no such package 
+## Flowgram_xcodeproj: no such package 
 
 Following a system restart, the auto-generated Xcode project might encounter a build failure accompanied by this error:
 ```
-ERROR: Skipping '@rules_xcodeproj_generated//generator/Telegram/Telegram_xcodeproj:Telegram_xcodeproj': no such package '@rules_xcodeproj_generated//generator/Telegram/Telegram_xcodeproj': BUILD file not found in directory 'generator/Telegram/Telegram_xcodeproj' of external repository @rules_xcodeproj_generated. Add a BUILD file to a directory to mark it as a package.
+ERROR: Skipping '@rules_xcodeproj_generated//generator/Flowgram/Flowgram_xcodeproj:Flowgram_xcodeproj': no such package '@rules_xcodeproj_generated//generator/Flowgram/Flowgram_xcodeproj': BUILD file not found in directory 'generator/Flowgram/Flowgram_xcodeproj' of external repository @rules_xcodeproj_generated. Add a BUILD file to a directory to mark it as a package.
 ```
 
 If you encounter this issue, re-run the project generation steps in the README.
@@ -100,7 +100,7 @@ If you encounter this issue, re-run the project generation steps in the README.
 Add `--disableProvisioningProfiles`:
 ```
 python3 build-system/Make/Make.py \
-    --cacheDir="$HOME/telegram-bazel-cache" \
+    --cacheDir="$HOME/flowgram-bazel-cache" \
     generateProject \
     --configurationPath=path-to-configuration.json \
     --codesigningInformationPath=path-to-provisioning-data \

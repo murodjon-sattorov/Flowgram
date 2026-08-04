@@ -1,7 +1,7 @@
 import Foundation
 import LottieComponent
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import GZip
 

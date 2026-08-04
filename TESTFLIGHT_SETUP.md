@@ -136,6 +136,6 @@ App Store Connect → TestFlight.
   `BUILD_NUMBER=123 ./build_and_upload_testflight.sh` if needed.
 - Want fewer profiles? You can remove unused extensions (Widget, BroadcastUpload,
   SiriIntents, NotificationContent) from the `extensions = select(...)` list in
-  `Telegram/BUILD` — but keep **Share** and **NotificationService** (those are what
+  `Flowgram/BUILD` — but keep **Share** and **NotificationService** (those are what
   make sharing and notifications work). Tell me and I'll trim it for you.
 ```

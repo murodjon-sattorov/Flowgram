@@ -6,8 +6,8 @@ import Vision
 import Photos
 import SwiftSignalKit
 import Display
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import FastBlur
 import AccountContext
 import ImageTransparency
@@ -168,7 +168,7 @@ public final class MediaEditor {
         case draft(MediaEditorDraft)
         case message(EngineMessage.Id)
         case gift(StarGift.UniqueGift)
-        case sticker(TelegramMediaFile)
+        case sticker(FlowgramMediaFile)
         
         var dimensions: PixelDimensions {
             switch self {
@@ -832,11 +832,11 @@ public final class MediaEditor {
         case let .asset(asset):
             textureSource = textureSourceResult(for: asset)
         case let .message(messageId):
-            textureSource = self.context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Message(id: messageId))
+            textureSource = self.context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.Message(id: messageId))
             |> mapToSignal { message in
                 var player: AVPlayer?
                 if let message, !"".isEmpty {
-                    if let maybeFile = message.media.first(where: { $0 is TelegramMediaFile }) as? TelegramMediaFile, maybeFile.isVideo, let path = self.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(maybeFile.resource.id), pathExtension: "mp4") {
+                    if let maybeFile = message.media.first(where: { $0 is FlowgramMediaFile }) as? FlowgramMediaFile, maybeFile.isVideo, let path = self.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(maybeFile.resource.id), pathExtension: "mp4") {
                         let asset = AVURLAsset(url: URL(fileURLWithPath: path))
                         player = self.makePlayer(asset: asset)
                     }

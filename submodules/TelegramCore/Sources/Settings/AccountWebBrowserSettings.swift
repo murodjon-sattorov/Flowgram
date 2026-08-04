@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 public struct AccountWebBrowserException: Codable, Equatable {
     public let domain: String

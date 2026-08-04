@@ -2,7 +2,7 @@ import Foundation
 import Postbox
 import MtProtoKit
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 
 func apiSecureValueType(value: SecureIdValue) -> Api.SecureValueType {

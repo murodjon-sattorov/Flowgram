@@ -1,9 +1,9 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 
-extension SecureFileMediaResource: TelegramCloudMediaResource, TelegramMultipartFetchableResource, EncryptedMediaResource {
+extension SecureFileMediaResource: FlowgramCloudMediaResource, FlowgramMultipartFetchableResource, EncryptedMediaResource {
     func apiInputLocation(fileReference: Data?) -> Api.InputFileLocation? {
         return Api.InputFileLocation.inputSecureFileLocation(.init(id: self.file.id, accessHash: self.file.accessHash))
     }

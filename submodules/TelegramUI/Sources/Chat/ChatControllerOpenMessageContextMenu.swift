@@ -1,10 +1,10 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import Display
-import TelegramNotices
+import FlowgramNotices
 import ContextUI
 import AccountContext
 import ChatMessageItemView
@@ -15,7 +15,7 @@ import TextNodeWithEntities
 import PremiumUI
 import TooltipUI
 import TopMessageReactions
-import TelegramNotices
+import FlowgramNotices
 import PresentationDataUtils
 import ChatPresentationInterfaceState
 
@@ -49,7 +49,7 @@ extension ChatControllerImpl {
             let canBypassReactionRestrictions = canBypassRestrictions(chatPresentationInterfaceState: self.presentationInterfaceState)
 
             let _ = combineLatest(queue: .mainQueue(),
-                self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: self.context.account.peerId)),
+                self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: self.context.account.peerId)),
                 contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState: self.presentationInterfaceState, context: self.context, messages: updatedMessages, controllerInteraction: self.controllerInteraction, selectAll: selectAll, interfaceInteraction: self.interfaceInteraction, messageNode: node as? ChatMessageItemView),
                 peerMessageAllowedReactions(context: self.context, message: topMessage, ignoreDefault: canBypassReactionRestrictions),
                 peerMessageSelectedReactions(context: self.context, message: EngineMessage(topMessage)),
@@ -85,7 +85,7 @@ extension ChatControllerImpl {
                         
                     var isAction = false
                     for media in message.media {
-                        if media is TelegramMediaAction {
+                        if media is FlowgramMediaAction {
                             isAction = true
                             break
                         }
@@ -96,11 +96,11 @@ extension ChatControllerImpl {
                         if case .scheduledMessages = self.subject {
                         } else {
                             if let peer = self.presentationInterfaceState.renderedPeer?.peer {
-                                if peer is TelegramUser {
+                                if peer is FlowgramUser {
                                     tip = .messageCopyProtection(text: self.presentationData.strings.Conversation_CopyProtectionInfoPrivate(EnginePeer(peer).compactDisplayTitle).string)
                                 } else {
                                     var isChannel = false
-                                    if let channel = self.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, case .broadcast = channel.info {
+                                    if let channel = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, case .broadcast = channel.info {
                                         isChannel = true
                                     }
                                     tip = .messageCopyProtection(text: isChannel ? self.presentationData.strings.Conversation_CopyProtectionInfoChannel : self.presentationData.strings.Conversation_CopyProtectionInfoGroup)
@@ -142,7 +142,7 @@ extension ChatControllerImpl {
                         actions.allPresetReactionsAreAvailable = true
                     }
                     
-                    if let channel = self.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, case .broadcast = channel.info {
+                    if let channel = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, case .broadcast = channel.info {
                         actions.alwaysAllowPremiumReactions = true
                     }
                     
@@ -164,7 +164,7 @@ extension ChatControllerImpl {
                             allReactionsAreAvailable = true
                         }
                         
-                        if let channel = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? TelegramChannel, case .broadcast = channel.info {
+                        if let channel = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? FlowgramChannel, case .broadcast = channel.info {
                             allReactionsAreAvailable = false
                         }
                         
@@ -301,9 +301,9 @@ extension ChatControllerImpl {
                 
                 var keepDefaultContentTouches = false
                 for media in message.media {
-                    if media is TelegramMediaImage {
+                    if media is FlowgramMediaImage {
                         keepDefaultContentTouches = true
-                    } else if let file = media as? TelegramMediaFile, file.isVideo {
+                    } else if let file = media as? FlowgramMediaFile, file.isVideo {
                         keepDefaultContentTouches = true
                     }
                 }
@@ -319,7 +319,7 @@ extension ChatControllerImpl {
                 
                 var hideReactionPanelTail = false
                 for media in message.media {
-                    if let action = media as? TelegramMediaAction {
+                    if let action = media as? FlowgramMediaAction {
                         switch action.action {
                         case .phoneCall:
                             break
@@ -441,7 +441,7 @@ extension ChatControllerImpl {
                         }
                         let _ = (combineLatest(
                             starsContext.state,
-                            self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.ReactionSettings(id: message.id.peerId))
+                            self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.ReactionSettings(id: message.id.peerId))
                         )
                         |> take(1)
                         |> deliverOnMainQueue).start(next: { [weak self] state, reactionSettings in
@@ -534,7 +534,7 @@ extension ChatControllerImpl {
                             }
                         } else {
                             if removedReaction == nil, case .custom = chosenReaction {
-                                if let peer = self.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, case .broadcast = peer.info {
+                                if let peer = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, case .broadcast = peer.info {
                                 } else {
                                     if !self.presentationInterfaceState.isPremium {
                                         controller?.premiumReactionsSelected?()
@@ -613,7 +613,7 @@ extension ChatControllerImpl {
                             case let .builtin(value):
                                 return .builtin(value)
                             case let .custom(fileId):
-                                var customFile: TelegramMediaFile?
+                                var customFile: FlowgramMediaFile?
                                 if case let .custom(customFileId, file) = chosenUpdatedReaction, fileId == customFileId {
                                     customFile = file
                                 }

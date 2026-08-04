@@ -1,20 +1,20 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import ContextUI
 
 final class InstantPageSlideshowItem: InstantPageItem {
     var frame: CGRect
-    let webPage: TelegramMediaWebpage
+    let webPage: FlowgramMediaWebpage
     let wantsNode: Bool = true
     let separatesTiles: Bool = false
     let medias: [InstantPageMedia]
     
-    init(frame: CGRect, webPage: TelegramMediaWebpage, medias: [InstantPageMedia]) {
+    init(frame: CGRect, webPage: FlowgramMediaWebpage, medias: [InstantPageMedia]) {
         self.frame = frame
         self.webPage = webPage
         self.medias = medias

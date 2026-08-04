@@ -3,15 +3,15 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import ItemListUI
 import ShimmerEffect
-import TelegramCore
+import FlowgramCore
 
 public class AdditionalLinkItem: ListViewItem, ItemListItem {
     let presentationData: ItemListPresentationData
     let systemStyle: ItemListSystemStyle
-    let username: TelegramPeerUsername?
+    let username: FlowgramPeerUsername?
     public let sectionId: ItemListSectionId
     let style: ItemListStyle
     let tapAction: (() -> Void)?
@@ -20,7 +20,7 @@ public class AdditionalLinkItem: ListViewItem, ItemListItem {
     public init(
         presentationData: ItemListPresentationData,
         systemStyle: ItemListSystemStyle = .legacy,
-        username: TelegramPeerUsername?,
+        username: FlowgramPeerUsername?,
         sectionId: ItemListSectionId,
         style: ItemListStyle,
         tapAction: (() -> Void)?,

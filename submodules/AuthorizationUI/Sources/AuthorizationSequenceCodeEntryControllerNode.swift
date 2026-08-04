@@ -2,18 +2,18 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import TextFormat
 import AuthenticationServices
 import CodeInputView
 import PhoneNumberFormat
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import SolidRoundedButtonNode
 import AuthorizationUtils
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextNodeWithEntities
 
 final class AuthorizationSequenceCodeEntryControllerNode: ASDisplayNode, UITextFieldDelegate {

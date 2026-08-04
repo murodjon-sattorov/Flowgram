@@ -3,12 +3,12 @@ import UIKit
 import Display
 import ComponentFlow
 import MultilineTextComponent
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import ComponentDisplayAdapters
 import AccountContext
 import SwiftSignalKit
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ShimmerEffect
 import PeerListItemComponent
 import AnimatedStickerComponent
@@ -552,7 +552,7 @@ public final class StoryItemSetViewListComponent: Component {
                             presence: nil,
                             reaction: item.reaction.flatMap { reaction -> PeerListItemComponent.Reaction in
                                 var animationFileId: Int64?
-                                var animationFile: TelegramMediaFile?
+                                var animationFile: FlowgramMediaFile?
                                 switch reaction {
                                 case .builtin:
                                     if let availableReactions = component.availableReactions {

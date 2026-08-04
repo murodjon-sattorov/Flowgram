@@ -1,9 +1,9 @@
 import Foundation
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import BuildConfig
-import TelegramPresentationData
+import FlowgramPresentationData
 
 private var sharedTempContext: SharedAccountContextImpl?
 
@@ -11,10 +11,10 @@ public func makeTempContext(
     sharedContainerPath: String,
     rootPath: String,
     appGroupPath: String,
-    accountManager: AccountManager<TelegramAccountManagerTypes>,
+    accountManager: AccountManager<FlowgramAccountManagerTypes>,
     appLockContext: AppLockContext,
     encryptionParameters: EngineValueBoxEncryptionParameters,
-    applicationBindings: TelegramApplicationBindings,
+    applicationBindings: FlowgramApplicationBindings,
     initialPresentationDataAndSettings: InitialPresentationDataAndSettings,
     networkArguments: NetworkInitializationArguments,
     buildConfig: BuildConfig

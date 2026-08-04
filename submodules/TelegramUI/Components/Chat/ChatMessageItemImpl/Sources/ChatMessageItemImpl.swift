@@ -3,9 +3,9 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import Emoji
 import PersistentStringHash
@@ -18,10 +18,10 @@ import ChatMessageAnimatedStickerItemNode
 import ChatMessageBubbleItemNode
 
 private func mediaMergeableStyle(_ media: EngineRawMedia) -> ChatMessageMerge {
-    if let story = media as? TelegramMediaStory, story.isMention {
+    if let story = media as? FlowgramMediaStory, story.isMention {
         return .none
     }
-    if let file = media as? TelegramMediaFile {
+    if let file = media as? FlowgramMediaFile {
         for attribute in file.attributes {
             switch attribute {
                 case .Sticker:
@@ -36,10 +36,10 @@ private func mediaMergeableStyle(_ media: EngineRawMedia) -> ChatMessageMerge {
         }
         return .fullyMerged
     }
-    if let _ = media as? TelegramMediaAction {
+    if let _ = media as? FlowgramMediaAction {
         return .none
     }
-    if let _ = media as? TelegramMediaExpiredContent {
+    if let _ = media as? FlowgramMediaExpiredContent {
         return .none
     }
     
@@ -47,7 +47,7 @@ private func mediaMergeableStyle(_ media: EngineRawMedia) -> ChatMessageMerge {
 }
 
 private func anonymousGroupAdminSignature(message: EngineRawMessage, effectiveAuthor: EngineRawPeer?) -> String? {
-    guard let channel = message.peers[message.id.peerId] as? TelegramChannel, case .group = channel.info else {
+    guard let channel = message.peers[message.id.peerId] as? FlowgramChannel, case .group = channel.info else {
         return nil
     }
     guard effectiveAuthor?.id == channel.id else {
@@ -87,7 +87,7 @@ private func messagesShouldBeMerged(accountPeerId: EnginePeer.Id, _ lhs: EngineR
         }
     }
     
-    if let channel = lhs.peers[lhs.id.peerId] as? TelegramChannel, case let .broadcast(info) = channel.info {
+    if let channel = lhs.peers[lhs.id.peerId] as? FlowgramChannel, case let .broadcast(info) = channel.info {
         if info.flags.contains(.messagesShouldHaveProfiles) {
             lhsEffectiveAuthor = lhs.author
             rhsEffectiveAuthor = rhs.author
@@ -105,7 +105,7 @@ private func messagesShouldBeMerged(accountPeerId: EnginePeer.Id, _ lhs: EngineR
     }
     
     let sameThread = true
-    /*if let lhsPeer = lhs.peers[lhs.id.peerId], let rhsPeer = rhs.peers[rhs.id.peerId], arePeersEqual(lhsPeer, rhsPeer), let channel = lhsPeer as? TelegramChannel, channel.isForumOrMonoForum, lhs.threadId != rhs.threadId {
+    /*if let lhsPeer = lhs.peers[lhs.id.peerId], let rhsPeer = rhs.peers[rhs.id.peerId], arePeersEqual(lhsPeer, rhsPeer), let channel = lhsPeer as? FlowgramChannel, channel.isForumOrMonoForum, lhs.threadId != rhs.threadId {
         sameThread = false
     }*/
         
@@ -163,13 +163,13 @@ private func messagesShouldBeMerged(accountPeerId: EnginePeer.Id, _ lhs: EngineR
     
     var isNonMergeablePaid = isPaid
     if isNonMergeablePaid {
-        if let channel = lhs.peers[lhs.id.peerId] as? TelegramChannel, channel.flags.contains(.isMonoforum) {
+        if let channel = lhs.peers[lhs.id.peerId] as? FlowgramChannel, channel.flags.contains(.isMonoforum) {
             isNonMergeablePaid = false
         }
     }
     
     if abs(lhsEffectiveTimestamp - rhsEffectiveTimestamp) < Int32(10 * 60) && sameChat && sameAuthor && sameThread && !isNonMergeablePaid {
-        if let channel = lhs.peers[lhs.id.peerId] as? TelegramChannel, case .group = channel.info, lhsEffectiveAuthor?.id == channel.id, !lhs.effectivelyIncoming(accountPeerId) {
+        if let channel = lhs.peers[lhs.id.peerId] as? FlowgramChannel, case .group = channel.info, lhsEffectiveAuthor?.id == channel.id, !lhs.effectivelyIncoming(accountPeerId) {
             return .none
         }
         
@@ -332,14 +332,14 @@ public final class ChatMessageItemImpl: ChatMessageItem, CustomStringConvertible
                 if let forwardInfo = content.firstMessage.forwardInfo {
                     effectiveAuthor = forwardInfo.author
                     if effectiveAuthor == nil, let authorSignature = forwardInfo.authorSignature  {
-                        effectiveAuthor = TelegramUser(id: EnginePeer.Id(namespace: Namespaces.Peer.Empty, id: EnginePeer.Id.Id._internalFromInt64Value(Int64(authorSignature.persistentHashValue % 32))), accessHash: nil, firstName: authorSignature, lastName: nil, username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: nil, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
+                        effectiveAuthor = FlowgramUser(id: EnginePeer.Id(namespace: Namespaces.Peer.Empty, id: EnginePeer.Id.Id._internalFromInt64Value(Int64(authorSignature.persistentHashValue % 32))), accessHash: nil, firstName: authorSignature, lastName: nil, username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: nil, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
                     }
                 }
                 if let sourceAuthorInfo = content.firstMessage.sourceAuthorInfo {
                     if let originalAuthor = sourceAuthorInfo.originalAuthor, let peer = content.firstMessage.peers[originalAuthor] {
                         effectiveAuthor = peer
                     } else if let authorSignature = sourceAuthorInfo.originalAuthorName {
-                        effectiveAuthor = TelegramUser(id: EnginePeer.Id(namespace: Namespaces.Peer.Empty, id: EnginePeer.Id.Id._internalFromInt64Value(Int64(authorSignature.persistentHashValue % 32))), accessHash: nil, firstName: authorSignature, lastName: nil, username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: nil, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
+                        effectiveAuthor = FlowgramUser(id: EnginePeer.Id(namespace: Namespaces.Peer.Empty, id: EnginePeer.Id.Id._internalFromInt64Value(Int64(authorSignature.persistentHashValue % 32))), accessHash: nil, firstName: authorSignature, lastName: nil, username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: nil, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
                     }
                 }
                 if peerId.isVerificationCodes && effectiveAuthor == nil {
@@ -367,7 +367,7 @@ public final class ChatMessageItemImpl: ChatMessageItem, CustomStringConvertible
                         }
                     } else {
                         if chatPeer.isMonoForum {
-                            if let chatPeer = chatPeer as? TelegramChannel, let linkedMonoforumId = chatPeer.linkedMonoforumId, let mainChannel = content.firstMessage.peers[linkedMonoforumId] as? TelegramChannel, mainChannel.hasPermission(.manageDirect) {
+                            if let chatPeer = chatPeer as? FlowgramChannel, let linkedMonoforumId = chatPeer.linkedMonoforumId, let mainChannel = content.firstMessage.peers[linkedMonoforumId] as? FlowgramChannel, mainChannel.hasPermission(.manageDirect) {
                                 headerSeparableThreadId = content.firstMessage.threadId
                                 
                                 if let threadId = content.firstMessage.threadId, let peer = content.firstMessage.peers[EnginePeer.Id(threadId)] {
@@ -423,14 +423,14 @@ public final class ChatMessageItemImpl: ChatMessageItem, CustomStringConvertible
             let message = content.firstMessage
             var hasActionMedia = false
             for media in message.media {
-                if media is TelegramMediaAction {
+                if media is FlowgramMediaAction {
                     hasActionMedia = true
                     break
                 }
             }
             var isBroadcastChannel = false
             if case .peer = chatLocation {
-                if let peer = message.peers[message.id.peerId] as? TelegramChannel, case .broadcast = peer.info {
+                if let peer = message.peers[message.id.peerId] as? FlowgramChannel, case .broadcast = peer.info {
                     isBroadcastChannel = true
                 }
             } else if case let .replyThread(replyThreadMessage) = chatLocation, replyThreadMessage.isChannelPost, replyThreadMessage.effectiveTopId == message.id {
@@ -440,11 +440,11 @@ public final class ChatMessageItemImpl: ChatMessageItem, CustomStringConvertible
             var hasAvatar = false
             if !hasActionMedia {
                 if !isBroadcastChannel {
-                    if let channel = message.peers[message.id.peerId] as? TelegramChannel, channel.isMonoForum, chatLocation.threadId != nil {
+                    if let channel = message.peers[message.id.peerId] as? FlowgramChannel, channel.isMonoForum, chatLocation.threadId != nil {
                     } else {
                         hasAvatar = true
                     }
-                } else if let channel = message.peers[message.id.peerId] as? TelegramChannel, case let .broadcast(info) = channel.info {
+                } else if let channel = message.peers[message.id.peerId] as? FlowgramChannel, case let .broadcast(info) = channel.info {
                     if info.flags.contains(.messagesShouldHaveProfiles) {
                         hasAvatar = true
                         effectiveAuthor = message.author
@@ -494,23 +494,23 @@ public final class ChatMessageItemImpl: ChatMessageItem, CustomStringConvertible
         var viewClassName: AnyClass = ChatMessageBubbleItemNode.self
         
         loop: for media in self.message.media {
-            if let telegramFile = media as? TelegramMediaFile {
-                if telegramFile.isVideoSticker {
+            if let flowgramFile = media as? FlowgramMediaFile {
+                if flowgramFile.isVideoSticker {
                     viewClassName = ChatMessageAnimatedStickerItemNode.self
                     break loop
                 }
-                if telegramFile.isAnimatedSticker, let size = telegramFile.size, size > 0 && size <= 128 * 1024 {
+                if flowgramFile.isAnimatedSticker, let size = flowgramFile.size, size > 0 && size <= 128 * 1024 {
                     if self.message.id.peerId.namespace == Namespaces.Peer.SecretChat {
-                        if telegramFile.fileId.namespace == Namespaces.Media.CloudFile {
+                        if flowgramFile.fileId.namespace == Namespaces.Media.CloudFile {
                             var isValidated = false
-                            for attribute in telegramFile.attributes {
+                            for attribute in flowgramFile.attributes {
                                 if case .hintIsValidated = attribute {
                                     isValidated = true
                                     break
                                 }
                             }
                             
-                            inner: for attribute in telegramFile.attributes {
+                            inner: for attribute in flowgramFile.attributes {
                                 if case let .Sticker(_, packReference, _) = attribute {
                                     if case .name = packReference {
                                         viewClassName = ChatMessageAnimatedStickerItemNode.self
@@ -526,10 +526,10 @@ public final class ChatMessageItemImpl: ChatMessageItem, CustomStringConvertible
                     }
                     break loop
                 }
-                for attribute in telegramFile.attributes {
+                for attribute in flowgramFile.attributes {
                     switch attribute {
                         case .Sticker:
-                            if let size = telegramFile.size, size > 0 && size <= 512 * 1024 {
+                            if let size = flowgramFile.size, size > 0 && size <= 512 * 1024 {
                                 viewClassName = ChatMessageStickerItemNode.self
                             }
                             break loop
@@ -542,11 +542,11 @@ public final class ChatMessageItemImpl: ChatMessageItem, CustomStringConvertible
                             break
                     }
                 }
-            } else if media is TelegramMediaAction {
+            } else if media is FlowgramMediaAction {
                 viewClassName = ChatMessageBubbleItemNode.self
-            } else if media is TelegramMediaExpiredContent {
+            } else if media is FlowgramMediaExpiredContent {
                 viewClassName = ChatMessageBubbleItemNode.self
-            } else if media is TelegramMediaDice {
+            } else if media is FlowgramMediaDice {
                 viewClassName = ChatMessageAnimatedStickerItemNode.self
             }
         }

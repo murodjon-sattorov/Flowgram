@@ -2,18 +2,18 @@ import Foundation
 import SwiftSignalKit
 import UIKit
 import Postbox
-import TelegramCore
+import FlowgramCore
 import Display
 import DeviceAccess
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import LiveLocationManager
 import TemporaryCachedPeerDataManager
 import PhoneNumberFormat
-import TelegramUIPreferences
-import TelegramVoip
-import TelegramCallsUI
-import TelegramBaseController
+import FlowgramUIPreferences
+import FlowgramVoip
+import FlowgramCallsUI
+import FlowgramBaseController
 import AsyncDisplayKit
 import PresentationDataUtils
 import FetchManagerImpl
@@ -65,7 +65,7 @@ private final class DeviceSpecificContactImportContexts {
             if context.reference != reference {
                 context.reference = reference
                 
-                let signal = TelegramEngine(account: account).data.subscribe(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+                let signal = FlowgramEngine(account: account).data.subscribe(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
                 |> map { peer -> String? in
                     if case let .user(user) = peer {
                         return user.phone
@@ -115,7 +115,7 @@ public final class AccountContextImpl: AccountContext {
         return self.sharedContextImpl
     }
     public let account: Account
-    public let engine: TelegramEngine
+    public let engine: FlowgramEngine
     
     public let fetchManager: FetchManager
     public let prefetchManager: PrefetchManager?
@@ -276,7 +276,7 @@ public final class AccountContextImpl: AccountContext {
     {
         self.sharedContextImpl = sharedContext
         self.account = account
-        self.engine = TelegramEngine(account: account)
+        self.engine = FlowgramEngine(account: account)
         
         self.imageCache = DirectMediaImageCache(account: account)
         
@@ -329,7 +329,7 @@ public final class AccountContextImpl: AccountContext {
         self.animationRenderer = DCTMultiAnimationRendererImpl()
         (self.animationRenderer as? DCTMultiAnimationRendererImpl)?.useYuvA = sharedContext.immediateExperimentalUISettings.compressedEmojiCache
         
-        let updatedLimitsConfiguration = self.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.limitsConfiguration))
+        let updatedLimitsConfiguration = self.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.limitsConfiguration))
         |> map { preferences -> LimitsConfiguration in
             return preferences?.get(LimitsConfiguration.self) ?? LimitsConfiguration.defaultValue
         }
@@ -437,10 +437,10 @@ public final class AccountContextImpl: AccountContext {
             strongSelf.animatedEmojiStickersPromise.set(.single(stickers))
         })
         
-        self.userLimitsConfigurationDisposable = (self.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.Peer(id: account.peerId))
+        self.userLimitsConfigurationDisposable = (self.engine.data.subscribe(FlowgramEngine.EngineData.Item.Peer.Peer(id: account.peerId))
         |> mapToSignal { peer -> Signal<(Bool, EngineConfiguration.UserLimits), NoError> in
             let isPremium = peer?.isPremium ?? false
-            return self.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.UserLimits(isPremium: isPremium))
+            return self.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.UserLimits(isPremium: isPremium))
             |> map { userLimits in
                 return (isPremium, userLimits)
             }
@@ -464,13 +464,13 @@ public final class AccountContextImpl: AccountContext {
             self.peerNameColors = PeerNameColors.with(availableReplyColors: availableReplyColors, availableProfileColors: availableProfileColors)
         })
         
-        self.audioTranscriptionTrialDisposable = (self.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.Peer(id: account.peerId))
+        self.audioTranscriptionTrialDisposable = (self.engine.data.subscribe(FlowgramEngine.EngineData.Item.Peer.Peer(id: account.peerId))
         |> mapToSignal { peer -> Signal<AudioTranscription.TrialState, NoError> in
             let isPremium = peer?.isPremium ?? false
             if isPremium {
                 return .single(AudioTranscription.TrialState(cooldownUntilTime: nil, remainingCount: 1))
             } else {
-                return self.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.AudioTranscriptionTrial())
+                return self.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.AudioTranscriptionTrial())
             }
         }
         |> deliverOnMainQueue).startStrict(next: { [weak self] audioTranscriptionTrial in
@@ -560,7 +560,7 @@ public final class AccountContextImpl: AccountContext {
             return .single(nil)
         case let .replyThread(data):
             if data.isForumPost, let peerId = location.peerId {
-                return self.engine.data.subscribe(TelegramEngine.EngineData.Item.Messages.ThreadInfo(peerId: data.peerId, threadId: data.threadId))
+                return self.engine.data.subscribe(FlowgramEngine.EngineData.Item.Messages.ThreadInfo(peerId: data.peerId, threadId: data.threadId))
                 |> map { threadData -> MessageId? in
                     if let threadData {
                         return MessageId(peerId: peerId, namespace: Namespaces.Message.Cloud, id: threadData.maxOutgoingReadId)
@@ -582,10 +582,10 @@ public final class AccountContextImpl: AccountContext {
     public func chatLocationUnreadCount(for location: ChatLocation, contextHolder: Atomic<ChatLocationContextHolder?>) -> Signal<Int, NoError> {
         switch location {
         case let .peer(peerId):
-            return self.engine.data.subscribe(TelegramEngine.EngineData.Item.Messages.PeerUnreadCount(id: peerId, handleThreads: false))
+            return self.engine.data.subscribe(FlowgramEngine.EngineData.Item.Messages.PeerUnreadCount(id: peerId, handleThreads: false))
         case let .replyThread(data):
             if data.isForumPost {
-                return self.engine.data.subscribe(TelegramEngine.EngineData.Item.Messages.ThreadInfo(peerId: data.peerId, threadId: data.threadId))
+                return self.engine.data.subscribe(FlowgramEngine.EngineData.Item.Messages.ThreadInfo(peerId: data.peerId, threadId: data.threadId))
                 |> map { threadData -> Int in
                     if let threadData {
                         return Int(threadData.incomingUnreadCount)
@@ -629,12 +629,12 @@ public final class AccountContextImpl: AccountContext {
                 let dataInput: Signal<(EnginePeer?, EnginePeer?), NoError>
                 if case let .peer(currentPeerId) = currentCallType, let currentPeerId {
                     dataInput = self.engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: peerId),
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: currentPeerId)
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId),
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: currentPeerId)
                     )
                 } else {
                     dataInput = self.engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
                     )
                     |> map { peer -> (EnginePeer?, EnginePeer?) in
                         return (peer, nil)
@@ -716,7 +716,7 @@ public final class AccountContextImpl: AccountContext {
             let dataInput: Signal<EnginePeer?, NoError>
             if case let .peer(currentPeerId) = currentCallType, let currentPeerId {
                 dataInput = self.engine.data.get(
-                    TelegramEngine.EngineData.Item.Peer.Peer(id: currentPeerId)
+                    FlowgramEngine.EngineData.Item.Peer.Peer(id: currentPeerId)
                 )
             } else {
                 dataInput = .single(nil)
@@ -832,12 +832,12 @@ public final class AccountContextImpl: AccountContext {
                 let dataInput: Signal<(EnginePeer?, EnginePeer?), NoError>
                 if case let .peer(currentPeerId) = currentCallType, let currentPeerId {
                     dataInput = self.engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: peerId),
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: currentPeerId)
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId),
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: currentPeerId)
                     )
                 } else {
                     dataInput = self.engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
                     )
                     |> map { peer -> (EnginePeer?, EnginePeer?) in
                         return (peer, nil)
@@ -909,8 +909,8 @@ private final class ChatLocationReplyContextHolderImpl: ChatLocationContextHolde
     }
 }
 
-func getAppConfiguration(engine: TelegramEngine) -> Signal<AppConfiguration, NoError> {
-    return engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration))
+func getAppConfiguration(engine: FlowgramEngine) -> Signal<AppConfiguration, NoError> {
+    return engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration))
     |> map { view -> AppConfiguration in
         let appConfiguration: AppConfiguration = view?.get(AppConfiguration.self) ?? AppConfiguration.defaultValue
         return appConfiguration

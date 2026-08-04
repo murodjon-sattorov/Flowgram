@@ -2,17 +2,17 @@ import Foundation
 import UIKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import ChatPresentationInterfaceState
 import ChatControllerInteraction
 import WebUI
 import AttachmentUI
 import AccountContext
-import TelegramNotices
+import FlowgramNotices
 import PresentationDataUtils
 import UndoUI
 import UrlHandling
-import TelegramPresentationData
+import FlowgramPresentationData
 import ChatInterfaceState
 
 func openWebAppImpl(
@@ -117,7 +117,7 @@ func openWebAppImpl(
     }
             
     let _ = combineLatest(queue: Queue.mainQueue(),
-        context.engine.data.get(TelegramEngine.EngineData.Item.Peer.BotAppSettings(id: botPeer.id)),
+        context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.BotAppSettings(id: botPeer.id)),
         ApplicationSpecificNotice.getBotGameNotice(accountManager: context.sharedContext.accountManager, peerId: botPeer.id),
         context.engine.messages.attachMenuBots(),
         context.engine.messages.getAttachMenuBot(botId: botPeer.id, cached: true)
@@ -148,7 +148,7 @@ func openWebAppImpl(
                 
                 var fullSize = false
                 var isFullscreen = false
-                if isTelegramMeLink(url), let internalUrl = parseFullInternalUrl(sharedContext: context.sharedContext, context: context, url: url), case .peer(_, .appStart) = internalUrl {
+                if isFlowgramMeLink(url), let internalUrl = parseFullInternalUrl(sharedContext: context.sharedContext, context: context, url: url), case .peer(_, .appStart) = internalUrl {
                     if url.contains("mode=fullscreen") {
                         isFullscreen = true
                         fullSize = true
@@ -432,7 +432,7 @@ private func presentJoinChatWebViewDecisionToast(context: AccountContext, parent
         parentController?.present(UndoOverlayController(presentationData: presentationData, content: content, elevatedLayout: true, animateInAsReplacement: false, action: { _ in return false }), in: .window(.root))
     }
 
-    let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: decision.peerId))
+    let _ = (context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: decision.peerId))
     |> deliverOnMainQueue).startStandalone(next: { peer in
         present(peer)
     })
@@ -587,7 +587,7 @@ public extension ChatControllerImpl {
             if let controller {
                 controller.push(peerController)
             } else {
-                ((context.sharedContext.mainWindow?.viewController as? TelegramRootControllerInterface)?.viewControllers.last as? ViewController)?.push(peerController)
+                ((context.sharedContext.mainWindow?.viewController as? FlowgramRootControllerInterface)?.viewControllers.last as? ViewController)?.push(peerController)
             }
         } else {
             activateSwitchInline(nil)
@@ -595,7 +595,7 @@ public extension ChatControllerImpl {
     }
     
     private static func botOpenPeer(context: AccountContext, peerId: EnginePeer.Id, navigation: ChatControllerInteractionNavigateToPeer, navigationController: NavigationController) {
-        let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+        let _ = (context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
         |> deliverOnMainQueue).startStandalone(next: { peer in
             guard let peer else {
                 return
@@ -775,7 +775,7 @@ public extension ChatControllerImpl {
                 |> `catch` { _ -> Signal<AttachMenuBot?, NoError> in
                     return .single(nil)
                 },
-                context.engine.data.get(TelegramEngine.EngineData.Item.Peer.BotAppSettings(id: botPeer.id))
+                context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.BotAppSettings(id: botPeer.id))
             ).startStandalone(next: { [weak parentController, weak chatController] noticed, attachMenuBots, attachMenuBot, appSettings in
                 chatController?.chatDisplayNode.dismissInput()
                 

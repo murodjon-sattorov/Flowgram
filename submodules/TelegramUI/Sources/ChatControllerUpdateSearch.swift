@@ -1,9 +1,9 @@
 import Foundation
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import ChatPresentationInterfaceState
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 
 extension ChatControllerImpl {    
     func updateSearch(_ interfaceState: ChatPresentationInterfaceState) -> ChatPresentationInterfaceState? {

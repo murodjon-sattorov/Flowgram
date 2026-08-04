@@ -1,9 +1,9 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import Display
 import SwiftSignalKit
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import AccountContext
 import AccountContext
 import SafariServices
@@ -38,7 +38,7 @@ func handleTextLinkActionImpl(context: AccountContext, peerId: EnginePeer.Id?, n
                 case .info:
                     let peerSignal: Signal<EnginePeer?, NoError>
                     peerSignal = context.engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: peer.id)
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: peer.id)
                     )
                     navigateDisposable.set((peerSignal |> take(1) |> deliverOnMainQueue).start(next: { peer in
                         if let controller = controller, let peer = peer {
@@ -158,7 +158,7 @@ func handleTextLinkActionImpl(context: AccountContext, peerId: EnginePeer.Id?, n
                     openPeerMentionImpl(mention)
                 case let .hashtag(_, hashtag):
                     if let peerId = peerId {
-                        let peerSignal = context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+                        let peerSignal = context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
                         |> mapToSignal { peer -> Signal<EnginePeer, NoError> in
                             if let peer {
                                 return .single(peer)

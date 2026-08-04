@@ -3,14 +3,14 @@ import Display
 import UIKit
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AvatarNode
 import GlassBackgroundComponent
 import MultilineTextComponent
 import MultilineTextWithEntitiesComponent
 import AccountContext
 import TextFormat
-import TelegramPresentationData
+import FlowgramPresentationData
 import ReactionSelectionNode
 import BundleIconComponent
 import LottieComponent
@@ -88,7 +88,7 @@ final class MessageItemComponent: Component {
         weak var standaloneReactionAnimation: StandaloneReactionAnimation?
         
         private var cachedEntities: [MessageTextEntity]?
-        private var entityFiles: [EngineMedia.Id: TelegramMediaFile] = [:]
+        private var entityFiles: [EngineMedia.Id: FlowgramMediaFile] = [:]
         
         private var component: MessageItemComponent?
         

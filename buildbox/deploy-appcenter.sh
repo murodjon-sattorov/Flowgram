@@ -3,8 +3,8 @@
 set -e
 set -x
 
-IPA_PATH="build/artifacts/Telegram.ipa"
-DSYM_PATH="build/artifacts/Telegram.DSYMs.zip"
+IPA_PATH="build/artifacts/Flowgram.ipa"
+DSYM_PATH="build/artifacts/Flowgram.DSYMs.zip"
 
 if [ `which appcenter` ]; then
     APPCENTER="$(which appcenter)"

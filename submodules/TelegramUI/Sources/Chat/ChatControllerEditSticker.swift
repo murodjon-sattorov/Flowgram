@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import Display
 import AccountContext
@@ -10,7 +10,7 @@ import ChatPresentationInterfaceState
 import LegacyMediaPickerUI
 
 extension ChatControllerImpl {
-    func openStickerEditing(file: TelegramMediaFile) {
+    func openStickerEditing(file: FlowgramMediaFile) {
         var emoji: [String] = []
         for attribute in file.attributes {
             if case let .Sticker(displayText, _, _) = attribute {

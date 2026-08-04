@@ -2,11 +2,11 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import StickerResources
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import ContextUI
 import AccountContext
 

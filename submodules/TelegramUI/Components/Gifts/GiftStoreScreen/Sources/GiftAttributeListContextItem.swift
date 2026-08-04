@@ -3,9 +3,9 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import ContextUI
 import ContextControllerImpl
 
@@ -60,7 +60,7 @@ private func actionForAttribute(attribute: StarGift.UniqueGift.Attribute, presen
         let isSelected = selectedAttributes.isEmpty || selectedAttributes.contains(attributeId)
         
         var entities: [MessageTextEntity] = []
-        var entityFiles: [Int64: TelegramMediaFile] = [:]
+        var entityFiles: [Int64: FlowgramMediaFile] = [:]
         entities = [
             MessageTextEntity(
                 range: 0..<1,

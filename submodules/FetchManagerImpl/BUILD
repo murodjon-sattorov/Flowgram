@@ -12,8 +12,8 @@ swift_library(
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/Postbox:Postbox",
-        "//submodules/TelegramCore:TelegramCore",
-        "//submodules/TelegramUIPreferences:TelegramUIPreferences",
+        "//submodules/FlowgramCore:FlowgramCore",
+        "//submodules/FlowgramUIPreferences:FlowgramUIPreferences",
         "//submodules/AccountContext:AccountContext",
         "//submodules/MediaPlayer:UniversalMediaPlayer",
         "//submodules/Utils/RangeSet:RangeSet",

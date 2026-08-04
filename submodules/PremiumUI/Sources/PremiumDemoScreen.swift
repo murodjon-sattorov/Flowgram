@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import PresentationDataUtils
 import ComponentFlow
 import ViewControllerComponent
@@ -15,7 +15,7 @@ import BundleIconComponent
 import ButtonComponent
 import BlurredBackgroundComponent
 import Markdown
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import GlassBarButtonComponent
 import LottieComponent
 
@@ -523,7 +523,7 @@ private final class DemoSheetContent: CombinedComponent {
         
         var isPremium: Bool?
         var reactions: [AvailableReactions.Reaction]?
-        var stickers: [TelegramMediaFile]?
+        var stickers: [FlowgramMediaFile]?
         var appIcons: [PresentationAppIcon]?
         var disposable: Disposable?
         
@@ -543,7 +543,7 @@ private final class DemoSheetContent: CombinedComponent {
             }
             
             let reactionOverrideMessages = self.context.engine.data.get(
-                EngineDataMap(accountSpecificReactionOverrides.map(\.messageId).map(TelegramEngine.EngineData.Item.Messages.Message.init))
+                EngineDataMap(accountSpecificReactionOverrides.map(\.messageId).map(FlowgramEngine.EngineData.Item.Messages.Message.init))
             )
             
             let accountSpecificStickerOverrides: [ExperimentalUISettings.AccountReactionOverrides.Item]
@@ -553,38 +553,38 @@ private final class DemoSheetContent: CombinedComponent {
                 accountSpecificStickerOverrides = []
             }
             let stickerOverrideMessages = self.context.engine.data.get(
-                EngineDataMap(accountSpecificStickerOverrides.map(\.messageId).map(TelegramEngine.EngineData.Item.Messages.Message.init))
+                EngineDataMap(accountSpecificStickerOverrides.map(\.messageId).map(FlowgramEngine.EngineData.Item.Messages.Message.init))
             )
             
             self.disposable = (combineLatest(
                 queue: Queue.mainQueue(),
                 self.context.engine.stickers.availableReactions(),
-                self.context.engine.data.subscribe(TelegramEngine.EngineData.Item.OrderedLists.ListItems(collectionId: Namespaces.OrderedItemList.CloudPremiumStickers))
+                self.context.engine.data.subscribe(FlowgramEngine.EngineData.Item.OrderedLists.ListItems(collectionId: Namespaces.OrderedItemList.CloudPremiumStickers))
                 |> take(1),
                 self.context.engine.data.get(
-                    TelegramEngine.EngineData.Item.Peer.Peer(id: self.context.account.peerId),
-                    TelegramEngine.EngineData.Item.Configuration.PremiumPromo()
+                    FlowgramEngine.EngineData.Item.Peer.Peer(id: self.context.account.peerId),
+                    FlowgramEngine.EngineData.Item.Configuration.PremiumPromo()
                 ),
                 reactionOverrideMessages,
                 stickerOverrideMessages
             )
-            |> map { reactions, items, data, reactionOverrideMessages, stickerOverrideMessages -> ([AvailableReactions.Reaction], [TelegramMediaFile], Bool?, PremiumPromoConfiguration?) in
-                var reactionOverrides: [MessageReaction.Reaction: TelegramMediaFile] = [:]
+            |> map { reactions, items, data, reactionOverrideMessages, stickerOverrideMessages -> ([AvailableReactions.Reaction], [FlowgramMediaFile], Bool?, PremiumPromoConfiguration?) in
+                var reactionOverrides: [MessageReaction.Reaction: FlowgramMediaFile] = [:]
                 for item in accountSpecificReactionOverrides {
                     if let maybeMessage = reactionOverrideMessages[item.messageId], let message = maybeMessage {
                         for media in message.media {
-                            if let file = media as? TelegramMediaFile, file.fileId == item.mediaId {
+                            if let file = media as? FlowgramMediaFile, file.fileId == item.mediaId {
                                 reactionOverrides[item.key] = file
                             }
                         }
                     }
                 }
                 
-                var stickerOverrides: [MessageReaction.Reaction: TelegramMediaFile] = [:]
+                var stickerOverrides: [MessageReaction.Reaction: FlowgramMediaFile] = [:]
                 for item in accountSpecificStickerOverrides {
                     if let maybeMessage = stickerOverrideMessages[item.messageId], let message = maybeMessage {
                         for media in message.media {
-                            if let file = media as? TelegramMediaFile, file.fileId == item.mediaId {
+                            if let file = media as? FlowgramMediaFile, file.fileId == item.mediaId {
                                 stickerOverrides[item.key] = file
                             }
                         }
@@ -592,7 +592,7 @@ private final class DemoSheetContent: CombinedComponent {
                 }
                 
                 if let reactions = reactions {
-                    var result: [TelegramMediaFile] = []
+                    var result: [FlowgramMediaFile] = []
                     for item in items {
                         if let mediaItem = item.contents.get(RecentMediaItem.self) {
                             result.append(mediaItem.media._parse())
@@ -601,7 +601,7 @@ private final class DemoSheetContent: CombinedComponent {
                     return (reactions.reactions.filter({ $0.isPremium }).map { reaction -> AvailableReactions.Reaction in
                         var aroundAnimation = reaction.aroundAnimation
                         if let replacementFile = reactionOverrides[reaction.value] {
-                            aroundAnimation = TelegramMediaFile.Accessor(replacementFile)
+                            aroundAnimation = FlowgramMediaFile.Accessor(replacementFile)
                         }
                         
                         return AvailableReactions.Reaction(
@@ -617,18 +617,18 @@ private final class DemoSheetContent: CombinedComponent {
                             aroundAnimation: aroundAnimation?._parse(),
                             centerAnimation: reaction.centerAnimation?._parse()
                         )
-                    }, result.map { file -> TelegramMediaFile in
+                    }, result.map { file -> FlowgramMediaFile in
                         for attribute in file.attributes {
                             switch attribute {
                             case let .Sticker(displayText, _, _):
                                 if let replacementFile = stickerOverrides[.builtin(displayText)], let dimensions = replacementFile.dimensions {
                                     let _ = dimensions
-                                    return TelegramMediaFile(
+                                    return FlowgramMediaFile(
                                         fileId: file.fileId,
                                         partialReference: file.partialReference,
                                         resource: file.resource,
                                         previewRepresentations: file.previewRepresentations,
-                                        videoThumbnails: [TelegramMediaFile.VideoThumbnail(dimensions: dimensions, resource: replacementFile.resource)],
+                                        videoThumbnails: [FlowgramMediaFile.VideoThumbnail(dimensions: dimensions, resource: replacementFile.resource)],
                                         immediateThumbnailData: file.immediateThumbnailData,
                                         mimeType: file.mimeType,
                                         size: file.size,

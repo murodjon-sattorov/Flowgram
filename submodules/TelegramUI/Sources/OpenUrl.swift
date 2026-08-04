@@ -1,10 +1,10 @@
 import Foundation
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import MtProtoKit
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import UrlEscaping
 import PassportUI
@@ -230,7 +230,7 @@ private func makeInternalUrlHandler(
 }
 
 private let internetSchemes: [String] = ["http", "https"]
-private let telegramMeHosts: [String] = ["t.me", "telegram.me", "telegram.dog"]
+private let flowgramMeHosts: [String] = ["t.me", "telegram.me", "telegram.dog"]
 
 private func handleInternetUrl(
     parsedUrl: URL,
@@ -250,12 +250,12 @@ private func handleInternetUrl(
     }
     
     if isInternetUrl {
-        if let host = parsedUrl.host, telegramMeHosts.contains(host) {
+        if let host = parsedUrl.host, flowgramMeHosts.contains(host) {
             handleInternalUrl(parsedUrl.absoluteString)
         } else {
             let settings = combineLatest(
                 context.sharedContext.accountManager.sharedData(keys: [ApplicationSpecificSharedDataKeys.webBrowserSettings]),
-                context.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.webBrowserSettings))
+                context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.webBrowserSettings))
             )
             |> take(1)
             |> map { sharedData, accountSettingsEntry -> (WebBrowserSettings, AccountWebBrowserSettings) in
@@ -357,7 +357,7 @@ private func appendQueryItems(to base: String, items: [URLQueryItem]) -> String 
     return base + separator + query
 }
 
-private func makeTelegramUrl(_ path: String, queryItems: [URLQueryItem] = []) -> String {
+private func makeFlowgramUrl(_ path: String, queryItems: [URLQueryItem] = []) -> String {
     return appendQueryItems(to: "https://t.me\(path)", items: queryItems)
 }
 
@@ -438,23 +438,23 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
                     }
                 case "join":
                     if let invite = params["invite"] {
-                        convertedUrl = makeTelegramUrl("/joinchat/\(invite)")
+                        convertedUrl = makeFlowgramUrl("/joinchat/\(invite)")
                     }
                 case "addstickers":
                     if let set = params["set"] {
-                        convertedUrl = makeTelegramUrl("/addstickers/\(set)")
+                        convertedUrl = makeFlowgramUrl("/addstickers/\(set)")
                     }
                 case "addemoji":
                     if let set = params["set"] {
-                        convertedUrl = makeTelegramUrl("/addemoji/\(set)")
+                        convertedUrl = makeFlowgramUrl("/addemoji/\(set)")
                     }
                 case "invoice":
                     if let slug = params["slug"] {
-                        convertedUrl = makeTelegramUrl("/invoice/\(slug)")
+                        convertedUrl = makeFlowgramUrl("/invoice/\(slug)")
                     }
                 case "setlanguage":
                     if let lang = params["lang"] {
-                        convertedUrl = makeTelegramUrl("/setlanguage/\(lang)")
+                        convertedUrl = makeFlowgramUrl("/setlanguage/\(lang)")
                     }
                 case "msg":
                     let sharePhoneNumber = params["to"]
@@ -469,7 +469,7 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
                         if let shareText = params["text"] {
                             queryItems.append(URLQueryItem(name: "text", value: shareText))
                         }
-                        convertedUrl = makeTelegramUrl("/share/url", queryItems: queryItems)
+                        convertedUrl = makeFlowgramUrl("/share/url", queryItems: queryItems)
                     }
                 case "socks", "proxy":
                     let server = params["server"] ?? params["proxy"]
@@ -496,7 +496,7 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
                         if let secretHost {
                             queryItems.append(URLQueryItem(name: "host", value: secretHost))
                         }
-                        convertedUrl = makeTelegramUrl("/proxy", queryItems: queryItems)
+                        convertedUrl = makeFlowgramUrl("/proxy", queryItems: queryItems)
                     }
                 case "passport", "oauth", "resolve":
                     if isOAuthUrl(parsedUrl) {
@@ -523,7 +523,7 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
                     }
                 case "user":
                     if let idValue = params["id"].flatMap(Int64.init), idValue > 0 {
-                        let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: EnginePeer.Id(namespace: Namespaces.Peer.CloudUser, id: EnginePeer.Id.Id._internalFromInt64Value(idValue))))
+                        let _ = (context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: EnginePeer.Id(namespace: Namespaces.Peer.CloudUser, id: EnginePeer.Id.Id._internalFromInt64Value(idValue))))
                         |> deliverOnMainQueue).startStandalone(next: { peer in
                             if let peer = peer, let controller = context.sharedContext.makePeerInfoController(
                                 context: context,
@@ -552,11 +552,11 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
                         return
                     }
                     if let code = params["code"] {
-                        convertedUrl = makeTelegramUrl("/login/\(code)")
+                        convertedUrl = makeFlowgramUrl("/login/\(code)")
                     }
                 case "contact":
                     if let token = params["token"] {
-                        convertedUrl = makeTelegramUrl("/contact/\(token)")
+                        convertedUrl = makeFlowgramUrl("/contact/\(token)")
                     }
                 case "confirmphone":
                     if let phone = params["phone"], let hash = params["hash"] {
@@ -564,7 +564,7 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
                             URLQueryItem(name: "phone", value: phone),
                             URLQueryItem(name: "hash", value: hash)
                         ]
-                        convertedUrl = makeTelegramUrl("/confirmphone", queryItems: queryItems)
+                        convertedUrl = makeFlowgramUrl("/confirmphone", queryItems: queryItems)
                     }
                 case "bg":
                     var parameter: String?
@@ -583,19 +583,19 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
                         }
                     }
                     if let parameter = parameter {
-                        convertedUrl = makeTelegramUrl("/bg/\(parameter)", queryItems: queryItems)
+                        convertedUrl = makeFlowgramUrl("/bg/\(parameter)", queryItems: queryItems)
                     }
                 case "addtheme":
                     if let parameter = params["slug"] {
-                        convertedUrl = makeTelegramUrl("/addtheme/\(parameter)")
+                        convertedUrl = makeFlowgramUrl("/addtheme/\(parameter)")
                     }
                 case "nft":
                     if let slug = params["slug"] {
-                        convertedUrl = makeTelegramUrl("/nft/\(slug)")
+                        convertedUrl = makeFlowgramUrl("/nft/\(slug)")
                     }
                 case "stargift_auction":
                     if let slug = params["slug"] {
-                        convertedUrl = makeTelegramUrl("/auction/\(slug)")
+                        convertedUrl = makeFlowgramUrl("/auction/\(slug)")
                     }
                 case "privatepost":
                     let channelId = params["channel"].flatMap(Int64.init)
@@ -605,21 +605,21 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
                     if let channelId {
                         if let postId {
                             if let threadId {
-                                convertedUrl = makeTelegramUrl("/c/\(channelId)/\(threadId)/\(postId)")
+                                convertedUrl = makeFlowgramUrl("/c/\(channelId)/\(threadId)/\(postId)")
                             } else {
-                                convertedUrl = makeTelegramUrl("/c/\(channelId)/\(postId)")
+                                convertedUrl = makeFlowgramUrl("/c/\(channelId)/\(postId)")
                             }
                         } else if let threadId {
-                            convertedUrl = makeTelegramUrl("/c/\(channelId)/\(threadId)")
+                            convertedUrl = makeFlowgramUrl("/c/\(channelId)/\(threadId)")
                         }
                     }
                 case "giftcode":
                     if let slug = params["slug"] {
-                        convertedUrl = makeTelegramUrl("/giftcode/\(slug)")
+                        convertedUrl = makeFlowgramUrl("/giftcode/\(slug)")
                     }
                 case "message":
                     if let parameter = params["slug"] {
-                        convertedUrl = makeTelegramUrl("/m/\(parameter)")
+                        convertedUrl = makeFlowgramUrl("/m/\(parameter)")
                     }
                 case "premium_offer":
                     let reference = params["ref"]
@@ -637,17 +637,17 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
                     }
                 case "addlist":
                     if let slug = params["slug"] {
-                        convertedUrl = makeTelegramUrl("/addlist/\(slug)")
+                        convertedUrl = makeFlowgramUrl("/addlist/\(slug)")
                     }
                 case "boost":
                     if let domain = params["domain"] {
-                        convertedUrl = makeTelegramUrl("/\(domain)", queryItems: [URLQueryItem(name: "boost", value: nil)])
+                        convertedUrl = makeFlowgramUrl("/\(domain)", queryItems: [URLQueryItem(name: "boost", value: nil)])
                     } else if let channel = params["channel"].flatMap(Int64.init) {
-                        convertedUrl = makeTelegramUrl("/c/\(channel)", queryItems: [URLQueryItem(name: "boost", value: nil)])
+                        convertedUrl = makeFlowgramUrl("/c/\(channel)", queryItems: [URLQueryItem(name: "boost", value: nil)])
                     }
                 case "call":
                     if let slug = params["slug"] {
-                        convertedUrl = makeTelegramUrl("/call/\(slug)")
+                        convertedUrl = makeFlowgramUrl("/call/\(slug)")
                     }
                 case "sharestory":
                     if let session = params["session"].flatMap(Int64.init) {
@@ -682,7 +682,7 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
                     }
                 case "textStyle":
                     if let slug = params["slug"] {
-                        convertedUrl = makeTelegramUrl("/addstyle/\(slug)")
+                        convertedUrl = makeFlowgramUrl("/addstyle/\(slug)")
                     }
                 default:
                     break
@@ -789,7 +789,7 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
                         if direct {
                             queryItems.append(URLQueryItem(name: "direct", value: nil))
                         }
-                        convertedUrl = makeTelegramUrl("/+\(phone)", queryItems: queryItems)
+                        convertedUrl = makeFlowgramUrl("/+\(phone)", queryItems: queryItems)
                     } else if let domain = domain {
                         var path = "/\(domain)"
                         if let appName {
@@ -852,7 +852,7 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
                             queryItems.append(URLQueryItem(name: "direct", value: nil))
                         }
                         
-                        convertedUrl = makeTelegramUrl(path, queryItems: queryItems)
+                        convertedUrl = makeFlowgramUrl(path, queryItems: queryItems)
                     }
                 }
             } else {
@@ -1002,10 +1002,10 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
     }
     
     if let scheme = parsedUrl.scheme, internetSchemes.contains(scheme) {
-        if let host = parsedUrl.host, telegramMeHosts.contains(host) {
+        if let host = parsedUrl.host, flowgramMeHosts.contains(host) {
             continueHandling()
         } else {
-            if isTelegramWebShortLink(parsedUrl.absoluteString) {
+            if isFlowgramWebShortLink(parsedUrl.absoluteString) {
                 handleInternetUrl(
                     parsedUrl: parsedUrl,
                     originalUrl: url,
@@ -1017,7 +1017,7 @@ func openExternalUrlImpl(context: AccountContext, urlContext: OpenURLContext, ur
             } else if isTelegraPhLink(parsedUrl.absoluteString) {
                 continueHandling()
             } else {
-                context.sharedContext.applicationBindings.openUniversalUrl(url, TelegramApplicationOpenUrlCompletion(completion: { success in
+                context.sharedContext.applicationBindings.openUniversalUrl(url, FlowgramApplicationOpenUrlCompletion(completion: { success in
                     if !success {
                         continueHandling()
                     }

@@ -2,7 +2,7 @@ import Foundation
 import FlatBuffers
 import FlatSerialization
 
-public enum TelegramPeerAccessHash: Hashable {
+public enum FlowgramPeerAccessHash: Hashable {
     case personal(Int64)
     case genericPublic(Int64)
     
@@ -15,15 +15,15 @@ public enum TelegramPeerAccessHash: Hashable {
         }
     }
     
-    public init(flatBuffersObject: TelegramCore_TelegramPeerAccessHash) throws {
+    public init(flatBuffersObject: FlowgramCore_FlowgramPeerAccessHash) throws {
         switch flatBuffersObject.valueType {
-        case .telegrampeeraccesshashPersonal:
-            guard let personal = flatBuffersObject.value(type: TelegramCore_TelegramPeerAccessHash_Personal.self) else {
+        case .flowgrampeeraccesshashPersonal:
+            guard let personal = flatBuffersObject.value(type: FlowgramCore_FlowgramPeerAccessHash_Personal.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .personal(personal.accessHash)
-        case .telegrampeeraccesshashGenericpublic:
-            guard let genericPublic = flatBuffersObject.value(type: TelegramCore_TelegramPeerAccessHash_GenericPublic.self) else {
+        case .flowgrampeeraccesshashGenericpublic:
+            guard let genericPublic = flatBuffersObject.value(type: FlowgramCore_FlowgramPeerAccessHash_GenericPublic.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .genericPublic(genericPublic.accessHash)
@@ -33,25 +33,25 @@ public enum TelegramPeerAccessHash: Hashable {
     }
     
     public func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
-        let valueType: TelegramCore_TelegramPeerAccessHash_Value
+        let valueType: FlowgramCore_FlowgramPeerAccessHash_Value
         let valueOffset: Offset
         
         switch self {
         case let .personal(accessHash):
-            valueType = .telegrampeeraccesshashPersonal
-            let start = TelegramCore_TelegramPeerAccessHash_Personal.startTelegramPeerAccessHash_Personal(&builder)
-            TelegramCore_TelegramPeerAccessHash_Personal.add(accessHash: accessHash, &builder)
-            valueOffset = TelegramCore_TelegramPeerAccessHash_Personal.endTelegramPeerAccessHash_Personal(&builder, start: start)
+            valueType = .flowgrampeeraccesshashPersonal
+            let start = FlowgramCore_FlowgramPeerAccessHash_Personal.startFlowgramPeerAccessHash_Personal(&builder)
+            FlowgramCore_FlowgramPeerAccessHash_Personal.add(accessHash: accessHash, &builder)
+            valueOffset = FlowgramCore_FlowgramPeerAccessHash_Personal.endFlowgramPeerAccessHash_Personal(&builder, start: start)
         case let .genericPublic(accessHash):
-            valueType = .telegrampeeraccesshashGenericpublic
-            let start = TelegramCore_TelegramPeerAccessHash_GenericPublic.startTelegramPeerAccessHash_GenericPublic(&builder)
-            TelegramCore_TelegramPeerAccessHash_GenericPublic.add(accessHash: accessHash, &builder)
-            valueOffset = TelegramCore_TelegramPeerAccessHash_GenericPublic.endTelegramPeerAccessHash_GenericPublic(&builder, start: start)
+            valueType = .flowgrampeeraccesshashGenericpublic
+            let start = FlowgramCore_FlowgramPeerAccessHash_GenericPublic.startFlowgramPeerAccessHash_GenericPublic(&builder)
+            FlowgramCore_FlowgramPeerAccessHash_GenericPublic.add(accessHash: accessHash, &builder)
+            valueOffset = FlowgramCore_FlowgramPeerAccessHash_GenericPublic.endFlowgramPeerAccessHash_GenericPublic(&builder, start: start)
         }
         
-        let start = TelegramCore_TelegramPeerAccessHash.startTelegramPeerAccessHash(&builder)
-        TelegramCore_TelegramPeerAccessHash.add(valueType: valueType, &builder)
-        TelegramCore_TelegramPeerAccessHash.add(value: valueOffset, &builder)
-        return TelegramCore_TelegramPeerAccessHash.endTelegramPeerAccessHash(&builder, start: start)
+        let start = FlowgramCore_FlowgramPeerAccessHash.startFlowgramPeerAccessHash(&builder)
+        FlowgramCore_FlowgramPeerAccessHash.add(valueType: valueType, &builder)
+        FlowgramCore_FlowgramPeerAccessHash.add(value: valueOffset, &builder)
+        return FlowgramCore_FlowgramPeerAccessHash.endFlowgramPeerAccessHash(&builder, start: start)
     }
 }

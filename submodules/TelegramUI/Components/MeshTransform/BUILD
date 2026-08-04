@@ -10,7 +10,7 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramUI/Components/MeshTransform/MeshTransformApi"
+        "//submodules/FlowgramUI/Components/MeshTransform/MeshTransformApi"
     ],
     visibility = [
         "//visibility:public",

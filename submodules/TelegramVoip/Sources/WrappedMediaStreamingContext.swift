@@ -1,7 +1,7 @@
 import Foundation
 import SwiftSignalKit
 import TgVoipWebrtc
-import TelegramCore
+import FlowgramCore
 import Network
 import FFMpegBinding
 import ManagedFile

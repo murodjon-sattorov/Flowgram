@@ -3,14 +3,14 @@ import UIKit
 import Display
 import AccountContext
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import UndoUI
 import TranslateUI
 import TextProcessingScreen
 import Pasteboard
-import TelegramStringFormatting
-import TelegramUIPreferences
+import FlowgramStringFormatting
+import FlowgramUIPreferences
 
 extension PeerInfoScreenNode {
     func openPeerInfoContextMenu(subject: PeerInfoContextSubject, sourceNode: ASDisplayNode, sourceRect: CGRect?) {

@@ -3,8 +3,8 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramUIPreferences
 import ComponentFlow
 import AudioTranscriptionButtonComponent
 import ChatMessageDateAndStatusNode
@@ -184,10 +184,10 @@ public class ChatMessageInstantVideoBubbleContentNode: ChatMessageBubbleContentN
         let didSetupFileNode = self.item != nil
         
         return { item, layoutConstants, preparePosition, selection, constrainedSize, avatarInset in
-            var selectedFile: TelegramMediaFile?
+            var selectedFile: FlowgramMediaFile?
             for media in item.message.media {
-                if let telegramFile = media as? TelegramMediaFile {
-                    selectedFile = telegramFile
+                if let flowgramFile = media as? FlowgramMediaFile {
+                    selectedFile = flowgramFile
                 }
             }
             

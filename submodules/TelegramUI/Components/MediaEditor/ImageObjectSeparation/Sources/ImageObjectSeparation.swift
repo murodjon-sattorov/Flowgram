@@ -6,7 +6,7 @@ import CoreImage
 import CoreImage.CIFilterBuiltins
 import VideoToolbox
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import FileMediaResourceStatus
 import ZipArchive
@@ -51,9 +51,9 @@ public func cutoutAvailability(context: AccountContext) -> Signal<CutoutAvailabi
             }
             
             return context.account.viewTracker.aroundMessageHistoryViewForLocation(.peer(peerId: peer.id, threadId: nil), index: .lowerBound, anchorIndex: .lowerBound, count: 5, fixedCombinedReadStates: nil)
-            |> mapToSignal { view -> Signal<(TelegramMediaFile, EngineMessage)?, NoError> in
+            |> mapToSignal { view -> Signal<(FlowgramMediaFile, EngineMessage)?, NoError> in
                 if !view.0.isLoading {
-                    if let message = view.0.entries.last?.message, let file = message.media.first(where: { $0 is TelegramMediaFile }) as? TelegramMediaFile {
+                    if let message = view.0.entries.last?.message, let file = message.media.first(where: { $0 is FlowgramMediaFile }) as? FlowgramMediaFile {
                         return .single((file, EngineMessage(message)))
                     } else {
                         return .single(nil)

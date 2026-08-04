@@ -3,11 +3,11 @@ import UIKit
 import Display
 import SwiftSignalKit
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import OverlayStatusController
 import UrlWhitelist
-import TelegramPresentationData
+import FlowgramPresentationData
 import AlertComponent
 import AlertCheckComponent
 import AlertWebpagePreviewComponent
@@ -17,7 +17,7 @@ public func openUserGeneratedUrl(
     context: AccountContext,
     peerId: EnginePeer.Id?,
     url: String,
-    webpage: TelegramMediaWebpage? = nil,
+    webpage: FlowgramMediaWebpage? = nil,
     concealed: Bool,
     forceConcealed: Bool = false,
     skipUrlAuth: Bool = false,

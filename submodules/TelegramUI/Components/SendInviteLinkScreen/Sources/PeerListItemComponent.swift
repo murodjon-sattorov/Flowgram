@@ -5,13 +5,13 @@ import AsyncDisplayKit
 import ComponentFlow
 import SwiftSignalKit
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import AvatarNode
-import TelegramPresentationData
+import FlowgramPresentationData
 import CheckNode
 import PeerPresenceStatusManager
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 private let avatarFont = avatarPlaceholderFont(size: 15.0)
 

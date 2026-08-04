@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import Display
 import ContextUI
@@ -12,7 +12,7 @@ import ChatMessageItemView
 import ChatMessageItemCommon
 import MessageUI
 import ChatControllerInteraction
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import UrlEscaping
 import UrlWhitelist
 import OpenInExternalAppUI
@@ -84,7 +84,7 @@ private func chatLinkContextMenuOpenMode(context: AccountContext, url: String) -
         return .single(nil)
     }
 
-    return context.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.webBrowserSettings))
+    return context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.webBrowserSettings))
     |> take(1)
     |> map { accountSettingsEntry -> ChatLinkOpenMode? in
         let accountSettings = accountSettingsEntry?.get(AccountWebBrowserSettings.self) ?? AccountWebBrowserSettings.defaultSettings

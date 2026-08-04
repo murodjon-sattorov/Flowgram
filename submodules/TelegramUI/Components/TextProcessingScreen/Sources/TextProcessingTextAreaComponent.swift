@@ -2,12 +2,12 @@ import Foundation
 import UIKit
 import SwiftSignalKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import AccountContext
 import MultilineTextComponent
 import BundleIconComponent
-import TelegramCore
+import FlowgramCore
 import TextFormat
 import PlainButtonComponent
 import CheckComponent
@@ -193,14 +193,14 @@ final class TextProcessingTextAreaComponent: Component {
                 if let textView = self.text.view as? InteractiveTextComponent.View {
                     let textPoint = self.convert(point, to: textView.textNode.view)
                     if let attributes = textView.textNode.attributesAtPoint(textPoint, orNearest: false)?.1 {
-                        if attributes[NSAttributedString.Key(rawValue: "TelegramSpoiler")] != nil || attributes[NSAttributedString.Key(rawValue: "Attribute__Spoiler")] != nil {
+                        if attributes[NSAttributedString.Key(rawValue: "FlowgramSpoiler")] != nil || attributes[NSAttributedString.Key(rawValue: "Attribute__Spoiler")] != nil {
                             if !self.displayContentsUnderSpoilers.value {
                                 if let value = textView.textNode.view.hitTest(textPoint, with: event) {
                                     return value
                                 }
                             }
                         }
-                        if attributes[NSAttributedString.Key(rawValue: "TelegramBlockQuote")] != nil || attributes[NSAttributedString.Key(rawValue: "Attribute__Blockquote")] != nil {
+                        if attributes[NSAttributedString.Key(rawValue: "FlowgramBlockQuote")] != nil || attributes[NSAttributedString.Key(rawValue: "Attribute__Blockquote")] != nil {
                             if let value = textView.textNode.view.hitTest(textPoint, with: event) {
                                 return value
                             }

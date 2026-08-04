@@ -3,19 +3,19 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import TextFormat
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import WallpaperBackgroundNode
 import Markdown
 import ChatMessageBubbleContentNode
 import ChatMessageItemCommon
 import ChatControllerInteraction
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 
 public class ChatMessageBirthdateSuggestionContentNode: ChatMessageBubbleContentNode {
     private var mediaBackgroundContent: WallpaperBubbleBackgroundNode?
@@ -154,7 +154,7 @@ public class ChatMessageBirthdateSuggestionContentNode: ChatMessageBubbleContent
                 var month: Int32 = 1
                 var year: Int32?
                 
-                if let action = item.message.media.first(where: { $0 is TelegramMediaAction }) as? TelegramMediaAction, case let .suggestedBirthday(birthday) = action.action {
+                if let action = item.message.media.first(where: { $0 is FlowgramMediaAction }) as? FlowgramMediaAction, case let .suggestedBirthday(birthday) = action.action {
                     day = birthday.day
                     month = birthday.month
                     year = birthday.year

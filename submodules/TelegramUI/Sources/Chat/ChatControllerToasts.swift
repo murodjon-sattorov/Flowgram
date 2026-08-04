@@ -1,13 +1,13 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import Display
 import UndoUI
 import AccountContext
 import ChatControllerInteraction
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 extension ChatControllerImpl {
     func displaySendReactionRestrictedToast() {
@@ -23,15 +23,15 @@ extension ChatControllerImpl {
     
     func displayPollRestrictedToast(messageId: EngineMessage.Id) {
         let _ = (self.context.engine.data.get(
-            TelegramEngine.EngineData.Item.Messages.Message(id: messageId),
-            TelegramEngine.EngineData.Item.Peer.Peer(id: messageId.peerId)
+            FlowgramEngine.EngineData.Item.Messages.Message(id: messageId),
+            FlowgramEngine.EngineData.Item.Peer.Peer(id: messageId.peerId)
         )
         |> deliverOnMainQueue).startStandalone(next: { [weak self] message, peer in
             guard let self, let message, let peer else {
                 return
             }
             let peerName = peer.compactDisplayTitle
-            guard let poll = message.media.first(where: { $0 is TelegramMediaPoll }) as? TelegramMediaPoll else {
+            guard let poll = message.media.first(where: { $0 is FlowgramMediaPoll }) as? FlowgramMediaPoll else {
                 return
             }
 
@@ -98,7 +98,7 @@ extension ChatControllerImpl {
         }
         
         let _ = (self.context.engine.data.get(
-            EngineDataList(ids.map(TelegramEngine.EngineData.Item.Messages.Message.init(id:)))
+            EngineDataList(ids.map(FlowgramEngine.EngineData.Item.Messages.Message.init(id:)))
         )
         |> deliverOnMainQueue).startStandalone(next: { [weak self] messages in
             guard let self else {
@@ -106,10 +106,10 @@ extension ChatControllerImpl {
             }
             let messages = messages.compactMap { $0 }
             
-            var found: (message: EngineMessage, file: TelegramMediaFile)?
+            var found: (message: EngineMessage, file: FlowgramMediaFile)?
             outer: for message in messages {
                 for media in message.media {
-                    if let file = media as? TelegramMediaFile, file.isVideo {
+                    if let file = media as? FlowgramMediaFile, file.isVideo {
                         found = (message, file)
                         break outer
                     }

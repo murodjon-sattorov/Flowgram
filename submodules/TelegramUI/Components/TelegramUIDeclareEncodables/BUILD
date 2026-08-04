@@ -1,8 +1,8 @@
 load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
 
 swift_library(
-    name = "TelegramUIDeclareEncodables",
-    module_name = "TelegramUIDeclareEncodables",
+    name = "FlowgramUIDeclareEncodables",
+    module_name = "FlowgramUIDeclareEncodables",
     srcs = glob([
         "Sources/**/*.swift",
     ]),
@@ -10,10 +10,10 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/TemporaryCachedPeerDataManager",
-        "//submodules/TelegramUIPreferences",
-        "//submodules/TelegramNotices",
+        "//submodules/FlowgramUIPreferences",
+        "//submodules/FlowgramNotices",
         "//submodules/InstantPageUI",
         "//submodules/AccountContext",
         "//submodules/LocalMediaResources",

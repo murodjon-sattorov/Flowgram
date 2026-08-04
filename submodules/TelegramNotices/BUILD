@@ -1,8 +1,8 @@
 load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
 
 swift_library(
-    name = "TelegramNotices",
-    module_name = "TelegramNotices",
+    name = "FlowgramNotices",
+    module_name = "FlowgramNotices",
     srcs = glob([
         "Sources/**/*.swift",
     ]),
@@ -10,7 +10,7 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramCore:TelegramCore",
+        "//submodules/FlowgramCore:FlowgramCore",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/FlowgramPermissions:FlowgramPermissions",
     ],

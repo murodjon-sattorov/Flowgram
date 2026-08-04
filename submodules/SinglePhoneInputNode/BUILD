@@ -12,7 +12,7 @@ swift_library(
     deps = [
         "//submodules/AsyncDisplayKit:AsyncDisplayKit",
         "//submodules/Display:Display",
-        "//submodules/TelegramStringFormatting:TelegramStringFormatting",
+        "//submodules/FlowgramStringFormatting:FlowgramStringFormatting",
         "//submodules/PhoneNumberFormat:PhoneNumberFormat",
     ],
     visibility = [

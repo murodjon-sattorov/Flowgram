@@ -14,8 +14,8 @@ swift_library(
         "//submodules/Display",
         "//submodules/LegacyComponents",
         "//submodules/MetalEngine",
-        "//submodules/TelegramUI/Components/Calls/CallScreen",
-        "//submodules/TelegramUI/Components/GlassBackgroundComponent",
+        "//submodules/FlowgramUI/Components/Calls/CallScreen",
+        "//submodules/FlowgramUI/Components/GlassBackgroundComponent",
     ],
     visibility = [
         "//visibility:public",

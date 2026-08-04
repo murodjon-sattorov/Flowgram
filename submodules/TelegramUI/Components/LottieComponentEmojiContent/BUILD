@@ -11,8 +11,8 @@ swift_library(
     ],
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit",
-        "//submodules/TelegramCore",
-        "//submodules/TelegramUI/Components/LottieComponent",
+        "//submodules/FlowgramCore",
+        "//submodules/FlowgramUI/Components/LottieComponent",
         "//submodules/AccountContext",
         "//submodules/GZip:GZip",
     ],

@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 private typealias SignalKitTimer = SwiftSignalKit.Timer
@@ -92,15 +92,15 @@ func managedAutoremoveMessageOperations(network: Network, postbox: Postbox, isRe
                                 }
                                 var updatedMedia = currentMessage.media
                                 for i in 0 ..< updatedMedia.count {
-                                    if let _ = updatedMedia[i] as? TelegramMediaImage {
-                                        updatedMedia[i] = TelegramMediaExpiredContent(data: .image)
-                                    } else if let file = updatedMedia[i] as? TelegramMediaFile {
+                                    if let _ = updatedMedia[i] as? FlowgramMediaImage {
+                                        updatedMedia[i] = FlowgramMediaExpiredContent(data: .image)
+                                    } else if let file = updatedMedia[i] as? FlowgramMediaFile {
                                         if file.isInstantVideo {
-                                            updatedMedia[i] = TelegramMediaExpiredContent(data: .videoMessage)
+                                            updatedMedia[i] = FlowgramMediaExpiredContent(data: .videoMessage)
                                         } else if file.isVoice {
-                                            updatedMedia[i] = TelegramMediaExpiredContent(data: .voiceMessage)
+                                            updatedMedia[i] = FlowgramMediaExpiredContent(data: .voiceMessage)
                                         } else {
-                                            updatedMedia[i] = TelegramMediaExpiredContent(data: .file)
+                                            updatedMedia[i] = FlowgramMediaExpiredContent(data: .file)
                                         }
                                     }
                                 }

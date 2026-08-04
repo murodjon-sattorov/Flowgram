@@ -7,7 +7,7 @@ import BundleIconComponent
 import MultilineTextComponent
 import MoreButtonNode
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import LottieAnimationComponent
 
 final class FullscreenControlsComponent: Component {

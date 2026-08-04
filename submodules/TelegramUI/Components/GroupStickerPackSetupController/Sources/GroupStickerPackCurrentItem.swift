@@ -3,14 +3,14 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import ItemListUI
 import PresentationDataUtils
 import ActivityIndicator
 import StickerResources
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import ShimmerEffect
 import AppBundle
 
@@ -265,8 +265,8 @@ class GroupStickerPackCurrentItemNode: ItemListRevealOptionsItemNode {
             
             let rightInset: CGFloat = params.rightInset
             
-            var file: TelegramMediaFile?
-            var previousFile: TelegramMediaFile?
+            var file: FlowgramMediaFile?
+            var previousFile: FlowgramMediaFile?
             if let currentItem = currentItem, case let .found(_, topItem, _) = currentItem.content {
                 previousFile = topItem?.file._parse()
             }

@@ -3,9 +3,9 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramUIPreferences
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramUIPreferences
+import FlowgramPresentationData
 import AccountContext
 import GridMessageSelectionNode
 import ChatControllerInteraction
@@ -15,7 +15,7 @@ import ChatMessageItemCommon
 import ChatMessageInteractiveMediaNode
 import ChatControllerInteraction
 import InvisibleInkDustNode
-import TelegramUniversalVideoContent
+import FlowgramUniversalVideoContent
 
 public class ChatMessageMediaBubbleContentNode: ChatMessageBubbleContentNode {
     override public var supportsMosaic: Bool {
@@ -59,9 +59,9 @@ public class ChatMessageMediaBubbleContentNode: ChatMessageBubbleContentNode {
             
             if !item.controllerInteraction.isOpeningMedia {
                 let mediaSubject: GalleryMediaSubject?
-                if self.media is TelegramMediaPaidContent {
+                if self.media is FlowgramMediaPaidContent {
                     mediaSubject = .paidMediaIndex(self.mediaIndex ?? 0)
-                } else if let _ = item.message.media.first(where: { $0 is TelegramMediaPoll }) {
+                } else if let _ = item.message.media.first(where: { $0 is FlowgramMediaPoll }) {
                     mediaSubject = .pollDescription
                 } else {
                     mediaSubject = nil
@@ -117,7 +117,7 @@ public class ChatMessageMediaBubbleContentNode: ChatMessageBubbleContentNode {
         return { item, layoutConstants, preparePosition, selection, constrainedSize, _ in
             var selectedMedia: EngineRawMedia?
             var selectedMediaIndex: Int?
-            var extendedMedia: TelegramExtendedMedia?
+            var extendedMedia: FlowgramExtendedMedia?
             var automaticDownload: InteractiveMediaNodeAutodownloadMode = .none
             var automaticPlayback: Bool = false
             var contentMode: InteractiveMediaNodeContentMode = .aspectFit
@@ -128,80 +128,80 @@ public class ChatMessageMediaBubbleContentNode: ChatMessageBubbleContentNode {
             }
             if selectedMedia == nil {
                 for media in item.message.media {
-                    if let telegramImage = media as? TelegramMediaImage {
-                        selectedMedia = telegramImage
-                        if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: telegramImage) {
+                    if let flowgramImage = media as? FlowgramMediaImage {
+                        selectedMedia = flowgramImage
+                        if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: flowgramImage) {
                             automaticDownload = .full
                         }
                         
-                        if let _ = telegramImage.video {
+                        if let _ = flowgramImage.video {
                             automaticPlayback = true
                             isLivePhoto = true
                         }
-                    } else if let telegramStory = media as? TelegramMediaStory {
-                        selectedMedia = telegramStory
-                        if let storyMedia = item.message.associatedStories[telegramStory.storyId], case let .item(storyItem) = storyMedia.get(Stories.StoredItem.self), let media = storyItem.media {
-                            if let telegramImage = media as? TelegramMediaImage {
-                                if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: telegramImage) {
+                    } else if let flowgramStory = media as? FlowgramMediaStory {
+                        selectedMedia = flowgramStory
+                        if let storyMedia = item.message.associatedStories[flowgramStory.storyId], case let .item(storyItem) = storyMedia.get(Stories.StoredItem.self), let media = storyItem.media {
+                            if let flowgramImage = media as? FlowgramMediaImage {
+                                if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: flowgramImage) {
                                     automaticDownload = .full
                                 }
-                            } else if let telegramFile = media as? TelegramMediaFile {
-                                if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: telegramFile) {
+                            } else if let flowgramFile = media as? FlowgramMediaFile {
+                                if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: flowgramFile) {
                                     automaticDownload = .full
-                                } else if shouldPredownloadMedia(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, media: telegramFile) {
+                                } else if shouldPredownloadMedia(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, media: flowgramFile) {
                                     automaticDownload = .prefetch
                                 }
                                 
                                 if !item.message.containsSecretMedia {
-                                    if telegramFile.isAnimated && item.context.sharedContext.energyUsageSettings.autoplayGif {
+                                    if flowgramFile.isAnimated && item.context.sharedContext.energyUsageSettings.autoplayGif {
                                         if case .full = automaticDownload {
                                             automaticPlayback = true
                                         } else {
-                                            automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(telegramFile.resource.id)) != nil
+                                            automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(flowgramFile.resource.id)) != nil
                                         }
-                                    } else if (telegramFile.isVideo && !telegramFile.isAnimated) && item.context.sharedContext.energyUsageSettings.autoplayVideo {
+                                    } else if (flowgramFile.isVideo && !flowgramFile.isAnimated) && item.context.sharedContext.energyUsageSettings.autoplayVideo {
                                         if case .full = automaticDownload {
                                             automaticPlayback = true
                                         } else {
-                                            automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(telegramFile.resource.id)) != nil
+                                            automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(flowgramFile.resource.id)) != nil
                                         }
                                     }
                                 }
                                 contentMode = .aspectFill
                             }
                         }
-                    } else if let telegramFile = media as? TelegramMediaFile {
-                        selectedMedia = telegramFile
-                        if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: telegramFile) {
+                    } else if let flowgramFile = media as? FlowgramMediaFile {
+                        selectedMedia = flowgramFile
+                        if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: flowgramFile) {
                             automaticDownload = .full
-                        } else if shouldPredownloadMedia(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, media: telegramFile) {
+                        } else if shouldPredownloadMedia(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, media: flowgramFile) {
                             automaticDownload = .prefetch
                         }
                         
                         if !item.message.containsSecretMedia {
-                            if telegramFile.isAnimated && item.context.sharedContext.energyUsageSettings.autoplayGif {
+                            if flowgramFile.isAnimated && item.context.sharedContext.energyUsageSettings.autoplayGif {
                                 if case .full = automaticDownload {
                                     automaticPlayback = true
                                 } else {
-                                    automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(telegramFile.resource.id)) != nil
+                                    automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(flowgramFile.resource.id)) != nil
                                 }
-                            } else if (telegramFile.isVideo && !telegramFile.isAnimated) && item.context.sharedContext.energyUsageSettings.autoplayVideo {
-                                if let _ = telegramFile.videoCover {
+                            } else if (flowgramFile.isVideo && !flowgramFile.isAnimated) && item.context.sharedContext.energyUsageSettings.autoplayVideo {
+                                if let _ = flowgramFile.videoCover {
                                     automaticPlayback = false
-                                } else if NativeVideoContent.isHLSVideo(file: telegramFile) {
+                                } else if NativeVideoContent.isHLSVideo(file: flowgramFile) {
                                     automaticPlayback = true
                                 } else if case .full = automaticDownload {
                                     automaticPlayback = true
                                 } else {
-                                    automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(telegramFile.resource.id)) != nil
+                                    automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(flowgramFile.resource.id)) != nil
                                 }
                             }
                         }
                         contentMode = .aspectFill
-                    } else if let invoice = media as? TelegramMediaInvoice {
+                    } else if let invoice = media as? FlowgramMediaInvoice {
                         selectedMedia = invoice
                         extendedMedia = invoice.extendedMedia
-                    } else if let paidContent = media as? TelegramMediaPaidContent {
+                    } else if let paidContent = media as? FlowgramMediaPaidContent {
                         selectedMedia = paidContent
                         if case let .mosaic(_, _, index) = preparePosition, let index {
                             extendedMedia = paidContent.extendedMedia[index]
@@ -209,37 +209,37 @@ public class ChatMessageMediaBubbleContentNode: ChatMessageBubbleContentNode {
                         } else {
                             extendedMedia = paidContent.extendedMedia.first
                         }
-                    } else if let webFile = media as? TelegramMediaWebFile {
+                    } else if let webFile = media as? FlowgramMediaWebFile {
                         selectedMedia = webFile
                         if item.presentationData.isPreview {
                             automaticDownload = .full
                         }
-                    } else if let poll = media as? TelegramMediaPoll {
-                        if let telegramImage = poll.attachedMedia as? TelegramMediaImage {
-                            selectedMedia = telegramImage
-                            if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: telegramImage) {
+                    } else if let poll = media as? FlowgramMediaPoll {
+                        if let flowgramImage = poll.attachedMedia as? FlowgramMediaImage {
+                            selectedMedia = flowgramImage
+                            if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: flowgramImage) {
                                 automaticDownload = .full
                             }
                             
-                            if let _ = telegramImage.video {
+                            if let _ = flowgramImage.video {
                                 automaticPlayback = true
                             }
-                        } else if let telegramFile = poll.attachedMedia as? TelegramMediaFile {
-                            selectedMedia = telegramFile
-                            if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: telegramFile) {
+                        } else if let flowgramFile = poll.attachedMedia as? FlowgramMediaFile {
+                            selectedMedia = flowgramFile
+                            if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: flowgramFile) {
                                 automaticDownload = .full
-                            } else if shouldPredownloadMedia(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, media: telegramFile) {
+                            } else if shouldPredownloadMedia(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, media: flowgramFile) {
                                 automaticDownload = .prefetch
                             }
-                            if (telegramFile.isVideo && !telegramFile.isAnimated) && item.context.sharedContext.energyUsageSettings.autoplayVideo {
-                                if let _ = telegramFile.videoCover {
+                            if (flowgramFile.isVideo && !flowgramFile.isAnimated) && item.context.sharedContext.energyUsageSettings.autoplayVideo {
+                                if let _ = flowgramFile.videoCover {
                                     automaticPlayback = false
-                                } else if NativeVideoContent.isHLSVideo(file: telegramFile) {
+                                } else if NativeVideoContent.isHLSVideo(file: flowgramFile) {
                                     automaticPlayback = true
                                 } else if case .full = automaticDownload {
                                     automaticPlayback = true
                                 } else {
-                                    automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(telegramFile.resource.id)) != nil
+                                    automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(flowgramFile.resource.id)) != nil
                                 }
                             }
                         }
@@ -248,33 +248,33 @@ public class ChatMessageMediaBubbleContentNode: ChatMessageBubbleContentNode {
             }
                         
             if let extendedMedia, case let .full(media) = extendedMedia {
-                if let telegramImage = media as? TelegramMediaImage {
-                    if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: telegramImage) {
+                if let flowgramImage = media as? FlowgramMediaImage {
+                    if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: flowgramImage) {
                         automaticDownload = .full
                     }
-                } else if let telegramFile = media as? TelegramMediaFile {
-                    if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: telegramFile) {
+                } else if let flowgramFile = media as? FlowgramMediaFile {
+                    if shouldDownloadMediaAutomatically(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, authorPeerId: item.message.author?.id, contactsPeerIds: item.associatedData.contactsPeerIds, media: flowgramFile) {
                         automaticDownload = .full
-                    } else if shouldPredownloadMedia(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, media: telegramFile) {
+                    } else if shouldPredownloadMedia(settings: item.controllerInteraction.automaticMediaDownloadSettings, peerType: item.associatedData.automaticDownloadPeerType, networkType: item.associatedData.automaticDownloadNetworkType, media: flowgramFile) {
                         automaticDownload = .prefetch
                     }
                     
                     if !item.message.containsSecretMedia {
-                        if telegramFile.isAnimated && item.context.sharedContext.energyUsageSettings.autoplayGif {
+                        if flowgramFile.isAnimated && item.context.sharedContext.energyUsageSettings.autoplayGif {
                             if case .full = automaticDownload {
                                 automaticPlayback = true
                             } else {
-                                automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(telegramFile.resource.id)) != nil
+                                automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(flowgramFile.resource.id)) != nil
                             }
-                        } else if (telegramFile.isVideo && !telegramFile.isAnimated) && item.context.sharedContext.energyUsageSettings.autoplayVideo {
-                            if let _ = telegramFile.videoCover {
+                        } else if (flowgramFile.isVideo && !flowgramFile.isAnimated) && item.context.sharedContext.energyUsageSettings.autoplayVideo {
+                            if let _ = flowgramFile.videoCover {
                                 automaticPlayback = false
-                            } else if NativeVideoContent.isHLSVideo(file: telegramFile) {
+                            } else if NativeVideoContent.isHLSVideo(file: flowgramFile) {
                                 automaticPlayback = true
                             } else if case .full = automaticDownload {
                                 automaticPlayback = true
                             } else {
-                                automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(telegramFile.resource.id)) != nil
+                                automaticPlayback = item.context.engine.resources.completedResourcePath(id: EngineMediaResource.Id(flowgramFile.resource.id)) != nil
                             }
                         }
                     }
@@ -287,7 +287,7 @@ public class ChatMessageMediaBubbleContentNode: ChatMessageBubbleContentNode {
                 if let attribute = attribute as? ReplyMarkupMessageAttribute, attribute.flags.contains(.inline), !attribute.rows.isEmpty {
                     var isExtendedMedia = false
                     for media in item.message.media {
-                        if let invoice = media as? TelegramMediaInvoice, let _ = invoice.extendedMedia {
+                        if let invoice = media as? FlowgramMediaInvoice, let _ = invoice.extendedMedia {
                             isExtendedMedia = true
                             break
                         }
@@ -363,7 +363,7 @@ public class ChatMessageMediaBubbleContentNode: ChatMessageBubbleContentNode {
                 } else if let attribute = attribute as? ViewCountMessageAttribute {
                     viewCount = attribute.count
                 } else if let attribute = attribute as? ReplyThreadMessageAttribute, case .peer = item.chatLocation {
-                    if let channel = item.message.peers[item.message.id.peerId] as? TelegramChannel, case .group = channel.info {
+                    if let channel = item.message.peers[item.message.id.peerId] as? FlowgramChannel, case .group = channel.info {
                         dateReplies = Int(attribute.count)
                     }
                 } else if let attribute = attribute as? PaidStarsMessageAttribute, item.message.id.peerId.namespace == Namespaces.Peer.CloudChannel {
@@ -513,10 +513,10 @@ public class ChatMessageMediaBubbleContentNode: ChatMessageBubbleContentNode {
     
     override public func transitionNode(messageId: EngineMessage.Id, media: EngineRawMedia, adjustRect: Bool) -> (ASDisplayNode, CGRect, () -> (UIView?, UIView?))? {
         if self.item?.message.id == messageId, var currentMedia = self.media {
-            if let invoice = currentMedia as? TelegramMediaInvoice, let extendedMedia = invoice.extendedMedia, case let .full(fullMedia) = extendedMedia {
+            if let invoice = currentMedia as? FlowgramMediaInvoice, let extendedMedia = invoice.extendedMedia, case let .full(fullMedia) = extendedMedia {
                 currentMedia = fullMedia
             }
-            if let paidContent = currentMedia as? TelegramMediaPaidContent, case let .full(fullMedia) = paidContent.extendedMedia[self.mediaIndex ?? 0] {
+            if let paidContent = currentMedia as? FlowgramMediaPaidContent, case let .full(fullMedia) = paidContent.extendedMedia[self.mediaIndex ?? 0] {
                 currentMedia = fullMedia
             }
             if currentMedia.isSemanticallyEqual(to: media) {
@@ -530,10 +530,10 @@ public class ChatMessageMediaBubbleContentNode: ChatMessageBubbleContentNode {
         var mediaHidden = false
         
         var currentMedia = self.media
-        if let invoice = currentMedia as? TelegramMediaInvoice, let extendedMedia = invoice.extendedMedia, case let .full(fullMedia) = extendedMedia {
+        if let invoice = currentMedia as? FlowgramMediaInvoice, let extendedMedia = invoice.extendedMedia, case let .full(fullMedia) = extendedMedia {
             currentMedia = fullMedia
         }
-        if let paidContent = currentMedia as? TelegramMediaPaidContent, case let .full(fullMedia) = paidContent.extendedMedia[self.mediaIndex ?? 0] {
+        if let paidContent = currentMedia as? FlowgramMediaPaidContent, case let .full(fullMedia) = paidContent.extendedMedia[self.mediaIndex ?? 0] {
             currentMedia = fullMedia
         }
         if let currentMedia = currentMedia, let media = media {

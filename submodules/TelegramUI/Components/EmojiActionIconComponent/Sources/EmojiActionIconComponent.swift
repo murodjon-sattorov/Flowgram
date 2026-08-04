@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import EmojiStatusComponent
 import AccountContext
 
@@ -10,13 +10,13 @@ public final class EmojiActionIconComponent: Component {
     public let context: AccountContext
     public let color: UIColor
     public let fileId: Int64?
-    public let file: TelegramMediaFile?
+    public let file: FlowgramMediaFile?
     
     public init(
         context: AccountContext,
         color: UIColor,
         fileId: Int64?,
-        file: TelegramMediaFile?
+        file: FlowgramMediaFile?
     ) {
         self.context = context
         self.color = color

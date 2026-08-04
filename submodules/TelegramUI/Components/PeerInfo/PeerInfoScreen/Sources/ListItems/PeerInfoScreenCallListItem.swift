@@ -2,11 +2,11 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ItemListAddressItem
 import SwiftSignalKit
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import PeerInfoUI
 import ItemListUI
 

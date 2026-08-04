@@ -4,7 +4,7 @@ import Postbox
 
 public typealias EngineDataBuffer = ValueBoxKey
 
-public extension TelegramEngine {
+public extension FlowgramEngine {
     final class ItemCache {
         private let account: Account
 
@@ -39,7 +39,7 @@ public extension TelegramEngine {
     }
 }
 
-public extension TelegramEngineUnauthorized {
+public extension FlowgramEngineUnauthorized {
     final class ItemCache {
         private let account: UnauthorizedAccount
 

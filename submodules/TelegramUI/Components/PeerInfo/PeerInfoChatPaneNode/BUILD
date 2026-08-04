@@ -12,13 +12,13 @@ swift_library(
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit",
         "//submodules/AsyncDisplayKit",
-        "//submodules/TelegramCore",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramCore",
+        "//submodules/FlowgramPresentationData",
         "//submodules/AccountContext",
-        "//submodules/TelegramStringFormatting",
+        "//submodules/FlowgramStringFormatting",
         "//submodules/ComponentFlow",
         "//submodules/AppBundle",
-        "//submodules/TelegramUI/Components/PeerInfo/PeerInfoPaneNode",
+        "//submodules/FlowgramUI/Components/PeerInfo/PeerInfoPaneNode",
         "//submodules/ContextUI",
     ],
     visibility = [

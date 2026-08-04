@@ -1,5 +1,5 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 
 public class CountriesConfiguration {
     public let countries: [Country]

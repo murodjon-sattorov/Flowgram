@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 
 public final class ChatListPresentationData {
     public let theme: PresentationTheme

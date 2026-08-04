@@ -2,13 +2,13 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import AuthorizationUtils
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 
 private func generateButtonImage(backgroundColor: UIColor, highlightColor: UIColor?) -> UIImage? {
     return generateImage(CGSize(width: 66.0, height: 52.0), contextGenerator: { size, context in

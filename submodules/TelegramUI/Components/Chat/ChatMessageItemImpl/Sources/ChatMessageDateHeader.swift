@@ -4,11 +4,11 @@ import Display
 import AsyncDisplayKit
 import SwiftSignalKit
 import Postbox
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import AvatarNode
-import TelegramCore
-import TelegramUniversalVideoContent
+import FlowgramCore
+import FlowgramUniversalVideoContent
 import UniversalMediaPlayer
 import GalleryUI
 import HierarchyTrackingLayer
@@ -1082,15 +1082,15 @@ public final class ChatMessageAvatarHeaderNodeImpl: ListViewItemHeaderNode, Chat
         }
         
         if peer.isPremium && context.sharedContext.energyUsageSettings.autoplayVideo {
-            self.cachedDataDisposable.set((context.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.CachedData(id: peer.id))
+            self.cachedDataDisposable.set((context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Peer.CachedData(id: peer.id))
             |> deliverOnMainQueue).startStrict(next: { [weak self] cachedData in
                 guard let strongSelf = self else {
                     return
                 }
 
                 let cachedPeerData = cachedData as? CachedUserData
-                var personalPhoto: TelegramMediaImage?
-                var profilePhoto: TelegramMediaImage?
+                var personalPhoto: FlowgramMediaImage?
+                var profilePhoto: FlowgramMediaImage?
                 var isKnown = false
                 
                 if let cachedPeerData = cachedPeerData {
@@ -1302,7 +1302,7 @@ public final class ChatMessageAvatarHeaderNodeImpl: ListViewItemHeaderNode, Chat
                 } else if let adMessageId = self.adMessageId {
                     self.controllerInteraction?.activateAdAction(adMessageId, nil, false, false)
                 } else {
-                    if let channel = peer as? TelegramChannel, case .broadcast = channel.info {
+                    if let channel = peer as? FlowgramChannel, case .broadcast = channel.info {
                         self.controllerInteraction?.openPeer(EnginePeer(peer), .chat(textInputState: nil, subject: nil, peekData: nil), self.messageReference, .default)
                     } else {
                         self.controllerInteraction?.openPeer(EnginePeer(peer), .info(nil), self.messageReference, .groupParticipant(storyStats: nil, avatarHeaderNode: self))

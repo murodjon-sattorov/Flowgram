@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 public enum ReportAdMessageResult {
     public struct Option: Equatable {

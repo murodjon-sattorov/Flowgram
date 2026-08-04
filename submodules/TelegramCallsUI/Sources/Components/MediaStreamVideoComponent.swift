@@ -6,10 +6,10 @@ import AVKit
 import MultilineTextComponent
 import Display
 import ShimmerEffect
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AvatarNode
-import TelegramVoip
+import FlowgramVoip
 import ComponentDisplayAdapters
 
 public final class MediaStreamVideoComponent: Component {

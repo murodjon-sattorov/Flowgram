@@ -1,7 +1,7 @@
 import SwiftSignalKit
 import Postbox
 
-public extension TelegramEngine {
+public extension FlowgramEngine {
     final class Resolve {
         private let account: Account
 

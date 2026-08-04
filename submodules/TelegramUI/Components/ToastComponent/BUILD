@@ -13,7 +13,7 @@ swift_library(
         "//submodules/Display",
         "//submodules/ComponentFlow",
         "//submodules/Components/ComponentDisplayAdapters",
-        "//submodules/TelegramUI/Components/GlassBackgroundComponent",
+        "//submodules/FlowgramUI/Components/GlassBackgroundComponent",
     ],
     visibility = [
         "//visibility:public",

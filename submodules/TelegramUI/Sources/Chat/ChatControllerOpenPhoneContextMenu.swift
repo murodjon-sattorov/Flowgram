@@ -1,10 +1,10 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import Display
-import TelegramNotices
+import FlowgramNotices
 import ContextUI
 import AccountContext
 import ChatMessageItemView
@@ -115,13 +115,13 @@ extension ChatControllerImpl: MFMessageComposeViewControllerDelegate {
                 }
             } else {
                 items.append(
-                    .action(ContextMenuActionItem(text: self.presentationData.strings.Chat_Context_Phone_InviteToTelegram, icon: { theme in return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Telegram"), color: theme.contextMenu.primaryColor) }, action: { [weak self]  _, f in
+                    .action(ContextMenuActionItem(text: self.presentationData.strings.Chat_Context_Phone_InviteToTelegram, icon: { theme in return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Flowgram"), color: theme.contextMenu.primaryColor) }, action: { [weak self]  _, f in
                         f(.default)
                         
                         guard let self else {
                             return
                         }
-                        self.inviteToTelegram(numbers: [number])
+                        self.inviteToFlowgram(numbers: [number])
                     }))
                 )
             }
@@ -193,7 +193,7 @@ extension ChatControllerImpl: MFMessageComposeViewControllerDelegate {
         })
     }
     
-    private func inviteToTelegram(numbers: [String]) {
+    private func inviteToFlowgram(numbers: [String]) {
         if MFMessageComposeViewController.canSendText() {
             let composer = MFMessageComposeViewController()
             composer.messageComposeDelegate = self

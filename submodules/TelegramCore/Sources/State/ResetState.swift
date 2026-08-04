@@ -1,7 +1,7 @@
 import Foundation
 import SwiftSignalKit
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 func _internal_resetAccountState(postbox: Postbox, network: Network, accountPeerId: PeerId) -> Signal<Never, NoError> {
     return network.request(Api.functions.updates.getState())
@@ -25,7 +25,7 @@ func _internal_resetAccountState(postbox: Postbox, network: Network, accountPeer
                     }
                     
                     if peerId.namespace == Namespaces.Peer.CloudChannel {
-                        if let channel = transaction.getPeer(peerId) as? TelegramChannel, channel.isForumOrMonoForum {
+                        if let channel = transaction.getPeer(peerId) as? FlowgramChannel, channel.isForumOrMonoForum {
                             transaction.setPeerPinnedThreads(peerId: peerId, threadIds: [])
                             for threadId in transaction.setMessageHistoryThreads(peerId: peerId) {
                                 transaction.setMessageHistoryThreadInfo(peerId: peerId, threadId: threadId, info: nil)

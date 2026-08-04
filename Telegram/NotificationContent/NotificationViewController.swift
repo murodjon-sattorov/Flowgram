@@ -1,7 +1,7 @@
 import UIKit
 import UserNotifications
 import UserNotificationsUI
-import TelegramUI
+import FlowgramUI
 import BuildConfig
 
 @objc(NotificationViewController)
@@ -31,7 +31,7 @@ class NotificationViewController: UIViewController, UNNotificationContentExtensi
                 return
             }
             
-            let rootPath = appGroupUrl.path + "/telegram-data"
+            let rootPath = appGroupUrl.path + "/flowgram-data"
             
             let deviceSpecificEncryptionParameters = BuildConfig.deviceSpecificEncryptionParameters(rootPath, baseAppBundleId: baseAppBundleId)
             let encryptionParameters: (Data, Data) = (deviceSpecificEncryptionParameters.key, deviceSpecificEncryptionParameters.salt)

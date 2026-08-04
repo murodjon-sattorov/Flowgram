@@ -1,5 +1,5 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 
 public struct GeneratedMediaStoreSettings: Codable, Equatable {
@@ -38,7 +38,7 @@ public struct GeneratedMediaStoreSettings: Codable, Equatable {
     }
 }
 
-public func updateGeneratedMediaStoreSettingsInteractively(accountManager: AccountManager<TelegramAccountManagerTypes>, _ f: @escaping (GeneratedMediaStoreSettings) -> GeneratedMediaStoreSettings) -> Signal<Void, NoError> {
+public func updateGeneratedMediaStoreSettingsInteractively(accountManager: AccountManager<FlowgramAccountManagerTypes>, _ f: @escaping (GeneratedMediaStoreSettings) -> GeneratedMediaStoreSettings) -> Signal<Void, NoError> {
     return accountManager.transaction { transaction -> Void in
         transaction.updateSharedData(ApplicationSpecificSharedDataKeys.generatedMediaStoreSettings, { entry in
             let currentSettings: GeneratedMediaStoreSettings

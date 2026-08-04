@@ -12,8 +12,8 @@ swift_library(
     deps = [
         "//submodules/Display",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramPresentationData",
-        "//submodules/TelegramUI/Components/ListSectionComponent",
+        "//submodules/FlowgramPresentationData",
+        "//submodules/FlowgramUI/Components/ListSectionComponent",
         "//submodules/SwitchNode",
         "//submodules/CheckNode",
         "//submodules/Components/MultilineTextComponent",

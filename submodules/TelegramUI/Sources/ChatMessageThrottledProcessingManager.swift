@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 
 final class ChatMessageThrottledProcessingManager {
     private let queue = Queue.mainQueue()

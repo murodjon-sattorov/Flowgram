@@ -4,11 +4,11 @@ import Display
 import AsyncDisplayKit
 import SwiftSignalKit
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import ItemListUI
 import AnimatedAvatarSetNode
 import ShimmerEffect
-import TelegramCore
+import FlowgramCore
 import ComponentFlow
 import ButtonComponent
 

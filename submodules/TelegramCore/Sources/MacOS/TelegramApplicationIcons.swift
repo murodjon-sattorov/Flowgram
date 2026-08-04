@@ -9,7 +9,7 @@ import Foundation
 import Postbox
 import SwiftSignalKit
 
-public struct TelegramApplicationIcons : PostboxCoding, Equatable {
+public struct FlowgramApplicationIcons : PostboxCoding, Equatable {
     public init(decoder: PostboxDecoder) {
         self.icons = (try? decoder.decodeObjectArrayWithCustomDecoderForKey("i", decoder: { Icon(decoder: $0) })) ?? []
     }
@@ -20,7 +20,7 @@ public struct TelegramApplicationIcons : PostboxCoding, Equatable {
     
     public struct Icon : PostboxCoding, Equatable {
         public init(decoder: PostboxDecoder) {
-            self.file = decoder.decodeObjectForKey("f") as! TelegramMediaFile
+            self.file = decoder.decodeObjectForKey("f") as! FlowgramMediaFile
             self.reference = decoder.decodeObjectForKey("r", decoder: { MessageReference(decoder: $0) }) as! MessageReference
         }
         
@@ -29,9 +29,9 @@ public struct TelegramApplicationIcons : PostboxCoding, Equatable {
             encoder.encodeObject(self.reference, forKey: "r")
         }
         
-        public let file: TelegramMediaFile
+        public let file: FlowgramMediaFile
         public let reference: MessageReference
-        init(file: TelegramMediaFile, reference: MessageReference) {
+        init(file: FlowgramMediaFile, reference: MessageReference) {
             self.file = file
             self.reference = reference
         }
@@ -50,21 +50,21 @@ public struct TelegramApplicationIcons : PostboxCoding, Equatable {
 }
 
 
-func _internal_applicationIcons(account: Account) -> Signal<TelegramApplicationIcons, NoError> {
-    let key = PostboxViewKey.cachedItem(TelegramApplicationIcons.entryId)
+func _internal_applicationIcons(account: Account) -> Signal<FlowgramApplicationIcons, NoError> {
+    let key = PostboxViewKey.cachedItem(FlowgramApplicationIcons.entryId)
     return account.postbox.combinedView(keys: [key])
-    |> mapToSignal { views -> Signal<TelegramApplicationIcons, NoError> in
-        guard let icons = (views.views[key] as? CachedItemView)?.value?.getLegacy(TelegramApplicationIcons.self) as? TelegramApplicationIcons else {
+    |> mapToSignal { views -> Signal<FlowgramApplicationIcons, NoError> in
+        guard let icons = (views.views[key] as? CachedItemView)?.value?.getLegacy(FlowgramApplicationIcons.self) as? FlowgramApplicationIcons else {
             return .single(.init(icons: []))
         }
         return .single(icons)
     }
 }
 
-func _internal_updateApplicationIcons(postbox: Postbox, icons: TelegramApplicationIcons) -> Signal<Void, NoError> {
+func _internal_updateApplicationIcons(postbox: Postbox, icons: FlowgramApplicationIcons) -> Signal<Void, NoError> {
     return postbox.transaction { transaction -> Void in
         let entry = CodableEntry(legacyValue: icons)
-        transaction.putItemCacheEntry(id: TelegramApplicationIcons.entryId, entry: entry)
+        transaction.putItemCacheEntry(id: FlowgramApplicationIcons.entryId, entry: entry)
     }
 }
 

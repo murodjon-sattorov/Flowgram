@@ -3,7 +3,7 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import PasswordSetupUI
 

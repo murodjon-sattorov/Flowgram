@@ -1,8 +1,8 @@
 load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
 
 swift_library(
-    name = "TelegramVoip",
-    module_name = "TelegramVoip",
+    name = "FlowgramVoip",
+    module_name = "FlowgramVoip",
     srcs = glob([
         "Sources/**/*.swift",
     ], exclude = [
@@ -13,8 +13,8 @@ swift_library(
     ],
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
-        "//submodules/TelegramCore:TelegramCore",
-        "//submodules/TelegramUIPreferences:TelegramUIPreferences",
+        "//submodules/FlowgramCore:FlowgramCore",
+        "//submodules/FlowgramUIPreferences:FlowgramUIPreferences",
         "//submodules/TgVoipWebrtc:TgVoipWebrtc",
         "//submodules/FFMpegBinding",
         "//submodules/ManagedFile",

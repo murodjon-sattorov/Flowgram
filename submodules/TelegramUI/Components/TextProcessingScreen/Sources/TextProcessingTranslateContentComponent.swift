@@ -3,12 +3,12 @@ import NaturalLanguage
 import UIKit
 import SwiftSignalKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import AccountContext
 import MultilineTextComponent
 import BundleIconComponent
-import TelegramCore
+import FlowgramCore
 import TranslateUI
 import TooltipComponent
 import Markdown
@@ -75,7 +75,7 @@ final class TextProcessingTranslateContentComponent: Component {
         
         fileprivate(set) var emojify: Bool = false
         fileprivate(set) var isSourceTextExpanded: Bool = false
-        fileprivate(set) var style: TelegramComposeAIMessageMode.StyleReference = .neutral
+        fileprivate(set) var style: FlowgramComposeAIMessageMode.StyleReference = .neutral
         var displayStyleTooltip: Bool = false
         
         fileprivate(set) var isProcessing: Bool = false {
@@ -108,9 +108,9 @@ final class TextProcessingTranslateContentComponent: Component {
     let externalState: ExternalState
     let mode: Mode
     let copyAction: (() -> Void)?
-    let displayLanguageSelectionMenu: (UIView, String, TelegramComposeAIMessageMode.StyleId, Bool,  @escaping (String, TelegramComposeAIMessageMode.StyleReference) -> Void) -> Void
+    let displayLanguageSelectionMenu: (UIView, String, FlowgramComposeAIMessageMode.StyleId, Bool,  @escaping (String, FlowgramComposeAIMessageMode.StyleReference) -> Void) -> Void
     let createStyle: () -> Void
-    let openStyleContextMenu: (TelegramComposeAIMessageMode.StyleReference, ContextGesture, ContextExtractedContentContainingView) -> Void
+    let openStyleContextMenu: (FlowgramComposeAIMessageMode.StyleReference, ContextGesture, ContextExtractedContentContainingView) -> Void
     let present: (ViewController, Any?) -> Void
     let rootViewForTextSelection: () -> UIView?
     let openPeer: (EnginePeer) -> Void
@@ -125,9 +125,9 @@ final class TextProcessingTranslateContentComponent: Component {
         inputText: TextWithEntities,
         mode: Mode,
         copyAction: (() -> Void)?,
-        displayLanguageSelectionMenu: @escaping (UIView, String, TelegramComposeAIMessageMode.StyleId, Bool, @escaping (String, TelegramComposeAIMessageMode.StyleReference) -> Void) -> Void,
+        displayLanguageSelectionMenu: @escaping (UIView, String, FlowgramComposeAIMessageMode.StyleId, Bool, @escaping (String, FlowgramComposeAIMessageMode.StyleReference) -> Void) -> Void,
         createStyle: @escaping () -> Void,
-        openStyleContextMenu: @escaping (TelegramComposeAIMessageMode.StyleReference, ContextGesture, ContextExtractedContentContainingView) -> Void,
+        openStyleContextMenu: @escaping (FlowgramComposeAIMessageMode.StyleReference, ContextGesture, ContextExtractedContentContainingView) -> Void,
         present: @escaping (ViewController, Any?) -> Void,
         rootViewForTextSelection: @escaping () -> UIView?,
         openPeer: @escaping (EnginePeer) -> Void,
@@ -223,7 +223,7 @@ final class TextProcessingTranslateContentComponent: Component {
             }
             
             if let result = component.externalState.result, result.text == nil, self.processDisposable == nil {
-                let mappedMode: TelegramComposeAIMessageMode?
+                let mappedMode: FlowgramComposeAIMessageMode?
                 
                 switch component.mode {
                 case .translate:

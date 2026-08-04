@@ -12,7 +12,7 @@ swift_library(
     deps = [
         "//submodules/Display",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramUI/Components/RasterizedCompositionComponent",
+        "//submodules/FlowgramUI/Components/RasterizedCompositionComponent",
     ],
     visibility = [
         "//visibility:public",

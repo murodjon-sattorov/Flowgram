@@ -15,10 +15,10 @@ swift_library(
         "//submodules/Components/ComponentDisplayAdapters",
         "//submodules/AppBundle",
         "//submodules/Components/MultilineTextComponent",
-        "//submodules/TelegramUI/Components/EmojiStatusComponent",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramUI/Components/EmojiStatusComponent",
+        "//submodules/FlowgramCore",
         "//submodules/AccountContext",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
     ],
     visibility = [
         "//visibility:public",

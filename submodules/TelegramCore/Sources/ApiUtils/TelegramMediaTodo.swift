@@ -1,9 +1,9 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 
-extension TelegramMediaTodo.Item {
+extension FlowgramMediaTodo.Item {
     init(apiItem: Api.TodoItem) {
         switch apiItem {
         case let .todoItem(todoItemData):
@@ -25,7 +25,7 @@ extension TelegramMediaTodo.Item {
     }
 }
 
-extension TelegramMediaTodo.Completion {
+extension FlowgramMediaTodo.Completion {
     init(apiCompletion: Api.TodoCompletion) {
         switch apiCompletion {
         case let .todoCompletion(todoCompletionData):

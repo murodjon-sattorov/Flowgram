@@ -3,13 +3,13 @@ import UIKit
 import Display
 import AccountContext
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import LegacyMediaPickerUI
 import MediaPickerUI
 import ChatHistorySearchContainerNode
 import ChatScheduleTimeController
 import MediaResources
-import TelegramUIPreferences
+import FlowgramUIPreferences
 
 extension PeerInfoScreenNode {
     private func presentMediaScheduleTimePicker(completion: @escaping (Int32, Bool) -> Void) {
@@ -24,7 +24,7 @@ extension PeerInfoScreenNode {
             }
 
             var sendWhenOnlineAvailable = false
-            if let presence = peerView.peerPresences[peer.id] as? TelegramUserPresence, case .present = presence.status {
+            if let presence = peerView.peerPresences[peer.id] as? FlowgramUserPresence, case .present = presence.status {
                 sendWhenOnlineAvailable = true
             }
             if peer.id.namespace == Namespaces.Peer.CloudUser && peer.id.id._internalGetInt64Value() == 777000 {
@@ -207,7 +207,7 @@ extension PeerInfoScreenNode {
                 return
             }
             
-            let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Message(id: messageId))
+            let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.Message(id: messageId))
             |> deliverOnMainQueue).startStandalone(next: { [weak self] message in
                 guard let strongSelf = self, let message = message else {
                     return

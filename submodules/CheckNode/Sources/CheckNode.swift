@@ -3,7 +3,7 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import LegacyComponents
-import TelegramPresentationData
+import FlowgramPresentationData
 
 public struct CheckNodeTheme {
     public var backgroundColor: UIColor

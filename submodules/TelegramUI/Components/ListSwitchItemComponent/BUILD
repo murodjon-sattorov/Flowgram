@@ -12,9 +12,9 @@ swift_library(
     deps = [
         "//submodules/Display",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
         "//submodules/Components/ComponentDisplayAdapters",
-        "//submodules/TelegramUI/Components/SwitchComponent",
+        "//submodules/FlowgramUI/Components/SwitchComponent",
     ],
     visibility = [
         "//visibility:public",

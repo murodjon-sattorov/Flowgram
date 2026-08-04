@@ -1,5 +1,5 @@
 import Postbox
-import TelegramApi
+import FlowgramApi
 import SwiftSignalKit
 
 public enum UpdateChannelJoinToSendError {

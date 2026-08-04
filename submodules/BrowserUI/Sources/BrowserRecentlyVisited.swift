@@ -1,7 +1,7 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramUIPreferences
+import FlowgramUIPreferences
 
 private struct RecentlyVisitedLinkItemId {
     public let rawValue: EngineMemoryBuffer
@@ -28,16 +28,16 @@ public final class RecentVisitedLinkItem: Codable {
         case webPage
     }
     
-    public let webPage: TelegramMediaWebpage
+    public let webPage: FlowgramMediaWebpage
     
-    public init(webPage: TelegramMediaWebpage) {
+    public init(webPage: FlowgramMediaWebpage) {
         self.webPage = webPage
     }
     
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         if let webPageData = try container.decodeIfPresent(Data.self, forKey: .webPage) {
-            self.webPage = EnginePostboxDecoder(buffer: EngineMemoryBuffer(data: webPageData)).decodeRootObject() as! TelegramMediaWebpage
+            self.webPage = EnginePostboxDecoder(buffer: EngineMemoryBuffer(data: webPageData)).decodeRootObject() as! FlowgramMediaWebpage
         } else {
             fatalError()
         }
@@ -53,7 +53,7 @@ public final class RecentVisitedLinkItem: Codable {
     }
 }
 
-func addRecentlyVisitedLink(engine: TelegramEngine, webPage: TelegramMediaWebpage) -> Signal<Never, NoError> {
+func addRecentlyVisitedLink(engine: FlowgramEngine, webPage: FlowgramMediaWebpage) -> Signal<Never, NoError> {
     if let url = webPage.content.url, let itemId = RecentlyVisitedLinkItemId(url) {
         return engine.orderedLists.addOrMoveToFirstPosition(collectionId: ApplicationSpecificOrderedItemListCollectionId.browserRecentlyVisited, id: itemId.rawValue, item: RecentVisitedLinkItem(webPage: webPage), removeTailIfCountExceeds: 10)
     } else {
@@ -61,7 +61,7 @@ func addRecentlyVisitedLink(engine: TelegramEngine, webPage: TelegramMediaWebpag
     }
 }
 
-func removeRecentlyVisitedLink(engine: TelegramEngine, url: String) -> Signal<Never, NoError> {
+func removeRecentlyVisitedLink(engine: FlowgramEngine, url: String) -> Signal<Never, NoError> {
     if let itemId = RecentlyVisitedLinkItemId(url) {
         return engine.orderedLists.removeItem(collectionId: ApplicationSpecificOrderedItemListCollectionId.browserRecentlyVisited, id: itemId.rawValue)
     } else {
@@ -69,14 +69,14 @@ func removeRecentlyVisitedLink(engine: TelegramEngine, url: String) -> Signal<Ne
     }
 }
 
-func clearRecentlyVisitedLinks(engine: TelegramEngine) -> Signal<Never, NoError> {
+func clearRecentlyVisitedLinks(engine: FlowgramEngine) -> Signal<Never, NoError> {
     return engine.orderedLists.clear(collectionId: ApplicationSpecificOrderedItemListCollectionId.browserRecentlyVisited)
 }
 
-func recentlyVisitedLinks(engine: TelegramEngine) -> Signal<[TelegramMediaWebpage], NoError> {
-    return engine.data.subscribe(TelegramEngine.EngineData.Item.OrderedLists.ListItems(collectionId: ApplicationSpecificOrderedItemListCollectionId.browserRecentlyVisited))
-    |> map { items -> [TelegramMediaWebpage] in
-        var result: [TelegramMediaWebpage] = []
+func recentlyVisitedLinks(engine: FlowgramEngine) -> Signal<[FlowgramMediaWebpage], NoError> {
+    return engine.data.subscribe(FlowgramEngine.EngineData.Item.OrderedLists.ListItems(collectionId: ApplicationSpecificOrderedItemListCollectionId.browserRecentlyVisited))
+    |> map { items -> [FlowgramMediaWebpage] in
+        var result: [FlowgramMediaWebpage] = []
         for item in items {
             if let link = item.contents.get(RecentVisitedLinkItem.self) {
                 result.append(link.webPage)

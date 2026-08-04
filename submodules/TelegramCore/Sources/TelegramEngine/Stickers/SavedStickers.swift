@@ -1,6 +1,6 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 import SwiftSignalKit
 
 public enum SavedStickerResult {
@@ -8,7 +8,7 @@ public enum SavedStickerResult {
     case limitExceeded(Int32, Int32)
 }
 
-func _internal_toggleStickerSaved(postbox: Postbox, network: Network, accountPeerId: PeerId, file: TelegramMediaFile, saved: Bool) -> Signal<SavedStickerResult, AddSavedStickerError> {
+func _internal_toggleStickerSaved(postbox: Postbox, network: Network, accountPeerId: PeerId, file: FlowgramMediaFile, saved: Bool) -> Signal<SavedStickerResult, AddSavedStickerError> {
     if saved {
         return postbox.transaction { transaction -> Signal<SavedStickerResult, AddSavedStickerError> in
             let isPremium = transaction.getPeer(accountPeerId)?.isPremium ?? false

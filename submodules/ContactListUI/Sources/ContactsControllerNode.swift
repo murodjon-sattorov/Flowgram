@@ -2,10 +2,10 @@ import Display
 import UIKit
 import AsyncDisplayKit
 import UIKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import DeviceAccess
 import AccountContext
 import SearchBarNode

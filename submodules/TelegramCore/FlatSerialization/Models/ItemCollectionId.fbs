@@ -1,4 +1,4 @@
-namespace TelegramCore;
+namespace FlowgramCore;
 
 struct ItemCollectionId {
     namespace: int;

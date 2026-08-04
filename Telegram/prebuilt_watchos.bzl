@@ -7,7 +7,7 @@ it through the providers that `ios_application(watch_application = ...)` consume
   * AppleBundleInfo      — bundle metadata (the host reads only `.product_type`).
   * AppleEmbeddableInfo  — `watch_bundles` (the zipped .app placed under Watch/).
 
-The watch source tree is the committed in-repo snapshot at `Telegram/WatchApp/` (tracked
+The watch source tree is the committed in-repo snapshot at `Flowgram/WatchApp/` (tracked
 inputs). To update it, re-sync from the standalone tgwatch repo via
 `tgwatch/tools/export-sources.sh`.
 
@@ -25,7 +25,7 @@ load(
 load("@build_bazel_rules_apple//apple/internal/providers:embeddable_info.bzl", "AppleEmbeddableInfo")
 
 def _apple_prebuilt_watchos_application_impl(ctx):
-    # The watch app is built from the committed in-repo snapshot at Telegram/WatchApp,
+    # The watch app is built from the committed in-repo snapshot at Flowgram/WatchApp,
     # tracked as inputs (incremental + cacheable).
     source_path = ctx.attr.in_repo_source_dir
     api_id = ctx.var.get("watchApiId", "0")
@@ -123,12 +123,12 @@ apple_prebuilt_watchos_application = rule(
         "bundle_name": attr.string(default = "tgwatch Watch App"),
         "minimum_os_version": attr.string(default = "26.0"),
         "srcs": attr.label(
-            default = "//Telegram/WatchApp:sources",
+            default = "//Flowgram/WatchApp:sources",
             allow_files = True,
             doc = "Committed in-repo watch source snapshot (tracked inputs).",
         ),
         "in_repo_source_dir": attr.string(
-            default = "Telegram/WatchApp",
+            default = "Flowgram/WatchApp",
             doc = "Execroot-relative path to the committed snapshot (must match the package of 'srcs').",
         ),
         "versions_json": attr.label(
@@ -137,7 +137,7 @@ apple_prebuilt_watchos_application = rule(
             doc = "Source of the marketing version (key 'app'), kept in sync with the host app.",
         ),
         "_worker": attr.label(
-            default = "//Telegram:prebuilt_watchos_build.sh",
+            default = "//Flowgram:prebuilt_watchos_build.sh",
             allow_single_file = True,
         ),
     },

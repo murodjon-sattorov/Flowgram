@@ -1,6 +1,6 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 import SwiftSignalKit
 
 func fetchAndUpdateSupplementalCachedPeerData(peerId rawPeerId: PeerId, accountPeerId: PeerId, network: Network, postbox: Postbox) -> Signal<Bool, NoError> {
@@ -22,7 +22,7 @@ func fetchAndUpdateSupplementalCachedPeerData(peerId rawPeerId: PeerId, accountP
             }
             
             let peer: Peer
-            if let secretChat = rawPeer as? TelegramSecretChat {
+            if let secretChat = rawPeer as? FlowgramSecretChat {
                 guard let user = transaction.getPeer(secretChat.regularPeerId) else {
                     return .single(false)
                 }
@@ -31,7 +31,7 @@ func fetchAndUpdateSupplementalCachedPeerData(peerId rawPeerId: PeerId, accountP
                 peer = rawPeer
             }
             
-            if let channel = peer as? TelegramChannel, channel.flags.contains(.isMonoforum) {
+            if let channel = peer as? FlowgramChannel, channel.flags.contains(.isMonoforum) {
                 return .single(false)
             }
                 
@@ -59,7 +59,7 @@ func fetchAndUpdateSupplementalCachedPeerData(peerId rawPeerId: PeerId, accountP
                 return postbox.transaction { transaction -> Bool in
                     var peerStatusSettings: PeerStatusSettings
                     if let peer = transaction.getPeer(peer.id), let associatedPeerId = peer.associatedPeerId, !transaction.isPeerContact(peerId: associatedPeerId) {
-                        if let peer = peer as? TelegramSecretChat, case .creator = peer.role {
+                        if let peer = peer as? FlowgramSecretChat, case .creator = peer.role {
                             peerStatusSettings = PeerStatusSettings(flags: [], managingBot: nil)
                         } else {
                             peerStatusSettings = PeerStatusSettings(flags: [.canReport], managingBot: nil)
@@ -166,7 +166,7 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
             }
             
             let peer: Peer
-            if let secretChat = rawPeer as? TelegramSecretChat {
+            if let secretChat = rawPeer as? FlowgramSecretChat {
                 guard let user = transaction.getPeer(secretChat.regularPeerId) else {
                     return (nil, nil, rawPeerId)
                 }
@@ -184,7 +184,7 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
         |> mapToSignal { inputUser, maybePeer, peerId -> Signal<Bool, NoError> in
             if let inputUser = inputUser {
                 let editableBotInfo: Signal<EditableBotInfo?, NoError>
-                if let user = maybePeer as? TelegramUser, let botInfo = user.botInfo, botInfo.flags.contains(.canEdit) {
+                if let user = maybePeer as? FlowgramUser, let botInfo = user.botInfo, botInfo.flags.contains(.canEdit) {
                     let flags: Int32 = (1 << 0)
                     editableBotInfo = network.request(Api.functions.bots.getBotInfo(flags: flags, bot: inputUser, langCode: ""))
                     |> map(Optional.init)
@@ -207,7 +207,7 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
                 }
                 
                 let botPreview: Signal<CachedUserData.BotPreview?, NoError>
-                if let user = maybePeer as? TelegramUser, let botInfo = user.botInfo {
+                if let user = maybePeer as? FlowgramUser, let botInfo = user.botInfo {
                     if botInfo.flags.contains(.canEdit) {
                         botPreview = _internal_requestBotAdminPreview(network: network, peerId: user.id, inputUser: inputUser, language: nil)
                     } else {
@@ -247,7 +247,7 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
                             }
                             let _ = accountUser
                             
-                            var mappedConnectedBot: TelegramAccountConnectedBot?
+                            var mappedConnectedBot: FlowgramAccountConnectedBot?
                             
                             if let additionalConnectedBots {
                                 switch additionalConnectedBots {
@@ -259,10 +259,10 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
                                         switch apiBot {
                                         case let .connectedBot(connectedBotData):
                                             let (botId, recipients, rights, device, date, location) = (connectedBotData.botId, connectedBotData.recipients, connectedBotData.rights, connectedBotData.device, connectedBotData.date, connectedBotData.location)
-                                            mappedConnectedBot = TelegramAccountConnectedBot(
+                                            mappedConnectedBot = FlowgramAccountConnectedBot(
                                                 id: PeerId(namespace: Namespaces.Peer.CloudUser, id: PeerId.Id._internalFromInt64Value(botId)),
-                                                recipients: TelegramBusinessRecipients(apiValue: recipients),
-                                                rights: TelegramBusinessBotRights(apiValue: rights),
+                                                recipients: FlowgramBusinessRecipients(apiValue: recipients),
+                                                rights: FlowgramBusinessBotRights(apiValue: rights),
                                                 device: device,
                                                 date: date,
                                                 location: location
@@ -276,7 +276,7 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
                             case let .userFull(userFullData):
                                 let userFullNotifySettings = userFullData.notifySettings
                                 updatePeers(transaction: transaction, accountPeerId: accountPeerId, peers: parsedPeers)
-                                transaction.updateCurrentPeerNotificationSettings([peerId: TelegramPeerNotificationSettings(apiSettings: userFullNotifySettings)])
+                                transaction.updateCurrentPeerNotificationSettings([peerId: FlowgramPeerNotificationSettings(apiSettings: userFullNotifySettings)])
                             }
                             transaction.updatePeerCachedData(peerIds: [peerId], update: { peerId, current in
                                 let previous: CachedUserData
@@ -366,43 +366,43 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
                                         
                                         let autoremoveTimeout: CachedPeerAutoremoveTimeout = .known(CachedPeerAutoremoveTimeout.Value(userFullTtlPeriod))
                                     
-                                        let personalPhoto = apiPersonalPhoto.flatMap { telegramMediaImageFromApiPhoto($0) }
-                                        let photo = profilePhoto.flatMap { telegramMediaImageFromApiPhoto($0) }
-                                        let fallbackPhoto = apiFallbackPhoto.flatMap { telegramMediaImageFromApiPhoto($0) }
+                                        let personalPhoto = apiPersonalPhoto.flatMap { flowgramMediaImageFromApiPhoto($0) }
+                                        let photo = profilePhoto.flatMap { flowgramMediaImageFromApiPhoto($0) }
+                                        let fallbackPhoto = apiFallbackPhoto.flatMap { flowgramMediaImageFromApiPhoto($0) }
                                                                         
-                                        let wallpaper = userWallpaper.flatMap { TelegramWallpaper(apiWallpaper: $0) }
+                                        let wallpaper = userWallpaper.flatMap { FlowgramWallpaper(apiWallpaper: $0) }
                                     
-                                        var mappedBusinessHours: TelegramBusinessHours?
+                                        var mappedBusinessHours: FlowgramBusinessHours?
                                         if let businessWorkHours {
-                                            mappedBusinessHours = TelegramBusinessHours(apiWorkingHours: businessWorkHours)
+                                            mappedBusinessHours = FlowgramBusinessHours(apiWorkingHours: businessWorkHours)
                                         }
                                         
-                                        var mappedBusinessLocation: TelegramBusinessLocation?
+                                        var mappedBusinessLocation: FlowgramBusinessLocation?
                                         if let businessLocation {
-                                            mappedBusinessLocation = TelegramBusinessLocation(apiLocation: businessLocation)
+                                            mappedBusinessLocation = FlowgramBusinessLocation(apiLocation: businessLocation)
                                         }
                                     
-                                        var mappedGreetingMessage: TelegramBusinessGreetingMessage?
+                                        var mappedGreetingMessage: FlowgramBusinessGreetingMessage?
                                         if let greetingMessage {
-                                            mappedGreetingMessage = TelegramBusinessGreetingMessage(apiGreetingMessage: greetingMessage)
+                                            mappedGreetingMessage = FlowgramBusinessGreetingMessage(apiGreetingMessage: greetingMessage)
                                         }
                                     
-                                        var mappedAwayMessage: TelegramBusinessAwayMessage?
+                                        var mappedAwayMessage: FlowgramBusinessAwayMessage?
                                         if let awayMessage {
-                                            mappedAwayMessage = TelegramBusinessAwayMessage(apiAwayMessage: awayMessage)
+                                            mappedAwayMessage = FlowgramBusinessAwayMessage(apiAwayMessage: awayMessage)
                                         }
                                     
-                                        var mappedBusinessIntro: TelegramBusinessIntro?
+                                        var mappedBusinessIntro: FlowgramBusinessIntro?
                                         if let businessIntro {
-                                            mappedBusinessIntro = TelegramBusinessIntro(apiBusinessIntro: businessIntro)
+                                            mappedBusinessIntro = FlowgramBusinessIntro(apiBusinessIntro: businessIntro)
                                         }
                                     
-                                        var mappedBirthday: TelegramBirthday?
+                                        var mappedBirthday: FlowgramBirthday?
                                         if let birthday {
-                                            mappedBirthday = TelegramBirthday(apiBirthday: birthday)
+                                            mappedBirthday = FlowgramBirthday(apiBirthday: birthday)
                                         }
                                     
-                                        var personalChannel: TelegramPersonalChannel?
+                                        var personalChannel: FlowgramPersonalChannel?
                                         if let personalChannelId {
                                             let channelPeerId = PeerId(namespace: Namespaces.Peer.CloudChannel, id: PeerId.Id._internalFromInt64Value(personalChannelId))
                                             
@@ -416,38 +416,38 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
                                                 }
                                             }
                                             
-                                            personalChannel = TelegramPersonalChannel(
+                                            personalChannel = FlowgramPersonalChannel(
                                                 peerId: channelPeerId,
                                                 subscriberCount: subscriberCount,
                                                 topMessageId: personalChannelMessage
                                             )
                                         }
                                     
-                                        var mappedStarRefProgram: TelegramStarRefProgram?
+                                        var mappedStarRefProgram: FlowgramStarRefProgram?
                                         if let starRefProgram {
-                                            mappedStarRefProgram = TelegramStarRefProgram(apiStarRefProgram: starRefProgram)
+                                            mappedStarRefProgram = FlowgramStarRefProgram(apiStarRefProgram: starRefProgram)
                                         }
                                     
                                         let verification = apiVerification.flatMap { PeerVerification(apiBotVerification: $0) }
                                         
                                         let sendPaidMessageStars = apiSendPaidMessageStars.flatMap { StarsAmount(value: $0, nanos: 0) }
                                     
-                                        let disallowedGifts = TelegramDisallowedGifts(apiDisallowedGifts: disallowedStarGifts)
+                                        let disallowedGifts = FlowgramDisallowedGifts(apiDisallowedGifts: disallowedStarGifts)
                                     
-                                        let botGroupAdminRights = groupAdminRights.flatMap { TelegramChatAdminRights(apiAdminRights: $0) }
-                                        let botChannelAdminRights = channelAdminRights.flatMap { TelegramChatAdminRights(apiAdminRights: $0) }
+                                        let botGroupAdminRights = groupAdminRights.flatMap { FlowgramChatAdminRights(apiAdminRights: $0) }
+                                        let botChannelAdminRights = channelAdminRights.flatMap { FlowgramChatAdminRights(apiAdminRights: $0) }
                                     
-                                        let mappedStarRating = starsRating.flatMap(TelegramStarRating.init(apiRating:))
-                                        var pendingRating: TelegramStarPendingRating?
+                                        let mappedStarRating = starsRating.flatMap(FlowgramStarRating.init(apiRating:))
+                                        var pendingRating: FlowgramStarPendingRating?
                                         if let starsMyPendingRating, let starsMyPendingRatingDate {
-                                            pendingRating = TelegramStarPendingRating(
-                                                rating: TelegramStarRating(apiRating: starsMyPendingRating),
+                                            pendingRating = FlowgramStarPendingRating(
+                                                rating: FlowgramStarRating(apiRating: starsMyPendingRating),
                                                 timestamp: starsMyPendingRatingDate
                                             )
                                         }
                                     
-                                        let mappedMainProfileTab = mainTab.flatMap { TelegramProfileTab(apiTab: $0) }
-                                        let mappedSavedMusic = savedMusic.flatMap { telegramMediaFileFromApiDocument($0, altDocuments: nil) }
+                                        let mappedMainProfileTab = mainTab.flatMap { FlowgramProfileTab(apiTab: $0) }
+                                        let mappedSavedMusic = savedMusic.flatMap { flowgramMediaFileFromApiDocument($0, altDocuments: nil) }
                                     
                                         let mappedChatTheme: ChatTheme? = userFullChatTheme.flatMap { ChatTheme(apiChatTheme: $0) }
                                     
@@ -522,7 +522,7 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
                             switch fullChat {
                             case let .chatFull(chatFullData):
                                 let (notifySettings) = (chatFullData.notifySettings)
-                                transaction.updateCurrentPeerNotificationSettings([peerId: TelegramPeerNotificationSettings(apiSettings: notifySettings)])
+                                transaction.updateCurrentPeerNotificationSettings([peerId: FlowgramPeerNotificationSettings(apiSettings: notifySettings)])
                             case .channelFull:
                                 break
                             }
@@ -558,7 +558,7 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
                                     }
                                 }
                                 
-                                let photo: TelegramMediaImage? = chatFullChatPhoto.flatMap { telegramMediaImageFromApiPhoto($0) }
+                                let photo: FlowgramMediaImage? = chatFullChatPhoto.flatMap { flowgramMediaImageFromApiPhoto($0) }
                                 
                                 let exportedInvitation = chatFullExportedInvite.flatMap { ExportedInvitation(apiExportedInvite: $0) }
                                 let pinnedMessageId = chatFullPinnedMsgId.flatMap({ MessageId(peerId: peerId, namespace: Namespaces.Message.Cloud, id: $0) })
@@ -651,7 +651,7 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
                 
                 
                 let participantSignal: Signal<Api.channels.ChannelParticipant?, NoError>
-                if let channel = maybePeer as? TelegramChannel, channel.flags.contains(.isMonoforum) {
+                if let channel = maybePeer as? FlowgramChannel, channel.flags.contains(.isMonoforum) {
                     participantSignal = .single(nil)
                 } else {
                     participantSignal = network.request(Api.functions.channels.getParticipant(channel: inputChannel, participant: .inputPeerSelf))
@@ -671,7 +671,7 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
                                     switch fullChat {
                                     case let .channelFull(channelFullData):
                                         let notifySettings = channelFullData.notifySettings
-                                        transaction.updateCurrentPeerNotificationSettings([peerId: TelegramPeerNotificationSettings(apiSettings: notifySettings)])
+                                        transaction.updateCurrentPeerNotificationSettings([peerId: FlowgramPeerNotificationSettings(apiSettings: notifySettings)])
                                     case .chatFull:
                                         break
                                     }
@@ -829,7 +829,7 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
                                                 }
                                             }
                                             
-                                            let photo = telegramMediaImageFromApiPhoto(chatPhoto)
+                                            let photo = flowgramMediaImageFromApiPhoto(chatPhoto)
                                         
                                             let emojiPack: StickerPackCollectionInfo? = emojiSet.flatMap { apiSet -> StickerPackCollectionInfo in
                                                 let namespace: ItemCollectionId.Namespace
@@ -892,13 +892,13 @@ func _internal_fetchAndUpdateCachedPeerData(accountPeerId: PeerId, peerId rawPee
                                                 let membersHidden = (flags2 & (1 << 2)) != 0
                                                 let forumViewAsMessages = (flags2 & (1 << 6)) != 0
                                                 
-                                                let wallpaper = wallpaper.flatMap { TelegramWallpaper(apiWallpaper: $0) }
+                                                let wallpaper = wallpaper.flatMap { FlowgramWallpaper(apiWallpaper: $0) }
                                                 
                                                 let verification = verification.flatMap { PeerVerification(apiBotVerification: $0) }
                                                 
                                                 let mappedSendPaidMessageStars = sendPaidMessageStars.flatMap { StarsAmount(value: $0, nanos: 0) }
                                                                
-                                                let mappedMainProfileTab = mainTab.flatMap { TelegramProfileTab(apiTab: $0) }
+                                                let mappedMainProfileTab = mainTab.flatMap { FlowgramProfileTab(apiTab: $0) }
                                                 
                                                 let mappedChatTheme: ChatTheme? = themeEmoticon.flatMap { .emoticon($0) }
                                                 

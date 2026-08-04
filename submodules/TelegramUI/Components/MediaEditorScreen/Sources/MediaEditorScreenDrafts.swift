@@ -3,7 +3,7 @@ import UIKit
 import Display
 import CoreLocation
 import Photos
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import MediaEditor
 import DrawingUI

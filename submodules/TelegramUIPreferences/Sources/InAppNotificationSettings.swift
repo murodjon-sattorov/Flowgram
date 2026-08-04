@@ -1,6 +1,6 @@
 import Foundation
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 
 public enum TotalUnreadCountDisplayStyle: Int32 {
     case filtered = 0
@@ -103,7 +103,7 @@ public struct InAppNotificationSettings: Codable, Equatable {
     }
 }
 
-public func updateInAppNotificationSettingsInteractively(accountManager: AccountManager<TelegramAccountManagerTypes>, _ f: @escaping (InAppNotificationSettings) -> InAppNotificationSettings) -> Signal<Void, NoError> {
+public func updateInAppNotificationSettingsInteractively(accountManager: AccountManager<FlowgramAccountManagerTypes>, _ f: @escaping (InAppNotificationSettings) -> InAppNotificationSettings) -> Signal<Void, NoError> {
     return accountManager.transaction { transaction -> Void in
         transaction.updateSharedData(ApplicationSpecificSharedDataKeys.inAppNotificationSettings, { entry in
             let currentSettings: InAppNotificationSettings

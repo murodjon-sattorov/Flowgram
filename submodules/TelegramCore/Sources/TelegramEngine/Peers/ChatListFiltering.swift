@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 
 public struct ChatListFilterPeerCategories: OptionSet, Hashable {
@@ -851,8 +851,8 @@ private func loadAndStorePeerChatInfos(accountPeerId: PeerId, postbox: Postbox, 
                         var isExcludedFromChatList = false
                         for chat in chats {
                             if chat.peerId == peerId {
-                                if let groupOrChannel = parseTelegramGroupOrChannel(chat: chat) {
-                                    if let group = groupOrChannel as? TelegramGroup {
+                                if let groupOrChannel = parseFlowgramGroupOrChannel(chat: chat) {
+                                    if let group = groupOrChannel as? FlowgramGroup {
                                         if group.flags.contains(.deactivated) {
                                             isExcludedFromChatList = true
                                         } else {
@@ -863,7 +863,7 @@ private func loadAndStorePeerChatInfos(accountPeerId: PeerId, postbox: Postbox, 
                                                 isExcludedFromChatList = true
                                             }
                                         }
-                                    } else if let channel = groupOrChannel as? TelegramChannel {
+                                    } else if let channel = groupOrChannel as? FlowgramChannel {
                                         switch channel.participationStatus {
                                         case .member:
                                             break
@@ -893,7 +893,7 @@ private func loadAndStorePeerChatInfos(accountPeerId: PeerId, postbox: Postbox, 
                             transaction.updatePeerChatListInclusion(peerId, inclusion: .ifHasMessagesOrOneOf(groupId: groupId, pinningIndex: currentPinningIndex, minTimestamp: currentMinTimestamp))
                         }
                         
-                        notificationSettings[peer.peerId] = TelegramPeerNotificationSettings(apiSettings: notifySettings)
+                        notificationSettings[peer.peerId] = FlowgramPeerNotificationSettings(apiSettings: notifySettings)
                         
                         ttlPeriods[peer.peerId] = .known(ttlPeriod.flatMap(CachedPeerAutoremoveTimeout.Value.init(peerValue:)))
                         

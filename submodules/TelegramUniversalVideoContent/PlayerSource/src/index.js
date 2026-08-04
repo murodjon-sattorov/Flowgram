@@ -19,7 +19,7 @@ if (typeof window === 'undefined') {
     global.isJsCore = true;
 
     global.navigator = {
-        userAgent: "Telegram"
+        userAgent: "Flowgram"
     };
 
     global.now = function() {

@@ -4,7 +4,7 @@ exports_files([
 	"NotificationContent.mobileprovision",
 	"NotificationService.mobileprovision",
 	"Share.mobileprovision",
-	"Telegram.mobileprovision",
+	"Flowgram.mobileprovision",
 	"WatchApp.mobileprovision",
 	"WatchExtension.mobileprovision",
 	"Widget.mobileprovision",

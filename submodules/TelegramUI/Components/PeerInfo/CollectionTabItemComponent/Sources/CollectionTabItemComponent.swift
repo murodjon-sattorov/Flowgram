@@ -2,8 +2,8 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import MultilineTextComponent
 import BundleIconComponent
 import TabSelectorComponent
@@ -15,7 +15,7 @@ public final class CollectionTabItemComponent: Component {
     public typealias EnvironmentType = TabSelectorComponent.ItemEnvironment
     
     public enum Icon: Equatable {
-        case collection(TelegramMediaFile)
+        case collection(FlowgramMediaFile)
         case add
     }
     

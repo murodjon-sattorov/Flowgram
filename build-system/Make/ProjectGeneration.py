@@ -10,14 +10,14 @@ def remove_directory(path):
         shutil.rmtree(path)
 
 def generate_xcodeproj(build_environment: BuildEnvironment, disable_extensions, disable_provisioning_profiles, include_release, generate_dsym, bazel_app_arguments, target_name):
-    if target_name == 'Telegram':
-        # The app target/package directory stays 'Telegram/', but the ios_application
-        # target and the xcodeproj rule are named 'Flowgram' (=> //Telegram:Flowgram and
-        # //Telegram:Flowgram_xcodeproj). app_target stays the 'Telegram' package so the
-        # //Telegram:disable* config flags below still resolve.
-        app_target_spec = 'Telegram:Flowgram'
-        app_target = 'Telegram'
-        app_target_clean = 'Telegram'
+    if target_name == 'Flowgram':
+        # The app target/package directory stays 'Flowgram/', but the ios_application
+        # target and the xcodeproj rule are named 'Flowgram' (=> //Flowgram:Flowgram and
+        # //Flowgram:Flowgram_xcodeproj). app_target stays the 'Flowgram' package so the
+        # //Flowgram:disable* config flags below still resolve.
+        app_target_spec = 'Flowgram:Flowgram'
+        app_target = 'Flowgram'
+        app_target_clean = 'Flowgram'
     elif '/' in target_name:
         app_target_spec = target_name.split('/')[0] + '/' + target_name.split('/')[1] + ':' + target_name.split('/')[1]
         app_target = target_name
@@ -31,7 +31,7 @@ def generate_xcodeproj(build_environment: BuildEnvironment, disable_extensions, 
 
     bazel_generate_arguments += ['run', '//{}_xcodeproj'.format(app_target_spec)]
 
-    if target_name == 'Telegram':
+    if target_name == 'Flowgram':
         if disable_extensions:
             bazel_generate_arguments += ['--//{}:disableExtensions'.format(app_target)]
         bazel_generate_arguments += ['--//{}:disableStripping'.format(app_target)]
@@ -40,7 +40,7 @@ def generate_xcodeproj(build_environment: BuildEnvironment, disable_extensions, 
     for argument in bazel_app_arguments:
         project_bazel_arguments.append(argument)
 
-    if target_name == 'Telegram':
+    if target_name == 'Flowgram':
         if disable_extensions:
             project_bazel_arguments += ['--//{}:disableExtensions'.format(app_target)]
         project_bazel_arguments += ['--//{}:disableStripping'.format(app_target)]
@@ -57,9 +57,9 @@ def generate_xcodeproj(build_environment: BuildEnvironment, disable_extensions, 
 
     call_executable(bazel_generate_arguments)
 
-    if target_name == 'Telegram':
-        # The app target/package stay named "Telegram" internally, but the generated
-        # Xcode project is renamed to Flowgram via project_name in Telegram/BUILD.
+    if target_name == 'Flowgram':
+        # The app target/package stay named "Flowgram" internally, but the generated
+        # Xcode project is renamed to Flowgram via project_name in Flowgram/BUILD.
         xcodeproj_path = '{}/Flowgram.xcodeproj'.format(app_target_spec.split(':')[0])
     else:
         xcodeproj_path = '{}.xcodeproj'.format(app_target_spec.replace(':', '/'))

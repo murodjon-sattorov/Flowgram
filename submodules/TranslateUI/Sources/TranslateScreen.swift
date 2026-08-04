@@ -2,11 +2,11 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AccountContext
 import SwiftUI
-import TelegramUIPreferences
+import FlowgramUIPreferences
 
 public func presentTranslateScreen(
     context: AccountContext,

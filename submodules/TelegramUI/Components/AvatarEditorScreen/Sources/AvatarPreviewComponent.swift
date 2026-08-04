@@ -6,13 +6,13 @@ import ComponentFlow
 import SwiftSignalKit
 import ViewControllerComponent
 import ComponentDisplayAdapters
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import EmojiStatusComponent
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import StickerResources
 import AvatarBackground
 
@@ -21,13 +21,13 @@ final class AvatarPreviewComponent: Component {
     
     let context: AccountContext
     let background: AvatarBackground
-    let file: TelegramMediaFile?
+    let file: FlowgramMediaFile?
     let tapped: () -> Void
     
     init(
         context: AccountContext,
         background: AvatarBackground,
-        file: TelegramMediaFile?,
+        file: FlowgramMediaFile?,
         tapped: @escaping () -> Void
     ) {
         self.context = context

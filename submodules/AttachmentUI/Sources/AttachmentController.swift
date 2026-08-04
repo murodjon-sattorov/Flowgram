@@ -4,11 +4,11 @@ import Display
 import AsyncDisplayKit
 import SwiftSignalKit
 import ComponentFlow
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import UIKitRuntimeUtils
 import MediaResources
 import LegacyMessageInputPanel

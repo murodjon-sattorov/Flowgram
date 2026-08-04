@@ -2,8 +2,8 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import CheckNode
 import ListSectionComponent
 import ComponentFlow
@@ -1057,7 +1057,7 @@ public final class ListComposePollOptionComponent: Component {
             let imageNodeFrame = CGRect(origin: CGPoint(x: size.width - 16.0 - imageNodeSize.width + self.revealOffset, y: size.height - minHeight + floor((minHeight - imageNodeSize.height) * 0.5)), size: imageNodeSize)
             
             var isSticker = false
-            if let attachment = component.attachment, let file = attachment.media?.media as? TelegramMediaFile, file.isSticker || file.isCustomEmoji {
+            if let attachment = component.attachment, let file = attachment.media?.media as? FlowgramMediaFile, file.isSticker || file.isCustomEmoji {
                 isSticker = true
                 
                 var updateMedia = false
@@ -1144,13 +1144,13 @@ public final class ListComposePollOptionComponent: Component {
                 var isVideo = false
                 var webpageIconTintColor: UIColor?
                 var webpageHasImageThumbnail = false
-                if let image = media.media as? TelegramMediaImage, let largest = largestImageRepresentation(image.representations), let photoReference = media.concrete(TelegramMediaImage.self) {
+                if let image = media.media as? FlowgramMediaImage, let largest = largestImageRepresentation(image.representations), let photoReference = media.concrete(FlowgramMediaImage.self) {
                     imageSize = largest.dimensions.cgSize.aspectFilled(imageNodeSize)
                     
                     if updateMedia {
                         imageNode.setSignal(chatMessagePhoto(postbox: component.context.account.postbox, userLocation: .other, photoReference: photoReference))
                     }
-                } else if let file = media.media as? TelegramMediaFile, let fileReference = media.concrete(TelegramMediaFile.self) {
+                } else if let file = media.media as? FlowgramMediaFile, let fileReference = media.concrete(FlowgramMediaFile.self) {
                     if let dimensions = file.dimensions {
                         imageSize = dimensions.cgSize.aspectFilled(imageNodeSize)
                     }
@@ -1182,7 +1182,7 @@ public final class ListComposePollOptionComponent: Component {
                             return context
                         }))
                     }
-                } else if let webpage = media.media as? TelegramMediaWebpage {
+                } else if let webpage = media.media as? FlowgramMediaWebpage {
                     if case let .Loaded(content) = webpage.content, let image = content.image {
                         if let largest = largestImageRepresentation(image.representations) {
                             imageSize = largest.dimensions.cgSize.aspectFilled(imageNodeSize)
@@ -1211,7 +1211,7 @@ public final class ListComposePollOptionComponent: Component {
                         }
                         webpageIconTintColor = component.theme.list.itemAccentColor
                     }
-                } else if let map = media.media as? TelegramMediaMap {
+                } else if let map = media.media as? FlowgramMediaMap {
                     imageSize = CGSize(width: 40.0, height: 40.0)
                     if updateMedia {
                         let resource = MapSnapshotMediaResource(latitude: map.latitude, longitude: map.longitude, width: Int32(imageSize.width), height: Int32(imageSize.height))

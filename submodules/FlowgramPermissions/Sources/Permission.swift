@@ -1,6 +1,6 @@
 import Foundation
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import DeviceAccess
 import AccountContext
 

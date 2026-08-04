@@ -8,7 +8,7 @@ import MultilineTextComponent
 import BundleIconComponent
 import TextFormat
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import GlassBackgroundComponent
 import CheckComponent
 

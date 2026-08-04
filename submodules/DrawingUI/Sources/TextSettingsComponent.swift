@@ -3,7 +3,7 @@ import UIKit
 import Display
 import ComponentFlow
 import LegacyComponents
-import TelegramCore
+import FlowgramCore
 import LottieAnimationComponent
 import MediaEditor
 

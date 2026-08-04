@@ -13,8 +13,8 @@ swift_library(
         "//submodules/AsyncDisplayKit",
         "//submodules/Display",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramPresentationData",
-        "//submodules/TelegramUI/Components/AlertComponent",
+        "//submodules/FlowgramPresentationData",
+        "//submodules/FlowgramUI/Components/AlertComponent",
     ],
     visibility = [
         "//visibility:public",

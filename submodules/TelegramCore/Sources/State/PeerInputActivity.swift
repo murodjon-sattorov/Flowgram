@@ -1,6 +1,6 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 public struct EmojiInteraction: Equatable {
     public struct Animation: Equatable {

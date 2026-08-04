@@ -1,6 +1,6 @@
 import Foundation
-import TelegramCore
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramUIPreferences
 import SwiftSignalKit
 
 public protocol DownloadedMediaStoreManager: AnyObject {

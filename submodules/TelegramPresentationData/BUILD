@@ -1,8 +1,8 @@
 load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
 
 swift_library(
-    name = "TelegramPresentationData",
-    module_name = "TelegramPresentationData",
+    name = "FlowgramPresentationData",
+    module_name = "FlowgramPresentationData",
     srcs = glob([
         "Sources/**/*.swift",
     ]),
@@ -10,18 +10,18 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramCore:TelegramCore",
+        "//submodules/FlowgramCore:FlowgramCore",
         "//submodules/Postbox:Postbox",
         "//submodules/Display:Display",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
-        "//submodules/TelegramUIPreferences:TelegramUIPreferences",
+        "//submodules/FlowgramUIPreferences:FlowgramUIPreferences",
         "//submodules/MediaResources:MediaResources",
         "//submodules/AppBundle:AppBundle",
         "//submodules/StringPluralization:StringPluralization",
         "//submodules/Sunrise:Sunrise",
         "//submodules/TinyThumbnail:TinyThumbnail",
         "//submodules/FastBlur:FastBlur",
-        "//Telegram:PresentationStrings",
+        "//Flowgram:PresentationStrings",
     ],
     visibility = [
         "//visibility:public",

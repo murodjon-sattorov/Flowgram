@@ -6,9 +6,9 @@ import ComponentFlow
 import SwiftSignalKit
 import ViewControllerComponent
 import ComponentDisplayAdapters
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import DrawingUI
 import MediaEditor

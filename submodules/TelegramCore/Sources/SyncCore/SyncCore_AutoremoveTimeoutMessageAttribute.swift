@@ -146,9 +146,9 @@ public extension Message {
         
         for media in self.media {
             switch media {
-                case _ as TelegramMediaImage:
+                case _ as FlowgramMediaImage:
                     return true
-                case let file as TelegramMediaFile:
+                case let file as FlowgramMediaFile:
                     if file.isVideo || file.isAnimated || file.isVoice || file.isMusic {
                         return true
                     }

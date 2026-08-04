@@ -15,7 +15,7 @@
 
 #import <libkern/OSAtomic.h>
 
-NSString *const TGBridgeContextDomain = @"com.telegram.BridgeContext";
+NSString *const TGBridgeContextDomain = @"com.flowgram.BridgeContext";
 
 const NSTimeInterval TGBridgeClientTimerInterval = 4.0;
 const NSTimeInterval TGBridgeClientWakeInterval = 2.0;

@@ -4,10 +4,10 @@ import Display
 import AsyncDisplayKit
 import SwiftSignalKit
 import Postbox
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
-import TelegramStringFormatting
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
+import FlowgramStringFormatting
 import ItemListUI
 import PresentationDataUtils
 import OverlayStatusController
@@ -230,7 +230,7 @@ public func storageUsageExceptionsScreen(
         return cacheSettings
     })
     
-    let accountSpecificSettings: Signal<AccountSpecificCacheStorageSettings, NoError> = context.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.accountSpecificCacheStorageSettings))
+    let accountSpecificSettings: Signal<AccountSpecificCacheStorageSettings, NoError> = context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.accountSpecificCacheStorageSettings))
     |> map { entry -> AccountSpecificCacheStorageSettings in
         return entry?.get(AccountSpecificCacheStorageSettings.self) ?? AccountSpecificCacheStorageSettings.defaultSettings
     }
@@ -250,15 +250,15 @@ public func storageUsageExceptionsScreen(
                 }
                 let peerCategory: CacheStorageSettings.PeerStorageCategory
                 var subscriberCount: Int32?
-                if peer is TelegramUser {
+                if peer is FlowgramUser {
                     peerCategory = .privateChats
-                } else if peer is TelegramGroup {
+                } else if peer is FlowgramGroup {
                     peerCategory = .groups
                     
                     if let cachedData = transaction.getPeerCachedData(peerId: peerId) as? CachedGroupData {
                         subscriberCount = (cachedData.participants?.participants.count).flatMap(Int32.init)
                     }
-                } else if let channel = peer as? TelegramChannel {
+                } else if let channel = peer as? FlowgramChannel {
                     if case .group = channel.info {
                         peerCategory = .groups
                     } else {

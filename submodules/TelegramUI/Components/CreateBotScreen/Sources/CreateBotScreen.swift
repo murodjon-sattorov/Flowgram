@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import SwiftSignalKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import ComponentDisplayAdapters
 import AccountContext
@@ -11,7 +11,7 @@ import MultilineTextComponent
 import BalancedTextComponent
 import ButtonComponent
 import BundleIconComponent
-import TelegramCore
+import FlowgramCore
 import PresentationDataUtils
 import ResizableSheetComponent
 import GlassBarButtonComponent
@@ -653,10 +653,10 @@ private final class CreateBotSheetComponent: Component {
                         text = environment.strings.CreateBot_UsernameStatus_Taken
                     case .limitExceeded:
                         let isPremium = (await component.context.engine.data.get(
-                            TelegramEngine.EngineData.Item.Peer.Peer(id: component.context.account.peerId)
+                            FlowgramEngine.EngineData.Item.Peer.Peer(id: component.context.account.peerId)
                         ).get())?.isPremium ?? false
                         let limits = await component.context.engine.data.get(
-                            TelegramEngine.EngineData.Item.Configuration.UserLimits(isPremium: isPremium)
+                            FlowgramEngine.EngineData.Item.Configuration.UserLimits(isPremium: isPremium)
                         ).get()
                         text = environment.strings.CreateBot_UsernameStatus_LimitExceeded(Int32(limits.maxBotsCreated))
                     }
@@ -821,7 +821,7 @@ public class CreateBotScreen: ViewControllerComponentContainer {
         self.context = context
         
         guard let parentPeer = await context.engine.data.get(
-            TelegramEngine.EngineData.Item.Peer.Peer(id: parentBot)
+            FlowgramEngine.EngineData.Item.Peer.Peer(id: parentBot)
         ).get() else {
             return nil
         }

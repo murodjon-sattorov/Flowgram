@@ -4,9 +4,9 @@ import Photos
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import ItemListUI
 import PresentationDataUtils
 import AccountContext
@@ -70,14 +70,14 @@ final class ChannelAppearanceScreenComponent: Component {
     
     private final class ContentsData {
         let peer: EnginePeer?
-        let peerWallpaper: TelegramWallpaper?
+        let peerWallpaper: FlowgramWallpaper?
         let peerEmojiPack: StickerPackCollectionInfo?
         let canSetStickerPack: Bool
         let peerStickerPack: StickerPackCollectionInfo?
         let subscriberCount: Int?
-        let availableThemes: [TelegramTheme]
+        let availableThemes: [FlowgramTheme]
         
-        init(peer: EnginePeer?, peerWallpaper: TelegramWallpaper?, peerEmojiPack: StickerPackCollectionInfo?, canSetStickerPack: Bool, peerStickerPack: StickerPackCollectionInfo?, subscriberCount: Int?, availableThemes: [TelegramTheme]) {
+        init(peer: EnginePeer?, peerWallpaper: FlowgramWallpaper?, peerEmojiPack: StickerPackCollectionInfo?, canSetStickerPack: Bool, peerStickerPack: StickerPackCollectionInfo?, subscriberCount: Int?, availableThemes: [FlowgramTheme]) {
             self.peer = peer
             self.peerWallpaper = peerWallpaper
             self.peerEmojiPack = peerEmojiPack
@@ -90,12 +90,12 @@ final class ChannelAppearanceScreenComponent: Component {
         static func get(context: AccountContext, peerId: EnginePeer.Id) -> Signal<ContentsData, NoError> {
             return combineLatest(
                 context.engine.data.subscribe(
-                    TelegramEngine.EngineData.Item.Peer.Peer(id: peerId),
-                    TelegramEngine.EngineData.Item.Peer.ParticipantCount(id: peerId),
-                    TelegramEngine.EngineData.Item.Peer.EmojiPack(id: peerId),
-                    TelegramEngine.EngineData.Item.Peer.CanSetStickerPack(id: peerId),
-                    TelegramEngine.EngineData.Item.Peer.StickerPack(id: peerId),
-                    TelegramEngine.EngineData.Item.Peer.Wallpaper(id: peerId)
+                    FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId),
+                    FlowgramEngine.EngineData.Item.Peer.ParticipantCount(id: peerId),
+                    FlowgramEngine.EngineData.Item.Peer.EmojiPack(id: peerId),
+                    FlowgramEngine.EngineData.Item.Peer.CanSetStickerPack(id: peerId),
+                    FlowgramEngine.EngineData.Item.Peer.StickerPack(id: peerId),
+                    FlowgramEngine.EngineData.Item.Peer.Wallpaper(id: peerId)
                 ),
                 context.engine.themes.themes(accountManager: context.sharedContext.accountManager)
             )
@@ -142,7 +142,7 @@ final class ChannelAppearanceScreenComponent: Component {
         var replyFileId: Int64?
         var backgroundFileId: Int64?
         var emojiStatus: PeerEmojiStatus?
-        var wallpaper: TelegramWallpaper?
+        var wallpaper: FlowgramWallpaper?
         var emojiPack: StickerPackCollectionInfo?
         
         var changes: Changes
@@ -153,7 +153,7 @@ final class ChannelAppearanceScreenComponent: Component {
             replyFileId: Int64?,
             backgroundFileId: Int64?,
             emojiStatus: PeerEmojiStatus?,
-            wallpaper: TelegramWallpaper?,
+            wallpaper: FlowgramWallpaper?,
             emojiPack: StickerPackCollectionInfo?,
             changes: Changes
         ) {
@@ -197,7 +197,7 @@ final class ChannelAppearanceScreenComponent: Component {
         private var contentsData: ContentsData?
         private var contentsDataDisposable: Disposable?
         
-        private var cachedIconFiles: [Int64: TelegramMediaFile] = [:]
+        private var cachedIconFiles: [Int64: FlowgramMediaFile] = [:]
         
         private var updatedPeerNameColor: PeerNameColor?
         private var updatedPeerNameEmoji: Int64??
@@ -206,12 +206,12 @@ final class ChannelAppearanceScreenComponent: Component {
         private var updatedPeerStatus: PeerEmojiStatus??
         private var updatedPeerWallpaper: WallpaperSelectionResult?
         private var updatedPeerEmojiPack: StickerPackCollectionInfo??
-        private var temporaryPeerWallpaper: TelegramWallpaper?
+        private var temporaryPeerWallpaper: FlowgramWallpaper?
         
         private var requiredBoostSubject: BoostSubject?
         
         private var currentTheme: PresentationThemeReference?
-        private var resolvedCurrentTheme: (reference: PresentationThemeReference, isDark: Bool, theme: PresentationTheme, wallpaper: TelegramWallpaper?)?
+        private var resolvedCurrentTheme: (reference: PresentationThemeReference, isDark: Bool, theme: PresentationTheme, wallpaper: FlowgramWallpaper?)?
         private var resolvingCurrentTheme: (reference: PresentationThemeReference, isDark: Bool, disposable: Disposable)?
         
         private var premiumConfiguration: PremiumConfiguration?
@@ -416,7 +416,7 @@ final class ChannelAppearanceScreenComponent: Component {
                 changes.insert(.emojiPack)
             }
             
-            let wallpaper: TelegramWallpaper?
+            let wallpaper: FlowgramWallpaper?
             if let updatedPeerWallpaper = self.updatedPeerWallpaper {
                 switch updatedPeerWallpaper {
                 case .remove:
@@ -927,12 +927,12 @@ final class ChannelAppearanceScreenComponent: Component {
                     presentationTheme = makePresentationTheme(mediaBox: component.context.sharedContext.accountManager.mediaBox, themeReference: currentTheme)
                 }
                 if let presentationTheme {
-                    let resolvedWallpaper: Signal<TelegramWallpaper?, NoError>
+                    let resolvedWallpaper: Signal<FlowgramWallpaper?, NoError>
                     if let temporaryPeerWallpaper = self.temporaryPeerWallpaper {
                         resolvedWallpaper = .single(temporaryPeerWallpaper)
                     } else if case let .file(file) = presentationTheme.chat.defaultWallpaper, file.id == 0 {
                         resolvedWallpaper = cachedWallpaper(engine: component.context.engine, network: component.context.account.network, slug: file.slug, settings: file.settings)
-                        |> map { wallpaper -> TelegramWallpaper? in
+                        |> map { wallpaper -> FlowgramWallpaper? in
                             return wallpaper?.wallpaper
                         }
                     } else {
@@ -1303,9 +1303,9 @@ final class ChannelAppearanceScreenComponent: Component {
                     ))))
                 }
                 
-                var emojiPackFile: TelegramMediaFile?
+                var emojiPackFile: FlowgramMediaFile?
                 if let thumbnail = emojiPack?.thumbnail {
-                    emojiPackFile = TelegramMediaFile(fileId: EngineMedia.Id(namespace: 0, id: 0), partialReference: nil, resource: thumbnail.resource, previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: thumbnail.immediateThumbnailData, mimeType: "", size: nil, attributes: [], alternativeRepresentations: [])
+                    emojiPackFile = FlowgramMediaFile(fileId: EngineMedia.Id(namespace: 0, id: 0), partialReference: nil, resource: thumbnail.resource, previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: thumbnail.immediateThumbnailData, mimeType: "", size: nil, attributes: [], alternativeRepresentations: [])
                 }
                 
                 let emojiPackSectionSize = self.emojiPackSection.update(
@@ -1435,9 +1435,9 @@ final class ChannelAppearanceScreenComponent: Component {
                     maximumNumberOfLines: 0
                 ))))
                 
-                var stickerPackFile: TelegramMediaFile?
+                var stickerPackFile: FlowgramMediaFile?
                 if let peerStickerPack = contentsData.peerStickerPack, let thumbnail = peerStickerPack.thumbnail {
-                    stickerPackFile = TelegramMediaFile(fileId: EngineMedia.Id(namespace: 0, id: peerStickerPack.id.id), partialReference: nil, resource: thumbnail.resource, previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: thumbnail.immediateThumbnailData, mimeType: "", size: nil, attributes: [], alternativeRepresentations: [])
+                    stickerPackFile = FlowgramMediaFile(fileId: EngineMedia.Id(namespace: 0, id: peerStickerPack.id.id), partialReference: nil, resource: thumbnail.resource, previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: thumbnail.immediateThumbnailData, mimeType: "", size: nil, attributes: [], alternativeRepresentations: [])
                 }
                 
                 let stickerPackSectionSize = self.stickerPackSection.update(
@@ -1491,7 +1491,7 @@ final class ChannelAppearanceScreenComponent: Component {
             }
             
             var chatPreviewTheme: PresentationTheme = environment.theme
-            var chatPreviewWallpaper: TelegramWallpaper = presentationData.chatWallpaper
+            var chatPreviewWallpaper: FlowgramWallpaper = presentationData.chatWallpaper
             if let updatedWallpaper = self.updatedPeerWallpaper, case .remove = updatedWallpaper {
             } else if let temporaryPeerWallpaper = self.temporaryPeerWallpaper {
                 chatPreviewWallpaper = temporaryPeerWallpaper
@@ -1635,7 +1635,7 @@ final class ChannelAppearanceScreenComponent: Component {
                 }
                 
                 var currentTheme = self.currentTheme
-                var selectedWallpaper: TelegramWallpaper?
+                var selectedWallpaper: FlowgramWallpaper?
                 if currentTheme == nil, let wallpaper = resolvedState.wallpaper, !wallpaper.isEmoticon {
                     let theme: PresentationThemeReference = .builtin(.day)
                     currentTheme = theme

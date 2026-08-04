@@ -3,9 +3,9 @@ import UIKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import MapKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import AppBundle
 import ViewControllerComponent

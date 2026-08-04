@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import TextSelectionNode
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import ReactionSelectionNode
 import UndoUI
@@ -198,7 +198,7 @@ private final class PortalTransitionStaging {
 
     /// Tears down staging. Reparents contentNode into the requested destination,
     /// removes clone from its overlay host, removes wrapper from surface.
-    /// All operations are explicit; we rely on Telegram's manual-animation policy
+    /// All operations are explicit; we rely on Flowgram's manual-animation policy
     /// (no implicit CALayer actions) — no CATransaction wrapping needed.
     ///
     /// `presentationScale` re-application is intentionally not handled here: the

@@ -1,5 +1,5 @@
 import Foundation
-import TelegramApi
+import FlowgramApi
 
 
 public struct SecureIdPersonName: Equatable {

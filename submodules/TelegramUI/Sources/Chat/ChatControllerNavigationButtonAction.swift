@@ -3,18 +3,18 @@ import UIKit
 import SwiftSignalKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SafariServices
 import MobileCoreServices
 import Intents
 import LegacyComponents
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import DeviceAccess
 import TextFormat
-import TelegramBaseController
+import FlowgramBaseController
 import AccountContext
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import OverlayStatusController
 import DeviceLocationManager
 import UrlEscaping
@@ -22,8 +22,8 @@ import ContextUI
 import AlertUI
 import PresentationDataUtils
 import UndoUI
-import TelegramCallsUI
-import TelegramNotices
+import FlowgramCallsUI
+import FlowgramNotices
 import GameUI
 import ScreenCaptureDetection
 import GalleryUI
@@ -46,7 +46,7 @@ import LocalizedPeerData
 import PhoneNumberFormat
 import SettingsUI
 import UrlWhitelist
-import TelegramIntents
+import FlowgramIntents
 import TooltipUI
 import StatisticsUI
 import MediaResources
@@ -54,7 +54,7 @@ import GalleryData
 import ChatInterfaceState
 import InviteLinksUI
 import Markdown
-import TelegramPermissionsUI
+import FlowgramPermissionsUI
 import Speak
 import TranslateUI
 import UniversalMediaPlayer
@@ -138,8 +138,8 @@ extension ChatControllerImpl {
                 
                 let context = self.context
                 let _ = (self.context.engine.data.get(
-                    TelegramEngine.EngineData.Item.Peer.ParticipantCount(id: peerId),
-                    TelegramEngine.EngineData.Item.Peer.CanDeleteHistory(id: peerId)
+                    FlowgramEngine.EngineData.Item.Peer.ParticipantCount(id: peerId),
+                    FlowgramEngine.EngineData.Item.Peer.CanDeleteHistory(id: peerId)
                 )
                 |> map { participantCount, canDeleteHistory -> (isLargeGroupOrChannel: Bool, canClearChannel: Bool) in
                     if let participantCount = participantCount {
@@ -175,11 +175,11 @@ extension ChatControllerImpl {
                         canClearCache = false
                         canClearForMyself = .savedMessages
                         canClearForEveryone = nil
-                    } else if chatPeer is TelegramSecretChat {
+                    } else if chatPeer is FlowgramSecretChat {
                         canClearCache = false
                         canClearForMyself = .secretChat
                         canClearForEveryone = nil
-                    } else if let group = chatPeer as? TelegramGroup {
+                    } else if let group = chatPeer as? FlowgramGroup {
                         canClearCache = false
                         
                         switch group.role {
@@ -190,7 +190,7 @@ extension ChatControllerImpl {
                             canClearForMyself = .group
                             canClearForEveryone = nil
                         }
-                    } else if let channel = chatPeer as? TelegramChannel {
+                    } else if let channel = chatPeer as? FlowgramChannel {
                         if let username = channel.addressName, !username.isEmpty {
                             if isLargeGroupOrChannel {
                                 canClearCache = true
@@ -258,7 +258,7 @@ extension ChatControllerImpl {
                         canClearCache = false
                         canClearForMyself = .user
                         
-                        if let user = chatPeer as? TelegramUser, user.botInfo != nil {
+                        if let user = chatPeer as? FlowgramUser, user.botInfo != nil {
                             canClearForEveryone = nil
                         } else {
                             canClearForEveryone = .user
@@ -416,7 +416,7 @@ extension ChatControllerImpl {
                         guard var peer = peerView.peers[peerView.peerId] else {
                             return
                         }
-                        if let channel = peer as? TelegramChannel, channel.isMonoForum, let linkedMonoforumId = channel.linkedMonoforumId, let mainPeer = peerView.peers[linkedMonoforumId] as? TelegramChannel {
+                        if let channel = peer as? FlowgramChannel, channel.isMonoForum, let linkedMonoforumId = channel.linkedMonoforumId, let mainPeer = peerView.peers[linkedMonoforumId] as? FlowgramChannel {
                             peer = mainPeer
                             
                             guard let navigationController = self.effectiveNavigationController else {
@@ -474,7 +474,7 @@ extension ChatControllerImpl {
                         if #available(iOS 13.0, *) {
                             Task { @MainActor [weak self] in
                                 guard let peer = await context.engine.data.get(
-                                    TelegramEngine.EngineData.Item.Peer.Peer(id: EnginePeer.Id(replyThreadMessage.threadId))
+                                    FlowgramEngine.EngineData.Item.Peer.Peer(id: EnginePeer.Id(replyThreadMessage.threadId))
                                 ).get() else {
                                     return
                                 }
@@ -486,7 +486,7 @@ extension ChatControllerImpl {
                                 }
                             }
                         }
-                    } else if let channel = self.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, channel.isForumOrMonoForum, case let .replyThread(message) = self.chatLocation {
+                    } else if let channel = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, channel.isForumOrMonoForum, case let .replyThread(message) = self.chatLocation {
                         if let infoController = self.context.sharedContext.makePeerInfoController(context: self.context, updatedPresentationData: self.updatedPresentationData, peer: EnginePeer(channel), mode: .forumTopic(thread: message), avatarInitiallyExpanded: false, fromChat: true, requestsContext: self.contentData?.inviteRequestsContext) {
                             self.effectiveNavigationController?.pushViewController(infoController)
                         }

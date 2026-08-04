@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import LegacyComponents
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import MediaResources
 import AccountContext
 import LegacyUI

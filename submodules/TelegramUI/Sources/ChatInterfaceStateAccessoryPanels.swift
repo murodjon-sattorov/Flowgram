@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import ChatPresentationInterfaceState
 import ChatControllerInteraction
@@ -12,12 +12,12 @@ import SuggestPostAccessoryPanelNode
 import ChatInputAccessoryPanel
 import ChatInputMessageAccessoryPanel
 import ComponentFlow
-import TelegramNotices
+import FlowgramNotices
 import PresentationDataUtils
 import Display
 import Markdown
 import TextFormat
-import TelegramPresentationData
+import FlowgramPresentationData
 import AlertComponent
 
 func textInputAccessoryPanel(
@@ -136,7 +136,7 @@ func textInputAccessoryPanel(
                             return
                         }
                         guard let message = await context.engine.data.get(
-                            TelegramEngine.EngineData.Item.Messages.Message(id: messageId)
+                            FlowgramEngine.EngineData.Item.Messages.Message(id: messageId)
                         ).get() else {
                             return
                         }

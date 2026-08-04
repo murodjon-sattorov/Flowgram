@@ -12,8 +12,8 @@ swift_library(
     deps = [
         "//submodules/Display",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramCore",
-        "//submodules/TelegramUI/Components/EmojiStatusComponent",
+        "//submodules/FlowgramCore",
+        "//submodules/FlowgramUI/Components/EmojiStatusComponent",
         "//submodules/AccountContext",
     ],
     visibility = [

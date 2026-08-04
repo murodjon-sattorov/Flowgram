@@ -1,14 +1,14 @@
 import Foundation
 import UIKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import ComponentDisplayAdapters
 import SwitchComponent
 import EntityKeyboard
 import AccountContext
 import HierarchyTrackingLayer
-import TelegramCore
+import FlowgramCore
 
 private final class CaretIndicatorView: UIImageView {
     private let hierarchyTrackingLayer: HierarchyTrackingLayer

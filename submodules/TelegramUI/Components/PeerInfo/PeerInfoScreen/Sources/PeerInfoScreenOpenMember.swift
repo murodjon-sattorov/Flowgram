@@ -3,9 +3,9 @@ import UIKit
 import Display
 import AccountContext
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import UndoUI
 import ContextUI
 

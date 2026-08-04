@@ -4,10 +4,10 @@ import AsyncDisplayKit
 import Display
 import SwiftSignalKit
 import Postbox
-import TelegramCore
+import FlowgramCore
 import AVFoundation
 import UniversalMediaPlayer
-import TelegramAudio
+import FlowgramAudio
 import AccountContext
 import PhotoResources
 import RangeSet

@@ -3,11 +3,11 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AvatarNode
 import ContextUI
-import TelegramPresentationData
-import TelegramUniversalVideoContent
+import FlowgramPresentationData
+import FlowgramUniversalVideoContent
 import UniversalMediaPlayer
 import GalleryUI
 import HierarchyTrackingLayer
@@ -160,8 +160,8 @@ public final class ChatAvatarNavigationNode: ASDisplayNode {
                     return
                 }
                 let cachedPeerData = peerView.cachedData as? CachedUserData
-                var personalPhoto: TelegramMediaImage?
-                var profilePhoto: TelegramMediaImage?
+                var personalPhoto: FlowgramMediaImage?
+                var profilePhoto: FlowgramMediaImage?
                 var isKnown = false
                 
                 if let cachedPeerData = cachedPeerData {

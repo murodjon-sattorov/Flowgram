@@ -3,7 +3,7 @@ import UIKit
 import UIKit.UIGestureRecognizerSubclass
 import AsyncDisplayKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 
 private func findScrollView(view: UIView?) -> UIScrollView? {
     if let view = view {

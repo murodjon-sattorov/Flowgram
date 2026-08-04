@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import Display
 import ContextUI
@@ -10,8 +10,8 @@ import AccountContext
 import ChatMessageItemView
 import ChatMessageItemCommon
 import ChatControllerInteraction
-import TelegramStringFormatting
-import TelegramPresentationData
+import FlowgramStringFormatting
+import FlowgramPresentationData
 import StickerPeekUI
 import StickerPackPreviewUI
 import PresentationDataUtils

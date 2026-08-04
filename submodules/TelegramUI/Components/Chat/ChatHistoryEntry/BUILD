@@ -11,8 +11,8 @@ swift_library(
     ],
     deps = [
         "//submodules/Postbox",
-        "//submodules/TelegramCore",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramCore",
+        "//submodules/FlowgramPresentationData",
         "//submodules/MergeLists",
         "//submodules/TemporaryCachedPeerDataManager",
         "//submodules/AccountContext",

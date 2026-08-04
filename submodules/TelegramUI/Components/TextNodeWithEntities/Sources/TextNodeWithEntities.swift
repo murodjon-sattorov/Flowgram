@@ -7,7 +7,7 @@ import TextFormat
 import AccountContext
 import AnimationCache
 import MultiAnimationRenderer
-import TelegramCore
+import FlowgramCore
 import InvisibleInkDustNode
 
 private extension CGRect {
@@ -18,11 +18,11 @@ private extension CGRect {
 
 private final class InlineStickerItem: Hashable {
     let emoji: ChatTextInputTextCustomEmojiAttribute
-    let file: TelegramMediaFile?
+    let file: FlowgramMediaFile?
     let fontSize: CGFloat
     let enableAnimation: Bool
     
-    init(emoji: ChatTextInputTextCustomEmojiAttribute, file: TelegramMediaFile?, fontSize: CGFloat, enableAnimation: Bool) {
+    init(emoji: ChatTextInputTextCustomEmojiAttribute, file: FlowgramMediaFile?, fontSize: CGFloat, enableAnimation: Bool) {
         self.emoji = emoji
         self.file = file
         self.fontSize = fontSize
@@ -492,7 +492,7 @@ public class ImmediateTextNodeWithEntities: TextNode {
     public var tapAttributeAction: (([NSAttributedString.Key: Any], Int) -> Void)?
     public var longTapAttributeAction: (([NSAttributedString.Key: Any], Int) -> Void)?
     
-    public var customItemLayout: ((CGSize, TelegramMediaFile) -> CGSize)?
+    public var customItemLayout: ((CGSize, FlowgramMediaFile) -> CGSize)?
     
     private func processedAttributedText() -> NSAttributedString? {
         var updatedString: NSAttributedString?

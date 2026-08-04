@@ -7,13 +7,13 @@ import ComponentDisplayAdapters
 import ReactionSelectionNode
 import EntityKeyboard
 import MessageInputPanelComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import SwiftSignalKit
 import AccountContext
 import LegacyInstantVideoController
 import UndoUI
 import ContextUI
-import TelegramCore
+import FlowgramCore
 import AvatarNode
 import MediaEditorScreen
 import ImageCompression
@@ -33,14 +33,14 @@ import PremiumUI
 import AttachmentUI
 import StickerPackPreviewUI
 import TextNodeWithEntities
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import LottieComponent
 import Pasteboard
 import Speak
 import TranslateUI
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import StoryFooterPanelComponent
-import TelegramNotices
+import FlowgramNotices
 import SliderContextItem
 import SaveProgressScreen
 import DirectMediaImageCache
@@ -1837,7 +1837,7 @@ public final class StoryItemSetContainerComponent: Component {
                                     peer: component.slice.effectivePeer,
                                     storyItem: item.storyItem,
                                     myReaction: item.storyItem.myReaction.flatMap { value -> StoryFooterPanelComponent.MyReaction? in
-                                        var centerAnimation: TelegramMediaFile?
+                                        var centerAnimation: FlowgramMediaFile?
                                         var animationFileId: Int64?
                                         
                                         switch value {
@@ -3180,7 +3180,7 @@ public final class StoryItemSetContainerComponent: Component {
                         },
                         attachmentButtonMode: !displayAttachmentAction ? nil : .attach,
                         myReaction: component.slice.item.storyItem.myReaction.flatMap { value -> MessageInputPanelComponent.MyReaction? in
-                            var centerAnimation: TelegramMediaFile?
+                            var centerAnimation: FlowgramMediaFile?
                             var animationFileId: Int64?
                             
                             switch value {
@@ -3669,9 +3669,9 @@ public final class StoryItemSetContainerComponent: Component {
                                     return
                                 }
                                 let _ = (component.context.engine.data.get(
-                                    TelegramEngine.EngineData.Item.Peer.IsContact(id: peer.id),
-                                    TelegramEngine.EngineData.Item.Peer.IsBlocked(id: peer.id),
-                                    TelegramEngine.EngineData.Item.Peer.IsBlockedFromStories(id: peer.id)
+                                    FlowgramEngine.EngineData.Item.Peer.IsContact(id: peer.id),
+                                    FlowgramEngine.EngineData.Item.Peer.IsBlocked(id: peer.id),
+                                    FlowgramEngine.EngineData.Item.Peer.IsBlockedFromStories(id: peer.id)
                                 ) |> deliverOnMainQueue).startStandalone(next: { [weak self] isContact, maybeIsBlocked, maybeIsBlockedFromStories in
                                     let presentationData = component.context.sharedContext.currentPresentationData.with({ $0 }).withUpdated(theme: component.theme)
                                     var itemList: [ContextMenuItem] = []
@@ -4924,7 +4924,7 @@ public final class StoryItemSetContainerComponent: Component {
                                         return
                                     }
                                     
-                                    var animation: TelegramMediaFile?
+                                    var animation: FlowgramMediaFile?
                                     for reaction in availableReactions.reactions {
                                         if reaction.value == updateReaction.reaction {
                                             animation = reaction.centerAnimation?._parse()
@@ -6223,9 +6223,9 @@ public final class StoryItemSetContainerComponent: Component {
             
             var hasLinkedStickers = false
             let media = component.slice.item.storyItem.media._asMedia()
-            if let image = media as? TelegramMediaImage {
+            if let image = media as? FlowgramMediaImage {
                 hasLinkedStickers = image.flags.contains(.hasStickers)
-            } else if let file = media as? TelegramMediaFile {
+            } else if let file = media as? FlowgramMediaFile {
                 hasLinkedStickers = file.hasLinkedStickers
             }
             
@@ -6478,9 +6478,9 @@ public final class StoryItemSetContainerComponent: Component {
                                     var imageSignal: Signal<UIImage?, NoError>?
                                     
                                     var selectedMedia: EngineRawMedia?
-                                    if let image = story.media._asMedia() as? TelegramMediaImage {
+                                    if let image = story.media._asMedia() as? FlowgramMediaImage {
                                         selectedMedia = image
-                                    } else if let file = story.media._asMedia() as? TelegramMediaFile {
+                                    } else if let file = story.media._asMedia() as? FlowgramMediaFile {
                                         selectedMedia = file
                                     }
                                     
@@ -7135,11 +7135,11 @@ public final class StoryItemSetContainerComponent: Component {
             let _ = (combineLatest(
                 queue: Queue.mainQueue(),
                 component.context.engine.data.get(
-                    TelegramEngine.EngineData.Item.Peer.NotificationSettings(id: component.slice.effectivePeer.id),
-                    TelegramEngine.EngineData.Item.NotificationSettings.Global(),
-                    TelegramEngine.EngineData.Item.Contacts.Top(),
-                    TelegramEngine.EngineData.Item.Peer.IsContact(id: component.slice.effectivePeer.id),
-                    TelegramEngine.EngineData.Item.Peer.Peer(id: component.context.account.peerId)
+                    FlowgramEngine.EngineData.Item.Peer.NotificationSettings(id: component.slice.effectivePeer.id),
+                    FlowgramEngine.EngineData.Item.NotificationSettings.Global(),
+                    FlowgramEngine.EngineData.Item.Contacts.Top(),
+                    FlowgramEngine.EngineData.Item.Peer.IsContact(id: component.slice.effectivePeer.id),
+                    FlowgramEngine.EngineData.Item.Peer.Peer(id: component.context.account.peerId)
                 ),
                 translationSettings,
                 baseRatePromise.get()
@@ -7546,7 +7546,7 @@ public final class StoryItemSetContainerComponent: Component {
             })
         }
         
-        private func performMusicAction(file: TelegramMediaFile, sourceView: UIView, gesture: ContextGesture?) {
+        private func performMusicAction(file: FlowgramMediaFile, sourceView: UIView, gesture: ContextGesture?) {
             guard let component = self.component, let controller = component.controller(), let peer = PeerReference(component.slice.peer) else {
                 return
             }
@@ -7601,7 +7601,7 @@ public final class StoryItemSetContainerComponent: Component {
                                             guard let self, let component = self.component, case .undo = action else {
                                                 return false
                                             }
-                                            let _ = (component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: component.context.account.peerId))
+                                            let _ = (component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: component.context.account.peerId))
                                             |> deliverOnMainQueue).start(next: { [weak self] peer in
                                                 guard let self, let component = self.component, let peer else {
                                                     return

@@ -4,15 +4,15 @@ import AsyncDisplayKit
 import Display
 import SwiftSignalKit
 import Postbox
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AccountContext
 import ComponentFlow
 import ViewControllerComponent
 import EntityKeyboard
 import PagerComponent
 import FeaturedStickersScreen
-import TelegramNotices
+import FlowgramNotices
 import ChatEntityKeyboardInputNode
 import ContextUI
 import ChatPresentationInterfaceState
@@ -24,7 +24,7 @@ import LottieComponent
 import LottieComponentResourceContent
 import UndoUI
 import TextLoadingEffect
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 private final class StickerSelectionComponent: Component {
     typealias EnvironmentType = Empty
@@ -571,7 +571,7 @@ public class StickerPickerScreen: ViewController {
             
             let gifItems: Signal<EntityKeyboardGifContent?, NoError>
             if controller.hasGifs {
-                let hasRecentGifs = context.engine.data.subscribe(TelegramEngine.EngineData.Item.OrderedLists.ListItems(collectionId: Namespaces.OrderedItemList.CloudRecentGifs))
+                let hasRecentGifs = context.engine.data.subscribe(FlowgramEngine.EngineData.Item.OrderedLists.ListItems(collectionId: Namespaces.OrderedItemList.CloudRecentGifs))
                 |> map { savedGifs -> Bool in
                     return !savedGifs.isEmpty
                 }
@@ -944,7 +944,7 @@ public class StickerPickerScreen: ViewController {
                         return
                     }
                     let context = controller.context
-                    let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Collections.FeaturedEmojiPacks())
+                    let _ = (context.engine.data.get(FlowgramEngine.EngineData.Item.Collections.FeaturedEmojiPacks())
                     |> deliverOnMainQueue).start(next: { featuredEmojiPacks in
                         for featuredStickerPack in featuredEmojiPacks {
                             if featuredStickerPack.info.id == collectionId {
@@ -1124,11 +1124,11 @@ public class StickerPickerScreen: ViewController {
                                         if itemFile.isPremiumEmoji && !hasPremium {
                                             continue
                                         }
-                                        let animationData = EntityKeyboardAnimationData(file: TelegramMediaFile.Accessor(itemFile))
+                                        let animationData = EntityKeyboardAnimationData(file: FlowgramMediaFile.Accessor(itemFile))
                                         let item = EmojiPagerContentComponent.Item(
                                             animationData: animationData,
                                             content: .animation(animationData),
-                                            itemFile: TelegramMediaFile.Accessor(itemFile),
+                                            itemFile: FlowgramMediaFile.Accessor(itemFile),
                                             subgroupId: nil,
                                             icon: .none,
                                             tintMode: animationData.isTemplate ? .primary : .none
@@ -1187,11 +1187,11 @@ public class StickerPickerScreen: ViewController {
                                     continue
                                 }
                                 existingIds.insert(itemFile.fileId)
-                                let animationData = EntityKeyboardAnimationData(file: TelegramMediaFile.Accessor(itemFile))
+                                let animationData = EntityKeyboardAnimationData(file: FlowgramMediaFile.Accessor(itemFile))
                                 let item = EmojiPagerContentComponent.Item(
                                     animationData: animationData,
                                     content: .animation(animationData),
-                                    itemFile: TelegramMediaFile.Accessor(itemFile),
+                                    itemFile: FlowgramMediaFile.Accessor(itemFile),
                                     subgroupId: nil,
                                     icon: .none,
                                     tintMode: animationData.isTemplate ? .primary : .none
@@ -1305,7 +1305,7 @@ public class StickerPickerScreen: ViewController {
                     }
                     let presentationData = controller.context.sharedContext.currentPresentationData.with { $0 }
                     if groupId == AnyHashable("featuredTop") {
-                        let _ = (controller.context.engine.data.get(TelegramEngine.EngineData.Item.Collections.FeaturedStickerPacks())
+                        let _ = (controller.context.engine.data.get(FlowgramEngine.EngineData.Item.Collections.FeaturedStickerPacks())
                         |> deliverOnMainQueue).start(next: { [weak self] featuredStickerPacks in
                             guard let self, let controller = self.controller else {
                                 return
@@ -1361,7 +1361,7 @@ public class StickerPickerScreen: ViewController {
                         return
                     }
                     let context = controller.context
-                    let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Collections.FeaturedStickerPacks())
+                    let _ = (context.engine.data.get(FlowgramEngine.EngineData.Item.Collections.FeaturedStickerPacks())
                     |> deliverOnMainQueue).start(next: { featuredStickerPacks in
                         for featuredStickerPack in featuredStickerPacks {
                             if featuredStickerPack.info.id == collectionId {
@@ -1412,7 +1412,7 @@ public class StickerPickerScreen: ViewController {
                         ])])
                         context.sharedContext.mainWindow?.presentInGlobalOverlay(actionSheet)
                     } else if groupId == AnyHashable("featuredTop") {
-                        let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Collections.FeaturedStickerPacks())
+                        let _ = (context.engine.data.get(FlowgramEngine.EngineData.Item.Collections.FeaturedStickerPacks())
                         |> deliverOnMainQueue).start(next: { featuredStickerPacks in
                             var stickerPackIds: [Int64] = []
                             for featuredStickerPack in featuredStickerPacks {
@@ -1466,11 +1466,11 @@ public class StickerPickerScreen: ViewController {
                                     continue
                                 }
                                 existingIds.insert(itemFile.fileId)
-                                let animationData = EntityKeyboardAnimationData(file: TelegramMediaFile.Accessor(itemFile))
+                                let animationData = EntityKeyboardAnimationData(file: FlowgramMediaFile.Accessor(itemFile))
                                 let item = EmojiPagerContentComponent.Item(
                                     animationData: animationData,
                                     content: .animation(animationData),
-                                    itemFile: TelegramMediaFile.Accessor(itemFile),
+                                    itemFile: FlowgramMediaFile.Accessor(itemFile),
                                     subgroupId: nil,
                                     icon: .none,
                                     tintMode: animationData.isTemplate ? .primary : .none
@@ -2052,10 +2052,10 @@ public class StickerPickerScreen: ViewController {
     public enum Weather {
         public struct LoadedWeather {
             public let emoji: String
-            public let emojiFile: TelegramMediaFile
+            public let emojiFile: FlowgramMediaFile
             public let temperature: Double
             
-            public init(emoji: String, emojiFile: TelegramMediaFile, temperature: Double) {
+            public init(emoji: String, emojiFile: FlowgramMediaFile, temperature: Double) {
                 self.emoji = emoji
                 self.emojiFile = emojiFile
                 self.temperature = temperature
@@ -2173,7 +2173,7 @@ private final class InteractiveStickerButtonContent: Component {
     let theme: PresentationTheme
     let title: String?
     let iconName: String?
-    let iconFile: TelegramMediaFile?
+    let iconFile: FlowgramMediaFile?
     let useOpaqueTheme: Bool
     weak var tintContainerView: UIView?
 
@@ -2182,7 +2182,7 @@ private final class InteractiveStickerButtonContent: Component {
         theme: PresentationTheme,
         title: String?,
         iconName: String?,
-        iconFile: TelegramMediaFile? = nil,
+        iconFile: FlowgramMediaFile? = nil,
         useOpaqueTheme: Bool,
         tintContainerView: UIView
     ) {

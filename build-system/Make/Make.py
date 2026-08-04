@@ -218,7 +218,7 @@ class BazelCommandLine:
             '--expunge'
         ]
 
-        print('TelegramBuild: running {}'.format(combined_arguments))
+        print('FlowgramBuild: running {}'.format(combined_arguments))
         call_executable(combined_arguments)
 
     def get_define_arguments(self):
@@ -226,7 +226,7 @@ class BazelCommandLine:
             '--define=buildNumber={}'.format(self.build_number),
         ]
         if self.embed_watch_app:
-            args += ['--//Telegram:embedWatchApp']
+            args += ['--//Flowgram:embedWatchApp']
             # watch_api_id/hash are guaranteed non-None here: set_watch_app is the only
             # setter of embed_watch_app, and build() raises if they are missing.
             args += [
@@ -286,7 +286,7 @@ class BazelCommandLine:
         if self.custom_target is not None:
             combined_arguments += [self.custom_target]
         else:
-            combined_arguments += ['//Telegram:Flowgram']
+            combined_arguments += ['//Flowgram:Flowgram']
 
         if self.continue_on_error:
             combined_arguments += ['--keep_going']
@@ -297,7 +297,7 @@ class BazelCommandLine:
             combined_arguments += ['--spawn_strategy=sandboxed']
 
         if self.disable_provisioning_profiles:
-            combined_arguments += ['--//Telegram:disableProvisioningProfiles']
+            combined_arguments += ['--//Flowgram:disableProvisioningProfiles']
 
         combined_arguments += self.common_args
         combined_arguments += self.common_build_args
@@ -318,7 +318,7 @@ class BazelCommandLine:
         if self.profile_swift:
             combined_arguments += ['--config=swift_profile']
 
-        print('TelegramBuild: running')
+        print('FlowgramBuild: running')
         print(subprocess.list2cmdline(combined_arguments))
         call_executable(combined_arguments)
 
@@ -351,7 +351,7 @@ class BazelCommandLine:
 
         combined_arguments += self.configuration_args
 
-        print('TelegramBuild: running')
+        print('FlowgramBuild: running')
         print(subprocess.list2cmdline(combined_arguments))
         call_executable(combined_arguments)
 
@@ -382,7 +382,7 @@ class BazelCommandLine:
         # Add user-provided query arguments
         combined_arguments += query_args
 
-        print('TelegramBuild: running')
+        print('FlowgramBuild: running')
         print(subprocess.list2cmdline(combined_arguments))
         call_executable(combined_arguments)
 
@@ -394,7 +394,7 @@ class BazelCommandLine:
         combined_arguments += ['build']
 
         # Build the generate_spm target directly to get the dependency tree JSON
-        combined_arguments += ['//Telegram:spm_build_root']
+        combined_arguments += ['//Flowgram:spm_build_root']
 
         if self.continue_on_error:
             combined_arguments += ['--keep_going']
@@ -405,7 +405,7 @@ class BazelCommandLine:
             combined_arguments += ['--spawn_strategy=sandboxed']
 
         if self.disable_provisioning_profiles:
-            combined_arguments += ['--//Telegram:disableProvisioningProfiles']
+            combined_arguments += ['--//Flowgram:disableProvisioningProfiles']
 
         combined_arguments += self.common_args
         combined_arguments += self.common_build_args
@@ -442,16 +442,16 @@ def clean(bazel, arguments):
 def resolve_codesigning(arguments, base_path, build_configuration, provisioning_profiles_path, additional_codesigning_output_path) -> ResolvedCodesigningData:
     profile_source = None
     if arguments.gitCodesigningRepository is not None:
-        password = os.getenv('TELEGRAM_CODESIGNING_GIT_PASSWORD')
+        password = os.getenv('FLOWGRAM_CODESIGNING_GIT_PASSWORD')
         if password is None:
-            print('TELEGRAM_CODESIGNING_GIT_PASSWORD environment variable is not set')
+            print('FLOWGRAM_CODESIGNING_GIT_PASSWORD environment variable is not set')
             sys.exit(1)
 
         if arguments.gitCodesigningType is None:
             print('--gitCodesigningType is required if --gitCodesigningRepository is set')
             sys.exit(1)
 
-        private_key = os.getenv('TELEGRAM_CODESIGNING_PRIVATE_KEY')
+        private_key = os.getenv('FLOWGRAM_CODESIGNING_PRIVATE_KEY')
 
         profile_source = GitCodesigningSource(
             repo_url=arguments.gitCodesigningRepository,
@@ -564,7 +564,7 @@ def generate_project(bazel, arguments):
     disable_provisioning_profiles = False
     project_include_release = False
     generate_dsym = False
-    target_name = "Telegram"
+    target_name = "Flowgram"
 
     if arguments.disableExtensions is not None:
         disable_extensions = arguments.disableExtensions
@@ -591,7 +591,7 @@ def generate_project(bazel, arguments):
         target_name=target_name
     )
 
-    if target_name == "Telegram":
+    if target_name == "Flowgram":
         run_executable_with_output('swift', arguments=[
             'run',
             '-c',
@@ -602,7 +602,7 @@ def generate_project(bazel, arguments):
             '--project-path',
             xcodeproj_path,
             '--output-path',
-            'Telegram/Telegram.LSP.json'
+            'Flowgram/Flowgram.LSP.json'
         ], check_result=True)
 
     call_executable(['open', xcodeproj_path])
@@ -651,7 +651,7 @@ def resolve_watch_provisioning_profile(arguments, base_path):
             )
         )
 
-    print('TelegramBuild: warning: --embedWatchApp is set but no watch provisioning profile was found (pass --watchProvisioningProfile, or use codesigning material that includes the watchkitapp profile; looked for {}). The embedded watch app will be UNSIGNED and rejected by the App Store.'.format(resolved_watch_profile))
+    print('FlowgramBuild: warning: --embedWatchApp is set but no watch provisioning profile was found (pass --watchProvisioningProfile, or use codesigning material that includes the watchkitapp profile; looked for {}). The embedded watch app will be UNSIGNED and rejected by the App Store.'.format(resolved_watch_profile))
     return None
 
 
@@ -691,7 +691,7 @@ def build(bazel, arguments):
                 watch_provisioning_profile
             )
         else:
-            print('TelegramBuild: warning: --embedWatchApp requires a device configuration (debug_arm64 or release_arm64); ignored for simulator builds.')
+            print('FlowgramBuild: warning: --embedWatchApp requires a device configuration (debug_arm64 or release_arm64); ignored for simulator builds.')
     bazel_command_line.set_build_number(arguments.buildNumber)
     bazel_command_line.set_custom_target(arguments.target)
     bazel_command_line.set_continue_on_error(arguments.continueOnError)
@@ -705,24 +705,24 @@ def build(bazel, arguments):
 
     if arguments.outputBuildArtifactsPath is not None:
         artifacts_path = os.path.abspath(arguments.outputBuildArtifactsPath)
-        if os.path.exists(artifacts_path + '/Telegram.ipa'):
-            os.remove(artifacts_path + '/Telegram.ipa')
+        if os.path.exists(artifacts_path + '/Flowgram.ipa'):
+            os.remove(artifacts_path + '/Flowgram.ipa')
         if os.path.exists(artifacts_path + '/DSYMs'):
             shutil.rmtree(artifacts_path + '/DSYMs')
         os.makedirs(artifacts_path, exist_ok=True)
         os.makedirs(artifacts_path + '/DSYMs', exist_ok=True)
 
-        built_ipa_path_prefix = 'bazel-bin/Telegram'
-        ipa_paths = glob.glob('{}/Telegram.ipa'.format(built_ipa_path_prefix))
+        built_ipa_path_prefix = 'bazel-bin/Flowgram'
+        ipa_paths = glob.glob('{}/Flowgram.ipa'.format(built_ipa_path_prefix))
         if len(ipa_paths) == 0:
-            print(f'Could not find the IPA at {built_ipa_path_prefix}/Telegram.ipa')
+            print(f'Could not find the IPA at {built_ipa_path_prefix}/Flowgram.ipa')
             sys.exit(1)
         elif len(ipa_paths) > 1:
             print('Multiple matching IPA files found: {}'.format(ipa_paths))
             sys.exit(1)
-        shutil.copyfile(ipa_paths[0], artifacts_path + '/Telegram.ipa')
+        shutil.copyfile(ipa_paths[0], artifacts_path + '/Flowgram.ipa')
 
-        dsym_paths = glob.glob('bazel-bin/Telegram/*.dSYM')
+        dsym_paths = glob.glob('bazel-bin/Flowgram/*.dSYM')
         for dsym_path in dsym_paths:
             file_name = os.path.basename(dsym_path)
             shutil.copytree(dsym_path, artifacts_path + '/DSYMs/{}'.format(file_name))
@@ -730,7 +730,7 @@ def build(bazel, arguments):
         os.chdir(artifacts_path)
         run_executable_with_output('zip', arguments=[
             '-r',
-            'Telegram.DSYMs.zip',
+            'Flowgram.DSYMs.zip',
             './DSYMs'
         ], check_result=True)
         os.chdir(previous_directory)
@@ -838,7 +838,7 @@ def add_codesigning_common_arguments(current_parser: argparse.ArgumentParser):
         '--gitCodesigningRepository',
         help='''
             If specified, certificates and provisioning profiles will be loaded from git.
-            TELEGRAM_CODESIGNING_GIT_PASSWORD environment variable must be set.
+            FLOWGRAM_CODESIGNING_GIT_PASSWORD environment variable must be set.
             ''',
         metavar='path'
     )
@@ -1096,7 +1096,7 @@ if __name__ == '__main__':
         '--embedWatchApp',
         action='store_true',
         default=False,
-        help='Embed the tgwatch watch app (from the in-repo Telegram/WatchApp snapshot) under Watch/ in a device build.'
+        help='Embed the tgwatch watch app (from the in-repo Flowgram/WatchApp snapshot) under Watch/ in a device build.'
     )
     buildParser.add_argument(
         '--watchApiId',
@@ -1159,7 +1159,7 @@ if __name__ == '__main__':
         '--embedWatchApp',
         action='store_true',
         default=False,
-        help='Embed the tgwatch watch app (from the in-repo Telegram/WatchApp snapshot) under Watch/ in the remote device build.'
+        help='Embed the tgwatch watch app (from the in-repo Flowgram/WatchApp snapshot) under Watch/ in the remote device build.'
     )
     remote_build_parser.add_argument(
         '--watchApiId',
@@ -1292,7 +1292,7 @@ if __name__ == '__main__':
         required=False,
         help='''
             If specified, certificates and provisioning profiles will be loaded from git.
-            TELEGRAM_CODESIGNING_GIT_PASSWORD environment variable must be set.
+            FLOWGRAM_CODESIGNING_GIT_PASSWORD environment variable must be set.
             ''',
         metavar='path'
     )
@@ -1342,7 +1342,7 @@ if __name__ == '__main__':
         metavar='query_string'
     )
 
-    spm_parser = subparsers.add_parser('spm', help='Generate SPM package (outputs bazel-bin/Telegram/spm_build_root_modules.json)')
+    spm_parser = subparsers.add_parser('spm', help='Generate SPM package (outputs bazel-bin/Flowgram/spm_build_root_modules.json)')
     spm_parser.add_argument(
         '--buildNumber',
         required=False,
@@ -1415,8 +1415,8 @@ if __name__ == '__main__':
                     raise Exception('--embedWatchApp requires --watchApiId and --watchApiHash (the embedded watch app build needs API credentials).')
                 if args.watchProvisioningProfile is not None:
                     shutil.copyfile(args.watchProvisioningProfile, remote_input_path + '/watch_provisioning_profile.mobileprovision')
-                    # remote_input_path is uploaded to the guest as $HOME/telegram-build-input.
-                    watch_provisioning_profile_remote_path = '$HOME/telegram-build-input/watch_provisioning_profile.mobileprovision'
+                    # remote_input_path is uploaded to the guest as $HOME/flowgram-build-input.
+                    watch_provisioning_profile_remote_path = '$HOME/flowgram-build-input/watch_provisioning_profile.mobileprovision'
 
             RemoteBuild.remote_build_darwin_containers(
                 darwin_containers_path=args.darwinContainers,

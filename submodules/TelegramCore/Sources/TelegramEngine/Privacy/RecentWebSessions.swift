@@ -1,6 +1,6 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 import SwiftSignalKit
 
 
@@ -41,7 +41,7 @@ func webSessions(network: Network) -> Signal<([WebAuthorization], [PeerId: Peer]
                 }
             }
             for user in users {
-                let peer = TelegramUser(user: user)
+                let peer = FlowgramUser(user: user)
                 peers[peer.id] = peer
             }
         }

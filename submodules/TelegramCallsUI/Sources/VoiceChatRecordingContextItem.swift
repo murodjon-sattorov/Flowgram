@@ -3,10 +3,10 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AppBundle
 import ContextUI
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 func generateStartRecordingIcon(color: UIColor) -> UIImage? {
     return generateImage(CGSize(width: 18.0, height: 18.0), opaque: false, rotatedContext: { size, context in

@@ -2,14 +2,14 @@ import Foundation
 import UIKit
 import AVFoundation
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Photos
 import CoreLocation
 import Contacts
 import UserNotifications
 import CoreTelephony
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 
 public enum DeviceAccessCameraSubject {

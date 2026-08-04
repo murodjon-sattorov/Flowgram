@@ -6,10 +6,10 @@ import Metal
 import MetalKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import Postbox
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import YuvConversion
 import StickerResources
 
@@ -174,12 +174,12 @@ private class MediaEditorComposerStaticEntity: MediaEditorComposerEntity {
 
 final class MediaEditorComposerStickerEntity: MediaEditorComposerEntity {
     public enum Content {
-        case file(TelegramMediaFile)
-        case video(TelegramMediaFile)
+        case file(FlowgramMediaFile)
+        case video(FlowgramMediaFile)
         case image(UIImage)
         case animatedImage([UIImage], Double)
         
-        var file: TelegramMediaFile? {
+        var file: FlowgramMediaFile? {
             if case let .file(file) = self {
                 return file
             }

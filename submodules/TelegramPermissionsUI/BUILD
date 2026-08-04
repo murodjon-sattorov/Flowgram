@@ -1,8 +1,8 @@
 load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
 
 swift_library(
-    name = "TelegramPermissionsUI",
-    module_name = "TelegramPermissionsUI",
+    name = "FlowgramPermissionsUI",
+    module_name = "FlowgramPermissionsUI",
     srcs = glob([
         "Sources/**/*.swift",
     ]),
@@ -14,8 +14,8 @@ swift_library(
         "//submodules/AsyncDisplayKit:AsyncDisplayKit",
         "//submodules/Display:Display",
         "//submodules/Postbox:Postbox",
-        "//submodules/TelegramCore:TelegramCore",
-        "//submodules/TelegramPresentationData:TelegramPresentationData",
+        "//submodules/FlowgramCore:FlowgramCore",
+        "//submodules/FlowgramPresentationData:FlowgramPresentationData",
         "//submodules/AccountContext:AccountContext",
         "//submodules/ComponentFlow",
         "//submodules/Components/ComponentDisplayAdapters",
@@ -25,8 +25,8 @@ swift_library(
         "//submodules/DeviceAccess:DeviceAccess",
         "//submodules/AppBundle:AppBundle",
         "//submodules/AnimatedStickerNode:AnimatedStickerNode",
-        "//submodules/TelegramAnimatedStickerNode:TelegramAnimatedStickerNode",
-        "//submodules/TelegramUI/Components/ButtonComponent",
+        "//submodules/FlowgramAnimatedStickerNode:FlowgramAnimatedStickerNode",
+        "//submodules/FlowgramUI/Components/ButtonComponent",
     ],
     visibility = [
         "//visibility:public",

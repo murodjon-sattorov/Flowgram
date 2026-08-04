@@ -14,7 +14,7 @@ swift_library(
         "//submodules/AsyncDisplayKit:AsyncDisplayKit",
         "//submodules/Display:Display",
         "//submodules/ContextUI:ContextUI",
-        "//submodules/TelegramPresentationData:TelegramPresentationData",
+        "//submodules/FlowgramPresentationData:FlowgramPresentationData",
         "//submodules/AnimatedCountLabelNode:AnimatedCountLabelNode",
     ],
     visibility = [

@@ -5,12 +5,12 @@ import AsyncDisplayKit
 import ComponentFlow
 import ComponentDisplayAdapters
 import ViewControllerComponent
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AccountContext
-import TelegramPresentationData
-import TelegramUIPreferences
-import TelegramNotices
+import FlowgramPresentationData
+import FlowgramUIPreferences
+import FlowgramNotices
 import PresentationDataUtils
 import MergeLists
 import MediaResources
@@ -18,7 +18,7 @@ import StickerResources
 import WallpaperResources
 import TooltipUI
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import ShimmerEffect
 import AttachmentUI
 import AvatarNode
@@ -33,14 +33,14 @@ import MultilineTextComponent
 private struct ThemeSettingsThemeEntry: Comparable, Identifiable {
     let index: Int
     let chatTheme: ChatTheme?
-    let emojiFile: TelegramMediaFile?
+    let emojiFile: FlowgramMediaFile?
     let themeReference: PresentationThemeReference?
     let peer: EnginePeer?
     let nightMode: Bool
     var selected: Bool
     let theme: PresentationTheme
     let strings: PresentationStrings
-    let wallpaper: TelegramWallpaper?
+    let wallpaper: FlowgramWallpaper?
     
     var stableId: String {
         return self.chatTheme?.id ?? "\(self.index)"
@@ -89,27 +89,27 @@ private struct ThemeSettingsThemeEntry: Comparable, Identifiable {
 private class ThemeSettingsThemeIconItem: ListViewItem {
     let context: AccountContext
     let chatTheme: ChatTheme?
-    let emojiFile: TelegramMediaFile?
+    let emojiFile: FlowgramMediaFile?
     let themeReference: PresentationThemeReference?
     let peer: EnginePeer?
     let nightMode: Bool
     let selected: Bool
     let theme: PresentationTheme
     let strings: PresentationStrings
-    let wallpaper: TelegramWallpaper?
+    let wallpaper: FlowgramWallpaper?
     let action: (ChatTheme?) -> Void
     
     public init(
         context: AccountContext,
         chatTheme: ChatTheme?,
-        emojiFile: TelegramMediaFile?,
+        emojiFile: FlowgramMediaFile?,
         themeReference: PresentationThemeReference?,
         peer: EnginePeer?,
         nightMode: Bool,
         selected: Bool,
         theme: PresentationTheme,
         strings: PresentationStrings,
-        wallpaper: TelegramWallpaper?,
+        wallpaper: FlowgramWallpaper?,
         action: @escaping (ChatTheme?) -> Void
     ) {
         self.context = context
@@ -1099,7 +1099,7 @@ private final class ChatThemeSheetContentComponent: Component {
         private var isSwitchThemeEnabled = true
         private var isCompleting = false
         
-        private var themes: [TelegramTheme] = []
+        private var themes: [FlowgramTheme] = []
         private var uniqueGiftChatThemesContext: UniqueGiftChatThemesContext?
         private var currentUniqueGiftChatThemesState: UniqueGiftChatThemesContext.State?
         private var uniqueGiftPeers: [EnginePeer.Id: EnginePeer] = [:]
@@ -1166,7 +1166,7 @@ private final class ChatThemeSheetContentComponent: Component {
                     return combineLatest(
                         .single(state),
                         context.engine.data.get(
-                            EngineDataMap(peerIds.map(TelegramEngine.EngineData.Item.Peer.Peer.init))
+                            EngineDataMap(peerIds.map(FlowgramEngine.EngineData.Item.Peer.Peer.init))
                         )
                         |> map { peers in
                             var result: [EnginePeer.Id: EnginePeer] = [:]
@@ -1255,7 +1255,7 @@ private final class ChatThemeSheetContentComponent: Component {
                 guard case let .gift(gift, themeSettings) = theme, !existingIds.contains(theme.id) else {
                     continue
                 }
-                var emojiFile: TelegramMediaFile?
+                var emojiFile: FlowgramMediaFile?
                 var peer: EnginePeer?
                 if case let .unique(uniqueGift) = gift {
                     for attribute in uniqueGift.attributes {
@@ -1268,7 +1268,7 @@ private final class ChatThemeSheetContentComponent: Component {
                     }
                 }
                 let themeReference: PresentationThemeReference
-                let wallpaper: TelegramWallpaper?
+                let wallpaper: FlowgramWallpaper?
                 if isDarkAppearance {
                     wallpaper = themeSettings.first(where: { $0.baseTheme == .night || $0.baseTheme == .tinted })?.wallpaper
                     themeReference = .builtin(.night)
@@ -1330,7 +1330,7 @@ private final class ChatThemeSheetContentComponent: Component {
             }
         }
         
-        private func preloadWallpaperResources(themes: [TelegramTheme], context: AccountContext) {
+        private func preloadWallpaperResources(themes: [FlowgramTheme], context: AccountContext) {
             for theme in themes {
                 if let wallpaper = theme.settings?.first?.wallpaper, case let .file(file) = wallpaper {
                     let account = context.account
@@ -1456,7 +1456,7 @@ private final class ChatThemeSheetContentComponent: Component {
                 component.completion(self.selectedTheme)
             }
             if case let .gift(gift, _) = self.selectedTheme, case let .unique(uniqueGift) = gift, let themePeerId = uniqueGift.themePeerId {
-                let _ = (component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: themePeerId))
+                let _ = (component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: themePeerId))
                 |> deliverOnMainQueue).start(next: { [weak self] peer in
                     guard let self, let peer else {
                         return

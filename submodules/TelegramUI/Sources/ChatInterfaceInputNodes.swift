@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import ChatPresentationInterfaceState
 import ChatControllerInteraction

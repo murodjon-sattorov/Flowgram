@@ -3,11 +3,11 @@ import UIKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AppBundle
 import LocalMediaResources
-import TelegramPresentationData
-import TelegramStringFormatting
+import FlowgramPresentationData
+import FlowgramStringFormatting
 import ViewControllerComponent
 import BundleIconComponent
 import BalancedTextComponent
@@ -31,7 +31,7 @@ import TooltipUI
 import TextFormat
 import GlassBackgroundComponent
 import ConfettiEffect
-import TelegramNotices
+import FlowgramNotices
 
 private final class CraftGiftPageContent: Component {
     typealias EnvironmentType = ViewControllerComponentContainer.Environment
@@ -365,7 +365,7 @@ private final class CraftGiftPageContent: Component {
             var infoContentHeight: CGFloat = 0.0
                         
             let anvilPath = getAppBundle().url(forResource: "Anvil", withExtension: "tgs")?.path ?? ""
-            let anvilFile = TelegramMediaFile(
+            let anvilFile = FlowgramMediaFile(
                 fileId: EngineMedia.Id(namespace: Namespaces.Media.CloudFile, id: -123456789),
                 partialReference: nil,
                 resource: BundleResource(name: "Anvil", path: anvilPath),

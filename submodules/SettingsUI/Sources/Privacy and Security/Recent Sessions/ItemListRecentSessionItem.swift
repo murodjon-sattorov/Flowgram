@@ -3,11 +3,11 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import ItemListUI
 import PresentationDataUtils
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 struct ItemListRecentSessionItemEditing: Equatable {
     let editable: Bool

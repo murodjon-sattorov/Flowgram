@@ -3,14 +3,14 @@ import AVFoundation
 import SwiftSignalKit
 import UniversalMediaPlayer
 import Postbox
-import TelegramCore
+import FlowgramCore
 import UIKit
 import AsyncDisplayKit
 import AccountContext
-import TelegramAudio
+import FlowgramAudio
 import Display
 import PhotoResources
-import TelegramVoip
+import FlowgramVoip
 import RangeSet
 import AppBundle
 import ManagedFile
@@ -250,8 +250,8 @@ final class HLSJSServerSource: SharedHLSServer.Source {
                 
                 let location = MediaResourceStorageLocation(userLocation: userLocation, reference: file.resourceReference(file.media.resource))
                 let params = MediaResourceFetchParameters(
-                    tag: TelegramMediaResourceFetchTag(statsCategory: .video, userContentType: .video),
-                    info: TelegramCloudMediaResourceFetchInfo(reference: file.resourceReference(file.media.resource), preferBackgroundReferenceRevalidation: true, continueInBackground: true),
+                    tag: FlowgramMediaResourceFetchTag(statsCategory: .video, userContentType: .video),
+                    info: FlowgramCloudMediaResourceFetchInfo(reference: file.resourceReference(file.media.resource), preferBackgroundReferenceRevalidation: true, continueInBackground: true),
                     location: location,
                     contentType: .video,
                     isRandomAccessAllowed: true

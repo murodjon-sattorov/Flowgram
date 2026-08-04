@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AccountContext
 import StatisticsUI
@@ -65,7 +65,7 @@ final class PeerInfoInteraction {
     let openPeerMention: (String, ChatControllerInteractionNavigateToPeer) -> Void
     let openBotApp: (AttachMenuBot) -> Void
     let openEditing: () -> Void
-    let updateBirthdate: (TelegramBirthday??) -> Void
+    let updateBirthdate: (FlowgramBirthday??) -> Void
     let updateIsEditingBirthdate: (Bool) -> Void
     let openBioPrivacy: () -> Void
     let openBirthdatePrivacy: () -> Void
@@ -143,7 +143,7 @@ final class PeerInfoInteraction {
         openPeerMention: @escaping (String, ChatControllerInteractionNavigateToPeer) -> Void,
         openBotApp: @escaping (AttachMenuBot) -> Void,
         openEditing: @escaping () -> Void,
-        updateBirthdate: @escaping (TelegramBirthday??) -> Void,
+        updateBirthdate: @escaping (FlowgramBirthday??) -> Void,
         updateIsEditingBirthdate: @escaping (Bool) -> Void,
         openBioPrivacy: @escaping () -> Void,
         openBirthdatePrivacy: @escaping () -> Void,

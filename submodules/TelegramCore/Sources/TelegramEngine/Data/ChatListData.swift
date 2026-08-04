@@ -1,9 +1,9 @@
 import SwiftSignalKit
 import Postbox
 
-public extension TelegramEngine.EngineData.Item {
+public extension FlowgramEngine.EngineData.Item {
     enum ChatList {
-        public struct FiltersDisplayTags: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct FiltersDisplayTags: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = Bool
 
             public init() {

@@ -1,14 +1,14 @@
 import Foundation
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 
 public enum WallpaperUploadManagerStatus {
     case none
-    case uploading(TelegramWallpaper, Float)
-    case uploaded(TelegramWallpaper, TelegramWallpaper)
+    case uploading(FlowgramWallpaper, Float)
+    case uploaded(FlowgramWallpaper, FlowgramWallpaper)
     
-    public var wallpaper: TelegramWallpaper? {
+    public var wallpaper: FlowgramWallpaper? {
         switch self {
         case let .uploading(wallpaper, _), let .uploaded(wallpaper, _):
             return wallpaper

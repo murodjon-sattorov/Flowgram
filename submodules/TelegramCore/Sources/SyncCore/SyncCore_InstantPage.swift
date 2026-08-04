@@ -81,7 +81,7 @@ public indirect enum InstantPageBlock: PostboxCoding, Equatable {
     case postEmbed(url: String, webpageId: MediaId?, avatarId: MediaId?, author: String, date: Int32, blocks: [InstantPageBlock], caption: InstantPageCaption)
     case collage(items: [InstantPageBlock], caption: InstantPageCaption)
     case slideshow(items: [InstantPageBlock], caption: InstantPageCaption)
-    case channelBanner(TelegramChannel?)
+    case channelBanner(FlowgramChannel?)
     case kicker(RichText)
     case thinking(RichText)
     case table(title: RichText, rows: [InstantPageTableRow], bordered: Bool, striped: Bool)
@@ -165,7 +165,7 @@ public indirect enum InstantPageBlock: PostboxCoding, Equatable {
             case InstantPageBlockType.slideshow.rawValue:
                 self = .slideshow(items: decoder.decodeObjectArrayWithDecoderForKey("b"), caption: decodeCaption(decoder))
             case InstantPageBlockType.channelBanner.rawValue:
-                self = .channelBanner(decoder.decodeObjectForKey("c") as? TelegramChannel)
+                self = .channelBanner(decoder.decodeObjectForKey("c") as? FlowgramChannel)
             case InstantPageBlockType.audio.rawValue:
                 self = .audio(id: MediaId(namespace: decoder.decodeInt32ForKey("i.n", orElse: 0), id: decoder.decodeInt64ForKey("i.i", orElse: 0)), caption: decodeCaption(decoder))
             case InstantPageBlockType.kicker.rawValue:
@@ -570,74 +570,74 @@ public indirect enum InstantPageBlock: PostboxCoding, Equatable {
         }
     }
     
-    public init(flatBuffersObject: TelegramCore_InstantPageBlock) throws {
+    public init(flatBuffersObject: FlowgramCore_InstantPageBlock) throws {
         switch flatBuffersObject.valueType {
         case .instantpageblockUnsupported:
             self = .unsupported
         case .instantpageblockTitle:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Title.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Title.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .title(try RichText(flatBuffersObject: value.text))
         case .instantpageblockSubtitle:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Subtitle.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Subtitle.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .subtitle(try RichText(flatBuffersObject: value.text))
         case .instantpageblockAuthordate:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_AuthorDate.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_AuthorDate.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .authorDate(author: try RichText(flatBuffersObject: value.author), date: value.date)
         case .instantpageblockHeader:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Header.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Header.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .header(try RichText(flatBuffersObject: value.text))
         case .instantpageblockSubheader:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Subheader.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Subheader.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .subheader(try RichText(flatBuffersObject: value.text))
         case .instantpageblockHeading:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Heading.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Heading.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .heading(text: try RichText(flatBuffersObject: value.text), level: value.level)
         case .instantpageblockFormula:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Formula.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Formula.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .formula(latex: value.latex)
         case .instantpageblockParagraph:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Paragraph.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Paragraph.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .paragraph(try RichText(flatBuffersObject: value.text))
         case .instantpageblockPreformatted:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Preformatted.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Preformatted.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .preformatted(text: try RichText(flatBuffersObject: value.text), language: value.language)
         case .instantpageblockFooter:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Footer.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Footer.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .footer(try RichText(flatBuffersObject: value.text))
         case .instantpageblockDivider:
             self = .divider
         case .instantpageblockAnchor:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Anchor.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Anchor.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .anchor(value.name)
         case .instantpageblockList:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_List.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_List.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .list(items: try (0 ..< value.itemsCount).map { try InstantPageListItem(flatBuffersObject: value.items(at: $0)!) }, ordered: value.ordered)
         case .instantpageblockBlockquote:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_BlockQuote.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_BlockQuote.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             let caption = try RichText(flatBuffersObject: value.caption)
@@ -650,83 +650,83 @@ public indirect enum InstantPageBlock: PostboxCoding, Equatable {
                 self = .blockQuote(blocks: [], caption: caption)
             }
         case .instantpageblockPullquote:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_PullQuote.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_PullQuote.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .pullQuote(text: try RichText(flatBuffersObject: value.text), caption: try RichText(flatBuffersObject: value.caption))
         case .instantpageblockImage:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Image.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Image.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .image(id: MediaId(value.id), caption: try InstantPageCaption(flatBuffersObject: value.caption), url: value.url, webpageId: value.webpageId.flatMap(MediaId.init))
         case .instantpageblockVideo:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Video.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Video.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .video(id: MediaId(value.id), caption: try InstantPageCaption(flatBuffersObject: value.caption), autoplay: value.autoplay, loop: value.loop)
         case .instantpageblockAudio:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Audio.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Audio.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .audio(id: MediaId(value.id), caption: try InstantPageCaption(flatBuffersObject: value.caption))
         case .instantpageblockCover:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Cover.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Cover.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .cover(try InstantPageBlock(flatBuffersObject: value.block))
         case .instantpageblockWebembed:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_WebEmbed.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_WebEmbed.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .webEmbed(url: value.url, html: value.html, dimensions: value.dimensions.flatMap(PixelDimensions.init), caption: try InstantPageCaption(flatBuffersObject: value.caption), stretchToWidth: value.stretchToWidth, allowScrolling: value.allowScrolling, coverId: value.coverId.flatMap(MediaId.init))
         case .instantpageblockPostembed:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_PostEmbed.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_PostEmbed.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .postEmbed(url: value.url, webpageId: value.webpageId.flatMap(MediaId.init), avatarId: value.avatarId.flatMap(MediaId.init), author: value.author, date: value.date, blocks: try (0 ..< value.blocksCount).map { try InstantPageBlock(flatBuffersObject: value.blocks(at: $0)!) }, caption: try InstantPageCaption(flatBuffersObject: value.caption))
         case .instantpageblockCollage:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Collage.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Collage.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .collage(items: try (0 ..< value.itemsCount).map { try InstantPageBlock(flatBuffersObject: value.items(at: $0)!) }, caption: try InstantPageCaption(flatBuffersObject: value.caption))
         case .instantpageblockSlideshow:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Slideshow.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Slideshow.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .slideshow(items: try (0 ..< value.itemsCount).map { try InstantPageBlock(flatBuffersObject: value.items(at: $0)!) }, caption: try InstantPageCaption(flatBuffersObject: value.caption))
         case .instantpageblockChannelbanner:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_ChannelBanner.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_ChannelBanner.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
-            let channel = try value.channel.flatMap { try TelegramChannel(flatBuffersObject: $0) }
+            let channel = try value.channel.flatMap { try FlowgramChannel(flatBuffersObject: $0) }
             self = .channelBanner(channel)
         case .instantpageblockKicker:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Kicker.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Kicker.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .kicker(try RichText(flatBuffersObject: value.text))
         case .instantpageblockThinking:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Thinking.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Thinking.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .thinking(try RichText(flatBuffersObject: value.text))
         case .instantpageblockTable:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Table.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Table.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .table(title: try RichText(flatBuffersObject: value.title), rows: try (0 ..< value.rowsCount).map { try InstantPageTableRow(flatBuffersObject: value.rows(at: $0)!) }, bordered: value.bordered, striped: value.striped)
         case .instantpageblockDetails:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Details.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Details.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .details(title: try RichText(flatBuffersObject: value.title), blocks: try (0 ..< value.blocksCount).map { try InstantPageBlock(flatBuffersObject: value.blocks(at: $0)!) }, expanded: value.expanded)
         case .instantpageblockRelatedarticles:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_RelatedArticles.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_RelatedArticles.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .relatedArticles(title: try RichText(flatBuffersObject: value.title), articles: try (0 ..< value.articlesCount).map { try InstantPageRelatedArticle(flatBuffersObject: value.articles(at: $0)!) })
         case .instantpageblockMap:
-            guard let value = flatBuffersObject.value(type: TelegramCore_InstantPageBlock_Map.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_InstantPageBlock_Map.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .map(latitude: value.latitude, longitude: value.longitude, zoom: value.zoom, dimensions: PixelDimensions(value.dimensions), caption: try InstantPageCaption(flatBuffersObject: value.caption))
@@ -736,173 +736,173 @@ public indirect enum InstantPageBlock: PostboxCoding, Equatable {
     }
     
     public func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
-        let valueType: TelegramCore_InstantPageBlock_Value
+        let valueType: FlowgramCore_InstantPageBlock_Value
         let offset: Offset
         
         switch self {
         case .unsupported:
             valueType = .instantpageblockUnsupported
-            let start = TelegramCore_InstantPageBlock_Unsupported.startInstantPageBlock_Unsupported(&builder)
-            offset = TelegramCore_InstantPageBlock_Unsupported.endInstantPageBlock_Unsupported(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Unsupported.startInstantPageBlock_Unsupported(&builder)
+            offset = FlowgramCore_InstantPageBlock_Unsupported.endInstantPageBlock_Unsupported(&builder, start: start)
         case let .title(text):
             valueType = .instantpageblockTitle
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Title.startInstantPageBlock_Title(&builder)
-            TelegramCore_InstantPageBlock_Title.add(text: textOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Title.endInstantPageBlock_Title(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Title.startInstantPageBlock_Title(&builder)
+            FlowgramCore_InstantPageBlock_Title.add(text: textOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Title.endInstantPageBlock_Title(&builder, start: start)
         case let .subtitle(text):
             valueType = .instantpageblockSubtitle
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Subtitle.startInstantPageBlock_Subtitle(&builder)
-            TelegramCore_InstantPageBlock_Subtitle.add(text: textOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Subtitle.endInstantPageBlock_Subtitle(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Subtitle.startInstantPageBlock_Subtitle(&builder)
+            FlowgramCore_InstantPageBlock_Subtitle.add(text: textOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Subtitle.endInstantPageBlock_Subtitle(&builder, start: start)
         case let .authorDate(author, date):
             valueType = .instantpageblockAuthordate
             let authorOffset = author.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_AuthorDate.startInstantPageBlock_AuthorDate(&builder)
-            TelegramCore_InstantPageBlock_AuthorDate.add(author: authorOffset, &builder)
-            TelegramCore_InstantPageBlock_AuthorDate.add(date: date, &builder)
-            offset = TelegramCore_InstantPageBlock_AuthorDate.endInstantPageBlock_AuthorDate(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_AuthorDate.startInstantPageBlock_AuthorDate(&builder)
+            FlowgramCore_InstantPageBlock_AuthorDate.add(author: authorOffset, &builder)
+            FlowgramCore_InstantPageBlock_AuthorDate.add(date: date, &builder)
+            offset = FlowgramCore_InstantPageBlock_AuthorDate.endInstantPageBlock_AuthorDate(&builder, start: start)
         case let .header(text):
             valueType = .instantpageblockHeader
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Header.startInstantPageBlock_Header(&builder)
-            TelegramCore_InstantPageBlock_Header.add(text: textOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Header.endInstantPageBlock_Header(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Header.startInstantPageBlock_Header(&builder)
+            FlowgramCore_InstantPageBlock_Header.add(text: textOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Header.endInstantPageBlock_Header(&builder, start: start)
         case let .subheader(text):
             valueType = .instantpageblockSubheader
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Subheader.startInstantPageBlock_Subheader(&builder)
-            TelegramCore_InstantPageBlock_Subheader.add(text: textOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Subheader.endInstantPageBlock_Subheader(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Subheader.startInstantPageBlock_Subheader(&builder)
+            FlowgramCore_InstantPageBlock_Subheader.add(text: textOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Subheader.endInstantPageBlock_Subheader(&builder, start: start)
         case let .heading(text, level):
             valueType = .instantpageblockHeading
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Heading.startInstantPageBlock_Heading(&builder)
-            TelegramCore_InstantPageBlock_Heading.add(text: textOffset, &builder)
-            TelegramCore_InstantPageBlock_Heading.add(level: level, &builder)
-            offset = TelegramCore_InstantPageBlock_Heading.endInstantPageBlock_Heading(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Heading.startInstantPageBlock_Heading(&builder)
+            FlowgramCore_InstantPageBlock_Heading.add(text: textOffset, &builder)
+            FlowgramCore_InstantPageBlock_Heading.add(level: level, &builder)
+            offset = FlowgramCore_InstantPageBlock_Heading.endInstantPageBlock_Heading(&builder, start: start)
         case let .formula(latex):
             valueType = .instantpageblockFormula
             let latexOffset = builder.create(string: latex)
-            let start = TelegramCore_InstantPageBlock_Formula.startInstantPageBlock_Formula(&builder)
-            TelegramCore_InstantPageBlock_Formula.add(latex: latexOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Formula.endInstantPageBlock_Formula(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Formula.startInstantPageBlock_Formula(&builder)
+            FlowgramCore_InstantPageBlock_Formula.add(latex: latexOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Formula.endInstantPageBlock_Formula(&builder, start: start)
         case let .paragraph(text):
             valueType = .instantpageblockParagraph
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Paragraph.startInstantPageBlock_Paragraph(&builder)
-            TelegramCore_InstantPageBlock_Paragraph.add(text: textOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Paragraph.endInstantPageBlock_Paragraph(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Paragraph.startInstantPageBlock_Paragraph(&builder)
+            FlowgramCore_InstantPageBlock_Paragraph.add(text: textOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Paragraph.endInstantPageBlock_Paragraph(&builder, start: start)
         case let .preformatted(text, language):
             valueType = .instantpageblockPreformatted
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
             let languageOffset = language.flatMap { builder.create(string: $0) }
-            let start = TelegramCore_InstantPageBlock_Preformatted.startInstantPageBlock_Preformatted(&builder)
-            TelegramCore_InstantPageBlock_Preformatted.add(text: textOffset, &builder)
+            let start = FlowgramCore_InstantPageBlock_Preformatted.startInstantPageBlock_Preformatted(&builder)
+            FlowgramCore_InstantPageBlock_Preformatted.add(text: textOffset, &builder)
             if let languageOffset {
-                TelegramCore_InstantPageBlock_Preformatted.add(language: languageOffset, &builder)
+                FlowgramCore_InstantPageBlock_Preformatted.add(language: languageOffset, &builder)
             }
-            offset = TelegramCore_InstantPageBlock_Preformatted.endInstantPageBlock_Preformatted(&builder, start: start)
+            offset = FlowgramCore_InstantPageBlock_Preformatted.endInstantPageBlock_Preformatted(&builder, start: start)
         case let .footer(text):
             valueType = .instantpageblockFooter
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Footer.startInstantPageBlock_Footer(&builder)
-            TelegramCore_InstantPageBlock_Footer.add(text: textOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Footer.endInstantPageBlock_Footer(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Footer.startInstantPageBlock_Footer(&builder)
+            FlowgramCore_InstantPageBlock_Footer.add(text: textOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Footer.endInstantPageBlock_Footer(&builder, start: start)
         case .divider:
             valueType = .instantpageblockDivider
-            let start = TelegramCore_InstantPageBlock_Divider.startInstantPageBlock_Divider(&builder)
-            offset = TelegramCore_InstantPageBlock_Divider.endInstantPageBlock_Divider(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Divider.startInstantPageBlock_Divider(&builder)
+            offset = FlowgramCore_InstantPageBlock_Divider.endInstantPageBlock_Divider(&builder, start: start)
         case let .anchor(name):
             valueType = .instantpageblockAnchor
             let nameOffset = builder.create(string: name)
-            let start = TelegramCore_InstantPageBlock_Anchor.startInstantPageBlock_Anchor(&builder)
-            TelegramCore_InstantPageBlock_Anchor.add(name: nameOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Anchor.endInstantPageBlock_Anchor(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Anchor.startInstantPageBlock_Anchor(&builder)
+            FlowgramCore_InstantPageBlock_Anchor.add(name: nameOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Anchor.endInstantPageBlock_Anchor(&builder, start: start)
         case let .list(items, ordered):
             valueType = .instantpageblockList
             let itemsOffsets = items.map { $0.encodeToFlatBuffers(builder: &builder) }
             let itemsOffset = builder.createVector(ofOffsets: itemsOffsets, len: itemsOffsets.count)
-            let start = TelegramCore_InstantPageBlock_List.startInstantPageBlock_List(&builder)
-            TelegramCore_InstantPageBlock_List.addVectorOf(items: itemsOffset, &builder)
-            TelegramCore_InstantPageBlock_List.add(ordered: ordered, &builder)
-            offset = TelegramCore_InstantPageBlock_List.endInstantPageBlock_List(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_List.startInstantPageBlock_List(&builder)
+            FlowgramCore_InstantPageBlock_List.addVectorOf(items: itemsOffset, &builder)
+            FlowgramCore_InstantPageBlock_List.add(ordered: ordered, &builder)
+            offset = FlowgramCore_InstantPageBlock_List.endInstantPageBlock_List(&builder, start: start)
         case let .blockQuote(blocks, caption):
             valueType = .instantpageblockBlockquote
             let blocksOffsets = blocks.map { $0.encodeToFlatBuffers(builder: &builder) }
             let blocksOffset = builder.createVector(ofOffsets: blocksOffsets, len: blocksOffsets.count)
             let captionOffset = caption.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_BlockQuote.startInstantPageBlock_BlockQuote(&builder)
-            TelegramCore_InstantPageBlock_BlockQuote.addVectorOf(blocks: blocksOffset, &builder)
-            TelegramCore_InstantPageBlock_BlockQuote.add(caption: captionOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_BlockQuote.endInstantPageBlock_BlockQuote(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_BlockQuote.startInstantPageBlock_BlockQuote(&builder)
+            FlowgramCore_InstantPageBlock_BlockQuote.addVectorOf(blocks: blocksOffset, &builder)
+            FlowgramCore_InstantPageBlock_BlockQuote.add(caption: captionOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_BlockQuote.endInstantPageBlock_BlockQuote(&builder, start: start)
         case let .pullQuote(text, caption):
             valueType = .instantpageblockPullquote
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
             let captionOffset = caption.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_PullQuote.startInstantPageBlock_PullQuote(&builder)
-            TelegramCore_InstantPageBlock_PullQuote.add(text: textOffset, &builder)
-            TelegramCore_InstantPageBlock_PullQuote.add(caption: captionOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_PullQuote.endInstantPageBlock_PullQuote(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_PullQuote.startInstantPageBlock_PullQuote(&builder)
+            FlowgramCore_InstantPageBlock_PullQuote.add(text: textOffset, &builder)
+            FlowgramCore_InstantPageBlock_PullQuote.add(caption: captionOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_PullQuote.endInstantPageBlock_PullQuote(&builder, start: start)
         case let .image(id, caption, url, webpageId):
             valueType = .instantpageblockImage
             let captionOffset = caption.encodeToFlatBuffers(builder: &builder)
             let urlOffset = url.flatMap { builder.create(string: $0) }
-            let start = TelegramCore_InstantPageBlock_Image.startInstantPageBlock_Image(&builder)
-            TelegramCore_InstantPageBlock_Image.add(id: id.asFlatBuffersObject(), &builder)
-            TelegramCore_InstantPageBlock_Image.add(caption: captionOffset, &builder)
+            let start = FlowgramCore_InstantPageBlock_Image.startInstantPageBlock_Image(&builder)
+            FlowgramCore_InstantPageBlock_Image.add(id: id.asFlatBuffersObject(), &builder)
+            FlowgramCore_InstantPageBlock_Image.add(caption: captionOffset, &builder)
             if let urlOffset {
-                TelegramCore_InstantPageBlock_Image.add(url: urlOffset, &builder)
+                FlowgramCore_InstantPageBlock_Image.add(url: urlOffset, &builder)
             }
             if let webpageId {
-                TelegramCore_InstantPageBlock_Image.add(webpageId: webpageId.asFlatBuffersObject(), &builder)
+                FlowgramCore_InstantPageBlock_Image.add(webpageId: webpageId.asFlatBuffersObject(), &builder)
             }
-            offset = TelegramCore_InstantPageBlock_Image.endInstantPageBlock_Image(&builder, start: start)
+            offset = FlowgramCore_InstantPageBlock_Image.endInstantPageBlock_Image(&builder, start: start)
         case let .video(id, caption, autoplay, loop):
             valueType = .instantpageblockVideo
             let captionOffset = caption.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Video.startInstantPageBlock_Video(&builder)
-            TelegramCore_InstantPageBlock_Video.add(id: id.asFlatBuffersObject(), &builder)
-            TelegramCore_InstantPageBlock_Video.add(caption: captionOffset, &builder)
-            TelegramCore_InstantPageBlock_Video.add(autoplay: autoplay, &builder)
-            TelegramCore_InstantPageBlock_Video.add(loop: loop, &builder)
-            offset = TelegramCore_InstantPageBlock_Video.endInstantPageBlock_Video(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Video.startInstantPageBlock_Video(&builder)
+            FlowgramCore_InstantPageBlock_Video.add(id: id.asFlatBuffersObject(), &builder)
+            FlowgramCore_InstantPageBlock_Video.add(caption: captionOffset, &builder)
+            FlowgramCore_InstantPageBlock_Video.add(autoplay: autoplay, &builder)
+            FlowgramCore_InstantPageBlock_Video.add(loop: loop, &builder)
+            offset = FlowgramCore_InstantPageBlock_Video.endInstantPageBlock_Video(&builder, start: start)
         case let .audio(id, caption):
             valueType = .instantpageblockAudio
             let captionOffset = caption.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Audio.startInstantPageBlock_Audio(&builder)
-            TelegramCore_InstantPageBlock_Audio.add(id: id.asFlatBuffersObject(), &builder)
-            TelegramCore_InstantPageBlock_Audio.add(caption: captionOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Audio.endInstantPageBlock_Audio(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Audio.startInstantPageBlock_Audio(&builder)
+            FlowgramCore_InstantPageBlock_Audio.add(id: id.asFlatBuffersObject(), &builder)
+            FlowgramCore_InstantPageBlock_Audio.add(caption: captionOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Audio.endInstantPageBlock_Audio(&builder, start: start)
         case let .cover(block):
             valueType = .instantpageblockCover
             let blockOffset = block.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Cover.startInstantPageBlock_Cover(&builder)
-            TelegramCore_InstantPageBlock_Cover.add(block: blockOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Cover.endInstantPageBlock_Cover(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Cover.startInstantPageBlock_Cover(&builder)
+            FlowgramCore_InstantPageBlock_Cover.add(block: blockOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Cover.endInstantPageBlock_Cover(&builder, start: start)
         case let .webEmbed(url, html, dimensions, caption, stretchToWidth, allowScrolling, coverId):
             valueType = .instantpageblockWebembed
             let urlOffset = url.flatMap { builder.create(string: $0) }
             let htmlOffset = html.flatMap { builder.create(string: $0) }
             let captionOffset = caption.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_WebEmbed.startInstantPageBlock_WebEmbed(&builder)
+            let start = FlowgramCore_InstantPageBlock_WebEmbed.startInstantPageBlock_WebEmbed(&builder)
             if let urlOffset {
-                TelegramCore_InstantPageBlock_WebEmbed.add(url: urlOffset, &builder)
+                FlowgramCore_InstantPageBlock_WebEmbed.add(url: urlOffset, &builder)
             }
             if let htmlOffset {
-                TelegramCore_InstantPageBlock_WebEmbed.add(html: htmlOffset, &builder)
+                FlowgramCore_InstantPageBlock_WebEmbed.add(html: htmlOffset, &builder)
             }
             if let dimensions {
-                TelegramCore_InstantPageBlock_WebEmbed.add(dimensions: dimensions.asFlatBuffersObject(), &builder)
+                FlowgramCore_InstantPageBlock_WebEmbed.add(dimensions: dimensions.asFlatBuffersObject(), &builder)
             }
-            TelegramCore_InstantPageBlock_WebEmbed.add(caption: captionOffset, &builder)
-            TelegramCore_InstantPageBlock_WebEmbed.add(stretchToWidth: stretchToWidth, &builder)
-            TelegramCore_InstantPageBlock_WebEmbed.add(allowScrolling: allowScrolling, &builder)
+            FlowgramCore_InstantPageBlock_WebEmbed.add(caption: captionOffset, &builder)
+            FlowgramCore_InstantPageBlock_WebEmbed.add(stretchToWidth: stretchToWidth, &builder)
+            FlowgramCore_InstantPageBlock_WebEmbed.add(allowScrolling: allowScrolling, &builder)
             if let coverId {
-                TelegramCore_InstantPageBlock_WebEmbed.add(coverId: coverId.asFlatBuffersObject(), &builder)
+                FlowgramCore_InstantPageBlock_WebEmbed.add(coverId: coverId.asFlatBuffersObject(), &builder)
             }
-            offset = TelegramCore_InstantPageBlock_WebEmbed.endInstantPageBlock_WebEmbed(&builder, start: start)
+            offset = FlowgramCore_InstantPageBlock_WebEmbed.endInstantPageBlock_WebEmbed(&builder, start: start)
         case let .postEmbed(url, webpageId, avatarId, author, date, blocks, caption):
             valueType = .instantpageblockPostembed
             let urlOffset = builder.create(string: url)
@@ -910,100 +910,100 @@ public indirect enum InstantPageBlock: PostboxCoding, Equatable {
             let blocksOffsets = blocks.map { $0.encodeToFlatBuffers(builder: &builder) }
             let blocksOffset = builder.createVector(ofOffsets: blocksOffsets, len: blocksOffsets.count)
             let captionOffset = caption.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_PostEmbed.startInstantPageBlock_PostEmbed(&builder)
-            TelegramCore_InstantPageBlock_PostEmbed.add(url: urlOffset, &builder)
+            let start = FlowgramCore_InstantPageBlock_PostEmbed.startInstantPageBlock_PostEmbed(&builder)
+            FlowgramCore_InstantPageBlock_PostEmbed.add(url: urlOffset, &builder)
             if let webpageId {
-                TelegramCore_InstantPageBlock_PostEmbed.add(webpageId: webpageId.asFlatBuffersObject(), &builder)
+                FlowgramCore_InstantPageBlock_PostEmbed.add(webpageId: webpageId.asFlatBuffersObject(), &builder)
             }
             if let avatarId {
-                TelegramCore_InstantPageBlock_PostEmbed.add(avatarId: avatarId.asFlatBuffersObject(), &builder)
+                FlowgramCore_InstantPageBlock_PostEmbed.add(avatarId: avatarId.asFlatBuffersObject(), &builder)
             }
-            TelegramCore_InstantPageBlock_PostEmbed.add(author: authorOffset, &builder)
-            TelegramCore_InstantPageBlock_PostEmbed.add(date: date, &builder)
-            TelegramCore_InstantPageBlock_PostEmbed.addVectorOf(blocks: blocksOffset, &builder)
-            TelegramCore_InstantPageBlock_PostEmbed.add(caption: captionOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_PostEmbed.endInstantPageBlock_PostEmbed(&builder, start: start)
+            FlowgramCore_InstantPageBlock_PostEmbed.add(author: authorOffset, &builder)
+            FlowgramCore_InstantPageBlock_PostEmbed.add(date: date, &builder)
+            FlowgramCore_InstantPageBlock_PostEmbed.addVectorOf(blocks: blocksOffset, &builder)
+            FlowgramCore_InstantPageBlock_PostEmbed.add(caption: captionOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_PostEmbed.endInstantPageBlock_PostEmbed(&builder, start: start)
         case let .collage(items, caption):
             valueType = .instantpageblockCollage
             let itemsOffsets = items.map { $0.encodeToFlatBuffers(builder: &builder) }
             let itemsOffset = builder.createVector(ofOffsets: itemsOffsets, len: itemsOffsets.count)
             let captionOffset = caption.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Collage.startInstantPageBlock_Collage(&builder)
-            TelegramCore_InstantPageBlock_Collage.addVectorOf(items: itemsOffset, &builder)
-            TelegramCore_InstantPageBlock_Collage.add(caption: captionOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Collage.endInstantPageBlock_Collage(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Collage.startInstantPageBlock_Collage(&builder)
+            FlowgramCore_InstantPageBlock_Collage.addVectorOf(items: itemsOffset, &builder)
+            FlowgramCore_InstantPageBlock_Collage.add(caption: captionOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Collage.endInstantPageBlock_Collage(&builder, start: start)
         case let .slideshow(items, caption):
             valueType = .instantpageblockSlideshow
             let itemsOffsets = items.map { $0.encodeToFlatBuffers(builder: &builder) }
             let itemsOffset = builder.createVector(ofOffsets: itemsOffsets, len: itemsOffsets.count)
             let captionOffset = caption.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Slideshow.startInstantPageBlock_Slideshow(&builder)
-            TelegramCore_InstantPageBlock_Slideshow.addVectorOf(items: itemsOffset, &builder)
-            TelegramCore_InstantPageBlock_Slideshow.add(caption: captionOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Slideshow.endInstantPageBlock_Slideshow(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Slideshow.startInstantPageBlock_Slideshow(&builder)
+            FlowgramCore_InstantPageBlock_Slideshow.addVectorOf(items: itemsOffset, &builder)
+            FlowgramCore_InstantPageBlock_Slideshow.add(caption: captionOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Slideshow.endInstantPageBlock_Slideshow(&builder, start: start)
         case let .channelBanner(channel):
             valueType = .instantpageblockChannelbanner
             let channelOffset = channel.flatMap { $0.encodeToFlatBuffers(builder: &builder) }
-            let start = TelegramCore_InstantPageBlock_ChannelBanner.startInstantPageBlock_ChannelBanner(&builder)
+            let start = FlowgramCore_InstantPageBlock_ChannelBanner.startInstantPageBlock_ChannelBanner(&builder)
             if let channelOffset {
-                TelegramCore_InstantPageBlock_ChannelBanner.add(channel: channelOffset, &builder)
+                FlowgramCore_InstantPageBlock_ChannelBanner.add(channel: channelOffset, &builder)
             }
-            offset = TelegramCore_InstantPageBlock_ChannelBanner.endInstantPageBlock_ChannelBanner(&builder, start: start)
+            offset = FlowgramCore_InstantPageBlock_ChannelBanner.endInstantPageBlock_ChannelBanner(&builder, start: start)
         case let .kicker(text):
             valueType = .instantpageblockKicker
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Kicker.startInstantPageBlock_Kicker(&builder)
-            TelegramCore_InstantPageBlock_Kicker.add(text: textOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Kicker.endInstantPageBlock_Kicker(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Kicker.startInstantPageBlock_Kicker(&builder)
+            FlowgramCore_InstantPageBlock_Kicker.add(text: textOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Kicker.endInstantPageBlock_Kicker(&builder, start: start)
         case let .thinking(text):
             valueType = .instantpageblockThinking
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Thinking.startInstantPageBlock_Thinking(&builder)
-            TelegramCore_InstantPageBlock_Thinking.add(text: textOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Thinking.endInstantPageBlock_Thinking(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Thinking.startInstantPageBlock_Thinking(&builder)
+            FlowgramCore_InstantPageBlock_Thinking.add(text: textOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Thinking.endInstantPageBlock_Thinking(&builder, start: start)
         case let .table(title, rows, bordered, striped):
             valueType = .instantpageblockTable
             let titleOffset = title.encodeToFlatBuffers(builder: &builder)
             let rowsOffsets = rows.map { $0.encodeToFlatBuffers(builder: &builder) }
             let rowsOffset = builder.createVector(ofOffsets: rowsOffsets, len: rowsOffsets.count)
-            let start = TelegramCore_InstantPageBlock_Table.startInstantPageBlock_Table(&builder)
-            TelegramCore_InstantPageBlock_Table.add(title: titleOffset, &builder)
-            TelegramCore_InstantPageBlock_Table.addVectorOf(rows: rowsOffset, &builder)
-            TelegramCore_InstantPageBlock_Table.add(bordered: bordered, &builder)
-            TelegramCore_InstantPageBlock_Table.add(striped: striped, &builder)
-            offset = TelegramCore_InstantPageBlock_Table.endInstantPageBlock_Table(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Table.startInstantPageBlock_Table(&builder)
+            FlowgramCore_InstantPageBlock_Table.add(title: titleOffset, &builder)
+            FlowgramCore_InstantPageBlock_Table.addVectorOf(rows: rowsOffset, &builder)
+            FlowgramCore_InstantPageBlock_Table.add(bordered: bordered, &builder)
+            FlowgramCore_InstantPageBlock_Table.add(striped: striped, &builder)
+            offset = FlowgramCore_InstantPageBlock_Table.endInstantPageBlock_Table(&builder, start: start)
         case let .details(title, blocks, expanded):
             valueType = .instantpageblockDetails
             let titleOffset = title.encodeToFlatBuffers(builder: &builder)
             let blocksOffsets = blocks.map { $0.encodeToFlatBuffers(builder: &builder) }
             let blocksOffset = builder.createVector(ofOffsets: blocksOffsets, len: blocksOffsets.count)
-            let start = TelegramCore_InstantPageBlock_Details.startInstantPageBlock_Details(&builder)
-            TelegramCore_InstantPageBlock_Details.add(title: titleOffset, &builder)
-            TelegramCore_InstantPageBlock_Details.addVectorOf(blocks: blocksOffset, &builder)
-            TelegramCore_InstantPageBlock_Details.add(expanded: expanded, &builder)
-            offset = TelegramCore_InstantPageBlock_Details.endInstantPageBlock_Details(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Details.startInstantPageBlock_Details(&builder)
+            FlowgramCore_InstantPageBlock_Details.add(title: titleOffset, &builder)
+            FlowgramCore_InstantPageBlock_Details.addVectorOf(blocks: blocksOffset, &builder)
+            FlowgramCore_InstantPageBlock_Details.add(expanded: expanded, &builder)
+            offset = FlowgramCore_InstantPageBlock_Details.endInstantPageBlock_Details(&builder, start: start)
         case let .relatedArticles(title, articles):
             valueType = .instantpageblockRelatedarticles
             let titleOffset = title.encodeToFlatBuffers(builder: &builder)
             let articlesOffsets = articles.map { $0.encodeToFlatBuffers(builder: &builder) }
             let articlesOffset = builder.createVector(ofOffsets: articlesOffsets, len: articlesOffsets.count)
-            let start = TelegramCore_InstantPageBlock_RelatedArticles.startInstantPageBlock_RelatedArticles(&builder)
-            TelegramCore_InstantPageBlock_RelatedArticles.add(title: titleOffset, &builder)
-            TelegramCore_InstantPageBlock_RelatedArticles.addVectorOf(articles: articlesOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_RelatedArticles.endInstantPageBlock_RelatedArticles(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_RelatedArticles.startInstantPageBlock_RelatedArticles(&builder)
+            FlowgramCore_InstantPageBlock_RelatedArticles.add(title: titleOffset, &builder)
+            FlowgramCore_InstantPageBlock_RelatedArticles.addVectorOf(articles: articlesOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_RelatedArticles.endInstantPageBlock_RelatedArticles(&builder, start: start)
         case let .map(latitude, longitude, zoom, dimensions, caption):
             valueType = .instantpageblockMap
             let captionOffset = caption.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_InstantPageBlock_Map.startInstantPageBlock_Map(&builder)
-            TelegramCore_InstantPageBlock_Map.add(latitude: latitude, &builder)
-            TelegramCore_InstantPageBlock_Map.add(longitude: longitude, &builder)
-            TelegramCore_InstantPageBlock_Map.add(zoom: zoom, &builder)
-            TelegramCore_InstantPageBlock_Map.add(dimensions: dimensions.asFlatBuffersObject(), &builder)
-            TelegramCore_InstantPageBlock_Map.add(caption: captionOffset, &builder)
-            offset = TelegramCore_InstantPageBlock_Map.endInstantPageBlock_Map(&builder, start: start)
+            let start = FlowgramCore_InstantPageBlock_Map.startInstantPageBlock_Map(&builder)
+            FlowgramCore_InstantPageBlock_Map.add(latitude: latitude, &builder)
+            FlowgramCore_InstantPageBlock_Map.add(longitude: longitude, &builder)
+            FlowgramCore_InstantPageBlock_Map.add(zoom: zoom, &builder)
+            FlowgramCore_InstantPageBlock_Map.add(dimensions: dimensions.asFlatBuffersObject(), &builder)
+            FlowgramCore_InstantPageBlock_Map.add(caption: captionOffset, &builder)
+            offset = FlowgramCore_InstantPageBlock_Map.endInstantPageBlock_Map(&builder, start: start)
         }
         
-        return TelegramCore_InstantPageBlock.createInstantPageBlock(&builder, valueType: valueType, valueOffset: offset)
+        return FlowgramCore_InstantPageBlock.createInstantPageBlock(&builder, valueType: valueType, valueOffset: offset)
     }
 }
 
@@ -1036,7 +1036,7 @@ public final class InstantPageCaption: PostboxCoding, Equatable {
         return true
     }
     
-    public init(flatBuffersObject: TelegramCore_InstantPageCaption) throws {
+    public init(flatBuffersObject: FlowgramCore_InstantPageCaption) throws {
         self.text = try RichText(flatBuffersObject: flatBuffersObject.text)
         self.credit = try RichText(flatBuffersObject: flatBuffersObject.credit)
     }
@@ -1044,10 +1044,10 @@ public final class InstantPageCaption: PostboxCoding, Equatable {
     public func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
         let textOffset = self.text.encodeToFlatBuffers(builder: &builder)
         let creditOffset = self.credit.encodeToFlatBuffers(builder: &builder)
-        let start = TelegramCore_InstantPageCaption.startInstantPageCaption(&builder)
-        TelegramCore_InstantPageCaption.add(text: textOffset, &builder)
-        TelegramCore_InstantPageCaption.add(credit: creditOffset, &builder)
-        let offset = TelegramCore_InstantPageCaption.endInstantPageCaption(&builder, start: start)
+        let start = FlowgramCore_InstantPageCaption.startInstantPageCaption(&builder)
+        FlowgramCore_InstantPageCaption.add(text: textOffset, &builder)
+        FlowgramCore_InstantPageCaption.add(credit: creditOffset, &builder)
+        let offset = FlowgramCore_InstantPageCaption.endInstantPageCaption(&builder, start: start)
         return offset
     }
 }
@@ -1147,16 +1147,16 @@ public indirect enum InstantPageListItem: PostboxCoding, Equatable {
         }
     }
     
-    public init(flatBuffersObject: TelegramCore_InstantPageListItem) throws {
+    public init(flatBuffersObject: FlowgramCore_InstantPageListItem) throws {
         switch flatBuffersObject.valueType {
         case .instantpagelistitemText:
-            guard let textValue = flatBuffersObject.value(type: TelegramCore_InstantPageListItem_Text.self) else {
+            guard let textValue = flatBuffersObject.value(type: FlowgramCore_InstantPageListItem_Text.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .text(try RichText(flatBuffersObject: textValue.text), textValue.number, InstantPageListItem.checkedFromTriState(textValue.checkState))
             
         case .instantpagelistitemBlocks:
-            guard let blocksValue = flatBuffersObject.value(type: TelegramCore_InstantPageListItem_Blocks.self) else {
+            guard let blocksValue = flatBuffersObject.value(type: FlowgramCore_InstantPageListItem_Blocks.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             let blocks = try (0 ..< blocksValue.blocksCount).map { i in
@@ -1171,7 +1171,7 @@ public indirect enum InstantPageListItem: PostboxCoding, Equatable {
     }
     
     public func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
-        let valueType: TelegramCore_InstantPageListItem_Value
+        let valueType: FlowgramCore_InstantPageListItem_Value
         let offset: Offset
         
         switch self {
@@ -1180,40 +1180,40 @@ public indirect enum InstantPageListItem: PostboxCoding, Equatable {
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
             let numberOffset = number.map { builder.create(string: $0) } ?? Offset()
 
-            let start = TelegramCore_InstantPageListItem_Text.startInstantPageListItem_Text(&builder)
-            TelegramCore_InstantPageListItem_Text.add(text: textOffset, &builder)
+            let start = FlowgramCore_InstantPageListItem_Text.startInstantPageListItem_Text(&builder)
+            FlowgramCore_InstantPageListItem_Text.add(text: textOffset, &builder)
             if let _ = number {
-                TelegramCore_InstantPageListItem_Text.add(number: numberOffset, &builder)
+                FlowgramCore_InstantPageListItem_Text.add(number: numberOffset, &builder)
             }
             if let triState = InstantPageListItem.triState(fromChecked: checked) {
-                TelegramCore_InstantPageListItem_Text.add(checkState: triState, &builder)
+                FlowgramCore_InstantPageListItem_Text.add(checkState: triState, &builder)
             }
-            offset = TelegramCore_InstantPageListItem_Text.endInstantPageListItem_Text(&builder, start: start)
+            offset = FlowgramCore_InstantPageListItem_Text.endInstantPageListItem_Text(&builder, start: start)
         case let .blocks(blocks, number, checked):
             valueType = .instantpagelistitemBlocks
             let blocksOffsets = blocks.map { $0.encodeToFlatBuffers(builder: &builder) }
             let blocksOffset = builder.createVector(ofOffsets: blocksOffsets, len: blocksOffsets.count)
             let numberOffset = number.map { builder.create(string: $0) } ?? Offset()
 
-            let start = TelegramCore_InstantPageListItem_Blocks.startInstantPageListItem_Blocks(&builder)
-            TelegramCore_InstantPageListItem_Blocks.addVectorOf(blocks: blocksOffset, &builder)
+            let start = FlowgramCore_InstantPageListItem_Blocks.startInstantPageListItem_Blocks(&builder)
+            FlowgramCore_InstantPageListItem_Blocks.addVectorOf(blocks: blocksOffset, &builder)
             if let _ = number {
-                TelegramCore_InstantPageListItem_Blocks.add(number: numberOffset, &builder)
+                FlowgramCore_InstantPageListItem_Blocks.add(number: numberOffset, &builder)
             }
             if let triState = InstantPageListItem.triState(fromChecked: checked) {
-                TelegramCore_InstantPageListItem_Blocks.add(checkState: triState, &builder)
+                FlowgramCore_InstantPageListItem_Blocks.add(checkState: triState, &builder)
             }
-            offset = TelegramCore_InstantPageListItem_Blocks.endInstantPageListItem_Blocks(&builder, start: start)
+            offset = FlowgramCore_InstantPageListItem_Blocks.endInstantPageListItem_Blocks(&builder, start: start)
         case .unknown:
             valueType = .instantpagelistitemUnknown
-            let start = TelegramCore_InstantPageListItem_Unknown.startInstantPageListItem_Unknown(&builder)
-            offset = TelegramCore_InstantPageListItem_Unknown.endInstantPageListItem_Unknown(&builder, start: start)
+            let start = FlowgramCore_InstantPageListItem_Unknown.startInstantPageListItem_Unknown(&builder)
+            offset = FlowgramCore_InstantPageListItem_Unknown.endInstantPageListItem_Unknown(&builder, start: start)
         }
         
-        let start = TelegramCore_InstantPageListItem.startInstantPageListItem(&builder)
-        TelegramCore_InstantPageListItem.add(valueType: valueType, &builder)
-        TelegramCore_InstantPageListItem.add(value: offset, &builder)
-        return TelegramCore_InstantPageListItem.endInstantPageListItem(&builder, start: start)
+        let start = FlowgramCore_InstantPageListItem.startInstantPageListItem(&builder)
+        FlowgramCore_InstantPageListItem.add(valueType: valueType, &builder)
+        FlowgramCore_InstantPageListItem.add(value: offset, &builder)
+        return FlowgramCore_InstantPageListItem.endInstantPageListItem(&builder, start: start)
     }
 }
 
@@ -1290,7 +1290,7 @@ public final class InstantPageTableCell: PostboxCoding, Equatable {
         return true
     }
     
-    public init(flatBuffersObject: TelegramCore_InstantPageTableCell) throws {
+    public init(flatBuffersObject: FlowgramCore_InstantPageTableCell) throws {
         self.text = try flatBuffersObject.text.map { try RichText(flatBuffersObject: $0) }
         self.header = flatBuffersObject.header
         self.alignment = TableHorizontalAlignment(rawValue: flatBuffersObject.alignment) ?? .left
@@ -1302,16 +1302,16 @@ public final class InstantPageTableCell: PostboxCoding, Equatable {
     public func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
         let textOffset = text.map { $0.encodeToFlatBuffers(builder: &builder) } ?? Offset()
         
-        let start = TelegramCore_InstantPageTableCell.startInstantPageTableCell(&builder)
+        let start = FlowgramCore_InstantPageTableCell.startInstantPageTableCell(&builder)
         if let _ = text {
-            TelegramCore_InstantPageTableCell.add(text: textOffset, &builder)
+            FlowgramCore_InstantPageTableCell.add(text: textOffset, &builder)
         }
-        TelegramCore_InstantPageTableCell.add(header: header, &builder)
-        TelegramCore_InstantPageTableCell.add(alignment: alignment.rawValue, &builder)
-        TelegramCore_InstantPageTableCell.add(verticalAlignment: verticalAlignment.rawValue, &builder)
-        TelegramCore_InstantPageTableCell.add(colspan: colspan, &builder)
-        TelegramCore_InstantPageTableCell.add(rowspan: rowspan, &builder)
-        return TelegramCore_InstantPageTableCell.endInstantPageTableCell(&builder, start: start)
+        FlowgramCore_InstantPageTableCell.add(header: header, &builder)
+        FlowgramCore_InstantPageTableCell.add(alignment: alignment.rawValue, &builder)
+        FlowgramCore_InstantPageTableCell.add(verticalAlignment: verticalAlignment.rawValue, &builder)
+        FlowgramCore_InstantPageTableCell.add(colspan: colspan, &builder)
+        FlowgramCore_InstantPageTableCell.add(rowspan: rowspan, &builder)
+        return FlowgramCore_InstantPageTableCell.endInstantPageTableCell(&builder, start: start)
     }
 }
 
@@ -1334,7 +1334,7 @@ public final class InstantPageTableRow: PostboxCoding, Equatable {
         return lhs.cells == rhs.cells
     }
     
-    public init(flatBuffersObject: TelegramCore_InstantPageTableRow) throws {
+    public init(flatBuffersObject: FlowgramCore_InstantPageTableRow) throws {
         self.cells = try (0 ..< flatBuffersObject.cellsCount).map { i in
             return try InstantPageTableCell(flatBuffersObject: flatBuffersObject.cells(at: i)!)
         }
@@ -1344,9 +1344,9 @@ public final class InstantPageTableRow: PostboxCoding, Equatable {
         let cellsOffsets = cells.map { $0.encodeToFlatBuffers(builder: &builder) }
         let cellsOffset = builder.createVector(ofOffsets: cellsOffsets, len: cellsOffsets.count)
         
-        let start = TelegramCore_InstantPageTableRow.startInstantPageTableRow(&builder)
-        TelegramCore_InstantPageTableRow.addVectorOf(cells: cellsOffset, &builder)
-        return TelegramCore_InstantPageTableRow.endInstantPageTableRow(&builder, start: start)
+        let start = FlowgramCore_InstantPageTableRow.startInstantPageTableRow(&builder)
+        FlowgramCore_InstantPageTableRow.addVectorOf(cells: cellsOffset, &builder)
+        return FlowgramCore_InstantPageTableRow.endInstantPageTableRow(&builder, start: start)
     }
 }
 
@@ -1445,7 +1445,7 @@ public final class InstantPageRelatedArticle: PostboxCoding, Equatable {
         return true
     }
     
-    public init(flatBuffersObject: TelegramCore_InstantPageRelatedArticle) throws {
+    public init(flatBuffersObject: FlowgramCore_InstantPageRelatedArticle) throws {
         self.url = flatBuffersObject.url
         self.webpageId = MediaId(flatBuffersObject.webpageId)
         self.title = flatBuffersObject.title
@@ -1461,27 +1461,27 @@ public final class InstantPageRelatedArticle: PostboxCoding, Equatable {
         let descriptionOffset = description.map { builder.create(string: $0) }
         let authorOffset = author.map { builder.create(string: $0) }
         
-        let start = TelegramCore_InstantPageRelatedArticle.startInstantPageRelatedArticle(&builder)
-        TelegramCore_InstantPageRelatedArticle.add(url: urlOffset, &builder)
-        TelegramCore_InstantPageRelatedArticle.add(webpageId: webpageId.asFlatBuffersObject(), &builder)
+        let start = FlowgramCore_InstantPageRelatedArticle.startInstantPageRelatedArticle(&builder)
+        FlowgramCore_InstantPageRelatedArticle.add(url: urlOffset, &builder)
+        FlowgramCore_InstantPageRelatedArticle.add(webpageId: webpageId.asFlatBuffersObject(), &builder)
         if let titleOffset {
-            TelegramCore_InstantPageRelatedArticle.add(title: titleOffset, &builder)
+            FlowgramCore_InstantPageRelatedArticle.add(title: titleOffset, &builder)
         }
         if let descriptionOffset {
-            TelegramCore_InstantPageRelatedArticle.add(description: descriptionOffset, &builder)
+            FlowgramCore_InstantPageRelatedArticle.add(description: descriptionOffset, &builder)
         }
         if let photoId {
-            TelegramCore_InstantPageRelatedArticle.add(photoId: photoId.asFlatBuffersObject(), &builder)
+            FlowgramCore_InstantPageRelatedArticle.add(photoId: photoId.asFlatBuffersObject(), &builder)
         }
         if let authorOffset {
-            TelegramCore_InstantPageRelatedArticle.add(author: authorOffset, &builder)
+            FlowgramCore_InstantPageRelatedArticle.add(author: authorOffset, &builder)
         }
         if let date {
-            TelegramCore_InstantPageRelatedArticle.add(date: date, &builder)
+            FlowgramCore_InstantPageRelatedArticle.add(date: date, &builder)
         } else {
-            TelegramCore_InstantPageRelatedArticle.add(date: Int32.min, &builder)
+            FlowgramCore_InstantPageRelatedArticle.add(date: Int32.min, &builder)
         }
-        return TelegramCore_InstantPageRelatedArticle.endInstantPageRelatedArticle(&builder, start: start)
+        return FlowgramCore_InstantPageRelatedArticle.endInstantPageRelatedArticle(&builder, start: start)
     }
 }
 
@@ -1551,7 +1551,7 @@ public final class InstantPage: PostboxCoding, Equatable {
         builder.finish(offset: offset)
         let serializedData = builder.data
         var byteBuffer = ByteBuffer(data: serializedData)
-        let deserializedValue = FlatBuffers_getRoot(byteBuffer: &byteBuffer) as TelegramCore_InstantPage
+        let deserializedValue = FlatBuffers_getRoot(byteBuffer: &byteBuffer) as FlowgramCore_InstantPage
         let parsedValue = try! InstantPage(flatBuffersObject: deserializedValue)
         assert(self == parsedValue)
         #endif
@@ -1602,14 +1602,14 @@ public final class InstantPage: PostboxCoding, Equatable {
         return true
     }
     
-    public init(flatBuffersObject: TelegramCore_InstantPage) throws {
+    public init(flatBuffersObject: FlowgramCore_InstantPage) throws {
         self.blocks = try (0 ..< flatBuffersObject.blocksCount).map { i in
             return try InstantPageBlock(flatBuffersObject: flatBuffersObject.blocks(at: i)!)
         }
         
         var media: [MediaId: Media] = [:]
         for i in 0 ..< flatBuffersObject.mediaCount {
-            let parsedMedia = try TelegramMedia_parse(flatBuffersObject: flatBuffersObject.media(at: i)!)
+            let parsedMedia = try FlowgramMedia_parse(flatBuffersObject: flatBuffersObject.media(at: i)!)
             if let id = parsedMedia.id {
                 media[id] = parsedMedia
             }
@@ -1630,7 +1630,7 @@ public final class InstantPage: PostboxCoding, Equatable {
         
         var mediaOffsets: [Offset] = []
         for (_, media) in self.media.sorted(by: { $0.key < $1.key }) {
-            if let offset = TelegramMedia_serialize(media: media, flatBuffersBuilder: &builder) {
+            if let offset = FlowgramMedia_serialize(media: media, flatBuffersBuilder: &builder) {
                 mediaOffsets.append(offset)
             }
         }
@@ -1639,16 +1639,16 @@ public final class InstantPage: PostboxCoding, Equatable {
         
         let urlOffset = builder.create(string: self.url)
         
-        let start = TelegramCore_InstantPage.startInstantPage(&builder)
+        let start = FlowgramCore_InstantPage.startInstantPage(&builder)
         
-        TelegramCore_InstantPage.addVectorOf(blocks: blocksOffset, &builder)
-        TelegramCore_InstantPage.addVectorOf(media: mediaOffset, &builder)
-        TelegramCore_InstantPage.add(isComplete: self.isComplete, &builder)
-        TelegramCore_InstantPage.add(rtl: self.rtl, &builder)
-        TelegramCore_InstantPage.add(url: urlOffset, &builder)
-        TelegramCore_InstantPage.add(views: self.views ?? Int32.min, &builder)
+        FlowgramCore_InstantPage.addVectorOf(blocks: blocksOffset, &builder)
+        FlowgramCore_InstantPage.addVectorOf(media: mediaOffset, &builder)
+        FlowgramCore_InstantPage.add(isComplete: self.isComplete, &builder)
+        FlowgramCore_InstantPage.add(rtl: self.rtl, &builder)
+        FlowgramCore_InstantPage.add(url: urlOffset, &builder)
+        FlowgramCore_InstantPage.add(views: self.views ?? Int32.min, &builder)
         
-        return TelegramCore_InstantPage.endInstantPage(&builder, start: start)
+        return FlowgramCore_InstantPage.endInstantPage(&builder, start: start)
     }
 }
 
@@ -1729,10 +1729,10 @@ public extension InstantPage {
 public extension InstantPage {
     struct Accessor: Equatable {
         let _wrappedInstantPage: InstantPage?
-        let _wrapped: TelegramCore_InstantPage?
+        let _wrapped: FlowgramCore_InstantPage?
         let _wrappedData: Data?
         
-        public init(_ wrapped: TelegramCore_InstantPage, _ _wrappedData: Data) {
+        public init(_ wrapped: FlowgramCore_InstantPage, _ _wrappedData: Data) {
             self._wrapped = wrapped
             self._wrappedData = _wrappedData
             self._wrappedInstantPage = nil
@@ -1780,12 +1780,12 @@ public extension InstantPage.Accessor {
             }
         }
 
-        mutating public func next() -> (MediaId, TelegramMedia.Accessor)? {
+        mutating public func next() -> (MediaId, FlowgramMedia.Accessor)? {
             if self.wrappedInstantPageIterator != nil {
                 guard let (id, value) = self.wrappedInstantPageIterator!.next() else {
                     return nil
                 }
-                return (id, TelegramMedia.Accessor(value))
+                return (id, FlowgramMedia.Accessor(value))
             }
             
             if self.wrappedCurrentIndex >= self.accessor._wrapped!.mediaCount {
@@ -1794,7 +1794,7 @@ public extension InstantPage.Accessor {
             let index = self.wrappedCurrentIndex
             self.wrappedCurrentIndex += 1
             let media = self.accessor._wrapped!.media(at: index)!
-            let parsedMedia = TelegramMedia.Accessor(media)
+            let parsedMedia = FlowgramMedia.Accessor(media)
             if let id = parsedMedia.id {
                 return (id, parsedMedia)
             } else {

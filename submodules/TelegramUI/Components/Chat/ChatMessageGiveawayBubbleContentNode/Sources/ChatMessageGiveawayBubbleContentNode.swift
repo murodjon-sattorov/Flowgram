@@ -3,16 +3,16 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AvatarNode
 import AccountContext
 import PhoneNumberFormat
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import Markdown
 import ShimmerEffect
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import ChatMessageDateAndStatusNode
 import ChatMessageBubbleContentNode
 import ChatMessageItemCommon
@@ -51,7 +51,7 @@ public class ChatMessageGiveawayBubbleContentNode: ChatMessageBubbleContentNode,
     private let badgeBackgroundNode: ASImageNode
     private let badgeTextNode: TextNodeWithEntities
     
-    private var giveaway: TelegramMediaGiveaway?
+    private var giveaway: FlowgramMediaGiveaway?
     
     private let buttonNode: ChatMessageAttachedContentButtonNode
     private let channelButtons: PeerButtonsStackNode
@@ -231,12 +231,12 @@ public class ChatMessageGiveawayBubbleContentNode: ChatMessageBubbleContentNode,
         let currentItem = self.item
         
         return { item, layoutConstants, _, _, constrainedSize, _ in
-            var giveaway: TelegramMediaGiveaway?
-            var giveawayResults: TelegramMediaGiveawayResults?
+            var giveaway: FlowgramMediaGiveaway?
+            var giveawayResults: FlowgramMediaGiveawayResults?
             for media in item.message.media {
-                if let media = media as? TelegramMediaGiveaway {
+                if let media = media as? FlowgramMediaGiveaway {
                     giveaway = media;
-                } else if let media = media as? TelegramMediaGiveawayResults {
+                } else if let media = media as? FlowgramMediaGiveawayResults {
                     giveawayResults = media
                 }
             }
@@ -399,7 +399,7 @@ public class ChatMessageGiveawayBubbleContentNode: ChatMessageBubbleContentNode,
             
             let author = item.message.forwardInfo?.author ?? item.message.author
             var isGroup = false
-            if let channel = author as? TelegramChannel, case .group = channel.info {
+            if let channel = author as? FlowgramChannel, case .group = channel.info {
                 isGroup = true
             }
             
@@ -521,7 +521,7 @@ public class ChatMessageGiveawayBubbleContentNode: ChatMessageBubbleContentNode,
                     } else if let attribute = attribute as? ViewCountMessageAttribute {
                         viewCount = attribute.count
                     } else if let attribute = attribute as? ReplyThreadMessageAttribute, case .peer = item.chatLocation {
-                        if let channel = item.message.peers[item.message.id.peerId] as? TelegramChannel, case .group = channel.info {
+                        if let channel = item.message.peers[item.message.id.peerId] as? FlowgramChannel, case .group = channel.info {
                             dateReplies = Int(attribute.count)
                         }
                     }
@@ -880,7 +880,7 @@ public class ChatMessageGiveawayBubbleContentNode: ChatMessageBubbleContentNode,
             return ChatMessageBubbleContentTapAction(content: .ignore)
         }
         if self.prizeTextNode.frame.contains(point), let item = self.item {
-            if let giveawayResults = item.message.media.first(where: { $0 is TelegramMediaGiveawayResults }) as? TelegramMediaGiveawayResults {
+            if let giveawayResults = item.message.media.first(where: { $0 is FlowgramMediaGiveawayResults }) as? FlowgramMediaGiveawayResults {
                 item.controllerInteraction.navigateToMessageStandalone(giveawayResults.launchMessageId)
                 return ChatMessageBubbleContentTapAction(content: .ignore)
             }

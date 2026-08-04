@@ -5,10 +5,10 @@ import AsyncDisplayKit
 import ComponentFlow
 import AccountContext
 import MultilineTextComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import PresentationDataUtils
-import TelegramStringFormatting
-import TelegramCore
+import FlowgramStringFormatting
+import FlowgramCore
 
 final class StarsOverviewItemComponent: Component {
     let theme: PresentationTheme

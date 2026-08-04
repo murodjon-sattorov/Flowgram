@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import PresentationDataUtils
 import ComponentFlow
 import ViewControllerComponent
@@ -16,7 +16,7 @@ import BundleIconComponent
 import Markdown
 import BalancedTextComponent
 import TextFormat
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import StarsAvatarComponent
 import PlainButtonComponent
 import TooltipUI
@@ -183,7 +183,7 @@ private final class GiftValueSheetContent: CombinedComponent {
         
         let table = Child(TableComponent.self)
         
-        let telegramSaleButton = Child(PlainButtonComponent.self)
+        let flowgramSaleButton = Child(PlainButtonComponent.self)
         let fragmentSaleButton = Child(PlainButtonComponent.self)
         
         let giftCompositionExternalState = GiftCompositionComponent.ExternalState()
@@ -203,7 +203,7 @@ private final class GiftValueSheetContent: CombinedComponent {
             let titleString: String = formatCurrencyAmount(component.valueInfo.value, currency: component.valueInfo.currency)
             var giftTitle: String = ""
             var giftCollectionTitle: String = ""
-            var animationFile: TelegramMediaFile?
+            var animationFile: FlowgramMediaFile?
             var giftIconSubject: GiftItemComponent.Subject?
             var genericGift: StarGift.Gift?
             
@@ -311,7 +311,7 @@ private final class GiftValueSheetContent: CombinedComponent {
                 let textColor = theme.list.itemPrimaryTextColor
                 
                 let markdownAttributes = MarkdownAttributes(body: MarkdownAttributeSet(font: textFont, textColor: textColor), bold: MarkdownAttributeSet(font: boldTextFont, textColor: textColor), link: MarkdownAttributeSet(font: textFont, textColor: linkColor), linkAttribute: { contents in
-                    return (TelegramTextAttributes.URL, contents)
+                    return (FlowgramTextAttributes.URL, contents)
                 })
                 
                 descriptionText = descriptionText.replacingOccurrences(of: " >]", with: "\u{00A0}>]")
@@ -334,8 +334,8 @@ private final class GiftValueSheetContent: CombinedComponent {
                         highlightColor: linkColor.withAlphaComponent(0.1),
                         highlightInset: UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: -8.0),
                         highlightAction: { attributes in
-                            if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                                return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                            if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                                return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                             } else {
                                 return nil
                             }
@@ -535,7 +535,7 @@ private final class GiftValueSheetContent: CombinedComponent {
             }
                                       
             if let listedCount = component.valueInfo.listedCount, let giftIconSubject {
-                let telegramSaleButton = telegramSaleButton.update(
+                let flowgramSaleButton = flowgramSaleButton.update(
                     component: PlainButtonComponent(
                         content: AnyComponent(
                             HStack([
@@ -575,10 +575,10 @@ private final class GiftValueSheetContent: CombinedComponent {
                     availableSize: context.availableSize,
                     transition: .immediate
                 )
-                context.add(telegramSaleButton
-                    .position(CGPoint(x: context.availableSize.width / 2.0, y: originY + telegramSaleButton.size.height / 2.0))
+                context.add(flowgramSaleButton
+                    .position(CGPoint(x: context.availableSize.width / 2.0, y: originY + flowgramSaleButton.size.height / 2.0))
                 )
-                originY += telegramSaleButton.size.height
+                originY += flowgramSaleButton.size.height
                 originY += 12.0
             }
             

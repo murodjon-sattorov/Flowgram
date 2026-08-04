@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 
@@ -147,7 +147,7 @@ private func requestActivity(postbox: Postbox, network: Network, accountPeerId: 
             if peerId == accountPeerId {
                 return .complete()
             }
-            if let channel = peer as? TelegramChannel, case .broadcast = channel.info {
+            if let channel = peer as? FlowgramChannel, case .broadcast = channel.info {
                 if let activity = activity {
                     switch activity {
                     case .speakingInGroupCall:
@@ -157,8 +157,8 @@ private func requestActivity(postbox: Postbox, network: Network, accountPeerId: 
                     }
                 }
             }
-            if let _ = peer as? TelegramUser {
-                if let presence = transaction.getPeerPresence(peerId: peerId) as? TelegramUserPresence {
+            if let _ = peer as? FlowgramUser {
+                if let presence = transaction.getPeerPresence(peerId: peerId) as? FlowgramUserPresence {
                     switch presence.status {
                     case .none, .lastWeek, .lastMonth:
                         return .complete()
@@ -188,7 +188,7 @@ private func requestActivity(postbox: Postbox, network: Network, accountPeerId: 
                 |> mapToSignal { _ -> Signal<Void, NoError> in
                     return .complete()
                 }
-            } else if let peer = peer as? TelegramSecretChat, activity == .typingText {
+            } else if let peer = peer as? FlowgramSecretChat, activity == .typingText {
                 let _ = PeerId(peer.id.toInt64())
                 return network.request(Api.functions.messages.setEncryptedTyping(peer: .inputEncryptedChat(.init(chatId: Int32(peer.id.id._internalGetInt64Value()), accessHash: peer.accessHash)), typing: .boolTrue))
                 |> `catch` { _ -> Signal<Api.Bool, NoError> in

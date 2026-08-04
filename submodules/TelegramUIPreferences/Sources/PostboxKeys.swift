@@ -1,5 +1,5 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 
 private enum ApplicationSpecificPreferencesKeyValues: Int32 {
     case voipDerivedState = 16

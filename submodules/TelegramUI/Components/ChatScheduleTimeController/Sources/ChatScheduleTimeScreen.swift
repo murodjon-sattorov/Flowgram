@@ -3,10 +3,10 @@ import UIKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import ViewControllerComponent
-import TelegramPresentationData
-import TelegramStringFormatting
+import FlowgramPresentationData
+import FlowgramStringFormatting
 import TextFormat
 import AccountContext
 import SheetComponent
@@ -172,7 +172,7 @@ private final class ChatScheduleTimeSheetContentComponent: Component {
             }
             
             let isSilentPosting = self.isSilentPosting
-            let _ = (component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+            let _ = (component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
             |> deliverOnMainQueue).start(next: { [weak self] peer in
                 guard let self, let peer, let environment = self.environment, let controller = self.environment?.controller() else {
                     return

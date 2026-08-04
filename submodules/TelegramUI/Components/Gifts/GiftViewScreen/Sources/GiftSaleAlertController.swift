@@ -4,9 +4,9 @@ import AsyncDisplayKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import AppBundle
 import AvatarNode
@@ -14,7 +14,7 @@ import GiftItemComponent
 import TabSelectorComponent
 import BundleIconComponent
 import MultilineTextComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TooltipUI
 import AlertComponent
 import AlertTransferHeaderComponent

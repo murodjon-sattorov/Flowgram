@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 func _internal_togglePeerMuted(account: Account, peerId: PeerId, threadId: Int64?) -> Signal<Void, NoError> {
     return account.postbox.transaction { transaction -> Void in
@@ -10,13 +10,13 @@ func _internal_togglePeerMuted(account: Account, peerId: PeerId, threadId: Int64
         }
         
         var notificationPeerId = peerId
-        if peer is TelegramSecretChat, let associatedPeerId = peer.associatedPeerId {
+        if peer is FlowgramSecretChat, let associatedPeerId = peer.associatedPeerId {
             notificationPeerId = associatedPeerId
         }
         
         if let threadId = threadId {
             if var data = transaction.getMessageHistoryThreadInfo(peerId: peerId, threadId: threadId)?.data.get(MessageHistoryThreadData.self) {
-                var updatedSettings: TelegramPeerNotificationSettings
+                var updatedSettings: FlowgramPeerNotificationSettings
                 switch data.notificationSettings.muteState {
                 case .default:
                     updatedSettings = data.notificationSettings.withUpdatedMuteState(.muted(until: Int32.max))
@@ -31,19 +31,19 @@ func _internal_togglePeerMuted(account: Account, peerId: PeerId, threadId: Int64
                     transaction.setMessageHistoryThreadInfo(peerId: peerId, threadId: threadId, info: entry)
                     
                     //TODO:loc
-                    let _ = pushPeerNotificationSettings(postbox: account.postbox, network: account.network, peerId: peerId, threadId: threadId, settings: TelegramPeerNotificationSettings.defaultSettings).start()
+                    let _ = pushPeerNotificationSettings(postbox: account.postbox, network: account.network, peerId: peerId, threadId: threadId, settings: FlowgramPeerNotificationSettings.defaultSettings).start()
                 }
             }
         } else {
-            let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? TelegramPeerNotificationSettings
-            let previousSettings: TelegramPeerNotificationSettings
+            let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? FlowgramPeerNotificationSettings
+            let previousSettings: FlowgramPeerNotificationSettings
             if let currentSettings = currentSettings {
                 previousSettings = currentSettings
             } else {
-                previousSettings = TelegramPeerNotificationSettings.defaultSettings
+                previousSettings = FlowgramPeerNotificationSettings.defaultSettings
             }
             
-            let updatedSettings: TelegramPeerNotificationSettings
+            let updatedSettings: FlowgramPeerNotificationSettings
             switch previousSettings.muteState {
             case .default:
                 let globalNotificationSettings = transaction.getGlobalNotificationSettings()
@@ -62,7 +62,7 @@ func _internal_togglePeerMuted(account: Account, peerId: PeerId, threadId: Int64
     }
 }
 
-public func resolvedAreStoriesMuted(globalSettings: GlobalNotificationSettingsSet, peer: EnginePeer, peerSettings: TelegramPeerNotificationSettings?, topSearchPeers: [PeerId]) -> Bool {
+public func resolvedAreStoriesMuted(globalSettings: GlobalNotificationSettingsSet, peer: EnginePeer, peerSettings: FlowgramPeerNotificationSettings?, topSearchPeers: [PeerId]) -> Bool {
     let defaultIsMuted: Bool
     switch globalSettings.privateChats.storySettings.mute {
     case .muted:
@@ -91,16 +91,16 @@ func _internal_togglePeerStoriesMuted(account: Account, peerId: PeerId) -> Signa
         }
         
         var notificationPeerId = peerId
-        if peer is TelegramSecretChat, let associatedPeerId = peer.associatedPeerId {
+        if peer is FlowgramSecretChat, let associatedPeerId = peer.associatedPeerId {
             notificationPeerId = associatedPeerId
         }
         
-        let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? TelegramPeerNotificationSettings
-        let previousSettings: TelegramPeerNotificationSettings
+        let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? FlowgramPeerNotificationSettings
+        let previousSettings: FlowgramPeerNotificationSettings
         if let currentSettings = currentSettings {
             previousSettings = currentSettings
         } else {
-            previousSettings = TelegramPeerNotificationSettings.defaultSettings
+            previousSettings = FlowgramPeerNotificationSettings.defaultSettings
         }
         
         var topSearchPeers: [PeerId] = []
@@ -108,7 +108,7 @@ func _internal_togglePeerStoriesMuted(account: Account, peerId: PeerId) -> Signa
             topSearchPeers = value.ids
         }
         
-        let updatedSettings: TelegramPeerNotificationSettings
+        let updatedSettings: FlowgramPeerNotificationSettings
         var storySettings = previousSettings.storySettings
         switch previousSettings.storySettings.mute {
         case .default:
@@ -138,10 +138,10 @@ func _internal_updatePeerMuteSetting(account: Account, peerId: PeerId, threadId:
 func _internal_updatePeerMuteSetting(account: Account, transaction: Transaction, peerId: PeerId, threadId: Int64?, muteInterval: Int32?) {
     if let peer = transaction.getPeer(peerId) {
         if let threadId = threadId {
-            let peerSettings: TelegramPeerNotificationSettings = (transaction.getPeerNotificationSettings(id: peerId) as? TelegramPeerNotificationSettings) ?? .defaultSettings
+            let peerSettings: FlowgramPeerNotificationSettings = (transaction.getPeerNotificationSettings(id: peerId) as? FlowgramPeerNotificationSettings) ?? .defaultSettings
             
             if var data = transaction.getMessageHistoryThreadInfo(peerId: peerId, threadId: threadId)?.data.get(MessageHistoryThreadData.self) {
-                let previousSettings: TelegramPeerNotificationSettings = data.notificationSettings
+                let previousSettings: FlowgramPeerNotificationSettings = data.notificationSettings
                 
                 var muteState: PeerMuteState
                 if let muteInterval = muteInterval {
@@ -170,20 +170,20 @@ func _internal_updatePeerMuteSetting(account: Account, transaction: Transaction,
                 }
                 
                 //TODO:loc
-                let _ = pushPeerNotificationSettings(postbox: account.postbox, network: account.network, peerId: peerId, threadId: threadId, settings: TelegramPeerNotificationSettings.defaultSettings).start()
+                let _ = pushPeerNotificationSettings(postbox: account.postbox, network: account.network, peerId: peerId, threadId: threadId, settings: FlowgramPeerNotificationSettings.defaultSettings).start()
             }
         } else {
             var notificationPeerId = peerId
-            if peer is TelegramSecretChat, let associatedPeerId = peer.associatedPeerId {
+            if peer is FlowgramSecretChat, let associatedPeerId = peer.associatedPeerId {
                 notificationPeerId = associatedPeerId
             }
             
-            let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? TelegramPeerNotificationSettings
-            let previousSettings: TelegramPeerNotificationSettings
+            let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? FlowgramPeerNotificationSettings
+            let previousSettings: FlowgramPeerNotificationSettings
             if let currentSettings = currentSettings {
                 previousSettings = currentSettings
             } else {
-                previousSettings = TelegramPeerNotificationSettings.defaultSettings
+                previousSettings = FlowgramPeerNotificationSettings.defaultSettings
             }
             
             let muteState: PeerMuteState
@@ -219,7 +219,7 @@ func _internal_updatePeerDisplayPreviewsSetting(account: Account, transaction: T
     if let peer = transaction.getPeer(peerId) {
         if let threadId = threadId {
             if var data = transaction.getMessageHistoryThreadInfo(peerId: peerId, threadId: threadId)?.data.get(MessageHistoryThreadData.self) {
-                let previousSettings: TelegramPeerNotificationSettings = data.notificationSettings
+                let previousSettings: FlowgramPeerNotificationSettings = data.notificationSettings
                 
                 data.notificationSettings = previousSettings.withUpdatedDisplayPreviews(displayPreviews)
                 
@@ -228,20 +228,20 @@ func _internal_updatePeerDisplayPreviewsSetting(account: Account, transaction: T
                 }
                 
                 //TODO:loc
-                let _ = pushPeerNotificationSettings(postbox: account.postbox, network: account.network, peerId: peerId, threadId: threadId, settings: TelegramPeerNotificationSettings.defaultSettings).start()
+                let _ = pushPeerNotificationSettings(postbox: account.postbox, network: account.network, peerId: peerId, threadId: threadId, settings: FlowgramPeerNotificationSettings.defaultSettings).start()
             }
         } else {
             var notificationPeerId = peerId
-            if peer is TelegramSecretChat, let associatedPeerId = peer.associatedPeerId {
+            if peer is FlowgramSecretChat, let associatedPeerId = peer.associatedPeerId {
                 notificationPeerId = associatedPeerId
             }
             
-            let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? TelegramPeerNotificationSettings
-            let previousSettings: TelegramPeerNotificationSettings
+            let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? FlowgramPeerNotificationSettings
+            let previousSettings: FlowgramPeerNotificationSettings
             if let currentSettings = currentSettings {
                 previousSettings = currentSettings
             } else {
-                previousSettings = TelegramPeerNotificationSettings.defaultSettings
+                previousSettings = FlowgramPeerNotificationSettings.defaultSettings
             }
             
             let updatedSettings = previousSettings.withUpdatedDisplayPreviews(displayPreviews)
@@ -259,16 +259,16 @@ func _internal_updatePeerStoriesMutedSetting(account: Account, peerId: PeerId, m
 func _internal_updatePeerStoriesMutedSetting(account: Account, transaction: Transaction, peerId: PeerId, mute: PeerStoryNotificationSettings.Mute) {
     if let peer = transaction.getPeer(peerId) {
         var notificationPeerId = peerId
-        if peer is TelegramSecretChat, let associatedPeerId = peer.associatedPeerId {
+        if peer is FlowgramSecretChat, let associatedPeerId = peer.associatedPeerId {
             notificationPeerId = associatedPeerId
         }
         
-        let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? TelegramPeerNotificationSettings
-        let previousSettings: TelegramPeerNotificationSettings
+        let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? FlowgramPeerNotificationSettings
+        let previousSettings: FlowgramPeerNotificationSettings
         if let currentSettings = currentSettings {
             previousSettings = currentSettings
         } else {
-            previousSettings = TelegramPeerNotificationSettings.defaultSettings
+            previousSettings = FlowgramPeerNotificationSettings.defaultSettings
         }
         
         var storySettings = previousSettings.storySettings
@@ -281,16 +281,16 @@ func _internal_updatePeerStoriesMutedSetting(account: Account, transaction: Tran
 func _internal_updatePeerStoriesHideSenderSetting(account: Account, transaction: Transaction, peerId: PeerId, hideSender: PeerStoryNotificationSettings.HideSender) {
     if let peer = transaction.getPeer(peerId) {
         var notificationPeerId = peerId
-        if peer is TelegramSecretChat, let associatedPeerId = peer.associatedPeerId {
+        if peer is FlowgramSecretChat, let associatedPeerId = peer.associatedPeerId {
             notificationPeerId = associatedPeerId
         }
         
-        let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? TelegramPeerNotificationSettings
-        let previousSettings: TelegramPeerNotificationSettings
+        let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? FlowgramPeerNotificationSettings
+        let previousSettings: FlowgramPeerNotificationSettings
         if let currentSettings = currentSettings {
             previousSettings = currentSettings
         } else {
-            previousSettings = TelegramPeerNotificationSettings.defaultSettings
+            previousSettings = FlowgramPeerNotificationSettings.defaultSettings
         }
         
         var storySettings = previousSettings.storySettings
@@ -310,7 +310,7 @@ func _internal_updatePeerNotificationSoundInteractive(account: Account, transact
     if let peer = transaction.getPeer(peerId) {
         if let threadId = threadId {
             if var data = transaction.getMessageHistoryThreadInfo(peerId: peerId, threadId: threadId)?.data.get(MessageHistoryThreadData.self) {
-                let previousSettings: TelegramPeerNotificationSettings = data.notificationSettings
+                let previousSettings: FlowgramPeerNotificationSettings = data.notificationSettings
                 
                 data.notificationSettings = previousSettings.withUpdatedMessageSound(sound)
                 
@@ -319,20 +319,20 @@ func _internal_updatePeerNotificationSoundInteractive(account: Account, transact
                 }
                 
                 //TODO:loc
-                let _ = pushPeerNotificationSettings(postbox: account.postbox, network: account.network, peerId: peerId, threadId: threadId, settings: TelegramPeerNotificationSettings.defaultSettings).start()
+                let _ = pushPeerNotificationSettings(postbox: account.postbox, network: account.network, peerId: peerId, threadId: threadId, settings: FlowgramPeerNotificationSettings.defaultSettings).start()
             }
         } else {
             var notificationPeerId = peerId
-            if peer is TelegramSecretChat, let associatedPeerId = peer.associatedPeerId {
+            if peer is FlowgramSecretChat, let associatedPeerId = peer.associatedPeerId {
                 notificationPeerId = associatedPeerId
             }
             
-            let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? TelegramPeerNotificationSettings
-            let previousSettings: TelegramPeerNotificationSettings
+            let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? FlowgramPeerNotificationSettings
+            let previousSettings: FlowgramPeerNotificationSettings
             if let currentSettings = currentSettings {
                 previousSettings = currentSettings
             } else {
-                previousSettings = TelegramPeerNotificationSettings.defaultSettings
+                previousSettings = FlowgramPeerNotificationSettings.defaultSettings
             }
             
             let updatedSettings = previousSettings.withUpdatedMessageSound(sound)
@@ -344,16 +344,16 @@ func _internal_updatePeerNotificationSoundInteractive(account: Account, transact
 func _internal_updatePeerStoryNotificationSoundInteractive(account: Account, transaction: Transaction, peerId: PeerId, sound: PeerMessageSound) {
     if let peer = transaction.getPeer(peerId) {
         var notificationPeerId = peerId
-        if peer is TelegramSecretChat, let associatedPeerId = peer.associatedPeerId {
+        if peer is FlowgramSecretChat, let associatedPeerId = peer.associatedPeerId {
             notificationPeerId = associatedPeerId
         }
         
-        let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? TelegramPeerNotificationSettings
-        let previousSettings: TelegramPeerNotificationSettings
+        let currentSettings = transaction.getPeerNotificationSettings(id: notificationPeerId) as? FlowgramPeerNotificationSettings
+        let previousSettings: FlowgramPeerNotificationSettings
         if let currentSettings = currentSettings {
             previousSettings = currentSettings
         } else {
-            previousSettings = TelegramPeerNotificationSettings.defaultSettings
+            previousSettings = FlowgramPeerNotificationSettings.defaultSettings
         }
         
         var storySettings = previousSettings.storySettings

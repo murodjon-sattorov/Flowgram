@@ -1,6 +1,6 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 
 struct ChatHistoryNavigationStack {
     private var messageIndices: [EngineMessage.Index] = []

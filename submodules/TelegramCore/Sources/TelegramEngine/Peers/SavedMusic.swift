@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 public enum AddSavedMusicError {
@@ -15,7 +15,7 @@ public func revalidatedMusic<T>(account: Account, file: FileMediaReference, sign
     return signal(resource)
     |> `catch` { error -> Signal<T, MTRpcError> in
         if error.errorDescription == "FILE_REFERENCE_EXPIRED" {
-            return revalidateMediaResourceReference(accountPeerId: account.peerId, postbox: account.postbox, network: account.network, revalidationContext: account.mediaReferenceRevalidationContext, info: TelegramCloudMediaResourceFetchInfo(reference: file.resourceReference(resource), preferBackgroundReferenceRevalidation: false, continueInBackground: false), resource: resource)
+            return revalidateMediaResourceReference(accountPeerId: account.peerId, postbox: account.postbox, network: account.network, revalidationContext: account.mediaReferenceRevalidationContext, info: FlowgramCloudMediaResourceFetchInfo(reference: file.resourceReference(resource), preferBackgroundReferenceRevalidation: false, continueInBackground: false), resource: resource)
             |> mapError { _ -> MTRpcError in
                 return MTRpcError(errorCode: 500, errorDescription: "Internal")
             }
@@ -49,7 +49,7 @@ public final class SavedMusicIdsList: Codable, Equatable {
     }
 }
 
-func _internal_getSavedMusicById(postbox: Postbox, network: Network, peer: PeerReference, file: TelegramMediaFile) -> Signal<TelegramMediaFile?, NoError> {
+func _internal_getSavedMusicById(postbox: Postbox, network: Network, peer: PeerReference, file: FlowgramMediaFile) -> Signal<FlowgramMediaFile?, NoError> {
     let inputUser = peer.inputUser
     guard let inputUser, let resource = file.resource as? CloudDocumentMediaResource else {
         return .single(nil)
@@ -59,11 +59,11 @@ func _internal_getSavedMusicById(postbox: Postbox, network: Network, peer: PeerR
     |> `catch` { _ -> Signal<Api.users.SavedMusic?, NoError> in
         return .single(nil)
     }
-    |> map { result -> TelegramMediaFile? in
+    |> map { result -> FlowgramMediaFile? in
         if let result {
             switch result {
             case let .savedMusic(savedMusicData):
-                if let file = savedMusicData.documents.first.flatMap({ telegramMediaFileFromApiDocument($0, altDocuments: nil) }) {
+                if let file = savedMusicData.documents.first.flatMap({ flowgramMediaFileFromApiDocument($0, altDocuments: nil) }) {
                     return file
                 }
             default:
@@ -252,10 +252,10 @@ private final class CachedProfileSavedMusic: Codable {
         case count
     }
     
-    let files: [TelegramMediaFile]
+    let files: [FlowgramMediaFile]
     let count: Int32
     
-    init(files: [TelegramMediaFile], count: Int32) {
+    init(files: [FlowgramMediaFile], count: Int32) {
         self.files = files
         self.count = count
     }
@@ -263,7 +263,7 @@ private final class CachedProfileSavedMusic: Codable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        self.files = try container.decode([TelegramMediaFile].self, forKey: .files)
+        self.files = try container.decode([FlowgramMediaFile].self, forKey: .files)
         self.count = try container.decode(Int32.self, forKey: .count)
     }
     
@@ -288,7 +288,7 @@ public final class ProfileSavedMusicContext {
             case ready(canLoadMore: Bool)
         }
         
-        public var files: [TelegramMediaFile]
+        public var files: [FlowgramMediaFile]
         public var count: Int32?
         public var dataState: DataState
     }
@@ -300,7 +300,7 @@ public final class ProfileSavedMusicContext {
     private let disposable = MetaDisposable()
     private let cacheDisposable = MetaDisposable()
     
-    private var files: [TelegramMediaFile] = []
+    private var files: [FlowgramMediaFile] = []
     private var count: Int32?
     private var dataState: ProfileSavedMusicContext.State.DataState = .ready(canLoadMore: true)
     
@@ -359,15 +359,15 @@ public final class ProfileSavedMusicContext {
         
         let signal = postbox.loadedPeerWithId(peerId)
         |> castError(MTRpcError.self)
-        |> mapToSignal { peer -> Signal<([TelegramMediaFile], Int32), MTRpcError> in
+        |> mapToSignal { peer -> Signal<([FlowgramMediaFile], Int32), MTRpcError> in
             guard let inputUser = apiInputUser(peer) else {
                 return .complete()
             }
             return network.request(Api.functions.users.getSavedMusic(id: inputUser, offset: offset, limit: 32, hash: 0))
-            |> map { result -> ([TelegramMediaFile], Int32) in
+            |> map { result -> ([FlowgramMediaFile], Int32) in
                 switch result {
                 case let .savedMusic(savedMusicData):
-                    return (savedMusicData.documents.compactMap { telegramMediaFileFromApiDocument($0, altDocuments: nil) }, savedMusicData.count)
+                    return (savedMusicData.documents.compactMap { flowgramMediaFileFromApiDocument($0, altDocuments: nil) }, savedMusicData.count)
                 case let .savedMusicNotModified(savedMusicNotModifiedData):
                     return ([], savedMusicNotModifiedData.count)
                 }

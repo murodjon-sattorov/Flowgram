@@ -3,14 +3,14 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import ItemListUI
 import ComponentFlow
 import ListActionItemComponent
 import MultilineTextComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import StarsAvatarComponent
 
 final class StarsTransactionItem: ListViewItem, ItemListItem {

@@ -3,9 +3,9 @@ import UIKit
 import Display
 import AccountContext
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import UndoUI
 import ContextUI
 
@@ -18,7 +18,7 @@ extension PeerInfoScreenNode {
             return
         }
         
-        var birthday: TelegramBirthday?
+        var birthday: FlowgramBirthday?
         if let cachedData = cachedData as? CachedUserData {
             birthday = cachedData.birthday
         }

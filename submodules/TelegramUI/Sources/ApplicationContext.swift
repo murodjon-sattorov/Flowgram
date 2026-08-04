@@ -1,22 +1,22 @@
 import Foundation
 import UIKit
 import Intents
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import SwiftSignalKit
 import Postbox
-import TelegramCore
+import FlowgramCore
 import Display
 import LegacyComponents
 import DeviceAccess
-import TelegramUpdateUI
+import FlowgramUpdateUI
 import AccountContext
 import AlertUI
 import PresentationDataUtils
 import FlowgramPermissions
-import TelegramNotices
+import FlowgramNotices
 import LegacyUI
-import TelegramPermissionsUI
+import FlowgramPermissionsUI
 import PasscodeUI
 import ImageBlur
 import FastBlur
@@ -24,7 +24,7 @@ import SettingsUI
 import AppLock
 import AccountUtils
 import ContextUI
-import TelegramCallsUI
+import FlowgramCallsUI
 import AuthorizationUI
 import ChatListUI
 import StoryContainerScreen
@@ -105,7 +105,7 @@ final class AuthorizedApplicationContext {
     
     let context: AccountContextImpl
     
-    let rootController: TelegramRootController
+    let rootController: FlowgramRootController
     let notificationController: NotificationContainerController
     
     private let scheduledCallPeerDisposable = MetaDisposable()
@@ -155,7 +155,7 @@ final class AuthorizedApplicationContext {
     private var showCallsTabDisposable: Disposable?
     private var enablePostboxTransactionsDiposable: Disposable?
     
-    init(sharedApplicationContext: SharedApplicationContext, mainWindow: Window1, context: AccountContextImpl, accountManager: AccountManager<TelegramAccountManagerTypes>, showCallsTab: Bool, reinitializedNotificationSettings: @escaping () -> Void) {
+    init(sharedApplicationContext: SharedApplicationContext, mainWindow: Window1, context: AccountContextImpl, accountManager: AccountManager<FlowgramAccountManagerTypes>, showCallsTab: Bool, reinitializedNotificationSettings: @escaping () -> Void) {
         self.sharedApplicationContext = sharedApplicationContext
         
         setupLegacyComponents(context: context)
@@ -170,7 +170,7 @@ final class AuthorizedApplicationContext {
         
         self.notificationController = NotificationContainerController(context: context)
         
-        self.rootController = TelegramRootController(context: context)
+        self.rootController = FlowgramRootController(context: context)
         self.rootController.minimizedContainer = self.sharedApplicationContext.minimizedContainer[context.account.id]
         self.rootController.minimizedContainerUpdated = { [weak self] minimizedContainer in
             guard let self else {
@@ -294,9 +294,9 @@ final class AuthorizedApplicationContext {
         self.notificationMessagesDisposable.set((context.account.stateManager.notificationMessages
         |> mapToSignal { messageList -> Signal<[([Message], PeerGroupId, Bool, MessageHistoryThreadData?)], NoError> in
             return engine.data.get(EngineDataMap(
-                messageList.compactMap { item -> TelegramEngine.EngineData.Item.Messages.ChatListIndex? in
+                messageList.compactMap { item -> FlowgramEngine.EngineData.Item.Messages.ChatListIndex? in
                     if let message = item.0.first {
-                        return TelegramEngine.EngineData.Item.Messages.ChatListIndex(id: message.id.peerId)
+                        return FlowgramEngine.EngineData.Item.Messages.ChatListIndex(id: message.id.peerId)
                     } else {
                         return nil
                     }
@@ -395,7 +395,7 @@ final class AuthorizedApplicationContext {
                                 return
                             }
                             for media in firstMessage.media {
-                                if let action = media as? TelegramMediaAction {
+                                if let action = media as? FlowgramMediaAction {
                                     if case .messageAutoremoveTimeoutUpdated = action.action {
                                         return
                                     } else if case .conferenceCall = action.action {
@@ -473,7 +473,7 @@ final class AuthorizedApplicationContext {
 
                                             var processed = false
                                             for media in firstMessage.media {
-                                                if let action = media as? TelegramMediaAction, case .geoProximityReached = action.action {
+                                                if let action = media as? FlowgramMediaAction, case .geoProximityReached = action.action {
                                                     strongSelf.context.sharedContext.openLocationScreen(context: strongSelf.context, messageId: firstMessage.id, navigationController: strongSelf.rootController)
                                                     processed = true
                                                     break
@@ -776,7 +776,7 @@ final class AuthorizedApplicationContext {
         })
        
         let importableContacts = self.context.sharedContext.contactDataManager?.importable() ?? .single([:])
-        let optionalImportableContacts = self.context.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.contactsSettings))
+        let optionalImportableContacts = self.context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.contactsSettings))
         |> mapToSignal { preferences -> Signal<[DeviceContactNormalizedPhoneNumber: ImportableDeviceContactData], NoError> in
             let settings: ContactsSettings = preferences?.get(ContactsSettings.self) ?? .defaultSettings
             if settings.synchronizeContacts {
@@ -891,7 +891,7 @@ final class AuthorizedApplicationContext {
                 let isOutgoingMessage: Signal<Bool, NoError>
                 if let messageId {
                     let accountPeerId = self.context.account.peerId
-                    isOutgoingMessage = self.context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Message(id: messageId))
+                    isOutgoingMessage = self.context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.Message(id: messageId))
                     |> map { message -> Bool in
                         if let message {
                             return !message._asMessage().effectivelyIncoming(accountPeerId)
@@ -904,7 +904,7 @@ final class AuthorizedApplicationContext {
                 }
                 let _ = combineLatest(
                     queue: Queue.mainQueue(),
-                    self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)),
+                    self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)),
                     isOutgoingMessage
                 ).start(next: { peer, isOutgoingMessage in
                     guard let peer = peer else {

@@ -3,15 +3,15 @@ import UIKit
 import Display
 import SwiftSignalKit
 import ComponentFlow
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AppBundle
 import AccountContext
 import EmojiTextAttachmentView
 import TextFormat
 import PeerInfoCoverComponent
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import EmojiStatusComponent
 import UIKitRuntimeUtils
 
@@ -28,7 +28,7 @@ public final class GiftCompositionComponent: Component {
     }
     
     public enum Subject: Equatable {
-        case generic(TelegramMediaFile)
+        case generic(FlowgramMediaFile)
         case unique([StarGift.UniqueGift.Attribute]?, StarGift.UniqueGift)
         case preview([StarGift.UniqueGift.Attribute])
     }
@@ -113,7 +113,7 @@ public final class GiftCompositionComponent: Component {
         
         private var previewTimer: SwiftSignalKit.Timer?
         
-        private var currentFile: TelegramMediaFile?
+        private var currentFile: FlowgramMediaFile?
         private var previewModels: [StarGift.UniqueGift.Attribute] = []
         private var previewBackdrops: [StarGift.UniqueGift.Attribute] = []
         private var previewPatterns: [StarGift.UniqueGift.Attribute] = []
@@ -615,12 +615,12 @@ public final class GiftCompositionComponent: Component {
             self.component = component
             self.componentState = state
             
-            var animationFile: TelegramMediaFile?
+            var animationFile: FlowgramMediaFile?
             var backgroundColor: UIColor?
             var secondBackgroundColor: UIColor?
             var patternColor: UIColor?
-            var patternFile: TelegramMediaFile?
-            var files: [Int64: TelegramMediaFile] = [:]
+            var patternFile: FlowgramMediaFile?
+            var files: [Int64: FlowgramMediaFile] = [:]
                         
             var loop = false
             
@@ -851,7 +851,7 @@ public final class GiftCompositionComponent: Component {
             let iconSize = CGSize(width: 136.0, height: 136.0)
             
             if let (previewAttributes, mainGift) = uniqueSpinContext {
-                var mainModelFile: TelegramMediaFile?
+                var mainModelFile: FlowgramMediaFile?
                 for attribute in mainGift.attributes {
                     if case let .model(_, file, _, _) = attribute { mainModelFile = file; break }
                 }

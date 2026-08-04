@@ -14,7 +14,7 @@ swift_library(
         "//submodules/Display",
         "//submodules/ComponentFlow",
         "//submodules/Components/ComponentDisplayAdapters",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
         "//submodules/AccountContext",
         "//submodules/AppBundle",
         "//submodules/Components/MultilineTextComponent",

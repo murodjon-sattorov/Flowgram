@@ -3,9 +3,9 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramStringFormatting
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramStringFormatting
 import TextFormat
 import Markdown
 import AccountContext

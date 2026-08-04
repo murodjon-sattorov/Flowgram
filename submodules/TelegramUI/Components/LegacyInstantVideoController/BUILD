@@ -12,9 +12,9 @@ swift_library(
     deps = [
         "//submodules/AsyncDisplayKit",
         "//submodules/Display",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/SSignalKit/SwiftSignalKit",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
         "//submodules/MediaResources",
         "//submodules/LegacyComponents",
         "//submodules/AccountContext",
@@ -24,7 +24,7 @@ swift_library(
         "//submodules/AppBundle",
         "//submodules/LegacyMediaPickerUI",
         "//submodules/ChatPresentationInterfaceState",
-        "//submodules/TelegramUI/Components/ChatSendButtonRadialStatusNode",
+        "//submodules/FlowgramUI/Components/ChatSendButtonRadialStatusNode",
     ],
     visibility = [
         "//visibility:public",

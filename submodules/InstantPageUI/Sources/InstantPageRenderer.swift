@@ -4,9 +4,9 @@ import AsyncDisplayKit
 import Display
 import CheckNode
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import GalleryUI
 import ComponentFlow
@@ -51,10 +51,10 @@ public enum InstantPageV2ItemKind: Hashable {
 /// `InstantPageV2View()` constructor usable.
 public final class InstantPageV2RenderContext {
     public let context: AccountContext
-    public private(set) var webpage: TelegramMediaWebpage
+    public private(set) var webpage: FlowgramMediaWebpage
     public let sourceLocation: InstantPageSourceLocation
-    public let imageReference: (TelegramMediaImage) -> ImageMediaReference
-    public let fileReference: (TelegramMediaFile) -> FileMediaReference
+    public let imageReference: (FlowgramMediaImage) -> ImageMediaReference
+    public let fileReference: (FlowgramMediaFile) -> FileMediaReference
     public let present: (ViewController, Any?) -> Void
     public let push: (ViewController) -> Void
     public let openUrl: (InstantPageUrlItem) -> Void
@@ -67,10 +67,10 @@ public final class InstantPageV2RenderContext {
 
     public init(
         context: AccountContext,
-        webpage: TelegramMediaWebpage,
+        webpage: FlowgramMediaWebpage,
         sourceLocation: InstantPageSourceLocation,
-        imageReference: @escaping (TelegramMediaImage) -> ImageMediaReference,
-        fileReference: @escaping (TelegramMediaFile) -> FileMediaReference,
+        imageReference: @escaping (FlowgramMediaImage) -> ImageMediaReference,
+        fileReference: @escaping (FlowgramMediaFile) -> FileMediaReference,
         present: @escaping (ViewController, Any?) -> Void,
         push: @escaping (ViewController) -> Void,
         openUrl: @escaping (InstantPageUrlItem) -> Void,
@@ -94,7 +94,7 @@ public final class InstantPageV2RenderContext {
     /// Only `webpage` changes across chunks; the `imageReference`/`fileReference` closures keep
     /// their construction-time `MessageReference` snapshot, which is acceptable because the message
     /// id is stable across chunks (media resolves by id) and streamed AI content carries no media.
-    public func updateContent(webpage: TelegramMediaWebpage) {
+    public func updateContent(webpage: FlowgramMediaWebpage) {
         self.webpage = webpage
     }
 }

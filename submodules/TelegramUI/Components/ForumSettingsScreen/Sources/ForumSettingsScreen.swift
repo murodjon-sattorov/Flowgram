@@ -4,9 +4,9 @@ import Photos
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import PresentationDataUtils
 import AccountContext
 import ComponentFlow
@@ -18,7 +18,7 @@ import ListActionItemComponent
 import BundleIconComponent
 import LottieComponent
 import PlainButtonComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import Markdown
 
 final class ForumSettingsScreenComponent: Component {
@@ -189,7 +189,7 @@ final class ForumSettingsScreenComponent: Component {
                             }
                             navigationController.setViewControllers(viewControllers, animated: false)
                             
-                            if let baseController = navigationController as? TelegramRootControllerInterface, let chatListController = baseController.getChatsController() as? ChatListController {
+                            if let baseController = navigationController as? FlowgramRootControllerInterface, let chatListController = baseController.getChatsController() as? ChatListController {
                                 chatListController.resetForumStackIfOpen()
                             }
                         }
@@ -257,7 +257,7 @@ final class ForumSettingsScreenComponent: Component {
                                         }
                                         navigationController.setViewControllers(viewControllers, animated: false)
                                         
-                                        if let baseController = navigationController as? TelegramRootControllerInterface, let chatListController = baseController.getChatsController() as? ChatListController {
+                                        if let baseController = navigationController as? FlowgramRootControllerInterface, let chatListController = baseController.getChatsController() as? ChatListController {
                                             chatListController.resetForumStackIfOpen()
                                         }
                                     }
@@ -293,7 +293,7 @@ final class ForumSettingsScreenComponent: Component {
                 
                 self.peerDisposable = (self.peerIdPromise.get()
                 |> mapToSignal { peerId in
-                    component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+                    component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
                 }
                 |> deliverOnMainQueue).start(next: { [weak self] peer in
                     guard let self else {

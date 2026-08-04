@@ -1,10 +1,10 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
-func _internal_setMainProfileTab(account: Account, peerId: PeerId, tab: TelegramProfileTab) -> Signal<Never, NoError> {
+func _internal_setMainProfileTab(account: Account, peerId: PeerId, tab: FlowgramProfileTab) -> Signal<Never, NoError> {
     return account.postbox.loadedPeerWithId(peerId)
     |> mapToSignal { peer in
         return account.postbox.transaction { transaction -> Signal<Never, NoError> in

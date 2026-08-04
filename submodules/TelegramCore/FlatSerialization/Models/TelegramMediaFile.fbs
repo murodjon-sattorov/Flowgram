@@ -1,25 +1,25 @@
 include "MediaId.fbs";
-include "TelegramMediaResource.fbs";
-include "TelegramMediaFileAttribute.fbs";
-include "TelegramMediaImageRepresentation.fbs";
+include "FlowgramMediaResource.fbs";
+include "FlowgramMediaFileAttribute.fbs";
+include "FlowgramMediaImageRepresentation.fbs";
 include "VideoThumbnail.fbs";
-include "TelegramMediaImage.fbs";
+include "FlowgramMediaImage.fbs";
 include "PartialMediaReference.fbs";
 
-namespace TelegramCore;
+namespace FlowgramCore;
 
-table TelegramMediaFile {
+table FlowgramMediaFile {
     fileId:MediaId (id: 0, required);
     partialReference:PartialMediaReference (id: 1);
-    resource:TelegramMediaResource (id: 2, required);
-    previewRepresentations:[TelegramMediaImageRepresentation] (id: 3);
+    resource:FlowgramMediaResource (id: 2, required);
+    previewRepresentations:[FlowgramMediaImageRepresentation] (id: 3);
     videoThumbnails:[VideoThumbnail] (id: 4);
-    videoCover:TelegramMediaImage (id: 5);
+    videoCover:FlowgramMediaImage (id: 5);
     immediateThumbnailData:[ubyte] (id: 6);
     mimeType:string (id: 7, required);
     size:int64 (id: 8);
-    attributes:[TelegramMediaFileAttribute] (id: 9);
-    alternativeRepresentations:[TelegramMediaFile] (id: 10);
+    attributes:[FlowgramMediaFileAttribute] (id: 9);
+    alternativeRepresentations:[FlowgramMediaFile] (id: 10);
 }
 
-root_type TelegramMediaFile;
+root_type FlowgramMediaFile;

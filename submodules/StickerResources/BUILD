@@ -10,14 +10,14 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramCore:TelegramCore",
+        "//submodules/FlowgramCore:FlowgramCore",
         "//submodules/Postbox:Postbox",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/Display:Display",
         "//submodules/ImageBlur:ImageBlur",
         "//submodules/Tuples:Tuples",
         "//submodules/MediaResources:MediaResources",
-        "//submodules/TelegramUIPreferences:TelegramUIPreferences",
+        "//submodules/FlowgramUIPreferences:FlowgramUIPreferences",
         "//submodules/WebPBinding:WebPBinding",
     ],
     visibility = [

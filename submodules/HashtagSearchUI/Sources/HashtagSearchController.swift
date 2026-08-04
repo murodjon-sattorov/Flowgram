@@ -1,17 +1,17 @@
 import Foundation
 import UIKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramBaseController
+import FlowgramPresentationData
+import FlowgramBaseController
 import AccountContext
 import ChatListUI
 import ListMessageItem
 import AnimationCache
 import MultiAnimationRenderer
 
-public final class HashtagSearchController: TelegramBaseController {
+public final class HashtagSearchController: FlowgramBaseController {
     public enum Mode: Equatable {
         case generic
         case noChat

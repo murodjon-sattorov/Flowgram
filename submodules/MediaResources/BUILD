@@ -10,9 +10,9 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramCore:TelegramCore",
+        "//submodules/FlowgramCore:FlowgramCore",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
-        "//submodules/TelegramUIPreferences:TelegramUIPreferences",
+        "//submodules/FlowgramUIPreferences:FlowgramUIPreferences",
     ],
     visibility = [
         "//visibility:public",

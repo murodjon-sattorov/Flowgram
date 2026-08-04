@@ -6,9 +6,9 @@ import ComponentFlow
 import SwiftSignalKit
 import ViewControllerComponent
 import ComponentDisplayAdapters
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import MultilineTextWithEntitiesComponent
 import PresentationDataUtils
@@ -1219,7 +1219,7 @@ private final class ChatFolderLinkPreviewScreenComponent: Component {
 
                 let peerIds = data.includePeers.peers
                 let _ = (component.context.engine.data.get(
-                    EngineDataList(peerIds.map(TelegramEngine.EngineData.Item.Peer.Peer.init(id:)))
+                    EngineDataList(peerIds.map(FlowgramEngine.EngineData.Item.Peer.Peer.init(id:)))
                 )
                 |> deliverOnMainQueue).start(next: { [weak self] peers in
                     guard let self, let component = self.component, let controller = self.environment?.controller() else {
@@ -1268,7 +1268,7 @@ private final class ChatFolderLinkPreviewScreenComponent: Component {
 
                 let peerIds = data.includePeers.peers
                 let _ = (component.context.engine.data.get(
-                    EngineDataList(peerIds.map(TelegramEngine.EngineData.Item.Peer.Peer.init(id:)))
+                    EngineDataList(peerIds.map(FlowgramEngine.EngineData.Item.Peer.Peer.init(id:)))
                 )
                 |> deliverOnMainQueue).start(next: { [weak self] peers in
                     guard let self, let component = self.component, let controller = self.environment?.controller() else {

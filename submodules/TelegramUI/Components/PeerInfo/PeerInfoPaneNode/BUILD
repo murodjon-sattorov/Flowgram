@@ -11,10 +11,10 @@ swift_library(
     ],
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/AsyncDisplayKit",
         "//submodules/Display",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
     ],
     visibility = [
         "//visibility:public",

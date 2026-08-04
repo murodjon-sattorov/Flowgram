@@ -11,11 +11,11 @@ swift_library(
     ],
     deps = [
         "//submodules/Display",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
         "//submodules/ListSectionHeaderNode",
         "//submodules/ComponentFlow",
         "//submodules/Components/ComponentDisplayAdapters",
-        "//submodules/TelegramUI/Components/EdgeEffect",
+        "//submodules/FlowgramUI/Components/EdgeEffect",
     ],
     visibility = [
         "//visibility:public",

@@ -1,7 +1,7 @@
 import Foundation
 import SwiftSignalKit
 import Postbox
-import TelegramApi
+import FlowgramApi
 import NetworkLogging
 import ManagedFile
 
@@ -62,7 +62,7 @@ public func registerLoggingFunctions() {
             }
         }
     })
-    setTelegramApiLogger({ what in
+    setFlowgramApiLogger({ what in
         Logger.shared.log("Api", what as String)
         Logger.shared.shortLog("Api", what as String)
     })

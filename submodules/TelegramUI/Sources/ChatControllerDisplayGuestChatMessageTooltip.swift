@@ -1,12 +1,12 @@
 import Foundation
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
 import PresentationDataUtils
 import ChatMessageItemView
-import TelegramNotices
+import FlowgramNotices
 import TooltipUI
 
 extension ChatControllerImpl {

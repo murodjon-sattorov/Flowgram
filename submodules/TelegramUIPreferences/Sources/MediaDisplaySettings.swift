@@ -1,5 +1,5 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 
 public struct MediaDisplaySettings: Codable, Equatable {
@@ -34,7 +34,7 @@ public struct MediaDisplaySettings: Codable, Equatable {
     }
 }
 
-public func updateMediaDisplaySettingsInteractively(accountManager: AccountManager<TelegramAccountManagerTypes>, _ f: @escaping (MediaDisplaySettings) -> MediaDisplaySettings) -> Signal<Void, NoError> {
+public func updateMediaDisplaySettingsInteractively(accountManager: AccountManager<FlowgramAccountManagerTypes>, _ f: @escaping (MediaDisplaySettings) -> MediaDisplaySettings) -> Signal<Void, NoError> {
     return accountManager.transaction { transaction -> Void in
         transaction.updateSharedData(ApplicationSpecificSharedDataKeys.mediaDisplaySettings, { entry in
             let currentSettings: MediaDisplaySettings

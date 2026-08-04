@@ -4,13 +4,13 @@
 import PackageDescription
 
 let package = Package(
-    name: "TelegramCore",
+    name: "FlowgramCore",
     platforms: [.macOS(.v10_13)],
     products: [
         // Products define the executables and libraries a package produces, and make them visible to other packages.
         .library(
-            name: "TelegramCore",
-            targets: ["TelegramCore"]),
+            name: "FlowgramCore",
+            targets: ["FlowgramCore"]),
     ],
     dependencies: [
         // Dependencies declare other packages that this package depends on.
@@ -20,7 +20,7 @@ let package = Package(
         .package(name: "Postbox", path: "../Postbox"),
         .package(name: "SSignalKit", path: "../SSignalKit"),
         .package(name: "MtProtoKit", path: "../MtProtoKit"),
-        .package(name: "TelegramApi", path: "../TelegramApi"),
+        .package(name: "FlowgramApi", path: "../FlowgramApi"),
         .package(name: "CryptoUtils", path: "../CryptoUtils"),
         .package(name: "NetworkLogging", path: "../NetworkLogging"),
         .package(name: "Reachability", path: "../Reachability"),
@@ -32,11 +32,11 @@ let package = Package(
         // Targets are the basic building blocks of a package. A target can define a module or a test suite.
         // Targets can depend on other targets in this package, and on products in packages this package depends on.
         .target(
-            name: "TelegramCore",
+            name: "FlowgramCore",
             dependencies: [.product(name: "Postbox", package: "Postbox", condition: nil),
                             .product(name: "SwiftSignalKit", package: "SSignalKit", condition: nil),
                             .product(name: "MtProtoKit", package: "MtProtoKit", condition: nil),
-                           .product(name: "TelegramApi", package: "TelegramApi", condition: nil),
+                           .product(name: "FlowgramApi", package: "FlowgramApi", condition: nil),
                            .product(name: "CryptoUtils", package: "CryptoUtils", condition: nil),
                            .product(name: "NetworkLogging", package: "NetworkLogging", condition: nil),
                            .product(name: "DarwinDirStat", package: "DarwinDirStat", condition: nil),

@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 public enum UploadStickerStatus {
@@ -24,7 +24,7 @@ private enum UploadedStickerDataContent {
 }
 
 private func uploadedSticker(postbox: Postbox, network: Network, resource: MediaResource) -> Signal<UploadedStickerData, NoError> {
-    return multipartUpload(network: network, postbox: postbox, source: .resource(.standalone(resource: resource)), encrypt: false, tag: TelegramMediaResourceFetchTag(statsCategory: .stickers, userContentType: .sticker), hintFileSize: nil, hintFileIsLarge: false, forceNoBigParts: false)
+    return multipartUpload(network: network, postbox: postbox, source: .resource(.standalone(resource: resource)), encrypt: false, tag: FlowgramMediaResourceFetchTag(statsCategory: .stickers, userContentType: .sticker), hintFileSize: nil, hintFileIsLarge: false, forceNoBigParts: false)
     |> map { result -> UploadedStickerData in
         return UploadedStickerData(resource: resource, content: .result(result))
     }
@@ -89,7 +89,7 @@ func _internal_uploadSticker(account: Account, peer: Peer, resource: MediaResour
                                 switch media {
                                 case let .messageMediaDocument(messageMediaDocumentData):
                                     let (document, altDocuments) = (messageMediaDocumentData.document, messageMediaDocumentData.altDocuments)
-                                    if let document = document, let file = telegramMediaFileFromApiDocument(document, altDocuments: altDocuments), let uploadedResource = file.resource as? CloudDocumentMediaResource {
+                                    if let document = document, let file = flowgramMediaFileFromApiDocument(document, altDocuments: altDocuments), let uploadedResource = file.resource as? CloudDocumentMediaResource {
                                         account.postbox.mediaBox.copyResourceData(from: resource.id, to: uploadedResource.id, synchronous: true)
                                         if let thumbnail, let previewRepresentation = file.previewRepresentations.first(where: { $0.dimensions == PixelDimensions(width: 320, height: 320) }) {
                                             account.postbox.mediaBox.copyResourceData(from: thumbnail.id, to: previewRepresentation.resource.id, synchronous: true)
@@ -137,10 +137,10 @@ public struct ImportSticker {
 
 public extension ImportSticker {
     var stickerPackItem: StickerPackItem? {
-        guard let resource = self.resource.resource as? TelegramMediaResource else {
+        guard let resource = self.resource.resource as? FlowgramMediaResource else {
             return nil
         }
-        var fileAttributes: [TelegramMediaFileAttribute] = []
+        var fileAttributes: [FlowgramMediaFileAttribute] = []
         if self.mimeType == "video/webm" {
             fileAttributes.append(.FileName(fileName: "sticker.webm"))
             fileAttributes.append(.Animated)
@@ -155,12 +155,12 @@ public extension ImportSticker {
         }
         fileAttributes.append(.ImageSize(size: self.dimensions))
         
-        var previewRepresentations: [TelegramMediaImageRepresentation] = []
-        if let thumbnailResource = self.thumbnailResource?.resource as? TelegramMediaResource {
-            previewRepresentations.append(TelegramMediaImageRepresentation(dimensions: PixelDimensions(width: 320, height: 320), resource: thumbnailResource, progressiveSizes: [], immediateThumbnailData: nil))
+        var previewRepresentations: [FlowgramMediaImageRepresentation] = []
+        if let thumbnailResource = self.thumbnailResource?.resource as? FlowgramMediaResource {
+            previewRepresentations.append(FlowgramMediaImageRepresentation(dimensions: PixelDimensions(width: 320, height: 320), resource: thumbnailResource, progressiveSizes: [], immediateThumbnailData: nil))
         }
         
-        return StickerPackItem(index: ItemCollectionItemIndex(index: 0, id: 0), file: TelegramMediaFile(fileId: EngineMedia.Id(namespace: 0, id: 0), partialReference: nil, resource: resource, previewRepresentations: previewRepresentations, videoThumbnails: [], immediateThumbnailData: nil, mimeType: self.mimeType, size: nil, attributes: fileAttributes, alternativeRepresentations: []), indexKeys: [])
+        return StickerPackItem(index: ItemCollectionItemIndex(index: 0, id: 0), file: FlowgramMediaFile(fileId: EngineMedia.Id(namespace: 0, id: 0), partialReference: nil, resource: resource, previewRepresentations: previewRepresentations, videoThumbnails: [], immediateThumbnailData: nil, mimeType: self.mimeType, size: nil, attributes: fileAttributes, alternativeRepresentations: []), indexKeys: [])
     }
 }
 
@@ -349,7 +349,7 @@ private func revalidatedSticker<T>(account: Account, sticker: FileMediaReference
     return signal(resource)
     |> `catch` { error -> Signal<T, MTRpcError> in
         if error.errorDescription == "FILE_REFERENCE_EXPIRED" {
-            return revalidateMediaResourceReference(accountPeerId: account.peerId, postbox: account.postbox, network: account.network, revalidationContext: account.mediaReferenceRevalidationContext, info: TelegramCloudMediaResourceFetchInfo(reference: sticker.resourceReference(resource), preferBackgroundReferenceRevalidation: false, continueInBackground: false), resource: resource)
+            return revalidateMediaResourceReference(accountPeerId: account.peerId, postbox: account.postbox, network: account.network, revalidationContext: account.mediaReferenceRevalidationContext, info: FlowgramCloudMediaResourceFetchInfo(reference: sticker.resourceReference(resource), preferBackgroundReferenceRevalidation: false, continueInBackground: false), resource: resource)
             |> mapError { _ -> MTRpcError in
                 return MTRpcError(errorCode: 500, errorDescription: "Internal")
             }
@@ -393,7 +393,7 @@ func _internal_addStickerToStickerSet(account: Account, packReference: StickerPa
         return account.network.request(Api.functions.stickers.addStickerToSet(stickerset: packReference.apiInputStickerSet, sticker: inputSticker))
         |> `catch` { error -> Signal<Api.messages.StickerSet, MTRpcError> in
             if error.errorDescription == "FILE_REFERENCE_EXPIRED" {
-                return revalidateMediaResourceReference(accountPeerId: account.peerId, postbox: account.postbox, network: account.network, revalidationContext: account.mediaReferenceRevalidationContext, info: TelegramCloudMediaResourceFetchInfo(reference: sticker.resource, preferBackgroundReferenceRevalidation: false, continueInBackground: false), resource: sticker.resource.resource)
+                return revalidateMediaResourceReference(accountPeerId: account.peerId, postbox: account.postbox, network: account.network, revalidationContext: account.mediaReferenceRevalidationContext, info: FlowgramCloudMediaResourceFetchInfo(reference: sticker.resource, preferBackgroundReferenceRevalidation: false, continueInBackground: false), resource: sticker.resource.resource)
                 |> mapError { _ -> MTRpcError in
                     return MTRpcError(errorCode: 500, errorDescription: "Internal")
                 }
@@ -564,7 +564,7 @@ func _internal_getMyStickerSets(account: Account) -> Signal<[(StickerPackCollect
                     }
                     let info = StickerPackCollectionInfo(apiSet: set, namespace: namespace)
                     var firstItem: StickerPackItem?
-                    if let file = telegramMediaFileFromApiDocument(cover, altDocuments: []), let id = file.id {
+                    if let file = flowgramMediaFileFromApiDocument(cover, altDocuments: []), let id = file.id {
                         firstItem = StickerPackItem(index: ItemCollectionItemIndex(index: 0, id: id.id), file: file, indexKeys: [])
                     }
                     infos.append((info, firstItem))
@@ -585,7 +585,7 @@ func _internal_getMyStickerSets(account: Account) -> Signal<[(StickerPackCollect
                     let info = StickerPackCollectionInfo(apiSet: set, namespace: namespace)
                     var firstItem: StickerPackItem?
                     if let apiDocument = documents.first {
-                        if let file = telegramMediaFileFromApiDocument(apiDocument, altDocuments: []), let id = file.id {
+                        if let file = flowgramMediaFileFromApiDocument(apiDocument, altDocuments: []), let id = file.id {
                             firstItem = StickerPackItem(index: ItemCollectionItemIndex(index: 0, id: id.id), file: file, indexKeys: [])
                         }
                     }
@@ -652,7 +652,7 @@ private func parseStickerSetInfoAndItems(apiStickerSet: Api.messages.StickerSet)
         
         var items: [StickerPackItem] = []
         for apiDocument in documents {
-            if let file = telegramMediaFileFromApiDocument(apiDocument, altDocuments: []), let id = file.id {
+            if let file = flowgramMediaFileFromApiDocument(apiDocument, altDocuments: []), let id = file.id {
                 let fileIndexKeys: [MemoryBuffer]
                 if let indexKeys = indexKeysByFile[id] {
                     fileIndexKeys = indexKeys

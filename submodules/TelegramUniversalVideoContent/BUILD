@@ -26,7 +26,7 @@ plist_fragment(
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleName</key>
-    <string>TelegramUniversalVideoContent</string>
+    <string>FlowgramUniversalVideoContent</string>
     """
 )
 
@@ -41,8 +41,8 @@ apple_resource_bundle(
 )
 
 swift_library(
-    name = "TelegramUniversalVideoContent",
-    module_name = "TelegramUniversalVideoContent",
+    name = "FlowgramUniversalVideoContent",
+    module_name = "FlowgramUniversalVideoContent",
     srcs = glob([
         "Sources/**/*.swift",
     ]),
@@ -56,17 +56,17 @@ swift_library(
         "//submodules/AsyncDisplayKit:AsyncDisplayKit",
         "//submodules/Display:Display",
         "//submodules/Postbox:Postbox",
-        "//submodules/TelegramCore:TelegramCore",
+        "//submodules/FlowgramCore:FlowgramCore",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/MediaPlayer:UniversalMediaPlayer",
         "//submodules/AccountContext:AccountContext",
-        "//submodules/TelegramPresentationData:TelegramPresentationData",
+        "//submodules/FlowgramPresentationData:FlowgramPresentationData",
         "//submodules/PhotoResources:PhotoResources",
         "//submodules/LegacyComponents:LegacyComponents",
         "//submodules/RadialStatusNode:RadialStatusNode",
         "//submodules/AppBundle:AppBundle",
         "//submodules/Utils/RangeSet:RangeSet",
-        "//submodules/TelegramVoip",
+        "//submodules/FlowgramVoip",
         "//submodules/ManagedFile",
     ],
     visibility = [

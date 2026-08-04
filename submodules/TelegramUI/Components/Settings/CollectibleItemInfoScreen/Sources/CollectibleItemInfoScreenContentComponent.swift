@@ -3,11 +3,11 @@ import UIKit
 import Display
 import ComponentFlow
 import MultilineTextComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import AppBundle
 import BundleIconComponent
 import Markdown
-import TelegramCore
+import FlowgramCore
 
 /*public final class CollectibleItemInfoScreenContentComponent: Component {
     public let theme: PresentationTheme

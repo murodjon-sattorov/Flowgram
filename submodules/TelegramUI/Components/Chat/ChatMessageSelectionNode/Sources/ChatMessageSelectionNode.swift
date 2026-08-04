@@ -1,9 +1,9 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import CheckNode
-import TelegramCore
+import FlowgramCore
 
 public final class ChatMessageSelectionNode: ASDisplayNode {
     private let toggle: (Bool) -> Void
@@ -11,7 +11,7 @@ public final class ChatMessageSelectionNode: ASDisplayNode {
     public private(set) var selected = false
     private let checkNode: CheckNode
     
-    public init(wallpaper: TelegramWallpaper, theme: PresentationTheme, toggle: @escaping (Bool) -> Void) {
+    public init(wallpaper: FlowgramWallpaper, theme: PresentationTheme, toggle: @escaping (Bool) -> Void) {
         self.toggle = toggle
         
         let style: CheckNodeTheme.Style

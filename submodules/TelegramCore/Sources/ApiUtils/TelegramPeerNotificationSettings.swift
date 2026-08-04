@@ -1,9 +1,9 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 
-extension TelegramPeerNotificationSettings {
+extension FlowgramPeerNotificationSettings {
     convenience init(apiSettings: Api.PeerNotifySettings) {
         switch apiSettings {
         case let .peerNotifySettings(peerNotifySettingsData):

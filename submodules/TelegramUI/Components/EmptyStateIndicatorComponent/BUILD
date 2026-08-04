@@ -15,8 +15,8 @@ swift_library(
         "//submodules/Components/AnimatedStickerComponent",
         "//submodules/Components/MultilineTextComponent",
         "//submodules/Components/BalancedTextComponent",
-        "//submodules/TelegramUI/Components/ButtonComponent",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramUI/Components/ButtonComponent",
+        "//submodules/FlowgramPresentationData",
         "//submodules/AccountContext",
     ],
     visibility = [

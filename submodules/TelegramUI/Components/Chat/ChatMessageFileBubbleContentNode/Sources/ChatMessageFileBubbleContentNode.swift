@@ -3,8 +3,8 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramUIPreferences
 import ComponentFlow
 import AudioTranscriptionButtonComponent
 import ChatMessageDateAndStatusNode
@@ -99,15 +99,15 @@ public class ChatMessageFileBubbleContentNode: ChatMessageBubbleContentNode {
         let interactiveFileLayout = self.interactiveFileNode.asyncLayout()
         
         return { item, layoutConstants, preparePosition, selection, constrainedSize, _ in
-            var selectedFile: TelegramMediaFile?
+            var selectedFile: FlowgramMediaFile?
             for media in item.message.media {
-                if let telegramFile = media as? TelegramMediaFile {
-                    selectedFile = telegramFile
-                } else if let poll = media as? TelegramMediaPoll, let telegramFile = poll.attachedMedia as? TelegramMediaFile {
-                    selectedFile = telegramFile
+                if let flowgramFile = media as? FlowgramMediaFile {
+                    selectedFile = flowgramFile
+                } else if let poll = media as? FlowgramMediaPoll, let flowgramFile = poll.attachedMedia as? FlowgramMediaFile {
+                    selectedFile = flowgramFile
                 }
             }
-            if let updatingMedia = item.attributes.updatingMedia, case let .update(media) = updatingMedia.media, let file = media.media as? TelegramMediaFile {
+            if let updatingMedia = item.attributes.updatingMedia, case let .update(media) = updatingMedia.media, let file = media.media as? FlowgramMediaFile {
                 selectedFile = file
             }
             

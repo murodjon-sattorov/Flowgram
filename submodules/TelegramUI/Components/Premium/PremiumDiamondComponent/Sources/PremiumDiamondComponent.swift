@@ -8,7 +8,7 @@ import GZip
 import AppBundle
 import LegacyComponents
 import PremiumStarComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 
 private let sceneVersion: Int = 5
 

@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import Display
-import TelegramCore
+import FlowgramCore
 import MobileCoreServices
 import TextFormat
 

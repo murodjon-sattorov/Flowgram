@@ -12,10 +12,10 @@ swift_library(
     deps = [
         "//submodules/AsyncDisplayKit",
         "//submodules/Display",
-        "//submodules/TelegramCore",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramCore",
+        "//submodules/FlowgramPresentationData",
         "//submodules/AccountContext",
-        "//submodules/TelegramUI/Components/GlassBackgroundComponent",
+        "//submodules/FlowgramUI/Components/GlassBackgroundComponent",
         "//submodules/ComponentFlow",
         "//submodules/Components/ComponentDisplayAdapters",
     ],

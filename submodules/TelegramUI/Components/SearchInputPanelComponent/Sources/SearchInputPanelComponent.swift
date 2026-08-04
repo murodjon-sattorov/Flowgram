@@ -3,10 +3,10 @@ import UIKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AppBundle
 import BundleIconComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import MultilineTextComponent
 import PlainButtonComponent
 import GlassBackgroundComponent

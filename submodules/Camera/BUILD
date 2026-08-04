@@ -57,7 +57,7 @@ swift_library(
         "//submodules/AsyncDisplayKit:AsyncDisplayKit",
         "//submodules/Display:Display",
         "//submodules/ImageBlur:ImageBlur",
-        "//submodules/TelegramCore:TelegramCore",
+        "//submodules/FlowgramCore:FlowgramCore",
         "//submodules/Utils/DeviceModel",
         "//submodules/rlottie:RLottieBinding",
         "//submodules/AppBundle",

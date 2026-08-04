@@ -2,8 +2,8 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import AccountContext
 
 final class ItemNode: ASDisplayNode {

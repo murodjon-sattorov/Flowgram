@@ -3,11 +3,11 @@ import UIKit
 import Display
 import ComponentFlow
 import MultilineTextComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import BundleIconComponent
 import MetalEngine
 import CallScreen
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import SwiftSignalKit
 import DirectMediaImageCache
@@ -25,7 +25,7 @@ private func blurredAvatarImage(_ dataImage: UIImage) -> UIImage? {
             }
         }
         
-        telegramFastBlurMore(Int32(imageContext.size.width * imageContext.scale), Int32(imageContext.size.height * imageContext.scale), Int32(imageContext.bytesPerRow), imageContext.bytes)
+        flowgramFastBlurMore(Int32(imageContext.size.width * imageContext.scale), Int32(imageContext.size.height * imageContext.scale), Int32(imageContext.bytesPerRow), imageContext.bytes)
         
         return imageContext.generateImage()
     } else {

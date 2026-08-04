@@ -38,22 +38,22 @@ class BuildConfiguration:
 
     def write_to_variables_file(self, bazel_path, use_xcode_managed_codesigning, aps_environment, path):
         string = ''
-        string += 'telegram_bazel_path = "{}"\n'.format(bazel_path)
-        string += 'telegram_use_xcode_managed_codesigning = {}\n'.format('True' if use_xcode_managed_codesigning else 'False')
-        string += 'telegram_bundle_id = "{}"\n'.format(self.bundle_id)
-        string += 'telegram_api_id = "{}"\n'.format(self.api_id)
-        string += 'telegram_api_hash = "{}"\n'.format(self.api_hash)
-        string += 'telegram_team_id = "{}"\n'.format(self.team_id)
-        string += 'telegram_app_center_id = "{}"\n'.format(self.app_center_id)
-        string += 'telegram_is_internal_build = "{}"\n'.format(self.is_internal_build)
-        string += 'telegram_is_appstore_build = "{}"\n'.format(self.is_appstore_build)
-        string += 'telegram_appstore_id = "{}"\n'.format(self.appstore_id)
-        string += 'telegram_app_specific_url_scheme = "{}"\n'.format(self.app_specific_url_scheme)
-        string += 'telegram_premium_iap_product_id = "{}"\n'.format(self.premium_iap_product_id)
-        string += 'telegram_aps_environment = "{}"\n'.format(aps_environment)
-        string += 'telegram_enable_siri = {}\n'.format(self.enable_siri)
-        string += 'telegram_enable_icloud = {}\n'.format(self.enable_icloud)
-        string += 'telegram_enable_watch = True\n'
+        string += 'flowgram_bazel_path = "{}"\n'.format(bazel_path)
+        string += 'flowgram_use_xcode_managed_codesigning = {}\n'.format('True' if use_xcode_managed_codesigning else 'False')
+        string += 'flowgram_bundle_id = "{}"\n'.format(self.bundle_id)
+        string += 'flowgram_api_id = "{}"\n'.format(self.api_id)
+        string += 'flowgram_api_hash = "{}"\n'.format(self.api_hash)
+        string += 'flowgram_team_id = "{}"\n'.format(self.team_id)
+        string += 'flowgram_app_center_id = "{}"\n'.format(self.app_center_id)
+        string += 'flowgram_is_internal_build = "{}"\n'.format(self.is_internal_build)
+        string += 'flowgram_is_appstore_build = "{}"\n'.format(self.is_appstore_build)
+        string += 'flowgram_appstore_id = "{}"\n'.format(self.appstore_id)
+        string += 'flowgram_app_specific_url_scheme = "{}"\n'.format(self.app_specific_url_scheme)
+        string += 'flowgram_premium_iap_product_id = "{}"\n'.format(self.premium_iap_product_id)
+        string += 'flowgram_aps_environment = "{}"\n'.format(aps_environment)
+        string += 'flowgram_enable_siri = {}\n'.format(self.enable_siri)
+        string += 'flowgram_enable_icloud = {}\n'.format(self.enable_icloud)
+        string += 'flowgram_enable_watch = True\n'
 
         if os.path.exists(path):
             os.remove(path)
@@ -157,7 +157,7 @@ def copy_profiles_from_directory(source_path, destination_path, team_id, bundle_
         '.NotificationContent': 'NotificationContent',
         '.NotificationService': 'NotificationService',
         '.Share': 'Share',
-        '': 'Telegram',
+        '': 'Flowgram',
         '.watchkitapp': 'WatchApp',
         '.watchkitapp.watchkitextension': 'WatchExtension',
         '.Widget': 'Widget',

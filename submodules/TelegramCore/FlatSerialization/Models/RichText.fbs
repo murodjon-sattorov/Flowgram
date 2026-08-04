@@ -1,7 +1,7 @@
 include "MediaId.fbs";
 include "PixelDimensions.fbs";
 
-namespace TelegramCore;
+namespace FlowgramCore;
 
 union RichText_Value {
     RichText_Empty,

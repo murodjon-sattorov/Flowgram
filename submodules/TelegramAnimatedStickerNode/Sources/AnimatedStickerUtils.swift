@@ -3,7 +3,7 @@ import CoreMedia
 import UIKit
 import SwiftSignalKit
 import Display
-import TelegramCore
+import FlowgramCore
 import Compression
 import GZip
 import RLottieBinding

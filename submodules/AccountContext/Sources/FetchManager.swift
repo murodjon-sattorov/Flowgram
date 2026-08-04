@@ -1,7 +1,7 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import RangeSet
 
 public enum FetchManagerCategory: Int32 {

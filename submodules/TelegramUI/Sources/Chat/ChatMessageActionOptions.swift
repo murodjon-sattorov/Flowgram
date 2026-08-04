@@ -3,8 +3,8 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AccountContext
 import ChatPresentationInterfaceState
 import ContextUI
@@ -14,7 +14,7 @@ import ChatMessageTextBubbleContentNode
 import TextFormat
 import ChatMessageItemView
 import ChatMessageBubbleItemNode
-import TelegramNotices
+import FlowgramNotices
 import ChatMessageWebpageBubbleContentNode
 import PremiumUI
 import UndoUI
@@ -159,17 +159,17 @@ private func chatForwardOptions(selfController: ChatControllerImpl, sourceView: 
             
             var isDice = false
             for media in message.media {
-                if let media = media as? TelegramMediaFile, media.isMusic {
+                if let media = media as? FlowgramMediaFile, media.isMusic {
                     if !message.text.isEmpty {
                         hasCaptions = true
                     }
-                } else if media is TelegramMediaDice {
+                } else if media is FlowgramMediaDice {
                     isDice = true
-                } else if media is TelegramMediaImage || media is TelegramMediaFile {
+                } else if media is FlowgramMediaImage || media is FlowgramMediaFile {
                     if !message.text.isEmpty {
                         hasCaptions = true
                     }
-                } else if media is TelegramMediaPaidContent {
+                } else if media is FlowgramMediaPaidContent {
                     hasPaid = true
                 }
             }
@@ -421,9 +421,9 @@ private func generateChatReplyOptionItems(selfController: ChatControllerImpl, ch
             
             var isAction = false
             for media in message.media {
-                if media is TelegramMediaAction || media is TelegramMediaExpiredContent {
+                if media is FlowgramMediaAction || media is FlowgramMediaExpiredContent {
                     isAction = true
-                } else if let story = media as? TelegramMediaStory {
+                } else if let story = media as? FlowgramMediaStory {
                     if story.isMention {
                         isAction = true
                     }
@@ -442,7 +442,7 @@ private func generateChatReplyOptionItems(selfController: ChatControllerImpl, ch
             if message.minAutoremoveOrClearTimeout == viewOnceTimeout {
                 canReplyInAnotherChat = false
             }
-            if let channel = message.peers[message.id.peerId] as? TelegramChannel, channel.isMonoForum {
+            if let channel = message.peers[message.id.peerId] as? FlowgramChannel, channel.isMonoForum {
                 canReplyInAnotherChat = false
             }
         }
@@ -575,7 +575,7 @@ func moveReplyMessageToAnotherChat(selfController: ChatControllerImpl, replySubj
             
             var suggestedPeers: [EnginePeer] = []
             if let message = await selfController.context.engine.data.get(
-                TelegramEngine.EngineData.Item.Messages.Message(id: replySubject.messageId)
+                FlowgramEngine.EngineData.Item.Messages.Message(id: replySubject.messageId)
             ).get(), case let .user(author) = message.author, author.id != selfController.context.account.peerId {
                 suggestedPeers.append(.user(author))
             }
@@ -918,7 +918,7 @@ private func chatLinkOptions(selfController: ChatControllerImpl, sourceView: UIV
         return ContextController.Items(id: AnyHashable(linkOptions.url), content: .list(items))
     }
     
-    var webpageCache: [String: TelegramMediaWebpage] = [:]
+    var webpageCache: [String: FlowgramMediaWebpage] = [:]
     chatController.performOpenURL = { [weak selfController] message, url, progress in
         guard let selfController else {
             return
@@ -1002,7 +1002,7 @@ func presentChatLinkOptions(selfController: ChatControllerImpl, sourceView: UIVi
 
 extension ChatControllerImpl {
     func presentSuggestPostOptions() {
-        guard let channel = self.presentationInterfaceState.renderedPeer?.chatOrMonoforumMainPeer as? TelegramChannel else {
+        guard let channel = self.presentationInterfaceState.renderedPeer?.chatOrMonoforumMainPeer as? FlowgramChannel else {
             return
         }
         guard let postSuggestionState = self.presentationInterfaceState.interfaceState.postSuggestionState else {
@@ -1012,8 +1012,8 @@ extension ChatControllerImpl {
         let subject: StarsWithdrawalScreenSubject
         if postSuggestionState.editingOriginalMessageId != nil {
             var isFromAdmin = false
-            if let channel = self.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, channel.isMonoForum {
-                if let linkedMonoforumId = channel.linkedMonoforumId, let mainChannel = self.presentationInterfaceState.renderedPeer?.peers[linkedMonoforumId] as? TelegramChannel, mainChannel.hasPermission(.manageDirect) {
+            if let channel = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, channel.isMonoForum {
+                if let linkedMonoforumId = channel.linkedMonoforumId, let mainChannel = self.presentationInterfaceState.renderedPeer?.peers[linkedMonoforumId] as? FlowgramChannel, mainChannel.hasPermission(.manageDirect) {
                     isFromAdmin = true
                 }
             }
@@ -1071,8 +1071,8 @@ extension ChatControllerImpl {
             }
         } else {
             var isFromAdmin = false
-            if let channel = self.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, channel.isMonoForum {
-                if let linkedMonoforumId = channel.linkedMonoforumId, let mainChannel = self.presentationInterfaceState.renderedPeer?.peers[linkedMonoforumId] as? TelegramChannel, mainChannel.hasPermission(.manageDirect) {
+            if let channel = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, channel.isMonoForum {
+                if let linkedMonoforumId = channel.linkedMonoforumId, let mainChannel = self.presentationInterfaceState.renderedPeer?.peers[linkedMonoforumId] as? FlowgramChannel, mainChannel.hasPermission(.manageDirect) {
                     isFromAdmin = true
                 }
             }

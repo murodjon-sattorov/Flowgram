@@ -5,7 +5,7 @@ import SwiftSignalKit
 import Display
 import ChatPresentationInterfaceState
 import AccountContext
-import TelegramCore
+import FlowgramCore
 
 public enum ChatHistoryNodeLoadState: Equatable {
     public enum EmptyType: Equatable {

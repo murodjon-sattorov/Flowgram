@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 private struct DiscussionMessage {
     var messageId: MessageId
@@ -232,14 +232,14 @@ private class ReplyThreadHistoryContextImpl {
                         
                         var isForumPost = false
                         var isMonoforumPost = false
-                        if let channel = transaction.getPeer(parsedIndex.id.peerId) as? TelegramChannel {
+                        if let channel = transaction.getPeer(parsedIndex.id.peerId) as? FlowgramChannel {
                             if channel.isForumOrMonoForum {
                                 isForumPost = true
                             }
                             if channel.isMonoForum {
                                 isMonoforumPost = true
                             }
-                        } else if let user = transaction.getPeer(parsedIndex.id.peerId) as? TelegramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
+                        } else if let user = transaction.getPeer(parsedIndex.id.peerId) as? FlowgramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
                             isForumPost = true
                         }
                         
@@ -389,7 +389,7 @@ private class ReplyThreadHistoryContextImpl {
             }
             
             var subPeerId: Api.InputPeer?
-            if let channel = peer as? TelegramChannel, channel.flags.contains(.isMonoforum) {
+            if let channel = peer as? FlowgramChannel, channel.flags.contains(.isMonoforum) {
                 subPeerId = transaction.getPeer(PeerId(threadId)).flatMap(apiInputPeer)
             } else {
                 let referencedMessageId = MessageId(peerId: peerId, namespace: Namespaces.Message.Cloud, id: Int32(clamping: threadId))
@@ -735,14 +735,14 @@ func _internal_fetchChannelReplyThreadMessage(account: Account, messageId: Messa
                     
                     var isForumPost = false
                     var isMonoforumPost = false
-                    if let channel = transaction.getPeer(parsedIndex.id.peerId) as? TelegramChannel {
+                    if let channel = transaction.getPeer(parsedIndex.id.peerId) as? FlowgramChannel {
                         if channel.isForumOrMonoForum {
                             isForumPost = true
                         }
                         if channel.isMonoForum {
                             isMonoforumPost = true
                         }
-                    } else if let user = transaction.getPeer(parsedIndex.id.peerId) as? TelegramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
+                    } else if let user = transaction.getPeer(parsedIndex.id.peerId) as? FlowgramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
                         isForumPost = true
                     }
                     

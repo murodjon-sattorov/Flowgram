@@ -11,9 +11,9 @@ swift_library(
     ],
     deps = [
     	"//submodules/Display:Display",
-        "//submodules/TelegramCore:TelegramCore",
-        "//submodules/TelegramPresentationData:TelegramPresentationData",
-        "//submodules/TelegramStringFormatting:TelegramStringFormatting",
+        "//submodules/FlowgramCore:FlowgramCore",
+        "//submodules/FlowgramPresentationData:FlowgramPresentationData",
+        "//submodules/FlowgramStringFormatting:FlowgramStringFormatting",
     ],
     visibility = [
         "//visibility:public",

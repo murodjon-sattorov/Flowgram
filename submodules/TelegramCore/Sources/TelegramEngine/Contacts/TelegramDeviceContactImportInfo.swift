@@ -9,7 +9,7 @@ private let phoneNumberKeyPrefix: ValueBoxKey = {
     return result
 }()
 
-enum TelegramDeviceContactImportIdentifier: Hashable, Comparable, Equatable {
+enum FlowgramDeviceContactImportIdentifier: Hashable, Comparable, Equatable {
     case phoneNumber(DeviceContactNormalizedPhoneNumber)
     
     init?(key: ValueBoxKey) {
@@ -36,7 +36,7 @@ enum TelegramDeviceContactImportIdentifier: Hashable, Comparable, Equatable {
         }
     }
     
-    static func <(lhs: TelegramDeviceContactImportIdentifier, rhs: TelegramDeviceContactImportIdentifier) -> Bool {
+    static func <(lhs: FlowgramDeviceContactImportIdentifier, rhs: FlowgramDeviceContactImportIdentifier) -> Bool {
         switch lhs {
             case let .phoneNumber(lhsNumber):
                 switch rhs {
@@ -53,7 +53,7 @@ func _internal_deviceContactsImportedByCount(postbox: Postbox, contacts: [(Strin
         for (id, numbers) in contacts {
             var maxCount: Int32 = 0
             for number in numbers {
-                if let value = transaction.getDeviceContactImportInfo(TelegramDeviceContactImportIdentifier.phoneNumber(number).key) as? TelegramDeviceContactImportedData, case let .imported(_, importedByCount, _) = value {
+                if let value = transaction.getDeviceContactImportInfo(FlowgramDeviceContactImportIdentifier.phoneNumber(number).key) as? FlowgramDeviceContactImportedData, case let .imported(_, importedByCount, _) = value {
                     maxCount = max(maxCount, importedByCount)
                 }
             }

@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import PresentationDataUtils
 import ComponentFlow
 import ViewControllerComponent
@@ -17,7 +17,7 @@ import BalancedTextComponent
 import ConfettiEffect
 import AvatarNode
 import TextFormat
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import UndoUI
 import InvisibleInkDustNode
 import PremiumStarComponent
@@ -103,8 +103,8 @@ private final class PremiumGiftCodeSheetContent: CombinedComponent {
             
             self.disposable = (context.engine.data.get(
                 EngineDataMap(
-                    peerIds.map { peerId -> TelegramEngine.EngineData.Item.Peer.Peer in
-                        return TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                    peerIds.map { peerId -> FlowgramEngine.EngineData.Item.Peer.Peer in
+                        return FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
                     }
                 )
             ) |> deliverOnMainQueue).startStrict(next: { [weak self] peers in
@@ -288,7 +288,7 @@ private final class PremiumGiftCodeSheetContent: CombinedComponent {
             let textColor = theme.actionSheet.primaryTextColor
             let linkColor = theme.actionSheet.controlAccentColor
             let markdownAttributes = MarkdownAttributes(body: MarkdownAttributeSet(font: textFont, textColor: textColor), bold: MarkdownAttributeSet(font: boldTextFont, textColor: textColor), link: MarkdownAttributeSet(font: textFont, textColor: linkColor), linkAttribute: { contents in
-                return (TelegramTextAttributes.URL, contents)
+                return (FlowgramTextAttributes.URL, contents)
             })
             let description = description.update(
                 component: BalancedTextComponent(
@@ -449,8 +449,8 @@ private final class PremiumGiftCodeSheetContent: CombinedComponent {
                     lineSpacing: 0.1,
                     highlightColor: linkColor.withAlphaComponent(0.2),
                     highlightAction: { attributes in
-                        if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                            return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                        if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                            return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                         } else {
                             return nil
                         }

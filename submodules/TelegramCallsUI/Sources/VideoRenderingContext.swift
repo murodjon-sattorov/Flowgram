@@ -4,7 +4,7 @@ import AsyncDisplayKit
 import Display
 import SwiftSignalKit
 import AccountContext
-import TelegramVoip
+import FlowgramVoip
 import AVFoundation
 
 protocol VideoRenderingView: UIView {

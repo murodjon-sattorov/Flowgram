@@ -1,10 +1,10 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramUIPreferences
-import TelegramCallsUI
+import FlowgramUIPreferences
+import FlowgramCallsUI
 import Display
 import UndoUI
 
@@ -74,7 +74,7 @@ public final class GlobalControlPanelsContext {
         case premiumRestore(discount: Int32)
         case xmasPremiumGift
         case setupBirthday
-        case birthdayPremiumGift(peers: [EnginePeer], birthdays: [EnginePeer.Id: TelegramBirthday])
+        case birthdayPremiumGift(peers: [EnginePeer], birthdays: [EnginePeer.Id: FlowgramBirthday])
         case reviewLogin(newSessionReview: NewSessionReview, totalCount: Int)
         case reviewBotConnection(newBotConnectionReview: NewBotConnectionReview, botUsername: String, totalCount: Int)
         case premiumGrace
@@ -317,7 +317,7 @@ public final class GlobalControlPanelsContext {
             if chatListNotices {
                 let twoStepData: Signal<TwoStepVerificationConfiguration?, NoError> = .single(nil) |> then(context.engine.auth.twoStepVerificationConfiguration() |> map(Optional.init))
                 
-                let accountFreezeConfiguration = (context.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration))
+                let accountFreezeConfiguration = (context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration))
                                                   |> map { view -> AppConfiguration in
                     let appConfiguration: AppConfiguration = view?.get(AppConfiguration.self) ?? AppConfiguration.defaultValue
                     return appConfiguration
@@ -336,8 +336,8 @@ public final class GlobalControlPanelsContext {
                     newSessionReviews(postbox: context.account.postbox),
                     newBotConnectionReviews(postbox: context.account.postbox),
                     context.engine.data.subscribe(
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId),
-                        TelegramEngine.EngineData.Item.Peer.Birthday(id: context.account.peerId)
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId),
+                        FlowgramEngine.EngineData.Item.Peer.Birthday(id: context.account.peerId)
                     ),
                     context.account.stateManager.contactBirthdays,
                     starsSubscriptionsContextPromise.get(),
@@ -351,7 +351,7 @@ public final class GlobalControlPanelsContext {
                     }
                     if let newBotConnectionReview = newBotConnectionReviews.first {
                         return context.engine.data.get(
-                            TelegramEngine.EngineData.Item.Peer.Peer(id: newBotConnectionReview.botId)
+                            FlowgramEngine.EngineData.Item.Peer.Peer(id: newBotConnectionReview.botId)
                         )
                         |> map { peer -> ChatListNotice? in
                             return .reviewBotConnection(
@@ -458,7 +458,7 @@ public final class GlobalControlPanelsContext {
                         }
                     } else if !todayBirthdayPeerIds.isEmpty {
                         return context.engine.data.get(
-                            EngineDataMap(todayBirthdayPeerIds.map(TelegramEngine.EngineData.Item.Peer.Peer.init(id:)))
+                            EngineDataMap(todayBirthdayPeerIds.map(FlowgramEngine.EngineData.Item.Peer.Peer.init(id:)))
                         )
                         |> map { result -> ChatListNotice? in
                             var todayBirthdayPeers: [EnginePeer] = []

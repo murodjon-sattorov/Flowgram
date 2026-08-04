@@ -1,14 +1,14 @@
 import Foundation
 import UIKit
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import ComponentFlow
 import TinyThumbnail
 import ImageBlur
 import MediaResources
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import BundleIconComponent
 import MultilineTextComponent
 

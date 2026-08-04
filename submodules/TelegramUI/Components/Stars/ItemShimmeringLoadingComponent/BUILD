@@ -15,7 +15,7 @@ swift_library(
         "//submodules/ComponentFlow",
         "//submodules/AppBundle",
         "//submodules/Components/HierarchyTrackingLayer",
-        "//submodules/TelegramUI/Components/TextLoadingEffect",
+        "//submodules/FlowgramUI/Components/TextLoadingEffect",
     ],
     visibility = [
         "//visibility:public",

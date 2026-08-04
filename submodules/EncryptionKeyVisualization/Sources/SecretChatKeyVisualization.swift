@@ -1,6 +1,6 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import EncryptionKeyVisualizationImpl
 
 public func secretChatKeyImage(_ fingerprint: SecretChatKeyFingerprint, size: CGSize) -> UIImage? {

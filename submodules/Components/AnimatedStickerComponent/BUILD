@@ -12,9 +12,9 @@ swift_library(
     deps = [
         "//submodules/ComponentFlow:ComponentFlow",
         "//submodules/AnimatedStickerNode:AnimatedStickerNode",
-        "//submodules/TelegramAnimatedStickerNode:TelegramAnimatedStickerNode",
+        "//submodules/FlowgramAnimatedStickerNode:FlowgramAnimatedStickerNode",
         "//submodules/Components/HierarchyTrackingLayer:HierarchyTrackingLayer",
-        "//submodules/TelegramCore:TelegramCore",
+        "//submodules/FlowgramCore:FlowgramCore",
     ],
     visibility = [
         "//visibility:public",

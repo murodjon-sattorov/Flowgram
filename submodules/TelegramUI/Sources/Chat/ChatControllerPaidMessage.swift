@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import Display
 import ContextUI
@@ -10,8 +10,8 @@ import AccountContext
 import ChatControllerInteraction
 import AnimatedTextComponent
 import ChatMessagePaymentAlertController
-import TelegramPresentationData
-import TelegramNotices
+import FlowgramPresentationData
+import FlowgramNotices
 
 extension ChatControllerImpl {
     func presentPaidMessageAlertIfNeeded(count: Int32 = 1, forceDark: Bool = false, alwaysAsk: Bool = false, completion: @escaping (Bool) -> Void) {

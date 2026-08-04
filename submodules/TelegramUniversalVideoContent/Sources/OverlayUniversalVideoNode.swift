@@ -3,8 +3,8 @@ import UIKit
 import AsyncDisplayKit
 import SwiftSignalKit
 import Display
-import TelegramCore
-import TelegramAudio
+import FlowgramCore
+import FlowgramAudio
 import AccountContext
 import AVKit
 import UniversalMediaPlayer

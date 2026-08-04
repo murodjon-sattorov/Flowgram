@@ -12,8 +12,8 @@ swift_library(
     deps = [
         "//submodules/Display",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramPresentationData",
-        "//submodules/TelegramUI/Components/DynamicCornerRadiusView",
+        "//submodules/FlowgramPresentationData",
+        "//submodules/FlowgramUI/Components/DynamicCornerRadiusView",
     ],
     visibility = [
         "//visibility:public",

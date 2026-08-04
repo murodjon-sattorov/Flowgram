@@ -3,8 +3,8 @@ import UIKit
 import SwiftSignalKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AccountContext
 
 private final class TipEditInputFieldNode: ASDisplayNode, ASEditableTextNodeDelegate {

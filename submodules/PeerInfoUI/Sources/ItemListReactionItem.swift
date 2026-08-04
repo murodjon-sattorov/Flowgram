@@ -3,9 +3,9 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import SwitchNode
-import TelegramCore
+import FlowgramCore
 import ItemListUI
 import ReactionImageComponent
 import AccountContext

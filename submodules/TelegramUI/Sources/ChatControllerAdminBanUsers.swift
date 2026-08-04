@@ -1,23 +1,23 @@
 import Foundation
 import UIKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import PresentationDataUtils
 import UndoUI
 import AdminUserActionsSheet
 import ContextUI
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import StorageUsageScreen
 import SettingsUI
 import DeleteChatPeerActionSheetItem
 import OverlayStatusController
 
 fileprivate struct InitialBannedRights {
-    var value: TelegramChatBannedRights?
+    var value: FlowgramChatBannedRights?
 }
 
 extension ChatControllerImpl {
@@ -203,7 +203,7 @@ extension ChatControllerImpl {
                 return
             }
             let _ = (self.context.engine.data.get(
-                TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
             )
             |> deliverOnMainQueue).startStandalone(next: { [weak self] chatPeer in
                 guard let self, let chatPeer else {
@@ -217,7 +217,7 @@ extension ChatControllerImpl {
                         participant = maybeParticipant
                     } else {
                         participant = .member(id: author.id, invitedAt: 0, adminInfo: nil, banInfo: ChannelParticipantBannedInfo(
-                            rights: TelegramChatBannedRights(
+                            rights: FlowgramChatBannedRights(
                                 flags: [.banReadMessages],
                                 untilDate: Int32.max
                             ),
@@ -340,7 +340,7 @@ extension ChatControllerImpl {
                 participant = maybeParticipant
             } else {
                 participant = .member(id: author.id, invitedAt: 0, adminInfo: nil, banInfo: ChannelParticipantBannedInfo(
-                    rights: TelegramChatBannedRights(
+                    rights: FlowgramChatBannedRights(
                         flags: [.banReadMessages],
                         untilDate: Int32.max
                     ),
@@ -351,8 +351,8 @@ extension ChatControllerImpl {
             }
             
             let _ = (self.context.engine.data.get(
-                TelegramEngine.EngineData.Item.Peer.Peer(id: peerId),
-                TelegramEngine.EngineData.Item.Peer.Peer(id: author.id)
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId),
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: author.id)
             )
             |> deliverOnMainQueue).startStandalone(next: { [weak self] chatPeer, authorPeer in
                 guard let self, let chatPeer else {
@@ -442,7 +442,7 @@ extension ChatControllerImpl {
     
     func presentDeleteMessageOptions(messageIds: Set<EngineMessage.Id>, options: ChatAvailableMessageActionOptions, contextController: ContextControllerProtocol?, sourceView: UIView? = nil, completion: @escaping (ContextMenuActionResult) -> Void) {
         let _ = (self.context.engine.data.get(
-            EngineDataMap(messageIds.map(TelegramEngine.EngineData.Item.Messages.Message.init(id:)))
+            EngineDataMap(messageIds.map(FlowgramEngine.EngineData.Item.Messages.Message.init(id:)))
         )
         |> deliverOnMainQueue).start(next: { [weak self] messages in
             guard let self else {
@@ -557,11 +557,11 @@ extension ChatControllerImpl {
             var items: [ActionSheetItem] = []
             var personalPeerName: String?
             var isChannel = false
-            if let user = self.presentationInterfaceState.renderedPeer?.peer as? TelegramUser {
+            if let user = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramUser {
                 personalPeerName = EnginePeer(user).compactDisplayTitle
-            } else if let peer = self.presentationInterfaceState.renderedPeer?.peer as? TelegramSecretChat, let associatedPeerId = peer.associatedPeerId, let user = self.presentationInterfaceState.renderedPeer?.peers[associatedPeerId] as? TelegramUser {
+            } else if let peer = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramSecretChat, let associatedPeerId = peer.associatedPeerId, let user = self.presentationInterfaceState.renderedPeer?.peers[associatedPeerId] as? FlowgramUser {
                 personalPeerName = EnginePeer(user).compactDisplayTitle
-            } else if let channel = self.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, case .broadcast = channel.info {
+            } else if let channel = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, case .broadcast = channel.info {
                 isChannel = true
             }
             
@@ -603,10 +603,10 @@ extension ChatControllerImpl {
                 }
                 contextItems.append(.action(ContextMenuActionItem(text: globalTitle, textColor: .destructive, icon: { _ in nil }, action: { [weak self] c, f in
                     if let strongSelf = self {
-                        var giveaway: TelegramMediaGiveaway?
+                        var giveaway: FlowgramMediaGiveaway?
                         for messageId in messageIds {
                             if let message = strongSelf.chatDisplayNode.historyNode.messageInCurrentHistoryView(messageId)?._asMessage() {
-                                if let media = message.media.first(where: { $0 is TelegramMediaGiveaway }) as? TelegramMediaGiveaway {
+                                if let media = message.media.first(where: { $0 is FlowgramMediaGiveaway }) as? FlowgramMediaGiveaway {
                                     giveaway = media
                                     break
                                 }
@@ -779,12 +779,12 @@ extension ChatControllerImpl {
         guard let chatPeerId = self.chatLocation.peerId else {
             return
         }
-        guard let mainChannel = self.presentationInterfaceState.renderedPeer?.chatOrMonoforumMainPeer as? TelegramChannel else {
+        guard let mainChannel = self.presentationInterfaceState.renderedPeer?.chatOrMonoforumMainPeer as? FlowgramChannel else {
             return
         }
         let _ = (self.context.engine.data.get(
-            TelegramEngine.EngineData.Item.Peer.Peer(id: chatPeerId),
-            TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+            FlowgramEngine.EngineData.Item.Peer.Peer(id: chatPeerId),
+            FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
         )
         |> deliverOnMainQueue).startStandalone(next: { [weak self] chatPeer, authorPeer in
             guard let self, let chatPeer, let authorPeer else {
@@ -793,7 +793,7 @@ extension ChatControllerImpl {
             var initialUserBannedRights: [EnginePeer.Id: InitialBannedRights] = [:]
                 initialUserBannedRights[authorPeer.id] = InitialBannedRights(value: nil)
             let participant: ChannelParticipant = .member(id: authorPeer.id, invitedAt: 0, adminInfo: nil, banInfo: ChannelParticipantBannedInfo(
-                rights: TelegramChatBannedRights(flags: [], untilDate: 0),
+                rights: FlowgramChatBannedRights(flags: [], untilDate: 0),
                 restrictedBy: self.context.account.peerId,
                 timestamp: 0,
                 isMember: false
@@ -819,7 +819,7 @@ extension ChatControllerImpl {
                     if result.ban {
                         let _ = self.context.engine.peers.updateChannelMemberBannedRights(peerId: mainChannel.id,
                             memberId: peerId,
-                            rights: TelegramChatBannedRights(flags: [.banReadMessages], untilDate: Int32.max)
+                            rights: FlowgramChatBannedRights(flags: [.banReadMessages], untilDate: Int32.max)
                         ).startStandalone()
                     }
                     if result.reportSpam {

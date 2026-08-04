@@ -1,13 +1,13 @@
 import Foundation
 import UIKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import ComponentDisplayAdapters
 import AppBundle
 import ViewControllerComponent
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import MultilineTextComponent
 import ButtonComponent
@@ -20,7 +20,7 @@ import Markdown
 import BlurredBackgroundComponent
 import PresentationDataUtils
 import PeerListItemComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ContextUI
 import BalancedTextComponent
 import AlertComponent
@@ -139,7 +139,7 @@ final class AffiliateProgramSetupScreenComponent: Component {
         private var isApplying: Bool = false
         private var applyDisposable: Disposable?
         
-        private var currentProgram: TelegramStarRefProgram?
+        private var currentProgram: FlowgramStarRefProgram?
         private var programEndTimer: Foundation.Timer?
         
         private var connectedStarBots: EngineConnectedStarRefBotsContext?
@@ -417,7 +417,7 @@ final class AffiliateProgramSetupScreenComponent: Component {
             }
             
             let _ = (component.context.engine.data.get(
-                TelegramEngine.EngineData.Item.Peer.Peer(id: component.initialContent.peerId)
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: component.initialContent.peerId)
             )
             |> deliverOnMainQueue).startStandalone(next: { [weak self] targetPeer in
                 guard let self, let component = self.component else {
@@ -1493,8 +1493,8 @@ final class AffiliateProgramSetupScreenComponent: Component {
                                     }
                                     
                                     let _ = (component.context.engine.data.get(
-                                        TelegramEngine.EngineData.Item.Peer.Peer(id: item.peer.id),
-                                        TelegramEngine.EngineData.Item.Peer.Peer(id: component.initialContent.peerId)
+                                        FlowgramEngine.EngineData.Item.Peer.Peer(id: item.peer.id),
+                                        FlowgramEngine.EngineData.Item.Peer.Peer(id: component.initialContent.peerId)
                                     )
                                     |> deliverOnMainQueue).startStandalone(next: { [weak self] botPeer, targetPeer in
                                         guard let self, let component = self.component else {
@@ -1623,9 +1623,9 @@ final class AffiliateProgramSetupScreenComponent: Component {
 public class AffiliateProgramSetupScreen: ViewControllerComponentContainer {
     enum Mode {
         final class EditProgram {
-            let currentRefProgram: TelegramStarRefProgram?
+            let currentRefProgram: FlowgramStarRefProgram?
             
-            init(currentRefProgram: TelegramStarRefProgram?) {
+            init(currentRefProgram: FlowgramStarRefProgram?) {
                 self.currentRefProgram = currentRefProgram
             }
         }
@@ -1712,7 +1712,7 @@ public class AffiliateProgramSetupScreen: ViewControllerComponentContainer {
         switch mode {
         case .editProgram:
             return context.engine.data.get(
-                TelegramEngine.EngineData.Item.Peer.StarRefProgram(id: peerId)
+                FlowgramEngine.EngineData.Item.Peer.StarRefProgram(id: peerId)
             )
             |> map { starRefProgram in
                 return Content(

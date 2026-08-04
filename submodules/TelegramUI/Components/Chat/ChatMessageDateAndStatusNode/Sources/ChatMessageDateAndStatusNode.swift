@@ -1,17 +1,17 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import Display
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import AppBundle
 import ReactionButtonListComponent
 import ReactionImageComponent
 import AnimationCache
 import MultiAnimationRenderer
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 private func maybeAddRotationAnimation(_ layer: CALayer, duration: Double) {
     if let _ = layer.animation(forKey: "clockFrameAnimation") {
@@ -56,7 +56,7 @@ private final class StatusReactionNode: ASDisplayNode {
     private var value: MessageReaction.Reaction?
     private var isSelected: Bool?
     
-    private var resolvedFile: TelegramMediaFile?
+    private var resolvedFile: FlowgramMediaFile?
     private var fileDisposable: Disposable?
     
     private var alternativeTextView: ImmediateTextView?
@@ -74,7 +74,7 @@ private final class StatusReactionNode: ASDisplayNode {
         self.fileDisposable?.dispose()
     }
     
-    func update(context: AccountContext, type: ChatMessageDateAndStatusType, value: MessageReaction.Reaction, file: TelegramMediaFile?, fileId: Int64?, alternativeText: String, isSelected: Bool, count: Int, theme: PresentationTheme, wallpaper: TelegramWallpaper, animationCache: AnimationCache, animationRenderer: MultiAnimationRenderer, animated: Bool) {
+    func update(context: AccountContext, type: ChatMessageDateAndStatusType, value: MessageReaction.Reaction, file: FlowgramMediaFile?, fileId: Int64?, alternativeText: String, isSelected: Bool, count: Int, theme: PresentationTheme, wallpaper: FlowgramWallpaper, animationCache: AnimationCache, animationRenderer: MultiAnimationRenderer, animated: Bool) {
         if self.value != value {
             self.value = value
             
@@ -802,7 +802,7 @@ public class ChatMessageDateAndStatusNode: ASDisplayNode {
                     
                     var hadStars = false
                     var mappedReactions = arguments.reactions.map { reaction in
-                        var centerAnimation: TelegramMediaFile?
+                        var centerAnimation: FlowgramMediaFile?
                         var animationFileId: Int64?
                         
                         if case .stars = reaction.value {
@@ -860,7 +860,7 @@ public class ChatMessageDateAndStatusNode: ASDisplayNode {
                     }
                     
                     if arguments.areStarReactionsEnabled && !hadStars && !mappedReactions.isEmpty {
-                        var centerAnimation: TelegramMediaFile?
+                        var centerAnimation: FlowgramMediaFile?
                         let animationFileId: Int64? = nil
                         
                         if let availableReactions = arguments.availableReactions {
@@ -1231,7 +1231,7 @@ public class ChatMessageDateAndStatusNode: ASDisplayNode {
                                 }
                                 validReactions.insert(.custom(messageEffect.id))
                                 
-                                var centerAnimation: TelegramMediaFile?
+                                var centerAnimation: FlowgramMediaFile?
                                 
                                 centerAnimation = messageEffect.staticIcon?._parse()
                                 

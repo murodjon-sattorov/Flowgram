@@ -2,16 +2,16 @@ import Foundation
 import Postbox
 import MtProtoKit
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 public struct StarGiftCollection: Codable, Equatable {
     public let id: Int32
     public let title: String
-    public let icon: TelegramMediaFile?
+    public let icon: FlowgramMediaFile?
     public let count: Int32
     public let hash: Int64
     
-    public init(id: Int32, title: String, icon: TelegramMediaFile?, count: Int32, hash: Int64) {
+    public init(id: Int32, title: String, icon: FlowgramMediaFile?, count: Int32, hash: Int64) {
         self.id = id
         self.title = title
         self.icon = icon
@@ -51,7 +51,7 @@ extension StarGiftCollection {
             let hash = starGiftCollectionData.hash
             self.id = collectionId
             self.title = title
-            self.icon = icon.flatMap { telegramMediaFileFromApiDocument($0, altDocuments: nil) }
+            self.icon = icon.flatMap { flowgramMediaFileFromApiDocument($0, altDocuments: nil) }
             self.count = giftsCount
             self.hash = hash
         }

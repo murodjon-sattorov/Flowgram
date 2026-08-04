@@ -1,7 +1,7 @@
 import Foundation
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 
 public protocol ThemeUpdateManager: AnyObject {
 }

@@ -3,21 +3,21 @@ import UIKit
 import Display
 import ComponentFlow
 import ListSectionComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import AppBundle
 import AccountContext
 import ChatEmptyNode
 import AsyncDisplayKit
 import WallpaperBackgroundNode
 import ComponentDisplayAdapters
-import TelegramCore
+import FlowgramCore
 import ChatPresentationInterfaceState
 
 final class ChatIntroItemComponent: Component {
     let context: AccountContext
     let theme: PresentationTheme
     let strings: PresentationStrings
-    let stickerFile: TelegramMediaFile?
+    let stickerFile: FlowgramMediaFile?
     let title: String
     let text: String
     
@@ -25,7 +25,7 @@ final class ChatIntroItemComponent: Component {
         context: AccountContext,
         theme: PresentationTheme,
         strings: PresentationStrings,
-        stickerFile: TelegramMediaFile?,
+        stickerFile: FlowgramMediaFile?,
         title: String,
         text: String
     ) {

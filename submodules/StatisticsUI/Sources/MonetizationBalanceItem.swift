@@ -4,15 +4,15 @@ import Display
 import AsyncDisplayKit
 import SwiftSignalKit
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import ItemListUI
 import SolidRoundedButtonNode
-import TelegramCore
+import FlowgramCore
 import TextFormat
 import ComponentFlow
 import ButtonComponent
 import BundleIconComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 final class MonetizationBalanceItem: ListViewItem, ItemListItem {
     let context: AccountContext

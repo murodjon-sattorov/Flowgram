@@ -4,14 +4,14 @@ import Display
 import ComponentFlow
 import ComponentDisplayAdapters
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import MultilineTextComponent
 import MultilineTextWithEntitiesComponent
 import TextFormat
 import Markdown
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 public final class StarsBalanceOverlayComponent: Component {
     private let context: AccountContext

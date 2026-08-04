@@ -3,9 +3,9 @@ import UIKit
 import ImageIO
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import RadialStatusNode
 import PhotoResources
@@ -13,7 +13,7 @@ import MediaResources
 import LocationResources
 import LiveLocationPositionNode
 import AppBundle
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import ContextUI
 import Tuples
 
@@ -52,7 +52,7 @@ private func externalImagePixelDimensions(data: Data) -> PixelDimensions? {
 
 final class InstantPageImageNode: ASDisplayNode, InstantPageNode, InstantPageExternalMediaDimensionsNode {
     private let context: AccountContext
-    private let webPage: TelegramMediaWebpage
+    private let webPage: FlowgramMediaWebpage
     private var theme: InstantPageTheme
     let media: InstantPageMedia
     let attributes: [InstantPageImageAttribute]
@@ -84,7 +84,7 @@ final class InstantPageImageNode: ASDisplayNode, InstantPageNode, InstantPageExt
     private var themeUpdated: Bool = false
     private var externalMediaDimensionsUpdated: Bool = false
     
-    init(context: AccountContext, sourceLocation: InstantPageSourceLocation, theme: InstantPageTheme, webPage: TelegramMediaWebpage, media: InstantPageMedia, attributes: [InstantPageImageAttribute], interactive: Bool, roundCorners: Bool, fit: Bool, openMedia: @escaping (InstantPageMedia) -> Void, longPressMedia: @escaping (InstantPageMedia) -> Void, activatePinchPreview: ((PinchSourceContainerNode) -> Void)?, pinchPreviewFinished: ((InstantPageNode) -> Void)?, imageReferenceForMedia: ((TelegramMediaImage) -> ImageMediaReference)? = nil, fileReferenceForMedia: ((TelegramMediaFile) -> FileMediaReference)? = nil, getPreloadedResource: @escaping (String) -> Data?) {
+    init(context: AccountContext, sourceLocation: InstantPageSourceLocation, theme: InstantPageTheme, webPage: FlowgramMediaWebpage, media: InstantPageMedia, attributes: [InstantPageImageAttribute], interactive: Bool, roundCorners: Bool, fit: Bool, openMedia: @escaping (InstantPageMedia) -> Void, longPressMedia: @escaping (InstantPageMedia) -> Void, activatePinchPreview: ((PinchSourceContainerNode) -> Void)?, pinchPreviewFinished: ((InstantPageNode) -> Void)?, imageReferenceForMedia: ((FlowgramMediaImage) -> ImageMediaReference)? = nil, fileReferenceForMedia: ((FlowgramMediaFile) -> FileMediaReference)? = nil, getPreloadedResource: @escaping (String) -> Data?) {
         self.context = context
         self.theme = theme
         self.webPage = webPage

@@ -8,21 +8,21 @@ import AnimationCache
 import MultiAnimationRenderer
 import EntityKeyboard
 import ComponentDisplayAdapters
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import PagerComponent
-import TelegramCore
+import FlowgramCore
 import Lottie
 import EmojiTextAttachmentView
 import TextFormat
 import AppBundle
 import GZip
 import EmojiStatusComponent
-import TelegramNotices
+import FlowgramNotices
 
 private func randomGenericReactionEffect(context: AccountContext) -> Signal<String?, NoError> {
     return context.engine.stickers.loadedStickerPack(reference: .emojiGenericAnimations, forceActualized: false)
-    |> map { result -> TelegramMediaFile? in
+    |> map { result -> FlowgramMediaFile? in
         switch result {
         case let .result(_, items, _):
             return items.randomElement()?.file._parse()
@@ -305,8 +305,8 @@ public final class EmojiStatusSelectionController: ViewController {
             }
         }
         
-        private var emptyResultEmojis: [TelegramMediaFile] = []
-        private var stableEmptyResultEmoji: TelegramMediaFile?
+        private var emptyResultEmojis: [FlowgramMediaFile] = []
+        private var stableEmptyResultEmoji: FlowgramMediaFile?
         private let stableEmptyResultEmojiDisposable = MetaDisposable()
         
         private var previewItem: (groupId: AnyHashable, item: EmojiPagerContentComponent.Item)?
@@ -369,13 +369,13 @@ public final class EmojiStatusSelectionController: ViewController {
             self.layer.addSublayer(self.cloudLayer1)
             
             self.stableEmptyResultEmojiDisposable.set((self.context.engine.data.get(
-                TelegramEngine.EngineData.Item.Collections.FeaturedEmojiPacks()
+                FlowgramEngine.EngineData.Item.Collections.FeaturedEmojiPacks()
             )
             |> deliverOnMainQueue).start(next: { [weak self] featuredEmojiPacks in
                 guard let strongSelf = self else {
                     return
                 }
-                var filteredFiles: [TelegramMediaFile] = []
+                var filteredFiles: [FlowgramMediaFile] = []
                 let filterList: [String] = ["😖", "😫", "🫠", "😨", "❓"]
                 for featuredEmojiPack in featuredEmojiPacks {
                     for item in featuredEmojiPack.topItems {
@@ -443,7 +443,7 @@ public final class EmojiStatusSelectionController: ViewController {
                         }
                         
                         let _ = (strongSelf.context.engine.data.get(
-                            TelegramEngine.EngineData.Item.Collections.FeaturedEmojiPacks()
+                            FlowgramEngine.EngineData.Item.Collections.FeaturedEmojiPacks()
                         )
                         |> deliverOnMainQueue).start(next: { featuredEmojiPacks in
                             guard let strongSelf = self else {
@@ -510,7 +510,7 @@ public final class EmojiStatusSelectionController: ViewController {
                                     }
                                 }
 
-                                let hasPremium = context.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
+                                let hasPremium = context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
                                 |> map { peer -> Bool in
                                     guard case let .user(user) = peer else {
                                         return false
@@ -558,11 +558,11 @@ public final class EmojiStatusSelectionController: ViewController {
                                             if itemFile.isPremiumEmoji && !hasPremium {
                                                 continue
                                             }
-                                            let animationData = EntityKeyboardAnimationData(file: TelegramMediaFile.Accessor(itemFile))
+                                            let animationData = EntityKeyboardAnimationData(file: FlowgramMediaFile.Accessor(itemFile))
                                             let item = EmojiPagerContentComponent.Item(
                                                 animationData: animationData,
                                                 content: .animation(animationData),
-                                                itemFile: TelegramMediaFile.Accessor(itemFile),
+                                                itemFile: FlowgramMediaFile.Accessor(itemFile),
                                                 subgroupId: nil,
                                                 icon: .none,
                                                 tintMode: animationData.isTemplate ? .primary : .none
@@ -672,11 +672,11 @@ public final class EmojiStatusSelectionController: ViewController {
                                         continue
                                     }
                                     existingIds.insert(itemFile.fileId)
-                                    let animationData = EntityKeyboardAnimationData(file: TelegramMediaFile.Accessor(itemFile))
+                                    let animationData = EntityKeyboardAnimationData(file: FlowgramMediaFile.Accessor(itemFile))
                                     let item = EmojiPagerContentComponent.Item(
                                         animationData: animationData,
                                         content: .animation(animationData),
-                                        itemFile: TelegramMediaFile.Accessor(itemFile),
+                                        itemFile: FlowgramMediaFile.Accessor(itemFile),
                                         subgroupId: nil,
                                         icon: .none,
                                         tintMode: animationData.isTemplate ? .primary : .none
@@ -1593,12 +1593,12 @@ private func generateParabollicMotionKeyframes(from sourcePoint: CGPoint, to tar
 }
 
 extension EmojiPagerContentComponent.Item {
-    var displayFile: TelegramMediaFile.Accessor? {
+    var displayFile: FlowgramMediaFile.Accessor? {
         if let file = self.itemFile {
             return file
         } else if let gift = self.itemGift {
             if let itemFile = gift.itemFile {
-                return TelegramMediaFile.Accessor(itemFile)
+                return FlowgramMediaFile.Accessor(itemFile)
             } else {
                 return nil
             }

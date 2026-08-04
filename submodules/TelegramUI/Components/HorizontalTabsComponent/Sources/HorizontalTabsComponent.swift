@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextWithEntitiesComponent
 import TextBadgeComponent
 import LiquidLens

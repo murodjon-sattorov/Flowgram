@@ -13,10 +13,10 @@ swift_library(
         "//submodules/AsyncDisplayKit",
         "//submodules/Display",
         "//submodules/AppBundle",
-        "//submodules/TelegramUI/Components/Chat/ChatInputTextNode/ChatInputTextViewImpl",
-        "//submodules/TelegramUI/Components/Chat/MessageInlineBlockBackgroundView",
+        "//submodules/FlowgramUI/Components/Chat/ChatInputTextNode/ChatInputTextViewImpl",
+        "//submodules/FlowgramUI/Components/Chat/MessageInlineBlockBackgroundView",
         "//submodules/AccountContext",
-        "//submodules/TelegramUI/Components/TextNodeWithEntities",
+        "//submodules/FlowgramUI/Components/TextNodeWithEntities",
     ],
     visibility = [
         "//visibility:public",

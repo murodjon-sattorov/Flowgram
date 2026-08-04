@@ -1,8 +1,8 @@
 load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
 
 swift_library(
-    name = "TelegramCore",
-    module_name = "TelegramCore",
+    name = "FlowgramCore",
+    module_name = "FlowgramCore",
     srcs = glob([
         "Sources/**/*.swift",
     ]),
@@ -10,7 +10,7 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramApi:TelegramApi",
+        "//submodules/FlowgramApi:FlowgramApi",
         "//submodules/MtProtoKit:MtProtoKit",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/Postbox:Postbox",
@@ -23,8 +23,8 @@ swift_library(
         "//submodules/Utils/RangeSet:RangeSet",
         "//submodules/Utils/DarwinDirStat",
         "//submodules/Emoji",
-        "//submodules/TelegramCore/FlatBuffers",
-        "//submodules/TelegramCore/FlatSerialization",
+        "//submodules/FlowgramCore/FlatBuffers",
+        "//submodules/FlowgramCore/FlatSerialization",
         "//submodules/MurMurHash32"
     ],
     visibility = [

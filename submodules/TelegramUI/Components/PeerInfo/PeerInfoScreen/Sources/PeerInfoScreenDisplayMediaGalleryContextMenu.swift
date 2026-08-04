@@ -3,7 +3,7 @@ import UIKit
 import Display
 import AccountContext
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import ContextUI
 import PeerInfoVisualMediaPaneNode
 
@@ -272,8 +272,8 @@ extension PeerInfoScreenNode {
             }
         } else {
             let _ = (self.context.engine.data.get(EngineDataMap([
-                TelegramEngine.EngineData.Item.Messages.MessageCount(peerId: peerId, threadId: self.chatLocation.threadId, tag: .photo),
-                TelegramEngine.EngineData.Item.Messages.MessageCount(peerId: peerId, threadId: self.chatLocation.threadId, tag: .video)
+                FlowgramEngine.EngineData.Item.Messages.MessageCount(peerId: peerId, threadId: self.chatLocation.threadId, tag: .photo),
+                FlowgramEngine.EngineData.Item.Messages.MessageCount(peerId: peerId, threadId: self.chatLocation.threadId, tag: .video)
             ]))
             |> deliverOnMainQueue).startStandalone(next: { [weak self] messageCounts in
                 guard let strongSelf = self else {

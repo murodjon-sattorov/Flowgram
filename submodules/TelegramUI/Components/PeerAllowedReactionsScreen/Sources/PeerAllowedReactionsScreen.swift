@@ -1,13 +1,13 @@
 import Foundation
 import UIKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import ComponentDisplayAdapters
 import AppBundle
 import ViewControllerComponent
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import EntityKeyboard
 import MultilineTextComponent
@@ -113,8 +113,8 @@ final class PeerAllowedReactionsScreenComponent: Component {
         }
         private var emojiSearchContext: EmojiSearchContext?
         
-        private var emptyResultEmojis: [TelegramMediaFile] = []
-        private var stableEmptyResultEmoji: TelegramMediaFile?
+        private var emptyResultEmojis: [FlowgramMediaFile] = []
+        private var stableEmptyResultEmoji: FlowgramMediaFile?
         private let stableEmptyResultEmojiDisposable = MetaDisposable()
         
         private var caretPosition: Int?
@@ -333,7 +333,7 @@ final class PeerAllowedReactionsScreenComponent: Component {
                 return
             }
             
-            let _ = (component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: component.peerId))
+            let _ = (component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: component.peerId))
             |> deliverOnMainQueue).startStandalone(next: { [weak self] peer in
                 guard let self, let component = self.component, let peer, let status = self.boostStatus else {
                     return
@@ -628,7 +628,7 @@ final class PeerAllowedReactionsScreenComponent: Component {
                                         }
                                     }
                                 
-                                    let hasPremium = context.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
+                                    let hasPremium = context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
                                     |> map { peer -> Bool in
                                         guard case let .user(user) = peer else {
                                             return false
@@ -705,7 +705,7 @@ final class PeerAllowedReactionsScreenComponent: Component {
                                                     localPacksSignal
                                                 )
                                                 |> map { rawItems, availableReactions, hasPremium, foundPacks, foundEmoji, foundLocalPacks -> (groups: [EmojiPagerContentComponent.ItemGroup], canLoadMore: Bool, isSearching: Bool, searchContext: EmojiSearchContext?) in
-                                                    var result: [(String, TelegramMediaFile.Accessor?, String)] = []
+                                                    var result: [(String, FlowgramMediaFile.Accessor?, String)] = []
                                                     
                                                     var allEmoticons: [String: String] = [:]
                                                     for keyword in keywords {
@@ -719,9 +719,9 @@ final class PeerAllowedReactionsScreenComponent: Component {
                                                             switch attribute {
                                                             case let .CustomEmoji(_, _, alt, _):
                                                                 if !alt.isEmpty, let keyword = allEmoticons[alt] {
-                                                                    result.append((alt, TelegramMediaFile.Accessor(itemFile), keyword))
+                                                                    result.append((alt, FlowgramMediaFile.Accessor(itemFile), keyword))
                                                                 } else if alt == query {
-                                                                    result.append((alt, TelegramMediaFile.Accessor(itemFile), alt))
+                                                                    result.append((alt, FlowgramMediaFile.Accessor(itemFile), alt))
                                                                 }
                                                             default:
                                                                 break
@@ -881,11 +881,11 @@ final class PeerAllowedReactionsScreenComponent: Component {
                                                 continue
                                             }
                                             existingIds.insert(itemFile.fileId)
-                                            let animationData = EntityKeyboardAnimationData(file: TelegramMediaFile.Accessor(itemFile))
+                                            let animationData = EntityKeyboardAnimationData(file: FlowgramMediaFile.Accessor(itemFile))
                                             let item = EmojiPagerContentComponent.Item(
                                                 animationData: animationData,
                                                 content: .animation(animationData),
-                                                itemFile: TelegramMediaFile.Accessor(itemFile),
+                                                itemFile: FlowgramMediaFile.Accessor(itemFile),
                                                 subgroupId: nil,
                                                 icon: .none,
                                                 tintMode: animationData.isTemplate ? .primary : .none
@@ -1188,7 +1188,7 @@ final class PeerAllowedReactionsScreenComponent: Component {
                 let body = MarkdownAttributeSet(font: UIFont.systemFont(ofSize: 13.0), textColor: environment.theme.list.freeTextColor)
                 let link = MarkdownAttributeSet(font: UIFont.systemFont(ofSize: 13.0), textColor: environment.theme.list.itemAccentColor, additionalAttributes: [:])
                 let attributes = MarkdownAttributes(body: body, bold: body, link: link, linkAttribute: { contents in
-                    return (TelegramTextAttributes.URL, contents)
+                    return (FlowgramTextAttributes.URL, contents)
                 })
                 let reactionsInfoTextSize = reactionsInfoText.update(
                     transition: .immediate,
@@ -1196,14 +1196,14 @@ final class PeerAllowedReactionsScreenComponent: Component {
                         text: .markdown(text: environment.strings.ChannelReactions_ReactionsInfoLabel, attributes: attributes),
                         maximumNumberOfLines: 0,
                         highlightAction: { attributes in
-                            if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                                return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                            if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                                return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                             } else {
                                 return nil
                             }
                         },
                         tapAction: { [weak self] attributes, _ in
-                            guard let self, let component = self.component, attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] != nil else {
+                            guard let self, let component = self.component, attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] != nil else {
                                 return
                             }
                             self.resolveStickersBotDisposable?.dispose()
@@ -1817,7 +1817,7 @@ public class PeerAllowedReactionsScreen: ViewControllerComponentContainer {
     public static func content(context: AccountContext, peerId: EnginePeer.Id) -> Signal<Content, NoError> {
         return combineLatest(
             context.engine.stickers.availableReactions(),
-            context.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.CachedData(id: peerId))
+            context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Peer.CachedData(id: peerId))
         )
         |> mapToSignal { availableReactions, cachedPeerData -> Signal<Content, NoError> in
             guard let cachedData = cachedPeerData as? CachedChannelData else {
@@ -1868,7 +1868,7 @@ public class PeerAllowedReactionsScreen: ViewControllerComponentContainer {
                     } else {
                         if case let .custom(fileId) = reaction {
                             if let file = files[fileId] {
-                                result.append(EmojiComponentReactionItem(reaction: reaction, file: TelegramMediaFile.Accessor(file)))
+                                result.append(EmojiComponentReactionItem(reaction: reaction, file: FlowgramMediaFile.Accessor(file)))
                             }
                         }
                     }

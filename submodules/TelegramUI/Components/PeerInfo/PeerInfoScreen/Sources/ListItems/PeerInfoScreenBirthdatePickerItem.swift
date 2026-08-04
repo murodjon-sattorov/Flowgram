@@ -2,21 +2,21 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import AccountContext
 import ComponentFlow
 import BirthdayPickerScreen
 
 final class PeerInfoScreenBirthdatePickerItem: PeerInfoScreenItem {
     let id: AnyHashable
-    let value: TelegramBirthday
-    let valueUpdated: (TelegramBirthday) -> Void
+    let value: FlowgramBirthday
+    let valueUpdated: (FlowgramBirthday) -> Void
     
     init(
         id: AnyHashable,
-        value: TelegramBirthday,
-        valueUpdated: @escaping (TelegramBirthday) -> Void
+        value: FlowgramBirthday,
+        valueUpdated: @escaping (FlowgramBirthday) -> Void
     ) {
         self.id = id
         self.value = value

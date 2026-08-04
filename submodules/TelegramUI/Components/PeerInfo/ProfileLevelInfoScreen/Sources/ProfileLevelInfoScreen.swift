@@ -2,8 +2,8 @@ import Foundation
 import UIKit
 import SwiftSignalKit
 import Display
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import ComponentFlow
 import ComponentDisplayAdapters
 import AccountContext
@@ -27,14 +27,14 @@ private final class SheetContent: Component {
     
     let context: AccountContext
     let peer: EnginePeer
-    let starRating: TelegramStarRating
-    let pendingStarRating: TelegramStarPendingRating?
+    let starRating: FlowgramStarRating
+    let pendingStarRating: FlowgramStarPendingRating?
     
     init(
         context: AccountContext,
         peer: EnginePeer,
-        starRating: TelegramStarRating,
-        pendingStarRating: TelegramStarPendingRating?
+        starRating: FlowgramStarRating,
+        pendingStarRating: FlowgramStarPendingRating?
     ) {
         self.context = context
         self.peer = peer
@@ -500,14 +500,14 @@ private final class ProfileLevelInfoSheetComponent: CombinedComponent {
     
     private let context: AccountContext
     private let peer: EnginePeer
-    private let starRating: TelegramStarRating
-    private let pendingStarRating: TelegramStarPendingRating?
+    private let starRating: FlowgramStarRating
+    private let pendingStarRating: FlowgramStarPendingRating?
     
     init(
         context: AccountContext,
         peer: EnginePeer,
-        starRating: TelegramStarRating,
-        pendingStarRating: TelegramStarPendingRating?
+        starRating: FlowgramStarRating,
+        pendingStarRating: FlowgramStarPendingRating?
     ) {
         self.context = context
         self.peer = peer
@@ -648,8 +648,8 @@ public final class ProfileLevelInfoScreen: ViewControllerComponentContainer {
     public init(
         context: AccountContext,
         peer: EnginePeer,
-        starRating: TelegramStarRating,
-        pendingStarRating: TelegramStarPendingRating?,
+        starRating: FlowgramStarRating,
+        pendingStarRating: FlowgramStarPendingRating?,
         customTheme: PresentationTheme?
     ) {
         self.context = context

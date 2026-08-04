@@ -3,10 +3,10 @@ import UIKit
 import Display
 import ComponentFlow
 import AccountContext
-import TelegramCore
-import TelegramStringFormatting
+import FlowgramCore
+import FlowgramStringFormatting
 import MultilineTextComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import AvatarNode
 import PeerNameTextComponent
 

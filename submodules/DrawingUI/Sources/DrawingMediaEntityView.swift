@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import MediaEditor
 import Photos

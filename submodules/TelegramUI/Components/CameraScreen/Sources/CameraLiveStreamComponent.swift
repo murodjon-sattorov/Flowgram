@@ -2,11 +2,11 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AccountContext
-import TelegramCallsUI
-import TelegramPresentationData
+import FlowgramCallsUI
+import FlowgramPresentationData
 import StoryContainerScreen
 import ChatEntityKeyboardInputNode
 import AvatarNode
@@ -397,7 +397,7 @@ public final class StreamAsComponent: Component {
             self.state = state
             
             if self.peer?.id != component.peerId {
-                let _ = (component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: component.peerId))
+                let _ = (component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: component.peerId))
                 |> deliverOnMainQueue).start(next: { [weak self] peer in
                     guard let self, let peer else {
                         return

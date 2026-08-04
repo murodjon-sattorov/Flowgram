@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 public func _internal_updateCloseFriends(account: Account, peerIds: [EnginePeer.Id]) -> Signal<Never, NoError> {
@@ -13,7 +13,7 @@ public func _internal_updateCloseFriends(account: Account, peerIds: [EnginePeer.
             let contactPeerIds = transaction.getContactPeerIds()
             var updatedPeers: [Peer] = []
             for peerId in contactPeerIds {
-                if let peer = transaction.getPeer(peerId) as? TelegramUser {
+                if let peer = transaction.getPeer(peerId) as? FlowgramUser {
                     if peerIds.contains(peerId) {
                         var updatedFlags = peer.flags
                         updatedFlags.insert(.isCloseFriend)

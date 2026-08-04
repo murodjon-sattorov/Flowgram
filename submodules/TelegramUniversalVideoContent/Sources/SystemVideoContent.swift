@@ -4,8 +4,8 @@ import AsyncDisplayKit
 import Display
 import SwiftSignalKit
 import Postbox
-import TelegramCore
-import TelegramAudio
+import FlowgramCore
+import FlowgramAudio
 import LegacyComponents
 import UniversalMediaPlayer
 import AccountContext

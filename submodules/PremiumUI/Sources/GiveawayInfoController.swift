@@ -3,11 +3,11 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextFormat
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import AlertComponent
 
@@ -27,16 +27,16 @@ public func presentGiveawayInfoController(
     let presentationData = context.sharedContext.currentPresentationData.with { $0 }
     
     let _ = (context.engine.data.get(
-        TelegramEngine.EngineData.Item.Messages.Message(id: messageId),
-        EngineDataMap(peerIds.map(TelegramEngine.EngineData.Item.Peer.Peer.init))
+        FlowgramEngine.EngineData.Item.Messages.Message(id: messageId),
+        EngineDataMap(peerIds.map(FlowgramEngine.EngineData.Item.Peer.Peer.init))
     )
     |> deliverOnMainQueue).startStandalone(next: { message, peerMap in
         guard let message else {
             return
         }
         
-        let giveaway = message.media.first(where: { $0 is TelegramMediaGiveaway }) as? TelegramMediaGiveaway
-        let giveawayResults = message.media.first(where: { $0 is TelegramMediaGiveawayResults }) as? TelegramMediaGiveawayResults
+        let giveaway = message.media.first(where: { $0 is FlowgramMediaGiveaway }) as? FlowgramMediaGiveaway
+        let giveawayResults = message.media.first(where: { $0 is FlowgramMediaGiveawayResults }) as? FlowgramMediaGiveawayResults
         
         var quantity: Int32 = 0
         if let giveaway {
@@ -85,14 +85,14 @@ public func presentGiveawayInfoController(
         }
         
         var author = message.forwardInfo?.author ?? message.author?._asPeer()
-        if author is TelegramChannel {
+        if author is FlowgramChannel {
         } else {
             if let peer = message.forwardInfo?.source ?? message.peers[message.id.peerId] {
                 author = peer
             }
         }
         var isGroup = false
-        if let channel = author as? TelegramChannel, case .group = channel.info {
+        if let channel = author as? FlowgramChannel, case .group = channel.info {
             isGroup = true
         }
         var peerName = ""
@@ -108,7 +108,7 @@ public func presentGiveawayInfoController(
             var channelCount = 0
             var groupCount = 0
             for peerId in giveaway.channelPeerIds {
-                if let peer = message.peers[peerId] as? TelegramChannel {
+                if let peer = message.peers[peerId] as? FlowgramChannel {
                     switch peer.info {
                     case .broadcast:
                         channelCount += 1

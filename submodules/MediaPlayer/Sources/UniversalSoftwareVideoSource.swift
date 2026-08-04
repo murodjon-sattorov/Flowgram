@@ -7,7 +7,7 @@ import TGUIKit
 #endif
 import SwiftSignalKit
 import Postbox
-import TelegramCore
+import FlowgramCore
 import FFMpegBinding
 import CoreMedia
 

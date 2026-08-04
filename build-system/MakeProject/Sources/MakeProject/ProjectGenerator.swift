@@ -39,7 +39,7 @@ class ProjectGenerator {
         symlinkManager.scanExistingFiles()
 
         // Create project
-        let projectPath = outputDir + "Telegram.xcodeproj"
+        let projectPath = outputDir + "Flowgram.xcodeproj"
         let pbxproj = PBXProj()
 
         // Create main group
@@ -84,7 +84,7 @@ class ProjectGenerator {
 
         // Create project
         let project = PBXProject(
-            name: "Telegram",
+            name: "Flowgram",
             buildConfigurationList: projectConfigList,
             compatibilityVersion: "Xcode 14.0",
             preferredProjectObjectVersion: 56,
@@ -130,12 +130,12 @@ class ProjectGenerator {
         try xcodeproj.write(path: projectPath)
 
         // Generate scheme for main target
-        if let telegramTarget = targetBuilder.getTarget(named: "TelegramUI") {
+        if let flowgramTarget = targetBuilder.getTarget(named: "FlowgramUI") {
             print("Generating scheme...")
             let schemeGenerator = SchemeGenerator(projectPath: projectPath, pbxproj: pbxproj)
-            try schemeGenerator.generateScheme(for: telegramTarget, named: "TelegramUI")
+            try schemeGenerator.generateScheme(for: flowgramTarget, named: "FlowgramUI")
         } else {
-            print("Warning: Could not find TelegramUI target for scheme")
+            print("Warning: Could not find FlowgramUI target for scheme")
         }
 
         // Clean up stale files

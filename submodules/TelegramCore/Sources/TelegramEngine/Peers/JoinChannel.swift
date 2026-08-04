@@ -1,6 +1,6 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 import SwiftSignalKit
 import MtProtoKit
 
@@ -70,7 +70,7 @@ func _internal_joinChannel(account: Account, peerId: PeerId, hash: String?) -> S
                 let _ = _internal_requestRecommendedChannels(account: account, peerId: peerId, forceUpdate: true).startStandalone()
             }
 
-            let channels = updates.chats.compactMap { parseTelegramGroupOrChannel(chat: $0) }.compactMap(apiInputChannel)
+            let channels = updates.chats.compactMap { parseFlowgramGroupOrChannel(chat: $0) }.compactMap(apiInputChannel)
 
             if let inputChannel = channels.first {
                 return account.network.request(Api.functions.channels.getParticipant(channel: inputChannel, participant: .inputPeerSelf))

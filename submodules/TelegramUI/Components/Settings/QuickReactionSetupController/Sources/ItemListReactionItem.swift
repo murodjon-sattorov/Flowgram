@@ -3,8 +3,8 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import ItemListUI
 import EmojiStatusComponent
 import ComponentFlow
@@ -103,7 +103,7 @@ public class ItemListReactionItemNode: ListViewItemNode, ItemListItemNode {
     
     private var item: ItemListReactionItem?
     private var fileDisposable: Disposable?
-    private var file: TelegramMediaFile?
+    private var file: FlowgramMediaFile?
     
     override public var canBeSelected: Bool {
         if let item = self.item, let _ = item.action {

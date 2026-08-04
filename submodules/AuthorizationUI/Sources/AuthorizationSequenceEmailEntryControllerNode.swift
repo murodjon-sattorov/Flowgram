@@ -2,11 +2,11 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import AuthorizationUtils
 import AuthenticationServices
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import SolidRoundedButtonNode
 
 final class AuthorizationDividerNode: ASDisplayNode {

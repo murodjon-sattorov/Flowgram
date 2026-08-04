@@ -3,11 +3,11 @@ import UIKit
 import AsyncDisplayKit
 import SwiftSignalKit
 import Display
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import UniversalMediaPlayer
-import TelegramUIPreferences
-import TelegramAudio
+import FlowgramUIPreferences
+import FlowgramAudio
 import AccountContext
 
 final class OverlayInstantVideoNode: OverlayMediaItemNode {

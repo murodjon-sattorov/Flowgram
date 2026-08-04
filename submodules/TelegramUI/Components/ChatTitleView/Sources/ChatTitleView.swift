@@ -2,13 +2,13 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import LegacyComponents
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import ActivityIndicator
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import PeerPresenceStatusManager
 import ChatTitleActivityNode
 import LocalizedPeerData
@@ -32,11 +32,11 @@ public enum ChatTitleContent: Equatable {
         public var peer: EngineRawPeer?
         public var isContact: Bool
         public var isSavedMessages: Bool
-        public var notificationSettings: TelegramPeerNotificationSettings?
+        public var notificationSettings: FlowgramPeerNotificationSettings?
         public var peerPresences: [EnginePeer.Id: EngineRawPeerPresence]
         public var cachedData: EngineCachedPeerData?
 
-        public init(peerId: EnginePeer.Id, peer: EngineRawPeer?, isContact: Bool, isSavedMessages: Bool, notificationSettings: TelegramPeerNotificationSettings?, peerPresences: [EnginePeer.Id: EngineRawPeerPresence], cachedData: EngineCachedPeerData?) {
+        public init(peerId: EnginePeer.Id, peer: EngineRawPeer?, isContact: Bool, isSavedMessages: Bool, notificationSettings: FlowgramPeerNotificationSettings?, peerPresences: [EnginePeer.Id: EngineRawPeerPresence], cachedData: EngineCachedPeerData?) {
             self.peerId = peerId
             self.peer = peer
             self.isContact = isContact
@@ -47,7 +47,7 @@ public enum ChatTitleContent: Equatable {
         }
         
         public init(peerView: EngineRawPeerView) {
-            self.init(peerId: peerView.peerId, peer: peerViewMainPeer(peerView), isContact: peerView.peerIsContact, isSavedMessages: false, notificationSettings: peerView.notificationSettings as? TelegramPeerNotificationSettings, peerPresences: peerView.peerPresences, cachedData: peerView.cachedData)
+            self.init(peerId: peerView.peerId, peer: peerViewMainPeer(peerView), isContact: peerView.peerIsContact, isSavedMessages: false, notificationSettings: peerView.notificationSettings as? FlowgramPeerNotificationSettings, peerPresences: peerView.peerPresences, cachedData: peerView.cachedData)
         }
         
         public static func ==(lhs: PeerData, rhs: PeerData) -> Bool {
@@ -296,7 +296,7 @@ public final class ChatTitleView: UIView, NavigationBarTitleView {
                                 } else if peerView.peerId.isAnonymousSavedMessages {
                                     segments = [.text(0, NSAttributedString(string: self.strings.ChatList_AuthorHidden, font: titleFont, textColor: titleTheme.rootController.navigationBar.primaryTextColor))]
                                 } else {
-                                    if !peerView.isContact, let user = peer as? TelegramUser, !user.flags.contains(.isSupport), user.botInfo == nil, let phone = user.phone, !phone.isEmpty {
+                                    if !peerView.isContact, let user = peer as? FlowgramUser, !user.flags.contains(.isSupport), user.botInfo == nil, let phone = user.phone, !phone.isEmpty {
                                         segments = [.text(0, NSAttributedString(string: formatPhoneNumber(context: self.context, number: phone), font: titleFont, textColor: titleTheme.rootController.navigationBar.primaryTextColor))]
                                     } else {
                                         segments = [.text(0, NSAttributedString(string: EnginePeer(peer).displayTitle(strings: self.strings, displayOrder: self.nameDisplayOrder), font: titleFont, textColor: titleTheme.rootController.navigationBar.primaryTextColor))]
@@ -618,7 +618,7 @@ public final class ChatTitleView: UIView, NavigationBarTitleView {
                                 if peer.id == self.context.account.peerId || isScheduledMessages || peer.id.isRepliesOrVerificationCodes {
                                     let string = NSAttributedString(string: "", font: subtitleFont, textColor: titleTheme.rootController.navigationBar.secondaryTextColor)
                                     state = .info(string, .generic)
-                                } else if let user = peer as? TelegramUser {
+                                } else if let user = peer as? FlowgramUser {
                                     if user.isDeleted {
                                         state = .none
                                     } else if servicePeer {
@@ -641,12 +641,12 @@ public final class ChatTitleView: UIView, NavigationBarTitleView {
                                         state = .info(string, .generic)
                                     } else if let peer = peerView.peer {
                                         let timestamp = CFAbsoluteTimeGetCurrent() + NSTimeIntervalSince1970
-                                        let userPresence: TelegramUserPresence
-                                        if let presence = peerView.peerPresences[peer.id] as? TelegramUserPresence {
+                                        let userPresence: FlowgramUserPresence
+                                        if let presence = peerView.peerPresences[peer.id] as? FlowgramUserPresence {
                                             userPresence = presence
                                             self.presenceManager?.reset(presence: EnginePeer.Presence(presence))
                                         } else {
-                                            userPresence = TelegramUserPresence(status: .none, lastActivity: 0)
+                                            userPresence = FlowgramUserPresence(status: .none, lastActivity: 0)
                                         }
                                         let (string, activity) = stringAndActivityForUserPresence(strings: self.strings, dateTimeFormat: self.dateTimeFormat, presence: EnginePeer.Presence(userPresence), relativeTo: Int32(timestamp))
                                         let attributedString = NSAttributedString(string: string, font: subtitleFont, textColor: activity ? titleTheme.rootController.navigationBar.accentTextColor : titleTheme.rootController.navigationBar.secondaryTextColor)
@@ -655,12 +655,12 @@ public final class ChatTitleView: UIView, NavigationBarTitleView {
                                         let string = NSAttributedString(string: "", font: subtitleFont, textColor: titleTheme.rootController.navigationBar.secondaryTextColor)
                                         state = .info(string, .generic)
                                     }
-                                } else if let group = peer as? TelegramGroup {
+                                } else if let group = peer as? FlowgramGroup {
                                     var onlineCount = 0
                                     if let cachedGroupData = peerView.cachedData as? CachedGroupData, let participants = cachedGroupData.participants {
                                         let timestamp = CFAbsoluteTimeGetCurrent() + NSTimeIntervalSince1970
                                         for participant in participants.participants {
-                                            if let presence = peerView.peerPresences[participant.peerId] as? TelegramUserPresence {
+                                            if let presence = peerView.peerPresences[participant.peerId] as? FlowgramUserPresence {
                                                 let relativeStatus = relativeUserPresenceStatus(EnginePeer.Presence(presence), relativeTo: Int32(timestamp))
                                                 switch relativeStatus {
                                                 case .online:
@@ -681,7 +681,7 @@ public final class ChatTitleView: UIView, NavigationBarTitleView {
                                         let string = NSAttributedString(string: strings.Conversation_StatusMembers(Int32(group.participantCount)), font: subtitleFont, textColor: titleTheme.rootController.navigationBar.secondaryTextColor)
                                         state = .info(string, .generic)
                                     }
-                                } else if let channel = peer as? TelegramChannel {
+                                } else if let channel = peer as? FlowgramChannel {
                                     if channel.isForumOrMonoForum, customTitle != nil {
                                         let string = NSAttributedString(string: EnginePeer(peer).displayTitle(strings: self.strings, displayOrder: self.nameDisplayOrder), font: subtitleFont, textColor: titleTheme.rootController.navigationBar.secondaryTextColor)
                                         state = .info(string, .generic)

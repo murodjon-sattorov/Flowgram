@@ -4,11 +4,11 @@ import Display
 import ComponentFlow
 import MultilineTextComponent
 import BalancedTextComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import AppBundle
 import BundleIconComponent
 import Markdown
-import TelegramCore
+import FlowgramCore
 import LottieComponent
 
 public final class NewSessionInfoContentComponent: Component {

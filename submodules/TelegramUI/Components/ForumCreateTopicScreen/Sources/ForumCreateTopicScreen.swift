@@ -6,9 +6,9 @@ import ComponentFlow
 import SwiftSignalKit
 import ViewControllerComponent
 import ComponentDisplayAdapters
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import EntityKeyboard
 import PagerComponent
 import MultilineTextComponent
@@ -528,7 +528,7 @@ private final class ForumCreateTopicScreenComponent: CombinedComponent {
                 self?.updated(transition: .immediate)
             }))
             
-            self.isPremiumDisposable = (context.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
+            self.isPremiumDisposable = (context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
             |> map { peer -> Bool in
                 guard case let .user(user) = peer else {
                     return false
@@ -901,7 +901,7 @@ private final class ForumCreateTopicScreenComponent: CombinedComponent {
                                 return
                             }
 
-                            let _ = (accountContext.engine.data.subscribe(TelegramEngine.EngineData.Item.Collections.FeaturedEmojiPacks())
+                            let _ = (accountContext.engine.data.subscribe(FlowgramEngine.EngineData.Item.Collections.FeaturedEmojiPacks())
                                      |> take(1)
                                      |> deliverOnMainQueue).start(next: { items in
                                 for featuredEmojiPack in items {

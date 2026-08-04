@@ -11,9 +11,9 @@ swift_library(
     ],
     deps = [
         "//submodules/AsyncDisplayKit",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
         "//submodules/CheckNode",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
     ],
     visibility = [
         "//visibility:public",

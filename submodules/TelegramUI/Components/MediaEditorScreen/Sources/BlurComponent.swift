@@ -3,7 +3,7 @@ import UIKit
 import Display
 import ComponentFlow
 import MediaEditor
-import TelegramPresentationData
+import FlowgramPresentationData
 import SliderComponent
 
 private final class BlurModeComponent: Component {

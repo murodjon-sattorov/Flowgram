@@ -1,8 +1,8 @@
 load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
 
 swift_library(
-    name = "TelegramAccountAuxiliaryMethods",
-    module_name = "TelegramAccountAuxiliaryMethods",
+    name = "FlowgramAccountAuxiliaryMethods",
+    module_name = "FlowgramAccountAuxiliaryMethods",
     srcs = glob([
         "Sources/**/*.swift",
     ]),
@@ -11,7 +11,7 @@ swift_library(
     ],
     deps = [
         "//submodules/Display",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/Postbox",
         "//submodules/MediaResources",
         "//submodules/PassportUI",
@@ -24,8 +24,8 @@ swift_library(
         "//submodules/AppBundle",
         "//submodules/SSignalKit/SwiftSignalKit",
         "//submodules/ICloudResources",
-        "//submodules/TelegramUI/Components/Resources/FetchVideoMediaResource",
-        "//submodules/TelegramUI/Components/Resources/FetchAudioMediaResource",
+        "//submodules/FlowgramUI/Components/Resources/FetchVideoMediaResource",
+        "//submodules/FlowgramUI/Components/Resources/FetchAudioMediaResource",
     ],
     visibility = [
         "//visibility:public",

@@ -5,7 +5,7 @@ import ComponentFlow
 import ViewControllerComponent
 import SwiftSignalKit
 import DynamicCornerRadiusView
-import TelegramPresentationData
+import FlowgramPresentationData
 import EdgeEffect
 
 public final class ResizableSheetComponentEnvironment: Equatable {

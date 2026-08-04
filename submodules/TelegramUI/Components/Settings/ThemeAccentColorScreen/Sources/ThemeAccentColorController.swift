@@ -3,9 +3,9 @@ import UIKit
 import Display
 import SwiftSignalKit
 import AsyncDisplayKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import ItemListUI
 import PresentationDataUtils
@@ -15,8 +15,8 @@ import GenerateThemeName
 
 private let randomBackgroundColors: [Int32] = [0x0088ff, 0x00c2ed, 0x29b327, 0xeb6ca4, 0xf08200, 0x9472ee, 0xd33213, 0xedb400, 0x6d839e]
 
-public extension TelegramThemeSettings {
-    convenience init(baseTheme: TelegramBaseTheme, accentColor: UIColor, outgoingAccentColor: UIColor?, messageColors: [UInt32], animateMessageColors: Bool, wallpaper: TelegramWallpaper?) {
+public extension FlowgramThemeSettings {
+    convenience init(baseTheme: FlowgramBaseTheme, accentColor: UIColor, outgoingAccentColor: UIColor?, messageColors: [UInt32], animateMessageColors: Bool, wallpaper: FlowgramWallpaper?) {
         self.init(baseTheme: baseTheme, accentColor: accentColor.argb, outgoingAccentColor: outgoingAccentColor?.argb, messageColors: messageColors, animateMessageColors: animateMessageColors, wallpaper: wallpaper)
     }
 }
@@ -24,7 +24,7 @@ public extension TelegramThemeSettings {
 public enum ThemeAccentColorControllerMode {
     case colors(themeReference: PresentationThemeReference, create: Bool)
     case background(themeReference: PresentationThemeReference)
-    case edit(settings: TelegramThemeSettings?, theme: PresentationTheme, wallpaper: TelegramWallpaper?, generalThemeReference: PresentationThemeReference?, defaultThemeReference: PresentationThemeReference?, create: Bool, completion: (PresentationTheme, TelegramThemeSettings?) -> Void)
+    case edit(settings: FlowgramThemeSettings?, theme: PresentationTheme, wallpaper: FlowgramWallpaper?, generalThemeReference: PresentationThemeReference?, defaultThemeReference: PresentationThemeReference?, create: Bool, completion: (PresentationTheme, FlowgramThemeSettings?) -> Void)
     
     var themeReference: PresentationThemeReference? {
         switch self {
@@ -155,7 +155,7 @@ public final class ThemeAccentColorController: ViewController {
         super.loadDisplayNode()
         
         let theme: PresentationTheme
-        let initialWallpaper: TelegramWallpaper
+        let initialWallpaper: FlowgramWallpaper
         if case let .edit(_, editedTheme, walpaper, _, _, _, _) = self.mode {
             theme = editedTheme
             initialWallpaper = walpaper ?? editedTheme.chat.defaultWallpaper
@@ -173,12 +173,12 @@ public final class ThemeAccentColorController: ViewController {
                 let context = strongSelf.context
                 let autoNightModeTriggered = strongSelf.presentationData.autoNightModeTriggered
                 
-                var coloredWallpaper: TelegramWallpaper?
+                var coloredWallpaper: FlowgramWallpaper?
                 if !state.backgroundColors.isEmpty {
                     if let patternWallpaper = state.patternWallpaper {
                         coloredWallpaper = patternWallpaper.withUpdatedSettings(WallpaperSettings(colors: state.backgroundColors.map { $0.rgb }, intensity: state.patternIntensity, rotation: state.rotation))
                     } else if state.backgroundColors.count >= 2 {
-                        coloredWallpaper = .gradient(TelegramWallpaper.Gradient(id: nil, colors: state.backgroundColors.map { $0.rgb }, settings: WallpaperSettings(rotation: state.rotation)))
+                        coloredWallpaper = .gradient(FlowgramWallpaper.Gradient(id: nil, colors: state.backgroundColors.map { $0.rgb }, settings: WallpaperSettings(rotation: state.rotation)))
                     } else {
                         coloredWallpaper = .color(state.backgroundColors[0].rgb)
                     }
@@ -215,9 +215,9 @@ public final class ThemeAccentColorController: ViewController {
                     let _ = (prepareWallpaper
                     |> deliverOnMainQueue).start(completed: {
                         let updatedTheme: PresentationTheme
-                        var settings: TelegramThemeSettings?
+                        var settings: FlowgramThemeSettings?
                         var hasSettings = false
-                        var baseTheme: TelegramBaseTheme?
+                        var baseTheme: FlowgramBaseTheme?
                         
                         if let settings = themeSettings {
                             hasSettings = true
@@ -237,16 +237,16 @@ public final class ThemeAccentColorController: ViewController {
                         }
                         
                         if hasSettings, let baseTheme = baseTheme {
-                            settings = TelegramThemeSettings(baseTheme: baseTheme, accentColor: state.accentColor.color, outgoingAccentColor: state.outgoingAccentColor?.color, messageColors: state.messagesColors.map { $0.rgb }, animateMessageColors: state.animateMessageColors, wallpaper: coloredWallpaper)
+                            settings = FlowgramThemeSettings(baseTheme: baseTheme, accentColor: state.accentColor.color, outgoingAccentColor: state.outgoingAccentColor?.color, messageColors: state.messagesColors.map { $0.rgb }, animateMessageColors: state.animateMessageColors, wallpaper: coloredWallpaper)
                         }
                         
                         completion(updatedTheme, settings)
                     })
                 } else if case let .colors(theme, create) = strongSelf.mode {
-                    var baseTheme: TelegramBaseTheme
-                    var telegramTheme: TelegramTheme?
+                    var baseTheme: FlowgramBaseTheme
+                    var flowgramTheme: FlowgramTheme?
                     if case let .cloud(theme) = theme, let settings = theme.theme.settings?.first {
-                        telegramTheme = theme.theme
+                        flowgramTheme = theme.theme
                         baseTheme = settings.baseTheme
                     } else if case let .builtin(theme) = theme {
                         baseTheme = theme.baseTheme
@@ -256,7 +256,7 @@ public final class ThemeAccentColorController: ViewController {
                     
                     let wallpaper = coloredWallpaper ?? state.initialWallpaper
                     
-                    let settings = TelegramThemeSettings(baseTheme: baseTheme, accentColor: state.accentColor.rgb, outgoingAccentColor: state.outgoingAccentColor?.rgb, messageColors: state.messagesColors.map { $0.rgb }, animateMessageColors: state.animateMessageColors, wallpaper: wallpaper)
+                    let settings = FlowgramThemeSettings(baseTheme: baseTheme, accentColor: state.accentColor.rgb, outgoingAccentColor: state.outgoingAccentColor?.rgb, messageColors: state.messagesColors.map { $0.rgb }, animateMessageColors: state.animateMessageColors, wallpaper: wallpaper)
                     let baseThemeReference = PresentationThemeReference.builtin(PresentationBuiltinThemeReference(baseTheme: baseTheme))
                     
                     let apply: Signal<Void, CreateThemeError>
@@ -290,7 +290,7 @@ public final class ThemeAccentColorController: ViewController {
                                 return .complete()
                             }
                         }
-                    } else if let theme = telegramTheme {
+                    } else if let theme = flowgramTheme {
                         apply = (prepareWallpaper |> then(updateTheme(account: context.account, accountManager: context.sharedContext.accountManager, theme: theme, title: theme.title, slug: theme.slug, resource: nil, settings: [settings])))
                         |> mapToSignal { next -> Signal<Void, CreateThemeError> in
                             if case let .result(resultTheme) = next {
@@ -403,16 +403,16 @@ public final class ThemeAccentColorController: ViewController {
                 
             let accentColor: UIColor
             let outgoingAccentColor: UIColor?
-            var initialWallpaper: TelegramWallpaper?
+            var initialWallpaper: FlowgramWallpaper?
             var backgroundColors: [UInt32] = []
-            var patternWallpaper: TelegramWallpaper?
+            var patternWallpaper: FlowgramWallpaper?
             var patternIntensity: Int32 = 50
             let messageColors: [UInt32]
             let defaultMessagesColor: UIColor? = nil
             var rotation: Int32 = 0
             let animateMessageColors: Bool
             
-            func extractWallpaperParameters(_ wallpaper: TelegramWallpaper?) {
+            func extractWallpaperParameters(_ wallpaper: FlowgramWallpaper?) {
                 guard let wallpaper = wallpaper else {
                     return
                 }
@@ -442,11 +442,11 @@ public final class ThemeAccentColorController: ViewController {
             }
             
             if let themeReference = strongSelf.mode.themeReference {
-                var wallpaper: TelegramWallpaper
+                var wallpaper: FlowgramWallpaper
         
-                func extractBuiltinWallpaper(_ currentWallpaper: TelegramWallpaper) {
+                func extractBuiltinWallpaper(_ currentWallpaper: FlowgramWallpaper) {
                     if case let .builtin(settings) = currentWallpaper {
-                        var defaultPatternWallpaper: TelegramWallpaper?
+                        var defaultPatternWallpaper: FlowgramWallpaper?
                         
                         for wallpaper in wallpapers {
                             if case let .file(file) = wallpaper, file.slug == "JqSUrO0-mFIBAAAAWwTvLzoWGQI" {

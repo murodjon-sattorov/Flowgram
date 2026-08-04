@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import TextSelectionNode
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import ReactionSelectionNode
 import ContextUI

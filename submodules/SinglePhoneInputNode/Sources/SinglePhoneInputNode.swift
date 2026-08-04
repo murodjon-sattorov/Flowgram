@@ -2,8 +2,8 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
-import TelegramStringFormatting
+import FlowgramCore
+import FlowgramStringFormatting
 import PhoneNumberFormat
 
 private func removeDuplicatedPlus(_ text: String?) -> String {

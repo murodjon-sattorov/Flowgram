@@ -2,13 +2,13 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import LocalizedPeerData
 import PhotoResources
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextFormat
 import InvisibleInkDustNode
 import TextNodeWithEntities
@@ -322,7 +322,7 @@ public class ChatMessageThreadInfoNode: ASDisplayNode {
             var topicTitle = ""
             var topicIconId: Int64?
             var topicIconColor: Int32 = 0
-            if let _ = arguments.parentMessage.threadId, let channel = arguments.parentMessage.peers[arguments.parentMessage.id.peerId] as? TelegramChannel, channel.isForumOrMonoForum, let threadInfo = arguments.parentMessage.associatedThreadInfo {
+            if let _ = arguments.parentMessage.threadId, let channel = arguments.parentMessage.peers[arguments.parentMessage.id.peerId] as? FlowgramChannel, channel.isForumOrMonoForum, let threadInfo = arguments.parentMessage.associatedThreadInfo {
                 topicTitle = threadInfo.title
                 topicIconId = threadInfo.icon
                 topicIconColor = threadInfo.iconColor

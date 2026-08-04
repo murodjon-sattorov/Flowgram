@@ -1,6 +1,6 @@
 include "PeerId.fbs";
 
-namespace TelegramCore;
+namespace FlowgramCore;
 
 struct MessageId {
     peerId: PeerId (id: 0);

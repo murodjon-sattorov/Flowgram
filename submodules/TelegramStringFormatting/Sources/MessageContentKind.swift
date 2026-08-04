@@ -1,7 +1,7 @@
 import Foundation
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import PlatformRestrictionMatching
 import TextFormat
 
@@ -287,7 +287,7 @@ public func messageTextWithAttributes(message: EngineMessage) -> NSAttributedStr
             
             let currentDict = updatedString.attributes(at: range.lowerBound, effectiveRange: nil)
             var updatedAttributes: [NSAttributedString.Key: Any] = currentDict
-            updatedAttributes[ChatTextInputAttributes.customEmoji] = ChatTextInputTextCustomEmojiAttribute(interactivelySelectedFromPackId: nil, fileId: fileId, file: message.associatedMedia[EngineMedia.Id(namespace: Namespaces.Media.CloudFile, id: fileId)] as? TelegramMediaFile)
+            updatedAttributes[ChatTextInputAttributes.customEmoji] = ChatTextInputTextCustomEmojiAttribute(interactivelySelectedFromPackId: nil, fileId: fileId, file: message.associatedMedia[EngineMedia.Id(namespace: Namespaces.Media.CloudFile, id: fileId)] as? FlowgramMediaFile)
             
             let insertString = NSAttributedString(string: updatedString.attributedSubstring(from: range).string, attributes: updatedAttributes)
             updatedString.replaceCharacters(in: range, with: insertString)
@@ -429,9 +429,9 @@ public func mediaContentKind(_ media: EngineMedia, message: EngineMessage? = nil
                 return .image
             }
         case let .full(media):
-            if media is TelegramMediaImage {
+            if media is FlowgramMediaImage {
                 return .image
-            } else if media is TelegramMediaFile {
+            } else if media is FlowgramMediaFile {
                 return .video
             } else {
                 return nil

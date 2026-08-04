@@ -19,7 +19,7 @@ swift_library(
         "//submodules/GZip",
         "//submodules/LegacyComponents",
         "//submodules/Components/MultilineTextComponent:MultilineTextComponent",
-        "//submodules/TelegramUI/Components/Premium/PremiumStarComponent",
+        "//submodules/FlowgramUI/Components/Premium/PremiumStarComponent",
     ],
     visibility = [
         "//visibility:public",

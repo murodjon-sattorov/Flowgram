@@ -12,15 +12,15 @@ load("//build-system/bazel-utils:plist_fragment.bzl",
 
 load(
     "@build_configuration//:variables.bzl",
-    "telegram_bundle_id",
-    "telegram_aps_environment",
-    "telegram_team_id",
-    "telegram_enable_icloud",
-    "telegram_enable_siri",
-    "telegram_enable_watch",
+    "flowgram_bundle_id",
+    "flowgram_aps_environment",
+    "flowgram_team_id",
+    "flowgram_enable_icloud",
+    "flowgram_enable_siri",
+    "flowgram_enable_watch",
 )
 
-module_name = "TelegramCoreBuildTest"
+module_name = "FlowgramCoreBuildTest"
 
 swift_library(
     name = "Lib",
@@ -86,7 +86,7 @@ plist_fragment(
     <key>CFBundleIdentifier</key>
     <string>ph.telegra.Telegraph</string>
     <key>CFBundleName</key>
-    <string>Telegram</string>
+    <string>Flowgram</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleSignature</key>
@@ -154,7 +154,7 @@ ios_application(
         "//Tests/Common:LaunchScreen",
     ],
     extensions = [
-        "//Telegram:WidgetExtension",
+        "//Flowgram:WidgetExtension",
     ],
     deps = [
         "//Tests/Common:Main",

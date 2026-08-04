@@ -3,14 +3,14 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AccountContext
 import ShareController
 import AlertUI
 import PresentationDataUtils
 import SearchUI
-import TelegramPermissionsUI
+import FlowgramPermissionsUI
 import AppBundle
 import DeviceAccess
 

@@ -1,10 +1,10 @@
 import Foundation
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import TextFieldComponent
 import ChatContextQuery
 import AccountContext
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import SearchPeerMembers
 
 func textInputStateContextQueryRangeAndType(inputState: TextFieldComponent.InputState) -> [(NSRange, PossibleContextQueryTypes, NSRange?)] {
@@ -82,7 +82,7 @@ private func updatedContextQueryResultStateForQuery(context: AccountContext, cha
             signal = .single({ _ in return .stickers([]) })
         }
         
-        let stickerConfiguration = context.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration))
+        let stickerConfiguration = context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration))
         |> map { preferencesView -> StickersSearchConfiguration in
             let appConfiguration: AppConfiguration = preferencesView?.get(AppConfiguration.self) ?? .defaultValue
             return StickersSearchConfiguration.with(appConfiguration: appConfiguration)
@@ -236,7 +236,7 @@ private func updatedContextQueryResultStateForQuery(context: AccountContext, cha
             }
         }
     case let .emojiSearch(query, languageCode, range):
-        let hasPremium = context.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
+        let hasPremium = context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
         |> map { peer -> Bool in
             guard case let .user(user) = peer else {
                 return false
@@ -250,8 +250,8 @@ private func updatedContextQueryResultStateForQuery(context: AccountContext, cha
                 context.account.postbox.itemCollectionsView(orderedItemListCollectionIds: [], namespaces: [Namespaces.ItemCollection.CloudEmojiPacks], aroundIndex: nil, count: 10000000),
                 hasPremium
             )
-            |> map { view, hasPremium -> [(String, TelegramMediaFile?, String)] in
-                var result: [(String, TelegramMediaFile?, String)] = []
+            |> map { view, hasPremium -> [(String, FlowgramMediaFile?, String)] in
+                var result: [(String, FlowgramMediaFile?, String)] = []
                 
                 for entry in view.entries {
                     guard let item = entry.item as? StickerPackItem, !item.file.isPremiumEmoji || hasPremium else {
@@ -293,8 +293,8 @@ private func updatedContextQueryResultStateForQuery(context: AccountContext, cha
                     context.account.postbox.itemCollectionsView(orderedItemListCollectionIds: [], namespaces: [Namespaces.ItemCollection.CloudEmojiPacks], aroundIndex: nil, count: 10000000),
                     hasPremium
                 )
-                |> map { view, hasPremium -> [(String, TelegramMediaFile?, String)] in
-                    var result: [(String, TelegramMediaFile?, String)] = []
+                |> map { view, hasPremium -> [(String, FlowgramMediaFile?, String)] in
+                    var result: [(String, FlowgramMediaFile?, String)] = []
                     
                     var allEmoticons: [String: String] = [:]
                     for keyword in keywords {

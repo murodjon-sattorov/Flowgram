@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 public func updatePremiumPromoConfigurationOnce(account: Account) -> Signal<Void, NoError> {
@@ -65,9 +65,9 @@ private extension PremiumPromoConfiguration {
                 self.status = statusText
                 self.statusEntities = messageTextEntitiesFromApiEntities(statusEntities)
 
-                var videos: [String: TelegramMediaFile] = [:]
+                var videos: [String: FlowgramMediaFile] = [:]
                 for (key, document) in zip(videoSections, videoFiles) {
-                    if let file = telegramMediaFileFromApiDocument(document, altDocuments: []) {
+                    if let file = flowgramMediaFileFromApiDocument(document, altDocuments: []) {
                         videos[key] = file
                     }
                 }

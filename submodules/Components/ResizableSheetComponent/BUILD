@@ -14,8 +14,8 @@ swift_library(
         "//submodules/ComponentFlow:ComponentFlow",
         "//submodules/Components/ViewControllerComponent:ViewControllerComponent",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
-        "//submodules/TelegramUI/Components/DynamicCornerRadiusView",
-        "//submodules/TelegramUI/Components/EdgeEffect",
+        "//submodules/FlowgramUI/Components/DynamicCornerRadiusView",
+        "//submodules/FlowgramUI/Components/EdgeEffect",
     ],
     visibility = [
         "//visibility:public",

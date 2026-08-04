@@ -1,5 +1,5 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 
 public protocol LiveLocationSummaryManager {

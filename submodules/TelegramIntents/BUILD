@@ -1,8 +1,8 @@
 load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
 
 swift_library(
-    name = "TelegramIntents",
-    module_name = "TelegramIntents",
+    name = "FlowgramIntents",
+    module_name = "FlowgramIntents",
     srcs = glob([
         "Sources/**/*.swift",
     ]),
@@ -10,11 +10,11 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-    	"//submodules/TelegramCore:TelegramCore",
+    	"//submodules/FlowgramCore:FlowgramCore",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/Display:Display",
         "//submodules/AccountContext:AccountContext",
-        "//submodules/TelegramPresentationData:TelegramPresentationData",
+        "//submodules/FlowgramPresentationData:FlowgramPresentationData",
         "//submodules/AvatarNode:AvatarNode",
     ],
     visibility = [

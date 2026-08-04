@@ -12,14 +12,14 @@ swift_library(
     deps = [
         "//submodules/Display",
         "//submodules/AsyncDisplayKit",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/SSignalKit/SwiftSignalKit",
         "//submodules/PhotoResources",
         "//submodules/AppBundle",
         "//submodules/ContextUI",
         "//submodules/SoftwareVideo",
-        "//submodules/TelegramUI/Components/BatchVideoRendering",
-        "//submodules/TelegramUI/Components/GifVideoLayer",
+        "//submodules/FlowgramUI/Components/BatchVideoRendering",
+        "//submodules/FlowgramUI/Components/GifVideoLayer",
     ],
     visibility = [
         "//visibility:public",

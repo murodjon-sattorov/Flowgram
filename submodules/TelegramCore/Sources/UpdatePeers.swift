@@ -1,6 +1,6 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 func updatePeerChatInclusionWithMinTimestamp(transaction: Transaction, id: PeerId, minTimestamp: Int32, forceRootGroupIfNotExists: Bool) {
     let currentInclusion = transaction.getPeerChatListInclusion(id)
@@ -29,9 +29,9 @@ func updatePeerChatInclusionWithMinTimestamp(transaction: Transaction, id: PeerI
 }
 
 func minTimestampForPeerInclusion(_ peer: Peer) -> Int32? {
-    if let group = peer as? TelegramGroup {
+    if let group = peer as? FlowgramGroup {
         return group.creationDate
-    } else if let channel = peer as? TelegramChannel {
+    } else if let channel = peer as? FlowgramChannel {
         return channel.creationDate
     } else {
         return nil
@@ -48,8 +48,8 @@ func shouldKeepUserStoriesInFeed(peerId: PeerId, isContactOrMember: Bool) -> Boo
 func updatePeers(transaction: Transaction, accountPeerId: PeerId, peers: AccumulatedPeers) {
     var parsedPeers: [Peer] = []
     for (_, user) in peers.users {
-        if let telegramUser = TelegramUser.merge(transaction.getPeer(user.peerId) as? TelegramUser, rhs: user) {
-            parsedPeers.append(telegramUser)
+        if let flowgramUser = FlowgramUser.merge(transaction.getPeer(user.peerId) as? FlowgramUser, rhs: user) {
+            parsedPeers.append(flowgramUser)
             switch user {
             case let .user(userData):
                 let (flags, flags2, storiesMaxId) = (userData.flags, userData.flags2, userData.storiesMaxId)
@@ -74,7 +74,7 @@ func updatePeers(transaction: Transaction, accountPeerId: PeerId, peers: Accumul
                 
                 if !isMin {
                     let isContact = (flags & (1 << 11)) != 0
-                    _internal_updatePeerIsContact(transaction: transaction, user: telegramUser, isContact: isContact)
+                    _internal_updatePeerIsContact(transaction: transaction, user: flowgramUser, isContact: isContact)
                 }
             case .userEmpty:
                 break
@@ -115,7 +115,7 @@ func updatePeers(transaction: Transaction, accountPeerId: PeerId, peers: Accumul
     updatePeerPresences(transaction: transaction, accountPeerId: accountPeerId, peerPresences: peers.users)
 }
 
-func _internal_updatePeerIsContact(transaction: Transaction, user: TelegramUser, isContact: Bool) {
+func _internal_updatePeerIsContact(transaction: Transaction, user: FlowgramUser, isContact: Bool) {
     let previousValue = shouldKeepUserStoriesInFeed(peerId: user.id, isContactOrMember: transaction.isPeerContact(peerId: user.id))
     let updatedValue = shouldKeepUserStoriesInFeed(peerId: user.id, isContactOrMember: isContact)
     
@@ -163,7 +163,7 @@ func _internal_updatePeerIsContact(transaction: Transaction, user: TelegramUser,
     }
 }
 
-private func _internal_updateChannelMembership(transaction: Transaction, channel: TelegramChannel, isMember: Bool, justJoined: Bool) {
+private func _internal_updateChannelMembership(transaction: Transaction, channel: FlowgramChannel, isMember: Bool, justJoined: Bool) {
     if isMember, let storiesHidden = channel.storiesHidden {
         if storiesHidden {
             if transaction.storySubscriptionsContains(key: .filtered, peerId: channel.id) {
@@ -216,20 +216,20 @@ public func updatePeersCustom(transaction: Transaction, peers: [Peer], update: (
         
         var updated = updated
         
-        if let previous = previous as? TelegramUser, let updatedUser = updated as? TelegramUser {
-            updated = TelegramUser.merge(lhs: previous, rhs: updatedUser)
+        if let previous = previous as? FlowgramUser, let updatedUser = updated as? FlowgramUser {
+            updated = FlowgramUser.merge(lhs: previous, rhs: updatedUser)
         }
         
-        if let updatedChannel = updated as? TelegramChannel {
+        if let updatedChannel = updated as? FlowgramChannel {
             var wasMember = false
             var wasHidden: Bool?
-            if let previous = previous as? TelegramChannel {
+            if let previous = previous as? FlowgramChannel {
                 wasMember = previous.participationStatus == .member
                 wasHidden = previous.storiesHidden
                 updated = mergeChannel(lhs: previous, rhs: updatedChannel)
             }
             
-            if let updated = updated as? TelegramChannel {
+            if let updated = updated as? FlowgramChannel {
                 let isMember = updated.participationStatus == .member
                 if isMember != wasMember || updated.storiesHidden != wasHidden {
                     _internal_updateChannelMembership(transaction: transaction, channel: updated, isMember: isMember, justJoined: previous == nil || wasHidden == nil)
@@ -239,7 +239,7 @@ public func updatePeersCustom(transaction: Transaction, peers: [Peer], update: (
         
         switch peerId.namespace {
             case Namespaces.Peer.CloudUser:
-                if let updated = updated as? TelegramUser, let previous = previous as? TelegramUser {
+                if let updated = updated as? FlowgramUser, let previous = previous as? FlowgramUser {
                     if let storiesHidden = updated.storiesHidden, storiesHidden != previous.storiesHidden {
                         if storiesHidden {
                             if transaction.storySubscriptionsContains(key: .filtered, peerId: updated.id) {
@@ -273,7 +273,7 @@ public func updatePeersCustom(transaction: Transaction, peers: [Peer], update: (
                     }
                 }
             case Namespaces.Peer.CloudGroup:
-                if let group = updated as? TelegramGroup {
+                if let group = updated as? FlowgramGroup {
                     if group.flags.contains(.deactivated) {
                         transaction.updatePeerChatListInclusion(peerId, inclusion: .notIncluded)
                     } else {
@@ -288,7 +288,7 @@ public func updatePeersCustom(transaction: Transaction, peers: [Peer], update: (
                     assertionFailure()
                 }
             case Namespaces.Peer.CloudChannel:
-                if let channel = updated as? TelegramChannel {
+                if let channel = updated as? FlowgramChannel {
                     if case .personal = channel.accessHash {
                         switch channel.participationStatus {
                         case .member:
@@ -305,7 +305,7 @@ public func updatePeersCustom(transaction: Transaction, peers: [Peer], update: (
                     assertionFailure()
                 }
             case Namespaces.Peer.SecretChat:
-                if let secretChat = updated as? TelegramSecretChat {
+                if let secretChat = updated as? FlowgramSecretChat {
                     let isActive: Bool
                     switch secretChat.embeddedState {
                         case .active, .handshake:
@@ -329,7 +329,7 @@ public func updatePeersCustom(transaction: Transaction, peers: [Peer], update: (
 func updatePeerPresences(transaction: Transaction, accountPeerId: PeerId, peerPresences: [PeerId: Api.User]) {
     var parsedPresences: [PeerId: PeerPresence] = [:]
     for (peerId, user) in peerPresences {
-        guard let presence = TelegramUserPresence(apiUser: user) else {
+        guard let presence = FlowgramUserPresence(apiUser: user) else {
             continue
         }
         switch presence.status {
@@ -353,8 +353,8 @@ func updatePeerPresences(transaction: Transaction, accountPeerId: PeerId, peerPr
     parsedPresences.removeValue(forKey: accountPeerId)
         
     transaction.updatePeerPresencesInternal(presences: parsedPresences, merge: { previous, updated in
-        if let previous = previous as? TelegramUserPresence, let updated = updated as? TelegramUserPresence, previous.lastActivity != updated.lastActivity {
-            return TelegramUserPresence(status: updated.status, lastActivity: max(previous.lastActivity, updated.lastActivity))
+        if let previous = previous as? FlowgramUserPresence, let updated = updated as? FlowgramUserPresence, previous.lastActivity != updated.lastActivity {
+            return FlowgramUserPresence(status: updated.status, lastActivity: max(previous.lastActivity, updated.lastActivity))
         }
         return updated
     })
@@ -363,7 +363,7 @@ func updatePeerPresences(transaction: Transaction, accountPeerId: PeerId, peerPr
 func updatePeerPresencesClean(transaction: Transaction, accountPeerId: PeerId, peerPresences: [PeerId: UpdatedApiPresence]) {
     var parsedPresences: [PeerId: PeerPresence] = [:]
     for (peerId, status) in peerPresences {
-        let presence = TelegramUserPresence(apiStatus: status.status)
+        let presence = FlowgramUserPresence(apiStatus: status.status)
         switch presence.status {
         case .present:
             parsedPresences[peerId] = presence
@@ -380,8 +380,8 @@ func updatePeerPresencesClean(transaction: Transaction, accountPeerId: PeerId, p
     }
     
     transaction.updatePeerPresencesInternal(presences: parsedPresences, merge: { previous, updated in
-        if let previous = previous as? TelegramUserPresence, let updated = updated as? TelegramUserPresence, previous.lastActivity != updated.lastActivity {
-            return TelegramUserPresence(status: updated.status, lastActivity: max(previous.lastActivity, updated.lastActivity))
+        if let previous = previous as? FlowgramUserPresence, let updated = updated as? FlowgramUserPresence, previous.lastActivity != updated.lastActivity {
+            return FlowgramUserPresence(status: updated.status, lastActivity: max(previous.lastActivity, updated.lastActivity))
         }
         return updated
     })
@@ -394,7 +394,7 @@ func updatePeerPresenceLastActivities(transaction: Transaction, accountPeerId: P
     }
     for (peerId, timestamp) in activities {
         transaction.updatePeerPresenceInternal(peerId: peerId, update: { previous in
-            if let previous = previous as? TelegramUserPresence, previous.lastActivity < timestamp {
+            if let previous = previous as? FlowgramUserPresence, previous.lastActivity < timestamp {
                 var updatedStatus = previous.status
                 switch updatedStatus {
                     case let .present(until):
@@ -404,7 +404,7 @@ func updatePeerPresenceLastActivities(transaction: Transaction, accountPeerId: P
                     default:
                         break
                 }
-                return TelegramUserPresence(status: updatedStatus, lastActivity: timestamp)
+                return FlowgramUserPresence(status: updatedStatus, lastActivity: timestamp)
             }
             return previous
         })

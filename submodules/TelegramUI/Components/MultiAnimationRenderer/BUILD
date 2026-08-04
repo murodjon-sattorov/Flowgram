@@ -12,7 +12,7 @@ swift_library(
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/Display:Display",
-        "//submodules/TelegramUI/Components/AnimationCache:AnimationCache",
+        "//submodules/FlowgramUI/Components/AnimationCache:AnimationCache",
     ],
     visibility = [
         "//visibility:public",

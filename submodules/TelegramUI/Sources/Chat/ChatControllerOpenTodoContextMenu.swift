@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import Display
 import ContextUI
@@ -12,8 +12,8 @@ import ChatMessageItemCommon
 import AvatarNode
 import ChatControllerInteraction
 import Pasteboard
-import TelegramStringFormatting
-import TelegramPresentationData
+import FlowgramStringFormatting
+import FlowgramPresentationData
 import ChatPresentationInterfaceState
 
 private enum OptionsId: Hashable {
@@ -23,7 +23,7 @@ private enum OptionsId: Hashable {
 
 extension ChatControllerImpl {
     func openTodoItemContextMenu(todoItemId: Int32, params: ChatControllerInteraction.LongTapParams) -> Void {
-        guard let message = params.message, let todo = message.media.first(where: { $0 is TelegramMediaTodo }) as? TelegramMediaTodo, let todoItem = todo.items.first(where: { $0.id == todoItemId }), let contentNode = params.contentNode else {
+        guard let message = params.message, let todo = message.media.first(where: { $0 is FlowgramMediaTodo }) as? FlowgramMediaTodo, let todoItem = todo.items.first(where: { $0.id == todoItemId }), let contentNode = params.contentNode else {
             return
         }
         
@@ -161,7 +161,7 @@ extension ChatControllerImpl {
                 isReplyThreadHead = message.id == replyThreadMessage.effectiveTopId
             }
             
-            if message.id.namespace == Namespaces.Message.Cloud, let channel = message.peers[message.id.peerId] as? TelegramChannel, !channel.isMonoForum, !isReplyThreadHead {
+            if message.id.namespace == Namespaces.Message.Cloud, let channel = message.peers[message.id.peerId] as? FlowgramChannel, !channel.isMonoForum, !isReplyThreadHead {
                 items.append(.action(ContextMenuActionItem(text: self.presentationData.strings.Conversation_ContextMenuCopyLink, icon: { theme in
                     return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Link"), color: theme.contextMenu.primaryColor)
                 }, action: { [weak self] _, f in

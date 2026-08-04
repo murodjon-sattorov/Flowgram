@@ -1,10 +1,10 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import WallpaperBackgroundNode
 import ChatControllerInteraction

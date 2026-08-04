@@ -12,10 +12,10 @@ swift_library(
     deps = [
         "//submodules/AsyncDisplayKit",
         "//submodules/Display",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/AccountContext",
         "//submodules/ChatPresentationInterfaceState",
-        "//submodules/TelegramUI/Components/ChatControllerInteraction",
+        "//submodules/FlowgramUI/Components/ChatControllerInteraction",
     ],
     visibility = [
         "//visibility:public",

@@ -4,7 +4,7 @@ import Display
 import AsyncDisplayKit
 import ComponentFlow
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import PlainButtonComponent
 import MultilineTextComponent
 import LottieComponent

@@ -3,8 +3,8 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import RadialStatusNode
 import AnimatedCountLabelNode
 import AnimatedAvatarSetNode
@@ -143,7 +143,7 @@ public final class MessageReactionButtonsNode: ASDisplayNode {
         
         var hadStars = false
         var mappedReactions = reactions.reactions.map { reaction in
-            var centerAnimation: TelegramMediaFile?
+            var centerAnimation: FlowgramMediaFile?
             var animationFileId: Int64?
             
             switch reaction.value {
@@ -182,7 +182,7 @@ public final class MessageReactionButtonsNode: ASDisplayNode {
                     }
                 }
             } else {
-                if let channel = message.peers[message.id.peerId] as? TelegramChannel, case .broadcast = channel.info {
+                if let channel = message.peers[message.id.peerId] as? FlowgramChannel, case .broadcast = channel.info {
                 } else {
                     for recentPeer in reactions.recentPeers {
                         if recentPeer.value == reaction.value {
@@ -220,7 +220,7 @@ public final class MessageReactionButtonsNode: ASDisplayNode {
             )
         }
         if !"".isEmpty && !hadStars {
-            var centerAnimation: TelegramMediaFile?
+            var centerAnimation: FlowgramMediaFile?
             let animationFileId: Int64? = nil
             
             if let availableReactions = availableReactions {

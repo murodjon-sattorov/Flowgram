@@ -10,9 +10,9 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramPresentationData",
-        "//submodules/TelegramUIPreferences",
-        "//submodules/TelegramUI/Components/GlassBackgroundComponent",
+        "//submodules/FlowgramPresentationData",
+        "//submodules/FlowgramUIPreferences",
+        "//submodules/FlowgramUI/Components/GlassBackgroundComponent",
     ],
     visibility = [
         "//visibility:public",

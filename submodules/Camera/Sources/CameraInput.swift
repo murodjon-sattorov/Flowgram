@@ -1,5 +1,5 @@
 import AVFoundation
-import TelegramCore
+import FlowgramCore
 
 class CameraInput {
     var videoInput: AVCaptureDeviceInput?

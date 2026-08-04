@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 private final class ManagedSynchronizePinnedChatsOperationsHelper {
@@ -190,7 +190,7 @@ private func synchronizePinnedChats(transaction: Transaction, postbox: Postbox, 
                     channelStates[peerId] = apiChannelPts
                 }
                 
-                notificationSettings[peerId] = TelegramPeerNotificationSettings(apiSettings: apiNotificationSettings)
+                notificationSettings[peerId] = FlowgramPeerNotificationSettings(apiSettings: apiNotificationSettings)
                 
                 ttlPeriods[peerId] = .known(apiTtlPeriod.flatMap(CachedPeerAutoremoveTimeout.Value.init(peerValue:)))
             }

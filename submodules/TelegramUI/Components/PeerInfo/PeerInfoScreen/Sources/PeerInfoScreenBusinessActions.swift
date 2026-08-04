@@ -3,7 +3,7 @@ import UIKit
 import Display
 import AccountContext
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import ContextUI
 import UndoUI
@@ -17,7 +17,7 @@ extension PeerInfoScreenNode {
             return
         }
         
-        var businessHours: TelegramBusinessHours?
+        var businessHours: FlowgramBusinessHours?
         if let cachedData = cachedData as? CachedUserData {
             businessHours = cachedData.businessHours
         }
@@ -97,7 +97,7 @@ extension PeerInfoScreenNode {
             return
         }
         
-        var businessLocation: TelegramBusinessLocation?
+        var businessLocation: FlowgramBusinessLocation?
         if let cachedData = cachedData as? CachedUserData {
             businessLocation = cachedData.businessLocation
         }

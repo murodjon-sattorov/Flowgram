@@ -1,9 +1,9 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramAudio
+import FlowgramAudio
 import Display
 
 public enum CallAlreadyInProgressType {

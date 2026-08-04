@@ -3,8 +3,8 @@ import UIKit
 import AsyncDisplayKit
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AccountContext
 import ChatListUI
 import SegmentedControlNode

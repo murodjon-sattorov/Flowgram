@@ -1,9 +1,9 @@
 import Postbox
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 import Foundation
 
-public func smallestVideoRepresentation(_ representations: [TelegramMediaImage.VideoRepresentation]) -> TelegramMediaImage.VideoRepresentation? {
+public func smallestVideoRepresentation(_ representations: [FlowgramMediaImage.VideoRepresentation]) -> FlowgramMediaImage.VideoRepresentation? {
     if representations.count == 0 {
         return nil
     } else {
@@ -22,7 +22,7 @@ public func smallestVideoRepresentation(_ representations: [TelegramMediaImage.V
     }
 }
 
-public func smallestImageRepresentation(_ representations: [TelegramMediaImageRepresentation]) -> TelegramMediaImageRepresentation? {
+public func smallestImageRepresentation(_ representations: [FlowgramMediaImageRepresentation]) -> FlowgramMediaImageRepresentation? {
     if representations.count == 0 {
         return nil
     } else {
@@ -41,7 +41,7 @@ public func smallestImageRepresentation(_ representations: [TelegramMediaImageRe
     }
 }
 
-public func largestImageRepresentation(_ representations: [TelegramMediaImageRepresentation]) -> TelegramMediaImageRepresentation? {
+public func largestImageRepresentation(_ representations: [FlowgramMediaImageRepresentation]) -> FlowgramMediaImageRepresentation? {
     if representations.count == 0 {
         return nil
     } else {
@@ -60,7 +60,7 @@ public func largestImageRepresentation(_ representations: [TelegramMediaImageRep
     }
 }
 
-public func imageRepresentationLargerThan(_ representations: [TelegramMediaImageRepresentation], size: PixelDimensions) -> TelegramMediaImageRepresentation? {
+public func imageRepresentationLargerThan(_ representations: [FlowgramMediaImageRepresentation], size: PixelDimensions) -> FlowgramMediaImageRepresentation? {
     if representations.count == 0 {
         return nil
     } else {
@@ -88,7 +88,7 @@ public func imageRepresentationLargerThan(_ representations: [TelegramMediaImage
     }
 }
 
-public func progressiveImageRepresentation(_ representations: [TelegramMediaImageRepresentation]) -> TelegramMediaImageRepresentation? {
+public func progressiveImageRepresentation(_ representations: [FlowgramMediaImageRepresentation]) -> FlowgramMediaImageRepresentation? {
     for representation in representations {
         if representation.progressiveSizes.count > 1 {
             return representation
@@ -111,9 +111,9 @@ public func parseMediaData(data: Data) -> Media? {
     
     if let parseBuffer = parseBuffer, let object = Api.parse(parseBuffer) {
         if let photo = object as? Api.Photo {
-            return telegramMediaImageFromApiPhoto(photo)
+            return flowgramMediaImageFromApiPhoto(photo)
         } else if let document = object as? Api.Document {
-            return telegramMediaFileFromApiDocument(document, altDocuments: [])
+            return flowgramMediaFileFromApiDocument(document, altDocuments: [])
         }
     }
     return nil

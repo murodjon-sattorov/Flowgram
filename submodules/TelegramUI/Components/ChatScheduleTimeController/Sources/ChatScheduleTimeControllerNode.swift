@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramStringFormatting
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramStringFormatting
 import TextFormat
 import AccountContext
 import SolidRoundedButtonNode

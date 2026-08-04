@@ -4,9 +4,9 @@ import Display
 import ComponentFlow
 import SwiftSignalKit
 import ViewControllerComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import ButtonComponent
 import PresentationDataUtils
@@ -60,7 +60,7 @@ private struct ParticipantRight: OptionSet {
     static let changeInfo = ParticipantRight(rawValue: 1 << 4)
 }
 
-private func rightsFromBannedRights(_ rights: TelegramChatBannedRightsFlags) -> (participantRights: ParticipantRight, mediaRights: MediaRight) {
+private func rightsFromBannedRights(_ rights: FlowgramChatBannedRightsFlags) -> (participantRights: ParticipantRight, mediaRights: MediaRight) {
     var participantResult: ParticipantRight = [
         .sendMessages,
         .addMembers,
@@ -124,8 +124,8 @@ private func rightsFromBannedRights(_ rights: TelegramChatBannedRightsFlags) -> 
     return (participantResult, mediaResult)
 }
 
-private func rightFlagsFromRights(participantRights: ParticipantRight, mediaRights: MediaRight) -> TelegramChatBannedRightsFlags {
-    var result: TelegramChatBannedRightsFlags = []
+private func rightFlagsFromRights(participantRights: ParticipantRight, mediaRights: MediaRight) -> FlowgramChatBannedRightsFlags {
+    var result: FlowgramChatBannedRightsFlags = []
     
     if !participantRights.contains(.sendMessages) {
         result.insert(.banSendText)
@@ -1031,7 +1031,7 @@ private final class AdminUserActionsSheetComponent: Component {
             var deleteAllFromPeers: [EnginePeer.Id] = []
             var deleteAllReactionsFromPeers: [EnginePeer.Id] = []
             var banPeers: [EnginePeer.Id] = []
-            var updateBannedRights: [EnginePeer.Id: TelegramChatBannedRights] = [:]
+            var updateBannedRights: [EnginePeer.Id: FlowgramChatBannedRights] = [:]
             
             for id in self.optionReportSelectedPeers.sorted() {
                 reportSpamPeers.append(id)
@@ -1050,7 +1050,7 @@ private final class AdminUserActionsSheetComponent: Component {
                 }
             } else {
                 let banFlags = rightFlagsFromRights(participantRights: self.participantRights, mediaRights: self.mediaRights)
-                let bannedRights = TelegramChatBannedRights(flags: banFlags, untilDate: Int32.max)
+                let bannedRights = FlowgramChatBannedRights(flags: banFlags, untilDate: Int32.max)
                 for id in self.optionBanSelectedPeers.sorted() {
                     updateBannedRights[id] = bannedRights
                 }
@@ -1544,9 +1544,9 @@ public class AdminUserActionsSheet: ViewControllerComponentContainer {
         public let deleteAllFromPeers: [EnginePeer.Id]
         public let deleteAllReactionsFromPeers: [EnginePeer.Id]
         public let banPeers: [EnginePeer.Id]
-        public let updateBannedRights: [EnginePeer.Id: TelegramChatBannedRights]
+        public let updateBannedRights: [EnginePeer.Id: FlowgramChatBannedRights]
         
-        init(reportSpamPeers: [EnginePeer.Id], deleteAllFromPeers: [EnginePeer.Id], deleteAllReactionsFromPeers: [EnginePeer.Id], banPeers: [EnginePeer.Id], updateBannedRights: [EnginePeer.Id: TelegramChatBannedRights]) {
+        init(reportSpamPeers: [EnginePeer.Id], deleteAllFromPeers: [EnginePeer.Id], deleteAllReactionsFromPeers: [EnginePeer.Id], banPeers: [EnginePeer.Id], updateBannedRights: [EnginePeer.Id: FlowgramChatBannedRights]) {
             self.reportSpamPeers = reportSpamPeers
             self.deleteAllFromPeers = deleteAllFromPeers
             self.deleteAllReactionsFromPeers = deleteAllReactionsFromPeers

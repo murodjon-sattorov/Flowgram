@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import MultilineTextComponent
 import BundleIconComponent
@@ -110,7 +110,7 @@ public final class InfoParagraphComponent: CombinedComponent {
                 bold: MarkdownAttributeSet(font: boldTextFont, textColor: textColor),
                 link: MarkdownAttributeSet(font: textFont, textColor: accentColor),
                 linkAttribute: { contents in
-                    return (TelegramTextAttributes.URL, contents)
+                    return (FlowgramTextAttributes.URL, contents)
                 }
             )
                         
@@ -121,8 +121,8 @@ public final class InfoParagraphComponent: CombinedComponent {
                     maximumNumberOfLines: 0,
                     lineSpacing: 0.2,
                     highlightAction: { attributes in
-                        if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                            return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                        if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                            return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                         } else {
                             return nil
                         }

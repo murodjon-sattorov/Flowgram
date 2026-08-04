@@ -1,18 +1,18 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ChatPresentationInterfaceState
 import AccessoryPanelNode
 import AppBundle
 
 final class WebpagePreviewAccessoryPanelNode: AccessoryPanelNode {
-    private(set) var webpage: TelegramMediaWebpage
+    private(set) var webpage: FlowgramMediaWebpage
     private(set) var url: String
     
     let closeButton: HighlightableButtonNode
@@ -29,7 +29,7 @@ final class WebpagePreviewAccessoryPanelNode: AccessoryPanelNode {
     
     private var validLayout: (size: CGSize, inset: CGFloat, interfaceState: ChatPresentationInterfaceState)?
     
-    init(context: AccountContext, url: String, webpage: TelegramMediaWebpage, theme: PresentationTheme, strings: PresentationStrings) {
+    init(context: AccountContext, url: String, webpage: FlowgramMediaWebpage, theme: PresentationTheme, strings: PresentationStrings) {
         self.url = url
         self.webpage = webpage
         self.theme = theme
@@ -114,7 +114,7 @@ final class WebpagePreviewAccessoryPanelNode: AccessoryPanelNode {
         }
     }
     
-    func replaceWebpage(url: String, webpage: TelegramMediaWebpage) {
+    func replaceWebpage(url: String, webpage: FlowgramMediaWebpage) {
         if self.url != url || !self.webpage.isEqual(to: webpage) {
             self.url = url
             self.webpage = webpage

@@ -5,8 +5,8 @@ import Display
 import ComponentFlow
 import SearchBarNode
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AccountContext
 import ChatPresentationInterfaceState
 import EntityKeyboard
@@ -165,7 +165,7 @@ public final class PaneSearchContainerNode: ASDisplayNode, EntitySearchContainer
                     return nil
                 }
 
-                var maybeFile: TelegramMediaFile?
+                var maybeFile: FlowgramMediaFile?
                 if let item = item as? StickerPreviewPeekItem {
                     switch item {
                     case let .found(foundItem):

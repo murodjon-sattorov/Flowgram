@@ -3,25 +3,25 @@ import Postbox
 public enum EngineMedia: Equatable {
     public typealias Id = MediaId
 
-    case image(TelegramMediaImage)
-    case file(TelegramMediaFile)
-    case geo(TelegramMediaMap)
-    case contact(TelegramMediaContact)
-    case action(TelegramMediaAction)
-    case dice(TelegramMediaDice)
-    case expiredContent(TelegramMediaExpiredContent)
-    case game(TelegramMediaGame)
-    case invoice(TelegramMediaInvoice)
-    case poll(TelegramMediaPoll)
-    case unsupported(TelegramMediaUnsupported)
-    case webFile(TelegramMediaWebFile)
-    case webpage(TelegramMediaWebpage)
-    case story(TelegramMediaStory)
-    case giveaway(TelegramMediaGiveaway)
-    case giveawayResults(TelegramMediaGiveawayResults)
-    case paidContent(TelegramMediaPaidContent)
-    case todo(TelegramMediaTodo)
-    case liveStream(TelegramMediaLiveStream)
+    case image(FlowgramMediaImage)
+    case file(FlowgramMediaFile)
+    case geo(FlowgramMediaMap)
+    case contact(FlowgramMediaContact)
+    case action(FlowgramMediaAction)
+    case dice(FlowgramMediaDice)
+    case expiredContent(FlowgramMediaExpiredContent)
+    case game(FlowgramMediaGame)
+    case invoice(FlowgramMediaInvoice)
+    case poll(FlowgramMediaPoll)
+    case unsupported(FlowgramMediaUnsupported)
+    case webFile(FlowgramMediaWebFile)
+    case webpage(FlowgramMediaWebpage)
+    case story(FlowgramMediaStory)
+    case giveaway(FlowgramMediaGiveaway)
+    case giveawayResults(FlowgramMediaGiveawayResults)
+    case paidContent(FlowgramMediaPaidContent)
+    case todo(FlowgramMediaTodo)
+    case liveStream(FlowgramMediaLiveStream)
 }
 
 public extension EngineMedia {
@@ -72,43 +72,43 @@ public extension EngineMedia {
 public extension EngineMedia {
     init(_ media: Media) {
         switch media {
-        case let image as TelegramMediaImage:
+        case let image as FlowgramMediaImage:
             self = .image(image)
-        case let file as TelegramMediaFile:
+        case let file as FlowgramMediaFile:
             self = .file(file)
-        case let geo as TelegramMediaMap:
+        case let geo as FlowgramMediaMap:
             self = .geo(geo)
-        case let contact as TelegramMediaContact:
+        case let contact as FlowgramMediaContact:
             self = .contact(contact)
-        case let action as TelegramMediaAction:
+        case let action as FlowgramMediaAction:
             self = .action(action)
-        case let dice as TelegramMediaDice:
+        case let dice as FlowgramMediaDice:
             self = .dice(dice)
-        case let expiredContent as TelegramMediaExpiredContent:
+        case let expiredContent as FlowgramMediaExpiredContent:
             self = .expiredContent(expiredContent)
-        case let game as TelegramMediaGame:
+        case let game as FlowgramMediaGame:
             self = .game(game)
-        case let invoice as TelegramMediaInvoice:
+        case let invoice as FlowgramMediaInvoice:
             self = .invoice(invoice)
-        case let poll as TelegramMediaPoll:
+        case let poll as FlowgramMediaPoll:
             self = .poll(poll)
-        case let unsupported as TelegramMediaUnsupported:
+        case let unsupported as FlowgramMediaUnsupported:
             self = .unsupported(unsupported)
-        case let webFile as TelegramMediaWebFile:
+        case let webFile as FlowgramMediaWebFile:
             self = .webFile(webFile)
-        case let webpage as TelegramMediaWebpage:
+        case let webpage as FlowgramMediaWebpage:
             self = .webpage(webpage)
-        case let story as TelegramMediaStory:
+        case let story as FlowgramMediaStory:
             self = .story(story)
-        case let giveaway as TelegramMediaGiveaway:
+        case let giveaway as FlowgramMediaGiveaway:
             self = .giveaway(giveaway)
-        case let giveawayResults as TelegramMediaGiveawayResults:
+        case let giveawayResults as FlowgramMediaGiveawayResults:
             self = .giveawayResults(giveawayResults)
-        case let paidContent as TelegramMediaPaidContent:
+        case let paidContent as FlowgramMediaPaidContent:
             self = .paidContent(paidContent)
-        case let todo as TelegramMediaTodo:
+        case let todo as FlowgramMediaTodo:
             self = .todo(todo)
-        case let liveStream as TelegramMediaLiveStream:
+        case let liveStream as FlowgramMediaLiveStream:
             self = .liveStream(liveStream)
         default:
             preconditionFailure()

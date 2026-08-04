@@ -1,5 +1,5 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 
 public enum PremiumIntroSource {
     case settings
@@ -19,7 +19,7 @@ public enum PremiumIntroSource {
     case about
     case deeplink(String?)
     case profile(EnginePeer.Id)
-    case emojiStatus(EnginePeer.Id, Int64, TelegramMediaFile?, LoadedStickerPack?)
+    case emojiStatus(EnginePeer.Id, Int64, FlowgramMediaFile?, LoadedStickerPack?)
     case voiceToText
     case fasterDownload
     case translation
@@ -46,16 +46,16 @@ public enum PremiumIntroSource {
     case copyProtection
     case aiTools
     case auth(String, Int32)
-    case premiumGift(TelegramMediaFile)
+    case premiumGift(FlowgramMediaFile)
 }
 
 public enum PremiumGiftSource: Equatable {
     case profile
     case attachMenu
-    case settings([EnginePeer.Id: TelegramBirthday]?)
-    case chatList([EnginePeer.Id: TelegramBirthday]?)
-    case stars([EnginePeer.Id: TelegramBirthday]?)
-    case starGiftTransfer([EnginePeer.Id: TelegramBirthday]?, StarGiftReference, StarGift.UniqueGift, Int64, Int32?, Bool)
+    case settings([EnginePeer.Id: FlowgramBirthday]?)
+    case chatList([EnginePeer.Id: FlowgramBirthday]?)
+    case stars([EnginePeer.Id: FlowgramBirthday]?)
+    case starGiftTransfer([EnginePeer.Id: FlowgramBirthday]?, StarGiftReference, StarGift.UniqueGift, Int64, Int32?, Bool)
     case channelBoost
     case deeplink(String?)
 }

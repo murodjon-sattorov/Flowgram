@@ -2,8 +2,8 @@ import Foundation
 import UIKit
 import Display
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import AccountContext
 import ComponentFlow
 
@@ -30,14 +30,14 @@ public final class BirthdayPickerComponent: Component {
         
     public let theme: Theme
     public let strings: PresentationStrings
-    public let value: TelegramBirthday
-    public let valueUpdated: (TelegramBirthday) -> Void
+    public let value: FlowgramBirthday
+    public let valueUpdated: (FlowgramBirthday) -> Void
         
     public init(
         theme: Theme,
         strings: PresentationStrings,
-        value: TelegramBirthday,
-        valueUpdated: @escaping (TelegramBirthday) -> Void
+        value: FlowgramBirthday,
+        valueUpdated: @escaping (FlowgramBirthday) -> Void
     ) {
         self.theme = theme
         self.strings = strings
@@ -68,7 +68,7 @@ public final class BirthdayPickerComponent: Component {
         }
         
         private let calendar = Calendar(identifier: .gregorian)
-        private var value = TelegramBirthday(day: 1, month: 1, year: nil)
+        private var value = FlowgramBirthday(day: 1, month: 1, year: nil)
         private var minYear: Int32 = 1900
         private let maxYear: Int32
         
@@ -256,16 +256,16 @@ public final class BirthdayPickerComponent: Component {
     }
 }
 
-private extension TelegramBirthday {
-    func withUpdated(day: Int32) -> TelegramBirthday {
-        return TelegramBirthday(day: day, month: self.month, year: self.year)
+private extension FlowgramBirthday {
+    func withUpdated(day: Int32) -> FlowgramBirthday {
+        return FlowgramBirthday(day: day, month: self.month, year: self.year)
     }
     
-    func withUpdated(month: Int32) -> TelegramBirthday {
-        return TelegramBirthday(day: self.day, month: month, year: self.year)
+    func withUpdated(month: Int32) -> FlowgramBirthday {
+        return FlowgramBirthday(day: self.day, month: month, year: self.year)
     }
     
-    func withUpdated(year: Int32?) -> TelegramBirthday {
-        return TelegramBirthday(day: self.day, month: self.month, year: year)
+    func withUpdated(year: Int32?) -> FlowgramBirthday {
+        return FlowgramBirthday(day: self.day, month: self.month, year: year)
     }
 }

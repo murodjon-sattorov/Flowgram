@@ -3,8 +3,8 @@ import UIKit
 import Display
 import ComponentFlow
 import AccountContext
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import GlassBackgroundComponent
 
 public final class ChatFloatingTopicsPanel: Component {

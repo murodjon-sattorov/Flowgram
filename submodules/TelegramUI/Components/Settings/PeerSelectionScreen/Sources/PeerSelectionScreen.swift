@@ -3,9 +3,9 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import MergeLists
 import ItemListUI
 import PresentationDataUtils
@@ -696,9 +696,9 @@ final class PeerSelectionScreenComponent: Component {
 public final class PeerSelectionScreen: ViewControllerComponentContainer {
     public final class InitialData {
         public let channelId: EnginePeer.Id?
-        public let channels: [TelegramAdminedPublicChannel]?
+        public let channels: [FlowgramAdminedPublicChannel]?
         
-        init(channelId: EnginePeer.Id?, channels: [TelegramAdminedPublicChannel]?) {
+        init(channelId: EnginePeer.Id?, channels: [FlowgramAdminedPublicChannel]?) {
             self.channelId = channelId
             self.channels = channels
         }
@@ -748,9 +748,9 @@ public final class PeerSelectionScreen: ViewControllerComponentContainer {
     deinit {
     }
     
-    public static func initialData(context: AccountContext, channels: [TelegramAdminedPublicChannel]?) -> Signal<InitialData, NoError> {
+    public static func initialData(context: AccountContext, channels: [FlowgramAdminedPublicChannel]?) -> Signal<InitialData, NoError> {
         return context.engine.data.get(
-            TelegramEngine.EngineData.Item.Peer.PersonalChannel(id: context.account.peerId)
+            FlowgramEngine.EngineData.Item.Peer.PersonalChannel(id: context.account.peerId)
         )
         |> map { personalChannel -> InitialData in
             var channelId: EnginePeer.Id?

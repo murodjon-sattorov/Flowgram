@@ -48,7 +48,7 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramCore/FlatBuffers",
+        "//submodules/FlowgramCore/FlatBuffers",
     ],
     visibility = [
         "//visibility:public",

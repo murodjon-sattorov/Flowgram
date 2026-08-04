@@ -3,9 +3,9 @@ import UIKit
 import Display
 import SSignalKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import LegacyComponents
-import TelegramPresentationData
+import FlowgramPresentationData
 import DeviceAccess
 import AccountContext
 import LocalMediaResources
@@ -61,8 +61,8 @@ public class LegacyWallpaperItem: NSObject, TGMediaEditableItem, TGMediaSelectab
     
     let asset: PHAsset
     let screenImage: UIImage
-    private(set) var thumbnailResource: TelegramMediaResource?
-    private(set) var imageResource: TelegramMediaResource?
+    private(set) var thumbnailResource: FlowgramMediaResource?
+    private(set) var imageResource: FlowgramMediaResource?
     let dimensions: CGSize
 
     public init(asset: PHAsset, screenImage: UIImage, dimensions: CGSize) {

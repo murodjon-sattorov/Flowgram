@@ -1,9 +1,9 @@
 import Foundation
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import UIKit
 import OverlayStatusController
 import PresentationDataUtils
@@ -139,7 +139,7 @@ extension ChatControllerImpl {
     
     func openMediaMessageContext(message: EngineMessage) async {
         guard let peer = await self.context.engine.data.get(
-            TelegramEngine.EngineData.Item.Peer.Peer(id: message.id.peerId)
+            FlowgramEngine.EngineData.Item.Peer.Peer(id: message.id.peerId)
         ).get() else {
             return
         }

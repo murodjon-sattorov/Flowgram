@@ -1,10 +1,10 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import PeerInfoAvatarListNode
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import ContextUI
 import AccountContext
 import Display

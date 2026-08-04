@@ -1,21 +1,21 @@
 import Foundation
-import TelegramApi
+import FlowgramApi
 import Postbox
 import SwiftSignalKit
 import FlatBuffers
 import FlatSerialization
 
-private func generateStarsReactionFile(kind: Int, isAnimatedSticker: Bool) -> TelegramMediaFile {
+private func generateStarsReactionFile(kind: Int, isAnimatedSticker: Bool) -> FlowgramMediaFile {
     let baseId: Int64 = 52343278047832950 + 10
     let fileId = baseId + Int64(kind)
     
-    var attributes: [TelegramMediaFileAttribute] = []
-    attributes.append(TelegramMediaFileAttribute.FileName(fileName: isAnimatedSticker ? "sticker.tgs" : "sticker.webp"))
+    var attributes: [FlowgramMediaFileAttribute] = []
+    attributes.append(FlowgramMediaFileAttribute.FileName(fileName: isAnimatedSticker ? "sticker.tgs" : "sticker.webp"))
     if !isAnimatedSticker {
         attributes.append(.CustomEmoji(isPremium: false, isSingleColor: false, alt: ".", packReference: nil))
     }
     
-    return TelegramMediaFile(
+    return FlowgramMediaFile(
         fileId: MediaId(namespace: Namespaces.Media.CloudFile, id: fileId),
         partialReference: nil,
         resource: LocalFileMediaResource(fileId: fileId),
@@ -73,38 +73,38 @@ public final class AvailableReactions: Equatable, Codable {
         public let isPremium: Bool
         public let value: MessageReaction.Reaction
         public let title: String
-        public let staticIcon: TelegramMediaFile.Accessor
-        public let appearAnimation: TelegramMediaFile.Accessor
-        public let selectAnimation: TelegramMediaFile.Accessor
-        public let activateAnimation: TelegramMediaFile.Accessor
-        public let effectAnimation: TelegramMediaFile.Accessor
-        public let aroundAnimation: TelegramMediaFile.Accessor?
-        public let centerAnimation: TelegramMediaFile.Accessor?
+        public let staticIcon: FlowgramMediaFile.Accessor
+        public let appearAnimation: FlowgramMediaFile.Accessor
+        public let selectAnimation: FlowgramMediaFile.Accessor
+        public let activateAnimation: FlowgramMediaFile.Accessor
+        public let effectAnimation: FlowgramMediaFile.Accessor
+        public let aroundAnimation: FlowgramMediaFile.Accessor?
+        public let centerAnimation: FlowgramMediaFile.Accessor?
         
         public init(
             isEnabled: Bool,
             isPremium: Bool,
             value: MessageReaction.Reaction,
             title: String,
-            staticIcon: TelegramMediaFile,
-            appearAnimation: TelegramMediaFile,
-            selectAnimation: TelegramMediaFile,
-            activateAnimation: TelegramMediaFile,
-            effectAnimation: TelegramMediaFile,
-            aroundAnimation: TelegramMediaFile?,
-            centerAnimation: TelegramMediaFile?
+            staticIcon: FlowgramMediaFile,
+            appearAnimation: FlowgramMediaFile,
+            selectAnimation: FlowgramMediaFile,
+            activateAnimation: FlowgramMediaFile,
+            effectAnimation: FlowgramMediaFile,
+            aroundAnimation: FlowgramMediaFile?,
+            centerAnimation: FlowgramMediaFile?
         ) {
             self.isEnabled = isEnabled
             self.isPremium = isPremium
             self.value = value
             self.title = title
-            self.staticIcon = TelegramMediaFile.Accessor(staticIcon)
-            self.appearAnimation = TelegramMediaFile.Accessor(appearAnimation)
-            self.selectAnimation = TelegramMediaFile.Accessor(selectAnimation)
-            self.activateAnimation = TelegramMediaFile.Accessor(activateAnimation)
-            self.effectAnimation = TelegramMediaFile.Accessor(effectAnimation)
-            self.aroundAnimation = aroundAnimation.flatMap(TelegramMediaFile.Accessor.init)
-            self.centerAnimation = centerAnimation.flatMap(TelegramMediaFile.Accessor.init)
+            self.staticIcon = FlowgramMediaFile.Accessor(staticIcon)
+            self.appearAnimation = FlowgramMediaFile.Accessor(appearAnimation)
+            self.selectAnimation = FlowgramMediaFile.Accessor(selectAnimation)
+            self.activateAnimation = FlowgramMediaFile.Accessor(activateAnimation)
+            self.effectAnimation = FlowgramMediaFile.Accessor(effectAnimation)
+            self.aroundAnimation = aroundAnimation.flatMap(FlowgramMediaFile.Accessor.init)
+            self.centerAnimation = centerAnimation.flatMap(FlowgramMediaFile.Accessor.init)
         }
         
         public static func ==(lhs: Reaction, rhs: Reaction) -> Bool {
@@ -160,58 +160,58 @@ public final class AvailableReactions: Equatable, Codable {
             
             if let staticIconData = try container.decodeIfPresent(Data.self, forKey: .staticIconData) {
                 var byteBuffer = ByteBuffer(data: staticIconData)
-                self.staticIcon = TelegramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as TelegramCore_TelegramMediaFile, staticIconData)
+                self.staticIcon = FlowgramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as FlowgramCore_FlowgramMediaFile, staticIconData)
             } else {
                 let staticIconData = try container.decode(AdaptedPostboxDecoder.RawObjectData.self, forKey: .staticIcon)
-                self.staticIcon = TelegramMediaFile.Accessor(TelegramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: staticIconData.data))))
+                self.staticIcon = FlowgramMediaFile.Accessor(FlowgramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: staticIconData.data))))
             }
             
             if let appearAnimationData = try container.decodeIfPresent(Data.self, forKey: .appearAnimationData) {
                 var byteBuffer = ByteBuffer(data: appearAnimationData)
-                self.appearAnimation = TelegramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as TelegramCore_TelegramMediaFile, appearAnimationData)
+                self.appearAnimation = FlowgramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as FlowgramCore_FlowgramMediaFile, appearAnimationData)
             } else {
                 let appearAnimationData = try container.decode(AdaptedPostboxDecoder.RawObjectData.self, forKey: .appearAnimation)
-                self.appearAnimation = TelegramMediaFile.Accessor(TelegramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: appearAnimationData.data))))
+                self.appearAnimation = FlowgramMediaFile.Accessor(FlowgramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: appearAnimationData.data))))
             }
             
             if let selectAnimationData = try container.decodeIfPresent(Data.self, forKey: .selectAnimationData) {
                 var byteBuffer = ByteBuffer(data: selectAnimationData)
-                self.selectAnimation = TelegramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as TelegramCore_TelegramMediaFile, selectAnimationData)
+                self.selectAnimation = FlowgramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as FlowgramCore_FlowgramMediaFile, selectAnimationData)
             } else {
                 let selectAnimationData = try container.decode(AdaptedPostboxDecoder.RawObjectData.self, forKey: .selectAnimation)
-                self.selectAnimation = TelegramMediaFile.Accessor(TelegramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: selectAnimationData.data))))
+                self.selectAnimation = FlowgramMediaFile.Accessor(FlowgramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: selectAnimationData.data))))
             }
             
             if let activateAnimationData = try container.decodeIfPresent(Data.self, forKey: .activateAnimationData) {
                 var byteBuffer = ByteBuffer(data: activateAnimationData)
-                self.activateAnimation = TelegramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as TelegramCore_TelegramMediaFile, activateAnimationData)
+                self.activateAnimation = FlowgramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as FlowgramCore_FlowgramMediaFile, activateAnimationData)
             } else {
                 let activateAnimationData = try container.decode(AdaptedPostboxDecoder.RawObjectData.self, forKey: .activateAnimation)
-                self.activateAnimation = TelegramMediaFile.Accessor(TelegramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: activateAnimationData.data))))
+                self.activateAnimation = FlowgramMediaFile.Accessor(FlowgramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: activateAnimationData.data))))
             }
             
             if let effectAnimationData = try container.decodeIfPresent(Data.self, forKey: .effectAnimationData) {
                 var byteBuffer = ByteBuffer(data: effectAnimationData)
-                self.effectAnimation = TelegramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as TelegramCore_TelegramMediaFile, effectAnimationData)
+                self.effectAnimation = FlowgramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as FlowgramCore_FlowgramMediaFile, effectAnimationData)
             } else {
                 let effectAnimationData = try container.decode(AdaptedPostboxDecoder.RawObjectData.self, forKey: .effectAnimation)
-                self.effectAnimation = TelegramMediaFile.Accessor(TelegramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: effectAnimationData.data))))
+                self.effectAnimation = FlowgramMediaFile.Accessor(FlowgramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: effectAnimationData.data))))
             }
             
             if let aroundAnimationData = try container.decodeIfPresent(Data.self, forKey: .aroundAnimationData) {
                 var byteBuffer = ByteBuffer(data: aroundAnimationData)
-                self.aroundAnimation = TelegramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as TelegramCore_TelegramMediaFile, aroundAnimationData)
+                self.aroundAnimation = FlowgramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as FlowgramCore_FlowgramMediaFile, aroundAnimationData)
             } else if let aroundAnimationData = try container.decodeIfPresent(AdaptedPostboxDecoder.RawObjectData.self, forKey: .aroundAnimation) {
-                self.aroundAnimation = TelegramMediaFile.Accessor(TelegramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: aroundAnimationData.data))))
+                self.aroundAnimation = FlowgramMediaFile.Accessor(FlowgramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: aroundAnimationData.data))))
             } else {
                 self.aroundAnimation = nil
             }
                 
             if let centerAnimationData = try container.decodeIfPresent(Data.self, forKey: .centerAnimationData) {
                 var byteBuffer = ByteBuffer(data: centerAnimationData)
-                self.centerAnimation = TelegramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as TelegramCore_TelegramMediaFile, centerAnimationData)
+                self.centerAnimation = FlowgramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as FlowgramCore_FlowgramMediaFile, centerAnimationData)
             } else if let centerAnimationData = try container.decodeIfPresent(AdaptedPostboxDecoder.RawObjectData.self, forKey: .centerAnimation) {
-                self.centerAnimation = TelegramMediaFile.Accessor(TelegramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: centerAnimationData.data))))
+                self.centerAnimation = FlowgramMediaFile.Accessor(FlowgramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: centerAnimationData.data))))
             } else {
                 self.centerAnimation = nil
             }
@@ -233,7 +233,7 @@ public final class AvailableReactions: Equatable, Codable {
             }
             try container.encode(self.title, forKey: .title)
             
-            let encodeFileItem: (TelegramMediaFile.Accessor, CodingKeys) throws -> Void = { file, key in
+            let encodeFileItem: (FlowgramMediaFile.Accessor, CodingKeys) throws -> Void = { file, key in
                 if let serializedFile = file._wrappedData {
                     try container.encode(serializedFile, forKey: key)
                 } else if let file = file._wrappedFile {
@@ -316,23 +316,23 @@ private extension AvailableReactions.Reaction {
         switch apiReaction {
         case let .availableReaction(availableReactionData):
             let (flags, reaction, title, staticIcon, appearAnimation, selectAnimation, activateAnimation, effectAnimation, aroundAnimation, centerIcon) = (availableReactionData.flags, availableReactionData.reaction, availableReactionData.title, availableReactionData.staticIcon, availableReactionData.appearAnimation, availableReactionData.selectAnimation, availableReactionData.activateAnimation, availableReactionData.effectAnimation, availableReactionData.aroundAnimation, availableReactionData.centerIcon)
-            guard let staticIconFile = telegramMediaFileFromApiDocument(staticIcon, altDocuments: []) else {
+            guard let staticIconFile = flowgramMediaFileFromApiDocument(staticIcon, altDocuments: []) else {
                 return nil
             }
-            guard let appearAnimationFile = telegramMediaFileFromApiDocument(appearAnimation, altDocuments: []) else {
+            guard let appearAnimationFile = flowgramMediaFileFromApiDocument(appearAnimation, altDocuments: []) else {
                 return nil
             }
-            guard let selectAnimationFile = telegramMediaFileFromApiDocument(selectAnimation, altDocuments: []) else {
+            guard let selectAnimationFile = flowgramMediaFileFromApiDocument(selectAnimation, altDocuments: []) else {
                 return nil
             }
-            guard let activateAnimationFile = telegramMediaFileFromApiDocument(activateAnimation, altDocuments: []) else {
+            guard let activateAnimationFile = flowgramMediaFileFromApiDocument(activateAnimation, altDocuments: []) else {
                 return nil
             }
-            guard let effectAnimationFile = telegramMediaFileFromApiDocument(effectAnimation, altDocuments: []) else {
+            guard let effectAnimationFile = flowgramMediaFileFromApiDocument(effectAnimation, altDocuments: []) else {
                 return nil
             }
-            let aroundAnimationFile = aroundAnimation.flatMap { telegramMediaFileFromApiDocument($0, altDocuments: []) }
-            let centerAnimationFile = centerIcon.flatMap { telegramMediaFileFromApiDocument($0, altDocuments: []) }
+            let aroundAnimationFile = aroundAnimation.flatMap { flowgramMediaFileFromApiDocument($0, altDocuments: []) }
+            let centerAnimationFile = centerIcon.flatMap { flowgramMediaFileFromApiDocument($0, altDocuments: []) }
             let isEnabled = (flags & (1 << 0)) == 0
             let isPremium = (flags & (1 << 2)) != 0
             self.init(
@@ -381,14 +381,14 @@ func _internal_setCachedAvailableReactions(transaction: Transaction, availableRe
 
 func managedSynchronizeAvailableReactions(postbox: Postbox, network: Network) -> Signal<Never, NoError> {
     let starsReaction = sharedStarsReaction
-    let mapping: [String: KeyPath<AvailableReactions.Reaction, TelegramMediaFile.Accessor>] = [
+    let mapping: [String: KeyPath<AvailableReactions.Reaction, FlowgramMediaFile.Accessor>] = [
         "star_reaction_activate.tgs": \.activateAnimation,
         "star_reaction_appear.tgs": \.appearAnimation,
         "star_reaction_effect.tgs": \.effectAnimation,
         "star_reaction_select.tgs": \.selectAnimation,
         "star_reaction_static_icon.webp": \.staticIcon
     ]
-    let optionalMapping: [String: KeyPath<AvailableReactions.Reaction, TelegramMediaFile.Accessor?>] = [
+    let optionalMapping: [String: KeyPath<AvailableReactions.Reaction, FlowgramMediaFile.Accessor?>] = [
         "star_reaction_center.tgs": \.centerAnimation,
         "star_reaction_effect.tgs": \.aroundAnimation
     ]

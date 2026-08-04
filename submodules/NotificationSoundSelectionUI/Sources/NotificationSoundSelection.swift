@@ -2,13 +2,13 @@ import Foundation
 import UIKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AVFoundation
-import TelegramPresentationData
+import FlowgramPresentationData
 import ItemListUI
 import PresentationDataUtils
 import AccountContext
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import AppBundle
 import LegacyMediaPickerUI
 import AVFoundation

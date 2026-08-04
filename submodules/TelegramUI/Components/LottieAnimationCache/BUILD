@@ -11,7 +11,7 @@ swift_library(
     ],
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
-        "//submodules/TelegramUI/Components/AnimationCache:AnimationCache",
+        "//submodules/FlowgramUI/Components/AnimationCache:AnimationCache",
         "//submodules/Display:Display",
         "//submodules/rlottie:RLottieBinding",
         "//submodules/GZip:GZip",

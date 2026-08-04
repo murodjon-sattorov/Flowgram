@@ -3,11 +3,11 @@ import UIKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import Markdown
 import TextFormat
-import TelegramPresentationData
-import TelegramStringFormatting
+import FlowgramPresentationData
+import FlowgramStringFormatting
 import ViewControllerComponent
 import SheetComponent
 import BundleIconComponent

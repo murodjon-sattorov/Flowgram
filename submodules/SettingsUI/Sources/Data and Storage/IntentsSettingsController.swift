@@ -2,13 +2,13 @@ import Foundation
 import UIKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import ItemListUI
 import ItemListPeerItem
 import AccountContext
-import TelegramIntents
+import FlowgramIntents
 import AccountUtils
 
 public enum IntentsEntryTag: ItemListItemTag, Equatable {

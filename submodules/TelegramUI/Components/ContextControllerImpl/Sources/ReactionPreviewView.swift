@@ -3,17 +3,17 @@ import UIKit
 import SwiftSignalKit
 import Display
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import EmojiStatusComponent
 
 final class ReactionPreviewView: UIView {
     private let context: AccountContext
-    private let file: TelegramMediaFile
+    private let file: FlowgramMediaFile
     
     private let icon = ComponentView<Empty>()
 
-    init(context: AccountContext, file: TelegramMediaFile) {
+    init(context: AccountContext, file: FlowgramMediaFile) {
         self.context = context
         self.file = file
         

@@ -1,6 +1,6 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 public class ReplyMessageAttribute: MessageAttribute {
     public let messageId: MessageId

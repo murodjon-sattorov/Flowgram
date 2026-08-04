@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AlertUI
 import PresentationDataUtils
 import UndoUI
@@ -13,7 +13,7 @@ import ChatInputPanelNode
 import AccountContext
 import OldChannelsController
 import TooltipUI
-import TelegramNotices
+import FlowgramNotices
 import GlassBackgroundComponent
 import ComponentFlow
 import ComponentDisplayAdapters
@@ -256,7 +256,7 @@ public final class ChatChannelSubscriberInputPanelNode: ChatInputPanelNode {
                 case .tooMuchUsers:
                     text = presentationInterfaceState.strings.Conversation_UsersTooMuchError
                 case .generic:
-                    if let channel = peer as? TelegramChannel, case .broadcast = channel.info {
+                    if let channel = peer as? FlowgramChannel, case .broadcast = channel.info {
                         text = presentationInterfaceState.strings.Channel_ErrorAccessDenied
                     } else {
                         text = presentationInterfaceState.strings.Group_ErrorAccessDenied
@@ -273,9 +273,9 @@ public final class ChatChannelSubscriberInputPanelNode: ChatInputPanelNode {
                 Queue.mainQueue().after(0.5) {
                     if let presentationInterfaceState = self.presentationInterfaceState, let peer = presentationInterfaceState.renderedPeer?.peer {
                         var canEditRank = false
-                        if let channel = peer as? TelegramChannel, case .group = channel.info, channel.hasPermission(.editRank) {
+                        if let channel = peer as? FlowgramChannel, case .group = channel.info, channel.hasPermission(.editRank) {
                             canEditRank = true
-                        } else if let group = peer as? TelegramGroup, !group.hasBannedPermission(.banEditRank) {
+                        } else if let group = peer as? FlowgramGroup, !group.hasBannedPermission(.banEditRank) {
                             canEditRank = true
                         }
                         if canEditRank {
@@ -434,7 +434,7 @@ public final class ChatChannelSubscriberInputPanelNode: ChatInputPanelNode {
         var displaySuggestPost = false
         var displayHelp = false
         
-        if let peer = interfaceState.renderedPeer?.peer as? TelegramChannel {
+        if let peer = interfaceState.renderedPeer?.peer as? FlowgramChannel {
             if case .broadcast = peer.info, interfaceState.starGiftsAvailable {
                 displayGift = true
             }

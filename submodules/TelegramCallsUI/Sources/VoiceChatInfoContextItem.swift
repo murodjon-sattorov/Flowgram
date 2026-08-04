@@ -3,10 +3,10 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AppBundle
 import ContextUI
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 public final class VoiceChatInfoContextItem: ContextMenuCustomItem {
     let text: String

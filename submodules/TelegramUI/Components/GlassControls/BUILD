@@ -11,13 +11,13 @@ swift_library(
     ],
     deps = [
         "//submodules/Display",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramUI/Components/GlassBackgroundComponent",
-        "//submodules/TelegramUI/Components/PlainButtonComponent",
+        "//submodules/FlowgramUI/Components/GlassBackgroundComponent",
+        "//submodules/FlowgramUI/Components/PlainButtonComponent",
         "//submodules/Components/BundleIconComponent",
         "//submodules/Components/MultilineTextComponent",
-        "//submodules/TelegramUI/Components/LottieComponent",
+        "//submodules/FlowgramUI/Components/LottieComponent",
     ],
     visibility = [
         "//visibility:public",

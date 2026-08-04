@@ -3,9 +3,9 @@ import UIKit
 import AsyncDisplayKit
 import Postbox
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import Display
-import TelegramAudio
+import FlowgramAudio
 import UniversalMediaPlayer
 import AVFoundation
 import RangeSet

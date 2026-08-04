@@ -3,15 +3,15 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramUIPreferences
 import TextFormat
 import AccountContext
 import WebsiteType
 import InstantPageUI
 import UrlHandling
 import GalleryData
-import TelegramPresentationData
+import FlowgramPresentationData
 import ChatMessageBubbleContentNode
 import ChatMessageItemCommon
 import WallpaperPreviewMedia
@@ -22,7 +22,7 @@ import ChatControllerInteraction
 private let titleFont: UIFont = Font.semibold(15.0)
 
 public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContentNode {
-    private var webPage: TelegramMediaWebpage?
+    private var webPage: FlowgramMediaWebpage?
     
     public private(set) var contentNode: ChatMessageAttachedContentNode
     
@@ -119,9 +119,9 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
                 if let _ = item.message.adAttribute {
                     item.controllerInteraction.activateAdAction(item.message.id, strongSelf.contentNode.makeProgress(), false, false)
                 } else {
-                    var webPageContent: TelegramMediaWebpageLoadedContent?
+                    var webPageContent: FlowgramMediaWebpageLoadedContent?
                     for media in item.message.media {
-                        if let media = media as? TelegramMediaWebpage {
+                        if let media = media as? FlowgramMediaWebpage {
                             if case let .Loaded(content) = media.content {
                                 webPageContent = content
                             }
@@ -197,10 +197,10 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
         let currentContentNodeLayout = self.contentNode.asyncLayout()
         
         return { item, layoutConstants, preparePosition, _, constrainedSize, _ in
-            var webPage: TelegramMediaWebpage?
-            var webPageContent: TelegramMediaWebpageLoadedContent?
+            var webPage: FlowgramMediaWebpage?
+            var webPageContent: FlowgramMediaWebpageLoadedContent?
             for media in item.message.media {
-                if let media = media as? TelegramMediaWebpage {
+                if let media = media as? FlowgramMediaWebpage {
                     webPage = media
                     if case let .Loaded(content) = media.content {
                         webPageContent = content
@@ -312,8 +312,8 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
                         mediaAndFlags = ([media], [])
                     }
                 case "telegram_theme":
-                    var file: TelegramMediaFile?
-                    var settings: TelegramThemeSettings?
+                    var file: FlowgramMediaFile?
+                    var settings: FlowgramThemeSettings?
                     var isSupported = false
                     
                     for attribute in webpage.attributes {
@@ -356,7 +356,7 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
                         }
                     }
                 default:
-                    if var file = mainMedia as? TelegramMediaFile, webpage.type != "telegram_theme" {
+                    if var file = mainMedia as? FlowgramMediaFile, webpage.type != "telegram_theme" {
                         if webpage.imageIsVideoCover, let image = webpage.image {
                             file = file.withUpdatedVideoCover(image)
                         }
@@ -384,7 +384,7 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
                         } else {
                             mediaAndFlags = ([file], [])
                         }
-                    } else if let image = mainMedia as? TelegramMediaImage {
+                    } else if let image = mainMedia as? FlowgramMediaImage {
                         if let type = webpage.type, ["photo", "video", "embed", "gif", "document", "telegram_album"].contains(type) {
                             var flags = ChatMessageAttachedContentNodeMediaFlags()
                             if webpage.instantPage != nil, let largest = largestImageRepresentation(image.representations) {
@@ -399,7 +399,7 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
                             let flags = ChatMessageAttachedContentNodeMediaFlags()
                             mediaAndFlags = ([image], flags)
                         }
-                    } else if let story = mainMedia as? TelegramMediaStory {
+                    } else if let story = mainMedia as? FlowgramMediaStory {
                         mediaAndFlags = ([story], [.preferMediaBeforeText, .titleBeforeMedia])
                         if let storyItem = item.message.associatedStories[story.storyId]?.get(Stories.StoredItem.self), case let .item(itemValue) = storyItem {
                             text = itemValue.text
@@ -578,7 +578,7 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
                 }
                 for media in item.message.media {
                     switch media {
-                    case _ as TelegramMediaImage, _ as TelegramMediaFile, _ as TelegramMediaStory:
+                    case _ as FlowgramMediaImage, _ as FlowgramMediaFile, _ as FlowgramMediaStory:
                         mediaAndFlags = ([media], [.preferMediaInline])
                     default:
                         break
@@ -590,7 +590,7 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
                 }
                 
                 actionTitle = adAttribute.buttonText.uppercased()
-                if !isTelegramMeLink(adAttribute.url) {
+                if !isFlowgramMeLink(adAttribute.url) {
                     actionIcon = .link
                 }
                 displayLine = true
@@ -748,7 +748,7 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
             var updatedMedia = media
             if let current = self.webPage, case let .Loaded(content) = current.content {
                 for item in media {
-                    if let webpage = item as? TelegramMediaWebpage, webpage.id == current.id {
+                    if let webpage = item as? FlowgramMediaWebpage, webpage.id == current.id {
                         var mediaList: [EngineRawMedia] = [webpage]
                         if let image = content.image {
                             mediaList.append(image)
@@ -790,7 +790,7 @@ public final class ChatMessageWebpageBubbleContentNode: ChatMessageBubbleContent
             return result
         }
         if let current = self.webPage, case let .Loaded(content) = current.content {
-            if let webpage = media as? TelegramMediaWebpage, webpage.id == current.id {
+            if let webpage = media as? FlowgramMediaWebpage, webpage.id == current.id {
                 if let image = content.image, let result = self.contentNode.transitionNode(media: image) {
                     return result
                 }

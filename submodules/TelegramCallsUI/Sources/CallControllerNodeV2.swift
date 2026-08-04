@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
-import TelegramAudio
+import FlowgramCore
+import FlowgramAudio
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import SwiftSignalKit
 import CallScreen
 import ComponentDisplayAdapters
@@ -14,7 +14,7 @@ import CallsEmoji
 import AvatarNode
 import TinyThumbnail
 import ImageBlur
-import TelegramVoip
+import FlowgramVoip
 import MetalEngine
 import DeviceAccess
 import LibYuvBinding

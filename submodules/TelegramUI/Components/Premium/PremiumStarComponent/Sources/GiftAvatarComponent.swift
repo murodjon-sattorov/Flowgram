@@ -9,10 +9,10 @@ import AppBundle
 import LegacyComponents
 import AvatarNode
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MergedAvatarsNode
 import MultilineTextComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import PhotoResources
 
 private let sceneVersion: Int = 1
@@ -21,7 +21,7 @@ public final class GiftAvatarComponent: Component {
     let context: AccountContext
     let theme: PresentationTheme
     let peers: [EnginePeer]
-    let photo: TelegramMediaWebFile?
+    let photo: FlowgramMediaWebFile?
     let isVisible: Bool
     let hasIdleAnimations: Bool
     let hasScaleAnimation: Bool
@@ -35,7 +35,7 @@ public final class GiftAvatarComponent: Component {
         context: AccountContext,
         theme: PresentationTheme,
         peers: [EnginePeer],
-        photo: TelegramMediaWebFile? = nil,
+        photo: FlowgramMediaWebFile? = nil,
         isVisible: Bool,
         hasIdleAnimations: Bool,
         hasScaleAnimation: Bool = true,

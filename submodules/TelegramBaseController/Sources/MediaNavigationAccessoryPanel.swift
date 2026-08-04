@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramUIPreferences
-import TelegramPresentationData
+import FlowgramUIPreferences
+import FlowgramPresentationData
 
 public final class MediaNavigationAccessoryPanel: ASDisplayNode {
     public let containerNode: MediaNavigationAccessoryContainerNode

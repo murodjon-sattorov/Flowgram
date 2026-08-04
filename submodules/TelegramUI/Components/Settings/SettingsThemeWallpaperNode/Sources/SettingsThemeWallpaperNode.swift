@@ -2,16 +2,16 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import RadialStatusNode
 import WallpaperResources
 import GradientBackground
 import StickerResources
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 
 private func whiteColorImage(theme: PresentationTheme, color: UIColor) -> Signal<(TransformImageArguments) -> DrawingContext?, NoError> {
     return .single({ arguments in
@@ -45,10 +45,10 @@ private let blackColorImage: UIImage? = {
 }()
 
 public final class SettingsThemeWallpaperNode: ASDisplayNode {
-    public var wallpaper: TelegramWallpaper?
+    public var wallpaper: FlowgramWallpaper?
     private var arguments: PatternWallpaperArguments?
     
-    private var emojiFile: TelegramMediaFile?
+    private var emojiFile: FlowgramMediaFile?
     
     public let buttonNode = HighlightTrackingButtonNode()
     public let backgroundNode = ASImageNode()
@@ -150,7 +150,7 @@ public final class SettingsThemeWallpaperNode: ASDisplayNode {
         self.statusNode.backgroundNodeColor = color
     }
     
-    public func setWallpaper(context: AccountContext, theme: PresentationTheme? = nil, wallpaper: TelegramWallpaper, isEmpty: Bool = false, emojiFile: TelegramMediaFile? = nil, selected: Bool, size: CGSize, cornerRadius: CGFloat = 0.0, synchronousLoad: Bool = false) {
+    public func setWallpaper(context: AccountContext, theme: PresentationTheme? = nil, wallpaper: FlowgramWallpaper, isEmpty: Bool = false, emojiFile: FlowgramMediaFile? = nil, selected: Bool, size: CGSize, cornerRadius: CGFloat = 0.0, synchronousLoad: Bool = false) {
         self.buttonNode.frame = CGRect(origin: CGPoint(), size: size)
         self.backgroundNode.frame = CGRect(origin: CGPoint(), size: size)
         self.imageNode.frame = CGRect(origin: CGPoint(), size: size)

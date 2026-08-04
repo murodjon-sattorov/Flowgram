@@ -1,5 +1,5 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 import TextFormat
 
 /// Reconstructs a markdown source string from an `InstantPage`.

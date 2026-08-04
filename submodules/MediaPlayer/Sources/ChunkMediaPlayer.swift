@@ -3,7 +3,7 @@ import Foundation
 import SwiftSignalKit
 import Postbox
 import CoreMedia
-import TelegramCore
+import FlowgramCore
 
 
 public final class ChunkMediaPlayerPart {
@@ -123,7 +123,7 @@ public final class ChunkMediaPlayerPartsState {
 #if os(iOS)
 
 import UIKit
-import TelegramAudio
+import FlowgramAudio
 
 public protocol ChunkMediaPlayer: AnyObject {
     var status: Signal<MediaPlayerStatus, NoError> { get }

@@ -1,6 +1,6 @@
 import Foundation
 import Contacts
-import TelegramCore
+import FlowgramCore
 import FlatBuffers
 import FlatSerialization
 
@@ -13,7 +13,7 @@ public final class DeviceContactPhoneNumberData: Equatable {
         self.value = value
     }
     
-    init(flatBuffersObject: TelegramCore_DeviceContactPhoneNumberData) {
+    init(flatBuffersObject: FlowgramCore_DeviceContactPhoneNumberData) {
         self.label = flatBuffersObject.label
         self.value = flatBuffersObject.value
     }
@@ -22,7 +22,7 @@ public final class DeviceContactPhoneNumberData: Equatable {
         let labelOffset = builder.create(string: self.label)
         let valueOffset = builder.create(string: self.value)
         
-        return TelegramCore_DeviceContactPhoneNumberData.createDeviceContactPhoneNumberData(
+        return FlowgramCore_DeviceContactPhoneNumberData.createDeviceContactPhoneNumberData(
             &builder,
             labelOffset: labelOffset,
             valueOffset: valueOffset
@@ -208,7 +208,7 @@ private let phonebookUsernamePrefix = "https://t.me/" + phonebookUsernamePathPre
 
 public extension DeviceContactUrlData {
     convenience init(appProfile: EnginePeer.Id) {
-        self.init(label: "Telegram", value: "\(phonebookUsernamePrefix)\(appProfile.id._internalGetInt64Value())")
+        self.init(label: "Flowgram", value: "\(phonebookUsernamePrefix)\(appProfile.id._internalGetInt64Value())")
     }
 }
 
@@ -234,7 +234,7 @@ public final class DeviceContactBasicData: Equatable {
         self.phoneNumbers = phoneNumbers
     }
     
-    public init(flatBuffersObject: TelegramCore_StoredDeviceContactData) {
+    public init(flatBuffersObject: FlowgramCore_StoredDeviceContactData) {
         self.firstName = flatBuffersObject.firstName
         self.lastName = flatBuffersObject.lastName
         
@@ -258,7 +258,7 @@ public final class DeviceContactBasicData: Equatable {
         let firstNameOffset = builder.create(string: self.firstName)
         let lastNameOffset = builder.create(string: self.lastName)
         
-        return TelegramCore_StoredDeviceContactData.createStoredDeviceContactData(
+        return FlowgramCore_StoredDeviceContactData.createStoredDeviceContactData(
             &builder,
             firstNameOffset: firstNameOffset,
             lastNameOffset: lastNameOffset,
@@ -284,18 +284,18 @@ public final class DeviceContactDataState: Codable {
     private enum CodingKeys: String, CodingKey {
         case contactsData
         case contactsKeys
-        case telegramReferencesKeys
-        case telegramReferencesValues
+        case flowgramReferencesKeys
+        case flowgramReferencesValues
         case stateToken
     }
     
     public let contacts: [String: DeviceContactBasicData]
-    public let telegramReferences: [EnginePeer.Id: String]
+    public let flowgramReferences: [EnginePeer.Id: String]
     public let stateToken: Data?
     
-    public init(contacts: [String: DeviceContactBasicData], telegramReferences: [EnginePeer.Id: String], stateToken: Data?) {
+    public init(contacts: [String: DeviceContactBasicData], flowgramReferences: [EnginePeer.Id: String], stateToken: Data?) {
         self.contacts = contacts
-        self.telegramReferences = telegramReferences
+        self.flowgramReferences = flowgramReferences
         self.stateToken = stateToken
     }
     
@@ -304,7 +304,7 @@ public final class DeviceContactDataState: Codable {
         
         let contactsData = try container.decode([Data].self, forKey: .contactsData).map { data in
             var byteBuffer = ByteBuffer(data: data)
-            let deserializedValue = FlatBuffers_getRoot(byteBuffer: &byteBuffer) as TelegramCore_StoredDeviceContactData
+            let deserializedValue = FlatBuffers_getRoot(byteBuffer: &byteBuffer) as FlowgramCore_StoredDeviceContactData
             let parsedValue = DeviceContactBasicData(flatBuffersObject: deserializedValue)
             return parsedValue
         }
@@ -316,16 +316,16 @@ public final class DeviceContactDataState: Codable {
         }
         self.contacts = contacts
         
-        let telegramReferencesKeys = try container.decode([Int64].self, forKey: .telegramReferencesKeys).map { value in
+        let flowgramReferencesKeys = try container.decode([Int64].self, forKey: .flowgramReferencesKeys).map { value in
             return EnginePeer.Id(value)
         }
-        let telegramReferencesValues = try container.decode([String].self, forKey: .telegramReferencesValues)
+        let flowgramReferencesValues = try container.decode([String].self, forKey: .flowgramReferencesValues)
         
-        var telegramReferences: [EnginePeer.Id: String] = [:]
-        for i in 0 ..< min(telegramReferencesValues.count, telegramReferencesKeys.count) {
-            telegramReferences[telegramReferencesKeys[i]] = telegramReferencesValues[i]
+        var flowgramReferences: [EnginePeer.Id: String] = [:]
+        for i in 0 ..< min(flowgramReferencesValues.count, flowgramReferencesKeys.count) {
+            flowgramReferences[flowgramReferencesKeys[i]] = flowgramReferencesValues[i]
         }
-        self.telegramReferences = telegramReferences
+        self.flowgramReferences = flowgramReferences
         
         self.stateToken = try container.decodeIfPresent(Data.self, forKey: .stateToken)
     }
@@ -343,18 +343,18 @@ public final class DeviceContactDataState: Codable {
             contactsKeys.append(key)
         }
         
-        var telegramReferencesKeys: [Int64] = []
-        var telegramReferencesValues: [String] = []
-        for (key, value) in self.telegramReferences {
-            telegramReferencesKeys.append(key.toInt64())
-            telegramReferencesValues.append(value)
+        var flowgramReferencesKeys: [Int64] = []
+        var flowgramReferencesValues: [String] = []
+        for (key, value) in self.flowgramReferences {
+            flowgramReferencesKeys.append(key.toInt64())
+            flowgramReferencesValues.append(value)
         }
         
         try container.encode(contactsKeys, forKey: .contactsKeys)
         try container.encode(contactsData, forKey: .contactsData)
         
-        try container.encode(telegramReferencesKeys, forKey: .telegramReferencesKeys)
-        try container.encode(telegramReferencesValues, forKey: .telegramReferencesValues)
+        try container.encode(flowgramReferencesKeys, forKey: .flowgramReferencesKeys)
+        try container.encode(flowgramReferencesValues, forKey: .flowgramReferencesValues)
         
         try container.encodeIfPresent(stateToken, forKey: .stateToken)
     }

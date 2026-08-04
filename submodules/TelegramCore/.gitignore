@@ -22,4 +22,4 @@ DerivedData
 *.dSYM.zip
 *.ipa
 */xcuserdata/*
-TelegramCore.xcodeproj/*
+FlowgramCore.xcodeproj/*

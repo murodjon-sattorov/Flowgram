@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 import EncryptionProvider
 
@@ -75,7 +75,7 @@ private func activeChannelsFromUpdateGroups(_ groups: [UpdateGroup]) -> Set<Peer
         for chat in group.chats {
             switch chat {
                 case .channel:
-                    if let channel = parseTelegramGroupOrChannel(chat: chat) as? TelegramChannel {
+                    if let channel = parseFlowgramGroupOrChannel(chat: chat) as? FlowgramChannel {
                         if channel.participationStatus == .member, case .personal = channel.accessHash {
                             peerIds.insert(channel.id)
                         }
@@ -161,7 +161,7 @@ private func peerIdsRequiringLocalChatStateFromUpdateGroups(_ groups: [UpdateGro
             }
         }
         for chat in group.chats {
-            if let channel = parseTelegramGroupOrChannel(chat: chat) as? TelegramChannel, channelUpdates.contains(channel.id) {
+            if let channel = parseFlowgramGroupOrChannel(chat: chat) as? FlowgramChannel, channelUpdates.contains(channel.id) {
                 if let accessHash = channel.accessHash, case .personal = accessHash {
                     if case .member = channel.participationStatus {
                         peerIds.insert(channel.id)
@@ -288,7 +288,7 @@ private func activeChannelsFromDifference(_ difference: Api.updates.Difference) 
     for chat in chats {
         switch chat {
             case .channel:
-                if let channel = parseTelegramGroupOrChannel(chat: chat) as? TelegramChannel {
+                if let channel = parseFlowgramGroupOrChannel(chat: chat) as? FlowgramChannel {
                     if channel.participationStatus == .member {
                         peerIds.insert(channel.id)
                     }
@@ -469,7 +469,7 @@ func initialStateWithPeerIds(_ transaction: Transaction, peerIds: Set<PeerId>, a
     for peerId in activeChannelIds {
         if transaction.getTopPeerMessageIndex(peerId: peerId, namespace: Namespaces.Message.Cloud) == nil {
             channelsToPollExplicitely.insert(peerId)
-        } else if let channel = transaction.getPeer(peerId) as? TelegramChannel, channel.participationStatus != .member {
+        } else if let channel = transaction.getPeer(peerId) as? FlowgramChannel, channel.participationStatus != .member {
             channelsToPollExplicitely.insert(peerId)
         }
     }
@@ -510,7 +510,7 @@ func initialStateWithPeerIds(_ transaction: Transaction, peerIds: Set<PeerId>, a
             }
         } else {
             if let peer = transaction.getPeer(peerId) {
-                if let channel = peer as? TelegramChannel, channel.participationStatus != .member {
+                if let channel = peer as? FlowgramChannel, channel.participationStatus != .member {
                     if let notificationSettings = transaction.getPeerNotificationSettings(id: peerId) {
                         peerChatInfos[peerId] = PeerChatInfo(notificationSettings: notificationSettings)
                         Logger.shared.log("State", "Peer \(peerId) (\(peer.debugDisplayTitle) has no stored inclusion, using synthesized one")
@@ -936,7 +936,7 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                 let peerId = PeerId(namespace: Namespaces.Peer.CloudChannel, id: PeerId.Id._internalFromInt64Value(channelId))
                 if case .none = channelsToPoll[peerId] {
                     if let channelPts = channelPts, let channelState = state.channelStates[peerId], channelState.pts >= channelPts {
-                        Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? TelegramChannel)?.title ?? "nil")) skip updateChannelTooLong by pts")
+                        Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? FlowgramChannel)?.title ?? "nil")) skip updateChannelTooLong by pts")
                     } else {
                         channelsToPoll[peerId] = channelPts
                     }
@@ -955,19 +955,19 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                 let peerId = PeerId(namespace: Namespaces.Peer.CloudChannel, id: PeerId.Id._internalFromInt64Value(channelId))
                 if let previousState = updatedState.channelStates[peerId] {
                     if previousState.pts >= pts {
-                        Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? TelegramChannel)?.title ?? "nil")) skip old delete update")
+                        Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? FlowgramChannel)?.title ?? "nil")) skip old delete update")
                     } else if previousState.pts + ptsCount == pts {
                         updatedState.deleteMessages(messages.map({ MessageId(peerId: peerId, namespace: Namespaces.Message.Cloud, id: $0) }))
                         updatedState.updateChannelState(peerId, pts: pts)
                     } else {
                         if !missingUpdatesFromChannels.contains(peerId) {
-                            Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? TelegramChannel)?.title ?? "nil")) delete pts hole \(previousState.pts) + \(ptsCount) != \(pts)")
+                            Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? FlowgramChannel)?.title ?? "nil")) delete pts hole \(previousState.pts) + \(ptsCount) != \(pts)")
                             missingUpdatesFromChannels.insert(peerId)
                         }
                     }
                 } else {
                     if case .none = channelsToPoll[peerId] {
-                        //Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? TelegramChannel)?.title ?? "nil")) state unknown")
+                        //Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? FlowgramChannel)?.title ?? "nil")) state unknown")
                         channelsToPoll[peerId] = nil
                     }
                 }
@@ -981,7 +981,7 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                     let peerId = messageId.peerId
                     if let previousState = updatedState.channelStates[peerId] {
                         if previousState.pts >= pts {
-                            Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? TelegramChannel)?.title ?? "nil")) skip old edit update")
+                            Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? FlowgramChannel)?.title ?? "nil")) skip old edit update")
                         } else if previousState.pts + ptsCount == pts {
                             if let preCachedResources = apiMessage.preCachedResources {
                                 for (resource, data) in preCachedResources {
@@ -999,13 +999,13 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                             updatedState.updateChannelState(peerId, pts: pts)
                         } else {
                             if !missingUpdatesFromChannels.contains(peerId) {
-                                Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? TelegramChannel)?.title ?? "nil")) edit message pts hole \(previousState.pts) + \(ptsCount) != \(pts)")
+                                Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? FlowgramChannel)?.title ?? "nil")) edit message pts hole \(previousState.pts) + \(ptsCount) != \(pts)")
                                 missingUpdatesFromChannels.insert(peerId)
                             }
                         }
                     } else {
                         if case .none = channelsToPoll[peerId] {
-                            //Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? TelegramChannel)?.title ?? "nil")) state unknown")
+                            //Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? FlowgramChannel)?.title ?? "nil")) state unknown")
                             channelsToPoll[peerId] = nil
                         }
                     }
@@ -1025,7 +1025,7 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                                 let _ = url
                                 updatedState.updateMedia(MediaId(namespace: Namespaces.Media.CloudWebpage, id: id), media: nil)
                             default:
-                                if let webpage = telegramMediaWebpageFromApiWebpage(apiWebpage) {
+                                if let webpage = flowgramMediaWebpageFromApiWebpage(apiWebpage) {
                                     updatedState.updateMedia(webpage.webpageId, media: webpage)
                                 }
                         }
@@ -1033,7 +1033,7 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                         updatedState.updateChannelState(peerId, pts: pts)
                     } else {
                         if case .none = channelsToPoll[peerId] {
-                            Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? TelegramChannel)?.title ?? "nil")) updateWebPage pts hole \(previousState.pts) + \(ptsCount) != \(pts)")
+                            Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? FlowgramChannel)?.title ?? "nil")) updateWebPage pts hole \(previousState.pts) + \(ptsCount) != \(pts)")
                             channelsToPoll[peerId] = nil
                         }
                     }
@@ -1073,7 +1073,7 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                     }
                     updatedState.editMessage(messageId, message: message)
                     for media in message.media {
-                        if let media = media as? TelegramMediaAction {
+                        if let media = media as? FlowgramMediaAction {
                             if case .historyCleared = media.action {
                                 updatedState.readInbox(messageId)
                             }
@@ -1095,7 +1095,7 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                             } else {
                                 messageText = message.text
                             }
-                        Logger.shared.log("State", "channel \(message.id.peerId) (\((updatedState.peers[message.id.peerId] as? TelegramChannel)?.title ?? "nil")) skip old message \(message.id) (\(messageText))")
+                        Logger.shared.log("State", "channel \(message.id.peerId) (\((updatedState.peers[message.id.peerId] as? FlowgramChannel)?.title ?? "nil")) skip old message \(message.id) (\(messageText))")
                         } else if previousState.pts + ptsCount == pts {
                             if let preCachedResources = apiMessage.preCachedResources {
                                 for (resource, data) in preCachedResources {
@@ -1116,14 +1116,14 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                             }
                         } else {
                             if !missingUpdatesFromChannels.contains(message.id.peerId) {
-                                Logger.shared.log("State", "channel \(message.id.peerId) (\((updatedState.peers[message.id.peerId] as? TelegramChannel)?.title ?? "nil")) message pts hole \(previousState.pts) + \(ptsCount) != \(pts)")
+                                Logger.shared.log("State", "channel \(message.id.peerId) (\((updatedState.peers[message.id.peerId] as? FlowgramChannel)?.title ?? "nil")) message pts hole \(previousState.pts) + \(ptsCount) != \(pts)")
                                 ;
                                 missingUpdatesFromChannels.insert(message.id.peerId)
                             }
                         }
                     } else {
                         if case .none = channelsToPoll[message.id.peerId] {
-                            Logger.shared.log("State", "channel \(message.id.peerId) (\((updatedState.peers[message.id.peerId] as? TelegramChannel)?.title ?? "nil")) state unknown")
+                            Logger.shared.log("State", "channel \(message.id.peerId) (\((updatedState.peers[message.id.peerId] as? FlowgramChannel)?.title ?? "nil")) state unknown")
                             channelsToPoll[message.id.peerId] = nil
                         }
                     }
@@ -1162,7 +1162,7 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                     if updatedState.peers[peerId] == nil {
                         updatedState.updatePeer(peerId, { peer in
                             if peer == nil {
-                                return TelegramUser(id: peerId, accessHash: nil, firstName: "Telegram Notifications", lastName: nil, username: nil, phone: nil, photo: [], botInfo: BotUserInfo(flags: [], inlinePlaceholder: nil), restrictionInfo: nil, flags: [.isVerified], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: nil, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
+                                return FlowgramUser(id: peerId, accessHash: nil, firstName: "Flowgram Notifications", lastName: nil, username: nil, phone: nil, photo: [], botInfo: BotUserInfo(flags: [], inlinePlaceholder: nil), restrictionInfo: nil, flags: [.isVerified], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: nil, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
                             } else {
                                 return peer
                             }
@@ -1193,7 +1193,7 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                         if let mediaValue = mediaValue {
                             medias.append(mediaValue)
                             
-                            if mediaValue is TelegramMediaWebpage {
+                            if mediaValue is FlowgramMediaWebpage {
                                 if let webpageAttributes = webpageAttributes {
                                     attributes.append(WebpagePreviewMessageAttribute(leadingPreview: false, forceLargeMedia: webpageAttributes.forceLargeMedia, isManuallyAdded: webpageAttributes.isManuallyAdded, isSafe: webpageAttributes.isSafe))
                                 }
@@ -1283,7 +1283,7 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                         let _ = url
                         updatedState.updateMedia(MediaId(namespace: Namespaces.Media.CloudWebpage, id: id), media: nil)
                     default:
-                        if let webpage = telegramMediaWebpageFromApiWebpage(updateWebPageData.webpage) {
+                        if let webpage = flowgramMediaWebpageFromApiWebpage(updateWebPageData.webpage) {
                             updatedState.updateMedia(webpage.webpageId, media: webpage)
                         }
                 }
@@ -1296,11 +1296,11 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                 switch apiPeer {
                     case let .notifyPeer(notifyPeerData):
                         let peer = notifyPeerData.peer
-                        let notificationSettings = TelegramPeerNotificationSettings(apiSettings: apiNotificationSettings)
+                        let notificationSettings = FlowgramPeerNotificationSettings(apiSettings: apiNotificationSettings)
                         updatedState.updateNotificationSettings(.peer(peerId: peer.peerId, threadId: nil), notificationSettings: notificationSettings)
                     case let .notifyForumTopic(notifyForumTopicData):
                         let (peer, topMsgId) = (notifyForumTopicData.peer, notifyForumTopicData.topMsgId)
-                        let notificationSettings = TelegramPeerNotificationSettings(apiSettings: apiNotificationSettings)
+                        let notificationSettings = FlowgramPeerNotificationSettings(apiSettings: apiNotificationSettings)
                         updatedState.updateNotificationSettings(.peer(peerId: peer.peerId, threadId: Int64(topMsgId)), notificationSettings: notificationSettings)
                     case .notifyUsers:
                         updatedState.updateGlobalNotificationSettings(.privateChats, notificationSettings: MessageNotificationSettings(apiSettings: apiNotificationSettings))
@@ -1400,10 +1400,10 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
             case let .updateChatDefaultBannedRights(updateChatDefaultBannedRightsData):
                 let (peer, defaultBannedRights, version) = (updateChatDefaultBannedRightsData.peer, updateChatDefaultBannedRightsData.defaultBannedRights, updateChatDefaultBannedRightsData.version)
                 updatedState.updatePeer(peer.peerId, { peer in
-                    if let group = peer as? TelegramGroup {//, group.version == version - 1 {
-                        return group.updateDefaultBannedRights(TelegramChatBannedRights(apiBannedRights: defaultBannedRights), version: max(group.version, Int(version)))
-                    } else if let channel = peer as? TelegramChannel {//, group.version == version - 1 {
-                        return channel.withUpdatedDefaultBannedRights(TelegramChatBannedRights(apiBannedRights: defaultBannedRights))
+                    if let group = peer as? FlowgramGroup {//, group.version == version - 1 {
+                        return group.updateDefaultBannedRights(FlowgramChatBannedRights(apiBannedRights: defaultBannedRights), version: max(group.version, Int(version)))
+                    } else if let channel = peer as? FlowgramChannel {//, group.version == version - 1 {
+                        return channel.withUpdatedDefaultBannedRights(FlowgramChatBannedRights(apiBannedRights: defaultBannedRights))
                     } else {
                         return peer
                     }
@@ -1413,7 +1413,7 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                 let peerId = PeerId(namespace: Namespaces.Peer.CloudChannel, id: PeerId.Id._internalFromInt64Value(channelId))
                 if let previousState = updatedState.channelStates[peerId] {
                     if previousState.pts >= pts {
-                        Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? TelegramChannel)?.title ?? "nil")) skip old pinned messages update")
+                        Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? FlowgramChannel)?.title ?? "nil")) skip old pinned messages update")
                     } else if previousState.pts + ptsCount == pts {
                         let channelPeerId = PeerId(namespace: Namespaces.Peer.CloudChannel, id: PeerId.Id._internalFromInt64Value(channelId))
                         updatedState.updateMessagesPinned(ids: messages.map { id in
@@ -1422,13 +1422,13 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                         updatedState.updateChannelState(peerId, pts: pts)
                     } else {
                         if !missingUpdatesFromChannels.contains(peerId) {
-                            Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? TelegramChannel)?.title ?? "nil")) pinned messages pts hole \(previousState.pts) + \(ptsCount) != \(pts)")
+                            Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? FlowgramChannel)?.title ?? "nil")) pinned messages pts hole \(previousState.pts) + \(ptsCount) != \(pts)")
                             missingUpdatesFromChannels.insert(peerId)
                         }
                     }
                 } else {
                     if case .none = channelsToPoll[peerId] {
-                        //Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? TelegramChannel)?.title ?? "nil")) state unknown")
+                        //Logger.shared.log("State", "channel \(peerId) (\((updatedState.peers[peerId] as? FlowgramChannel)?.title ?? "nil")) state unknown")
                         channelsToPoll[peerId] = nil
                     }
                 }
@@ -1455,15 +1455,15 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                 let (userId, usernames) = (updateUserNameData.userId, updateUserNameData.usernames)
                 //TODO add contact checking for apply first and last name
                 updatedState.updatePeer(PeerId(namespace: Namespaces.Peer.CloudUser, id: PeerId.Id._internalFromInt64Value(userId)), { peer in
-                    if let user = peer as? TelegramUser {
-                        return user.withUpdatedUsernames(usernames.map { TelegramPeerUsername(apiUsername: $0) })
+                    if let user = peer as? FlowgramUser {
+                        return user.withUpdatedUsernames(usernames.map { FlowgramPeerUsername(apiUsername: $0) })
                     } else {
                         return peer
                     }
                 })
             case let .updateUserPhone(updateUserPhoneData):
                 updatedState.updatePeer(PeerId(namespace: Namespaces.Peer.CloudUser, id: PeerId.Id._internalFromInt64Value(updateUserPhoneData.userId)), { peer in
-                    if let user = peer as? TelegramUser {
+                    if let user = peer as? FlowgramUser {
                         return user.withUpdatedPhone(updateUserPhoneData.phone.isEmpty ? nil : updateUserPhoneData.phone)
                     } else {
                         return peer
@@ -1471,7 +1471,7 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                 })
             case let .updateUserEmojiStatus(updateUserEmojiStatusData):
                 updatedState.updatePeer(PeerId(namespace: Namespaces.Peer.CloudUser, id: PeerId.Id._internalFromInt64Value(updateUserEmojiStatusData.userId)), { peer in
-                    if let user = peer as? TelegramUser {
+                    if let user = peer as? FlowgramUser {
                         return user.withUpdatedEmojiStatus(PeerEmojiStatus(apiStatus: updateUserEmojiStatusData.emojiStatus))
                     } else {
                         return peer
@@ -1874,7 +1874,7 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                 }
                 updatedState.deleteMessages(messageIds)
             case let .updateTheme(updateThemeData):
-                updatedState.updateTheme(TelegramTheme(apiTheme: updateThemeData.theme))
+                updatedState.updateTheme(FlowgramTheme(apiTheme: updateThemeData.theme))
             case let .updateMessageID(updateMessageIDData):
                 updatedState.updatedOutgoingUniqueMessageIds[updateMessageIDData.randomId] = updateMessageIDData.id
             case .updateDialogFilters:
@@ -2014,14 +2014,14 @@ private func finalStateWithUpdatesAndServerTime(accountPeerId: PeerId, postbox: 
                     exception: AccountWebBrowserException(apiWebDomainException: updateWebBrowserExceptionData.exception)
                 )
             case let .updatePeerWallpaper(updatePeerWallpaperData):
-                updatedState.updateWallpaper(peerId: updatePeerWallpaperData.peer.peerId, wallpaper: updatePeerWallpaperData.wallpaper.flatMap { TelegramWallpaper(apiWallpaper: $0) })
+                updatedState.updateWallpaper(peerId: updatePeerWallpaperData.peer.peerId, wallpaper: updatePeerWallpaperData.wallpaper.flatMap { FlowgramWallpaper(apiWallpaper: $0) })
             case let .updateStarsBalance(updateStarsBalanceData):
                 let amount = CurrencyAmount(apiAmount: updateStarsBalanceData.balance)
                 updatedState.updateStarsBalance(peerId: accountPeerId, currency: amount.currency, balance: amount.amount)
             case let .updateStarsRevenueStatus(updateStarsRevenueStatusData):
                 updatedState.updateStarsRevenueStatus(peerId: updateStarsRevenueStatusData.peer.peerId, status: StarsRevenueStats.Balances(apiStarsRevenueStatus: updateStarsRevenueStatusData.status))
             case let .updatePaidReactionPrivacy(updatePaidReactionPrivacyData):
-                let mappedPrivacy: TelegramPaidReactionPrivacy
+                let mappedPrivacy: FlowgramPaidReactionPrivacy
                 switch updatePaidReactionPrivacyData.private {
                 case .paidReactionPrivacyDefault:
                     mappedPrivacy = .default
@@ -2203,11 +2203,11 @@ func resolveForumThreads(accountPeerId: PeerId, postbox: Postbox, source: FetchM
         case let .AddMessages(messages, _):
             for message in messages {
                 if let threadId = message.threadId {
-                    if let channel = state.peers[message.id.peerId] as? TelegramChannel, case .group = channel.info {
+                    if let channel = state.peers[message.id.peerId] as? FlowgramChannel, case .group = channel.info {
                         if channel.flags.contains(.isForum) || channel.flags.contains(.isMonoforum) {
                             forumThreadIds.insert(PeerAndBoundThreadId(peerId: message.id.peerId, threadId: threadId))
                         }
-                    } else if let user = state.peers[message.id.peerId] as? TelegramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
+                    } else if let user = state.peers[message.id.peerId] as? FlowgramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
                         forumThreadIds.insert(PeerAndBoundThreadId(peerId: message.id.peerId, threadId: threadId))
                     }
                 }
@@ -2239,7 +2239,7 @@ func resolveForumThreads(accountPeerId: PeerId, postbox: Postbox, source: FetchM
                         continue
                     }
                     
-                    if let peer = peer as? TelegramChannel, peer.flags.contains(.isMonoforum) {
+                    if let peer = peer as? FlowgramChannel, peer.flags.contains(.isMonoforum) {
                         let signal = source.request(Api.functions.messages.getSavedDialogsByID(flags: 1 << 1, parentPeer: inputPeer, ids: threadIds.compactMap { threadId in
                             let threadPeerId = PeerId(threadId)
                             if let threadPeer = state.peers[threadPeerId] {
@@ -2318,7 +2318,7 @@ func resolveForumThreads(accountPeerId: PeerId, postbox: Postbox, source: FetchM
                                                     maxOutgoingReadId: readOutboxMaxId,
                                                     isClosed: (flags & (1 << 2)) != 0,
                                                     isHidden: (flags & (1 << 6)) != 0,
-                                                    notificationSettings: TelegramPeerNotificationSettings(apiSettings: notifySettings),
+                                                    notificationSettings: FlowgramPeerNotificationSettings(apiSettings: notifySettings),
                                                     isMessageFeeRemoved: false
                                                 ),
                                                 topMessageId: topMessage,
@@ -2354,7 +2354,7 @@ func resolveForumThreads(accountPeerId: PeerId, postbox: Postbox, source: FetchM
                                                     maxOutgoingReadId: readOutboxMaxId,
                                                     isClosed: false,
                                                     isHidden: false,
-                                                    notificationSettings: TelegramPeerNotificationSettings.defaultSettings,
+                                                    notificationSettings: FlowgramPeerNotificationSettings.defaultSettings,
                                                     isMessageFeeRemoved: (flags & (1 << 4)) != 0
                                                 ),
                                                 topMessageId: topMessage,
@@ -2407,7 +2407,7 @@ func resolveForumThreads(accountPeerId: PeerId, postbox: Postbox, source: FetchM
                         continue
                     }
                     
-                    if let peer = peer as? TelegramChannel, peer.flags.contains(.isMonoforum) {
+                    if let peer = peer as? FlowgramChannel, peer.flags.contains(.isMonoforum) {
                         let signal = source.request(Api.functions.messages.getSavedDialogsByID(flags: 1 << 1, parentPeer: inputPeer, ids: threadIds.compactMap { threadId in
                             let threadPeerId = PeerId(threadId)
                             if let threadPeer = additionalPeers.get(threadPeerId) {
@@ -2484,7 +2484,7 @@ func resolveForumThreads(accountPeerId: PeerId, postbox: Postbox, source: FetchM
                                                 maxOutgoingReadId: readOutboxMaxId,
                                                 isClosed: (flags & (1 << 2)) != 0,
                                                 isHidden: (flags & (1 << 6)) != 0,
-                                                notificationSettings: TelegramPeerNotificationSettings(apiSettings: notifySettings),
+                                                notificationSettings: FlowgramPeerNotificationSettings(apiSettings: notifySettings),
                                                 isMessageFeeRemoved: false
                                             )
                                             if let entry = StoredMessageHistoryThreadInfo(data) {
@@ -2517,7 +2517,7 @@ func resolveForumThreads(accountPeerId: PeerId, postbox: Postbox, source: FetchM
                                                 maxOutgoingReadId: readOutboxMaxId,
                                                 isClosed: false,
                                                 isHidden: false,
-                                                notificationSettings: TelegramPeerNotificationSettings.defaultSettings,
+                                                notificationSettings: FlowgramPeerNotificationSettings.defaultSettings,
                                                 isMessageFeeRemoved: (flags & (1 << 4)) != 0
                                             )
                                             if let entry = StoredMessageHistoryThreadInfo(data) {
@@ -2552,9 +2552,9 @@ func resolveForumThreads(accountPeerId: PeerId, postbox: Postbox, source: FetchM
     
     for message in fetchedChatList.storeMessages {
         if let threadId = message.threadId {
-            if let channel = fetchedChatList.peers.peers.first(where: { $0.key == message.id.peerId })?.value as? TelegramChannel, case .group = channel.info, (channel.flags.contains(.isForum) || channel.flags.contains(.isMonoforum)) {
+            if let channel = fetchedChatList.peers.peers.first(where: { $0.key == message.id.peerId })?.value as? FlowgramChannel, case .group = channel.info, (channel.flags.contains(.isForum) || channel.flags.contains(.isMonoforum)) {
                 forumThreadIds.insert(PeerAndBoundThreadId(peerId: message.id.peerId, threadId: threadId))
-            } else if let user = fetchedChatList.peers.peers.first(where: { $0.key == message.id.peerId })?.value as? TelegramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
+            } else if let user = fetchedChatList.peers.peers.first(where: { $0.key == message.id.peerId })?.value as? FlowgramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
                 forumThreadIds.insert(PeerAndBoundThreadId(peerId: message.id.peerId, threadId: threadId))
             }
         }
@@ -2582,7 +2582,7 @@ func resolveForumThreads(accountPeerId: PeerId, postbox: Postbox, source: FetchM
                         continue
                     }
                     
-                    if let peer = peer as? TelegramChannel, peer.flags.contains(.isMonoforum) {
+                    if let peer = peer as? FlowgramChannel, peer.flags.contains(.isMonoforum) {
                         let signal = source.request(Api.functions.messages.getSavedDialogsByID(flags: 1 << 1, parentPeer: inputPeer, ids: threadIds.compactMap { threadId in
                             let threadPeerId = PeerId(threadId)
                             if let threadPeer = fetchedChatList.peers.get(threadPeerId) {
@@ -2656,7 +2656,7 @@ func resolveForumThreads(accountPeerId: PeerId, postbox: Postbox, source: FetchM
                                                 maxOutgoingReadId: readOutboxMaxId,
                                                 isClosed: (flags & (1 << 2)) != 0,
                                                 isHidden: (flags & (1 << 6)) != 0,
-                                                notificationSettings: TelegramPeerNotificationSettings(apiSettings: notifySettings),
+                                                notificationSettings: FlowgramPeerNotificationSettings(apiSettings: notifySettings),
                                                 isMessageFeeRemoved: false
                                             ),
                                             topMessageId: topMessage,
@@ -2689,7 +2689,7 @@ func resolveForumThreads(accountPeerId: PeerId, postbox: Postbox, source: FetchM
                                                 maxOutgoingReadId: readOutboxMaxId,
                                                 isClosed: false,
                                                 isHidden: false,
-                                                notificationSettings: TelegramPeerNotificationSettings.defaultSettings,
+                                                notificationSettings: FlowgramPeerNotificationSettings.defaultSettings,
                                                 isMessageFeeRemoved: (flags & (1 << 4)) != 0
                                             ),
                                             topMessageId: topMessage,
@@ -2842,7 +2842,7 @@ func extractEmojiFileIds(message: StoreMessage, fileIds: inout Set<Int64>) {
         }
     }
     for media in message.media {
-        if let media = media as? TelegramMediaWebpage, case let .Loaded(content) = media.content {
+        if let media = media as? FlowgramMediaWebpage, case let .Loaded(content) = media.content {
             for attribute in content.attributes {
                 if case let .aiTextStyle(aiTextStyle) = attribute {
                     fileIds.insert(aiTextStyle.emojiFileId)
@@ -3059,8 +3059,8 @@ private func resolveMissingPeerChatInfos(accountPeerId: PeerId, network: Network
                                 var isExcludedFromChatList = false
                                 for chat in chats {
                                     if chat.peerId == peerId {
-                                        if let groupOrChannel = parseTelegramGroupOrChannel(chat: chat) {
-                                            if let group = groupOrChannel as? TelegramGroup {
+                                        if let groupOrChannel = parseFlowgramGroupOrChannel(chat: chat) {
+                                            if let group = groupOrChannel as? FlowgramGroup {
                                                 if group.flags.contains(.deactivated) {
                                                     isExcludedFromChatList = true
                                                 } else {
@@ -3071,7 +3071,7 @@ private func resolveMissingPeerChatInfos(accountPeerId: PeerId, network: Network
                                                         isExcludedFromChatList = true
                                                     }
                                                 }
-                                            } else if let channel = groupOrChannel as? TelegramChannel {
+                                            } else if let channel = groupOrChannel as? FlowgramChannel {
                                                 switch channel.participationStatus {
                                                 case .member:
                                                     break
@@ -3090,7 +3090,7 @@ private func resolveMissingPeerChatInfos(accountPeerId: PeerId, network: Network
                             
                                 updatedState.updateAutoremoveTimeout(peer: peer, value: ttlPeriod.flatMap(CachedPeerAutoremoveTimeout.Value.init(peerValue:)))
                                 
-                                let notificationSettings = TelegramPeerNotificationSettings(apiSettings: notifySettings)
+                                let notificationSettings = FlowgramPeerNotificationSettings(apiSettings: notifySettings)
                                 updatedState.updateNotificationSettings(.peer(peerId: peer.peerId, threadId: nil), notificationSettings: notificationSettings)
                                 
                                 updatedState.resetReadState(peer.peerId, namespace: Namespaces.Message.Cloud, maxIncomingReadId: readInboxMaxId, maxOutgoingReadId: readOutboxMaxId, maxKnownId: topMessage, count: unreadCount, markedUnread: nil)
@@ -3163,7 +3163,7 @@ func pollChannelOnce(accountPeerId: PeerId, postbox: Postbox, network: Network, 
                 hasValidInclusion = false
         }
         if hasValidInclusion {
-            if let notificationSettings = transaction.getPeerNotificationSettings(id: peerId) as? TelegramPeerNotificationSettings {
+            if let notificationSettings = transaction.getPeerNotificationSettings(id: peerId) as? FlowgramPeerNotificationSettings {
                 peerChatInfos[peerId] = PeerChatInfo(notificationSettings: notificationSettings)
             }
         }
@@ -3220,7 +3220,7 @@ public func standalonePollChannelOnce(accountPeerId: PeerId, postbox: Postbox, n
             hasValidInclusion = false
         }
         if hasValidInclusion {
-            if let notificationSettings = transaction.getPeerNotificationSettings(id: peerId) as? TelegramPeerNotificationSettings {
+            if let notificationSettings = transaction.getPeerNotificationSettings(id: peerId) as? FlowgramPeerNotificationSettings {
                 peerChatInfos[peerId] = PeerChatInfo(notificationSettings: notificationSettings)
             }
         }
@@ -3279,7 +3279,7 @@ func resetChannels(accountPeerId: PeerId, postbox: Postbox, network: Network, pe
         var channelStates: [PeerId: AccountStateChannelState] = [:]
         var invalidateChannelStates: [PeerId: Int32] = [:]
         var channelSynchronizedUntilMessage: [PeerId: MessageId.Id] = [:]
-        var notificationSettings: [PeerId: TelegramPeerNotificationSettings] = [:]
+        var notificationSettings: [PeerId: FlowgramPeerNotificationSettings] = [:]
         
         var resetForumTopics = Set<PeerId>()
         
@@ -3345,7 +3345,7 @@ func resetChannels(accountPeerId: PeerId, postbox: Postbox, network: Network, pe
                             invalidateChannelStates[peerId] = apiChannelPts
                         }
                         
-                        notificationSettings[peerId] = TelegramPeerNotificationSettings(apiSettings: apiNotificationSettings)
+                        notificationSettings[peerId] = FlowgramPeerNotificationSettings(apiSettings: apiNotificationSettings)
                         
                         updatedState.updatePeerChatInclusion(peerId: peerId, groupId: groupId, changedGroup: false)
                         
@@ -3530,9 +3530,9 @@ private func pollChannel(accountPeerId: PeerId, postbox: Postbox, network: Netwo
                             updatedState.updateChannelSynchronizedUntilMessage(id.peerId, id: id.id)
                             
                             if let threadId = message.threadId {
-                                if let channel = updatedState.peers[message.id.peerId] as? TelegramChannel, case .group = channel.info, channel.flags.contains(.isForum) {
+                                if let channel = updatedState.peers[message.id.peerId] as? FlowgramChannel, case .group = channel.info, channel.flags.contains(.isForum) {
                                     forumThreadIds.insert(MessageId(peerId: message.id.peerId, namespace: message.id.namespace, id: Int32(clamping: threadId)))
-                                } else if let user = updatedState.peers[message.id.peerId] as? TelegramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
+                                } else if let user = updatedState.peers[message.id.peerId] as? FlowgramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
                                     forumThreadIds.insert(MessageId(peerId: message.id.peerId, namespace: message.id.namespace, id: Int32(clamping: threadId)))
                                 }
                             }
@@ -3567,9 +3567,9 @@ private func pollChannel(accountPeerId: PeerId, postbox: Postbox, network: Netwo
                             updatedState.editMessage(messageId, message: message.withUpdatedAttributes(attributes))
                             
                             if let threadId = message.threadId {
-                                if let channel = updatedState.peers[message.id.peerId] as? TelegramChannel, case .group = channel.info, channel.flags.contains(.isForum) {
+                                if let channel = updatedState.peers[message.id.peerId] as? FlowgramChannel, case .group = channel.info, channel.flags.contains(.isForum) {
                                     forumThreadIds.insert(MessageId(peerId: message.id.peerId, namespace: message.id.namespace, id: Int32(clamping: threadId)))
-                                } else if let user = updatedState.peers[message.id.peerId] as? TelegramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
+                                } else if let user = updatedState.peers[message.id.peerId] as? FlowgramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
                                     forumThreadIds.insert(MessageId(peerId: message.id.peerId, namespace: message.id.namespace, id: Int32(clamping: threadId)))
                                 }
                             }
@@ -3602,7 +3602,7 @@ private func pollChannel(accountPeerId: PeerId, postbox: Postbox, network: Netwo
                             let _ = url
                             updatedState.updateMedia(MediaId(namespace: Namespaces.Media.CloudWebpage, id: id), media: nil)
                         default:
-                            if let webpage = telegramMediaWebpageFromApiWebpage(apiWebpage) {
+                            if let webpage = flowgramMediaWebpageFromApiWebpage(apiWebpage) {
                                 updatedState.updateMedia(webpage.webpageId, media: webpage)
                             }
                         }
@@ -3930,7 +3930,7 @@ private func recordPeerActivityTimestamp(peerId: PeerId, timestamp: Int32, into 
 }
 
 func replayFinalState(
-    accountManager: AccountManager<TelegramAccountManagerTypes>,
+    accountManager: AccountManager<FlowgramAccountManagerTypes>,
     postbox: Postbox,
     accountPeerId: PeerId,
     mediaBox: MediaBox,
@@ -3956,7 +3956,7 @@ func replayFinalState(
     var updatedIncomingThreadReadStates: [PeerAndBoundThreadId: MessageId.Id] = [:]
     var updatedOutgoingThreadReadStates: [PeerAndBoundThreadId: MessageId.Id] = [:]
     var updatedSecretChatTypingActivities = Set<PeerId>()
-    var updatedWebpages: [MediaId: TelegramMediaWebpage] = [:]
+    var updatedWebpages: [MediaId: FlowgramMediaWebpage] = [:]
     var updatedCalls: [Api.PhoneCall] = []
     var addedCallSignalingData: [(Int64, Data)] = []
     var updatedGroupCallParticipants: [(Int64, GroupCallParticipantsContext.Update)] = []
@@ -3964,14 +3964,14 @@ func replayFinalState(
     var storyUpdates: [InternalStoryUpdate] = []
     var isContactUpdates: [(PeerId, Bool)] = []
     var stickerPackOperations: [AccountStateUpdateStickerPacksOperation] = []
-    var recentlyUsedStickers: [MediaId: (MessageIndex, TelegramMediaFile)] = [:]
+    var recentlyUsedStickers: [MediaId: (MessageIndex, FlowgramMediaFile)] = [:]
     var slowModeLastMessageTimeouts:[PeerId : Int32] = [:]
-    var recentlyUsedGifs: [MediaId: (MessageIndex, TelegramMediaFile)] = [:]
+    var recentlyUsedGifs: [MediaId: (MessageIndex, FlowgramMediaFile)] = [:]
     var syncRecentGifs = false
     var langPackDifferences: [String: [Api.LangPackDifference]] = [:]
     var pollLangPacks = Set<String>()
-    var updatedThemes: [Int64: TelegramTheme] = [:]
-    var updatedWallpapers: [PeerId: TelegramWallpaper?] = [:]
+    var updatedThemes: [Int64: FlowgramTheme] = [:]
+    var updatedWallpapers: [PeerId: FlowgramWallpaper?] = [:]
     var delayNotificatonsUntil: Int32?
     var peerActivityTimestamps: [PeerId: Int32] = [:]
     var syncChatListFilters = false
@@ -3981,7 +3981,7 @@ func replayFinalState(
     var updatedStarsBalance: [PeerId: StarsAmount] = [:]
     var updatedTonBalance: [PeerId: StarsAmount] = [:]
     var updatedStarsRevenueStatus: [PeerId: StarsRevenueStats.Balances] = [:]
-    var updatedStarsReactionsDefaultPrivacy: TelegramPaidReactionPrivacy?
+    var updatedStarsReactionsDefaultPrivacy: FlowgramPaidReactionPrivacy?
     var reportMessageDelivery = Set<MessageId>()
     var updatedStarGiftAuctionState: [Int64: GiftAuctionContext.State.AuctionState] = [:]
     var updatedStarGiftAuctionMyState: [Int64: GiftAuctionContext.State.MyState] = [:]
@@ -4080,7 +4080,7 @@ func replayFinalState(
 
                             if id.namespace == Namespaces.Message.Cloud && id.peerId.namespace == Namespaces.Peer.CloudUser {
                                 inner: for media in message.media {
-                                    if let action = media as? TelegramMediaAction, case .conferenceCall = action.action {
+                                    if let action = media as? FlowgramMediaAction, case .conferenceCall = action.action {
                                         addedConferenceInvitationMessagesIds.append(id)
                                         break inner
                                     }
@@ -4188,7 +4188,7 @@ func replayFinalState(
                         if case let .Id(id) = message.id {
                             if let threadId = message.threadId {
                                 for media in message.media {
-                                    if let action = media as? TelegramMediaAction {
+                                    if let action = media as? FlowgramMediaAction {
                                         switch action.action {
                                         case .topicCreated:
                                             transaction.removeHole(peerId: id.peerId, threadId: threadId, namespace: Namespaces.Message.Cloud, space: .everywhere, range: 1 ... id.id)
@@ -4312,7 +4312,7 @@ func replayFinalState(
                             }
                             
                             for media in message.media {
-                                if let action = media as? TelegramMediaAction {
+                                if let action = media as? FlowgramMediaAction {
                                     if message.id.peerId.namespace == Namespaces.Peer.CloudGroup, case let .groupMigratedToChannel(channelId) = action.action {
                                         transaction.updatePeerCachedData(peerIds: [channelId], update: { peerId, current in
                                             var current = current as? CachedChannelData ?? CachedChannelData()
@@ -4407,7 +4407,7 @@ func replayFinalState(
                                 
                             } else {
                                 inner: for media in message.media {
-                                    if let file = media as? TelegramMediaFile {
+                                    if let file = media as? FlowgramMediaFile {
                                         for attribute in file.attributes {
                                             switch attribute {
                                                 case let .Sticker(_, packReference, _):
@@ -4546,7 +4546,7 @@ func replayFinalState(
                     }
                     
                     var updatedMedia = message.media
-                    if let previousPaidContent = previousMessage.media.first(where: { $0 is TelegramMediaPaidContent }) as? TelegramMediaPaidContent, case .full = previousPaidContent.extendedMedia.first {
+                    if let previousPaidContent = previousMessage.media.first(where: { $0 is FlowgramMediaPaidContent }) as? FlowgramMediaPaidContent, case .full = previousPaidContent.extendedMedia.first {
                         updatedMedia = previousMessage.media
                     }
                     
@@ -4556,7 +4556,7 @@ func replayFinalState(
                     addedReactionEvents.append(generatedEvent)
                 }
             case let .UpdateMessagePoll(pollId, apiPoll, results):
-                if let poll = transaction.getMedia(pollId) as? TelegramMediaPoll {
+                if let poll = transaction.getMedia(pollId) as? FlowgramMediaPoll {
                     var updatedPoll = poll
                     let resultsMin: Bool
                     switch results {
@@ -4568,13 +4568,13 @@ func replayFinalState(
                         switch apiPoll {
                         case let .poll(pollData):
                             let (id, flags, question, answers, closePeriod, closeDate, pollHash, countries) = (pollData.id, pollData.flags, pollData.question, pollData.answers, pollData.closePeriod, pollData.closeDate, pollData.hash, pollData.countriesIso2)
-                            let publicity: TelegramMediaPollPublicity
+                            let publicity: FlowgramMediaPollPublicity
                             if (flags & (1 << 1)) != 0 {
                                 publicity = .public
                             } else {
                                 publicity = .anonymous
                             }
-                            let kind: TelegramMediaPollKind
+                            let kind: FlowgramMediaPollKind
                             if (flags & (1 << 3)) != 0 {
                                 kind = .quiz(multipleAnswers: (flags & (1 << 2)) != 0)
                             } else {
@@ -4596,14 +4596,14 @@ func replayFinalState(
                                 questionEntities = messageTextEntitiesFromApiEntities(entities)
                             }
 
-                            updatedPoll = TelegramMediaPoll(pollId: MediaId(namespace: Namespaces.Media.CloudPoll, id: id), publicity: publicity, kind: kind, text: questionText, textEntities: questionEntities, options: answers.map(TelegramMediaPollOption.init(apiOption:)), correctAnswers: nil, results: poll.results, isClosed: (flags & (1 << 0)) != 0, deadlineTimeout: closePeriod, deadlineDate: closeDate, pollHash: pollHash, openAnswers: openAnswers, revotingDisabled: revotingDisabled, shuffleAnswers: shuffleAnswers, hideResultsUntilClose: hideResultsUntilClose, isCreator: isCreator, attachedMedia: poll.attachedMedia, restrictToSubscribers: restrictToSubscribers, countries: countries ?? [])
+                            updatedPoll = FlowgramMediaPoll(pollId: MediaId(namespace: Namespaces.Media.CloudPoll, id: id), publicity: publicity, kind: kind, text: questionText, textEntities: questionEntities, options: answers.map(FlowgramMediaPollOption.init(apiOption:)), correctAnswers: nil, results: poll.results, isClosed: (flags & (1 << 0)) != 0, deadlineTimeout: closePeriod, deadlineDate: closeDate, pollHash: pollHash, openAnswers: openAnswers, revotingDisabled: revotingDisabled, shuffleAnswers: shuffleAnswers, hideResultsUntilClose: hideResultsUntilClose, isCreator: isCreator, attachedMedia: poll.attachedMedia, restrictToSubscribers: restrictToSubscribers, countries: countries ?? [])
                         }
                     }
-                    updatedPoll = updatedPoll.withUpdatedResults(TelegramMediaPollResults(apiResults: results), min: resultsMin)
+                    updatedPoll = updatedPoll.withUpdatedResults(FlowgramMediaPollResults(apiResults: results), min: resultsMin)
                     updateMessageMedia(transaction: transaction, id: pollId, media: updatedPoll)
                 }
             case let .UpdateMedia(id, media):
-                if let media = media as? TelegramMediaWebpage {
+                if let media = media as? FlowgramMediaWebpage {
                     updatedWebpages[id] = media
                 }
                 updateMessageMedia(transaction: transaction, id: id, media: media)
@@ -4626,7 +4626,7 @@ func replayFinalState(
                     } else {
                         updatedIncomingThreadReadStates[peerAndThreadId] = readMaxId
                     }
-                    if let channel = transaction.getPeer(peerAndThreadId.peerId) as? TelegramChannel, case .group = channel.info, (channel.flags.contains(.isForum) || channel.flags.contains(.isMonoforum)) {
+                    if let channel = transaction.getPeer(peerAndThreadId.peerId) as? FlowgramChannel, case .group = channel.info, (channel.flags.contains(.isForum) || channel.flags.contains(.isMonoforum)) {
                         let threadId = peerAndThreadId.threadId
                         if var data = transaction.getMessageHistoryThreadInfo(peerId: peerAndThreadId.peerId, threadId: threadId)?.data.get(MessageHistoryThreadData.self) {
                             if readMaxId > data.maxIncomingReadId {
@@ -4679,7 +4679,7 @@ func replayFinalState(
                     } else {
                         updatedOutgoingThreadReadStates[peerAndThreadId] = readMaxId
                     }
-                    if let channel = transaction.getPeer(peerAndThreadId.peerId) as? TelegramChannel, case .group = channel.info, (channel.flags.contains(.isForum) || channel.flags.contains(.isMonoforum)) {
+                    if let channel = transaction.getPeer(peerAndThreadId.peerId) as? FlowgramChannel, case .group = channel.info, (channel.flags.contains(.isForum) || channel.flags.contains(.isMonoforum)) {
                         if var data = transaction.getMessageHistoryThreadInfo(peerId: peerAndThreadId.peerId, threadId: peerAndThreadId.threadId)?.data.get(MessageHistoryThreadData.self) {
                             if readMaxId >= data.maxOutgoingReadId {
                                 data.maxOutgoingReadId = readMaxId
@@ -4689,7 +4689,7 @@ func replayFinalState(
                                 }
                             }
                         }
-                    } else if let user = transaction.getPeer(peerAndThreadId.peerId) as? TelegramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
+                    } else if let user = transaction.getPeer(peerAndThreadId.peerId) as? FlowgramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum) {
                         if var data = transaction.getMessageHistoryThreadInfo(peerId: peerAndThreadId.peerId, threadId: peerAndThreadId.threadId)?.data.get(MessageHistoryThreadData.self) {
                             if readMaxId >= data.maxOutgoingReadId {
                                 data.maxOutgoingReadId = readMaxId
@@ -4892,7 +4892,7 @@ func replayFinalState(
                 updatePeers(transaction: transaction, accountPeerId: accountPeerId, peers: parsedPeers)
             case let .MergeApiUsers(users):
                 let parsedPeers = AccumulatedPeers(transaction: transaction, chats: [], users: users)
-                if let updatedAccountPeer = parsedPeers.get(accountPeerId) as? TelegramUser, let previousAccountPeer = transaction.getPeer(accountPeerId) as? TelegramUser {
+                if let updatedAccountPeer = parsedPeers.get(accountPeerId) as? FlowgramUser, let previousAccountPeer = transaction.getPeer(accountPeerId) as? FlowgramUser {
                     if updatedAccountPeer.isPremium != previousAccountPeer.isPremium {
                         isPremiumUpdated = true
                     }
@@ -4902,7 +4902,7 @@ func replayFinalState(
                 updateContacts(transaction: transaction, apiUsers: users)
             case let .UpdatePeer(id, f):
                 if let peer = f(transaction.getPeer(id)) {
-                    if id == accountPeerId, let updatedAccountPeer = peer as? TelegramUser, let previousAccountPeer = transaction.getPeer(accountPeerId) as? TelegramUser {
+                    if id == accountPeerId, let updatedAccountPeer = peer as? FlowgramUser, let previousAccountPeer = transaction.getPeer(accountPeerId) as? FlowgramUser {
                         if updatedAccountPeer.isPremium != previousAccountPeer.isPremium {
                             isPremiumUpdated = true
                         }
@@ -5372,24 +5372,24 @@ func replayFinalState(
             case let .UpdateExtendedMedia(messageId, apiExtendedMedia):
                 transaction.updateMessage(messageId, update: { currentMessage in
                     var media = currentMessage.media
-                    let invoice = media.first(where: { $0 is TelegramMediaInvoice }) as? TelegramMediaInvoice
-                    let paidContent = media.first(where: { $0 is TelegramMediaPaidContent }) as? TelegramMediaPaidContent
+                    let invoice = media.first(where: { $0 is FlowgramMediaInvoice }) as? FlowgramMediaInvoice
+                    let paidContent = media.first(where: { $0 is FlowgramMediaPaidContent }) as? FlowgramMediaPaidContent
                     
                     var storeForwardInfo: StoreMessageForwardInfo?
                     if let forwardInfo = currentMessage.forwardInfo {
                         storeForwardInfo = StoreMessageForwardInfo(authorId: forwardInfo.author?.id, sourceId: forwardInfo.source?.id, sourceMessageId: forwardInfo.sourceMessageId, date: forwardInfo.date, authorSignature: forwardInfo.authorSignature, psaType: forwardInfo.psaType, flags: forwardInfo.flags)
                     }
                     
-                    let updatedExtendedMedia = apiExtendedMedia.compactMap { TelegramExtendedMedia(apiExtendedMedia: $0, peerId: messageId.peerId) }
+                    let updatedExtendedMedia = apiExtendedMedia.compactMap { FlowgramExtendedMedia(apiExtendedMedia: $0, peerId: messageId.peerId) }
                     
                     if let first = updatedExtendedMedia.first, case .full = first {
                         if var invoice = invoice {
-                            media = media.filter { !($0 is TelegramMediaInvoice) }
+                            media = media.filter { !($0 is FlowgramMediaInvoice) }
                             invoice = invoice.withUpdatedExtendedMedia(first)
                             media.append(invoice)
                         }
                         if var paidContent = paidContent {
-                            media = media.filter { !($0 is TelegramMediaPaidContent) }
+                            media = media.filter { !($0 is FlowgramMediaPaidContent) }
                             paidContent = paidContent.withUpdatedExtendedMedia(updatedExtendedMedia)
                             media.append(paidContent)
                         }
@@ -5758,7 +5758,7 @@ func replayFinalState(
                             }
                             
                             for apiDocument in documents {
-                                if let file = telegramMediaFileFromApiDocument(apiDocument, altDocuments: []), let id = file.id {
+                                if let file = flowgramMediaFileFromApiDocument(apiDocument, altDocuments: []), let id = file.id {
                                     let fileIndexKeys: [MemoryBuffer]
                                     if let indexKeys = indexKeysByFile[id] {
                                         fileIndexKeys = indexKeys
@@ -5881,7 +5881,7 @@ func replayFinalState(
     }
     
     if !recentlyUsedStickers.isEmpty {
-        let stickerFiles: [TelegramMediaFile] = recentlyUsedStickers.values.sorted(by: {
+        let stickerFiles: [FlowgramMediaFile] = recentlyUsedStickers.values.sorted(by: {
             return $0.0 < $1.0
         }).map({ $0.1 })
         for file in stickerFiles {
@@ -5896,7 +5896,7 @@ func replayFinalState(
         var cachedDatas:[PeerId : CachedChannelData] = [:]
         for (peerId, timeout) in slowModeLastMessageTimeouts {
             if let peer = transaction.getPeer(peerId) {
-                if let peer = peer as? TelegramChannel {
+                if let peer = peer as? FlowgramChannel {
                     inner: switch peer.info {
                     case let .group(info):
                         if info.flags.contains(.slowModeEnabled), peer.adminRights == nil && !peer.flags.contains(.isCreator)  {
@@ -5921,7 +5921,7 @@ func replayFinalState(
     if syncRecentGifs {
         addSynchronizeSavedGifsOperation(transaction: transaction, operation: .sync)
     } else {
-        let gifFiles: [TelegramMediaFile] = recentlyUsedGifs.values.sorted(by: {
+        let gifFiles: [FlowgramMediaFile] = recentlyUsedGifs.values.sorted(by: {
             return $0.0 < $1.0
         }).map({ $0.1 })
         for file in gifFiles {
@@ -5946,7 +5946,7 @@ func replayFinalState(
     }
     
     for chatPeerId in updatedSecretChatTypingActivities {
-        if let peer = transaction.getPeer(chatPeerId) as? TelegramSecretChat {
+        if let peer = transaction.getPeer(chatPeerId) as? FlowgramSecretChat {
             let authorId = peer.regularPeerId
             let activityValue: PeerInputActivity? = .typingText
             if updatedTypingActivities[PeerActivitySpace(peerId: chatPeerId, category: .global)] == nil {
@@ -5969,7 +5969,7 @@ func replayFinalState(
                 if !processResult.addedMessages.isEmpty {
                     let currentInclusion = transaction.getPeerChatListInclusion(peerId)
                     if let groupId = currentInclusion.groupId, groupId == Namespaces.PeerGroup.archive, !keepArchivedUnmuted {
-                        if let peer = transaction.getPeer(peerId) as? TelegramSecretChat {
+                        if let peer = transaction.getPeer(peerId) as? FlowgramSecretChat {
                             let isRemovedFromTotalUnreadCount = resolvedIsRemovedFromTotalUnreadCount(globalSettings: transaction.getGlobalNotificationSettings(), peer: peer, peerSettings: transaction.getPeerNotificationSettings(id: peer.regularPeerId))
                             
                             if !isRemovedFromTotalUnreadCount {
@@ -6042,8 +6042,8 @@ func replayFinalState(
     
     if !updatedThemes.isEmpty {
         let entries = transaction.getOrderedListItems(collectionId: Namespaces.OrderedItemList.CloudThemes)
-        let themes = entries.map { entry -> TelegramTheme in
-            let theme = entry.contents.get(TelegramThemeNativeCodable.self)!
+        let themes = entries.map { entry -> FlowgramTheme in
+            let theme = entry.contents.get(FlowgramThemeNativeCodable.self)!
             if let updatedTheme = updatedThemes[theme.value.id] {
                 return updatedTheme
             } else {
@@ -6054,7 +6054,7 @@ func replayFinalState(
         for theme in themes {
             var intValue = Int32(updatedEntries.count)
             let id = MemoryBuffer(data: Data(bytes: &intValue, count: 4))
-            if let entry = CodableEntry(TelegramThemeNativeCodable(theme)) {
+            if let entry = CodableEntry(FlowgramThemeNativeCodable(theme)) {
                 updatedEntries.append(OrderedItemListEntry(id: id, contents: entry))
             }
         }
@@ -6112,11 +6112,11 @@ func replayFinalState(
             var isContactOrMember = false
             if transaction.isPeerContact(peerId: peerId) {
                 isContactOrMember = true
-            } else if let peer = transaction.getPeer(peerId) as? TelegramChannel {
+            } else if let peer = transaction.getPeer(peerId) as? FlowgramChannel {
                 if peer.participationStatus == .member {
                     isContactOrMember = true
                 }
-            } else if let peer = transaction.getPeer(peerId) as? TelegramGroup {
+            } else if let peer = transaction.getPeer(peerId) as? FlowgramGroup {
                 if case .Member = peer.membership {
                     isContactOrMember = true
                 }

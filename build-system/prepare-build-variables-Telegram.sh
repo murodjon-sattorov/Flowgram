@@ -36,7 +36,7 @@ prepare_build_variables () {
 		APPSTORE_ID \
 		APP_SPECIFIC_URL_SCHEME \
 		PREMIUM_IAP_PRODUCT_ID \
-		TELEGRAM_DISABLE_EXTENSIONS \
+		FLOWGRAM_DISABLE_EXTENSIONS \
 	)
 
 	local MISSING_VARIABLES="0"
@@ -56,23 +56,23 @@ prepare_build_variables () {
 	local VARIABLES_PATH="$VARIABLES_DIRECTORY/variables.bzl"
 	rm -f "$VARIABLES_PATH"
 
-	echo "telegram_build_number = \"$BUILD_NUMBER\"" >> "$VARIABLES_PATH"
-	echo "telegram_version = \"$APP_VERSION\"" >> "$VARIABLES_PATH"
-	echo "telegram_bundle_id = \"$BUNDLE_ID\"" >> "$VARIABLES_PATH"	
-	echo "telegram_api_id = \"$API_ID\"" >> "$VARIABLES_PATH"
-	echo "telegram_team_id = \"$DEVELOPMENT_TEAM\"" >> "$VARIABLES_PATH"
-	echo "telegram_api_hash = \"$API_HASH\"" >> "$VARIABLES_PATH"
-	echo "telegram_app_center_id = \"$APP_CENTER_ID\"" >> "$VARIABLES_PATH"
-	echo "telegram_is_internal_build = \"$IS_INTERNAL_BUILD\"" >> "$VARIABLES_PATH"
-	echo "telegram_is_appstore_build = \"$IS_APPSTORE_BUILD\"" >> "$VARIABLES_PATH"
-	echo "telegram_appstore_id = \"$APPSTORE_ID\"" >> "$VARIABLES_PATH"
-	echo "telegram_app_specific_url_scheme = \"$APP_SPECIFIC_URL_SCHEME\"" >> "$VARIABLES_PATH"
-	echo "telegram_premium_iap_product_id = \"$PREMIUM_IAP_PRODUCT_ID\"" >> "$VARIABLES_PATH"
-	echo "telegram_aps_environment = \"$APS_ENVIRONMENT\"" >> "$VARIABLES_PATH"
+	echo "flowgram_build_number = \"$BUILD_NUMBER\"" >> "$VARIABLES_PATH"
+	echo "flowgram_version = \"$APP_VERSION\"" >> "$VARIABLES_PATH"
+	echo "flowgram_bundle_id = \"$BUNDLE_ID\"" >> "$VARIABLES_PATH"	
+	echo "flowgram_api_id = \"$API_ID\"" >> "$VARIABLES_PATH"
+	echo "flowgram_team_id = \"$DEVELOPMENT_TEAM\"" >> "$VARIABLES_PATH"
+	echo "flowgram_api_hash = \"$API_HASH\"" >> "$VARIABLES_PATH"
+	echo "flowgram_app_center_id = \"$APP_CENTER_ID\"" >> "$VARIABLES_PATH"
+	echo "flowgram_is_internal_build = \"$IS_INTERNAL_BUILD\"" >> "$VARIABLES_PATH"
+	echo "flowgram_is_appstore_build = \"$IS_APPSTORE_BUILD\"" >> "$VARIABLES_PATH"
+	echo "flowgram_appstore_id = \"$APPSTORE_ID\"" >> "$VARIABLES_PATH"
+	echo "flowgram_app_specific_url_scheme = \"$APP_SPECIFIC_URL_SCHEME\"" >> "$VARIABLES_PATH"
+	echo "flowgram_premium_iap_product_id = \"$PREMIUM_IAP_PRODUCT_ID\"" >> "$VARIABLES_PATH"
+	echo "flowgram_aps_environment = \"$APS_ENVIRONMENT\"" >> "$VARIABLES_PATH"
 
-	if [  "$TELEGRAM_DISABLE_EXTENSIONS" == "1" ]; then
-		echo "telegram_disable_extensions = True" >> "$VARIABLES_PATH"
+	if [  "$FLOWGRAM_DISABLE_EXTENSIONS" == "1" ]; then
+		echo "flowgram_disable_extensions = True" >> "$VARIABLES_PATH"
 	else
-		echo "telegram_disable_extensions = False" >> "$VARIABLES_PATH"
+		echo "flowgram_disable_extensions = False" >> "$VARIABLES_PATH"
 	fi
 }

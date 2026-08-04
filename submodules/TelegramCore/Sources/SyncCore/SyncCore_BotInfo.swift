@@ -132,15 +132,15 @@ public struct BotVerifierSettings: PostboxCoding, Equatable {
 
 public final class BotInfo: PostboxCoding, Equatable {
     public let description: String
-    public let photo: TelegramMediaImage?
-    public let video: TelegramMediaFile?
+    public let photo: FlowgramMediaImage?
+    public let video: FlowgramMediaFile?
     public let commands: [BotCommand]
     public let menuButton: BotMenuButton
     public let privacyPolicyUrl: String?
     public let appSettings: BotAppSettings?
     public let verifierSettings: BotVerifierSettings?
     
-    public init(description: String, photo: TelegramMediaImage?, video: TelegramMediaFile?, commands: [BotCommand], menuButton: BotMenuButton, privacyPolicyUrl: String?, appSettings: BotAppSettings?, verifierSettings: BotVerifierSettings?) {
+    public init(description: String, photo: FlowgramMediaImage?, video: FlowgramMediaFile?, commands: [BotCommand], menuButton: BotMenuButton, privacyPolicyUrl: String?, appSettings: BotAppSettings?, verifierSettings: BotVerifierSettings?) {
         self.description = description
         self.photo = photo
         self.video = video
@@ -153,12 +153,12 @@ public final class BotInfo: PostboxCoding, Equatable {
     
     public init(decoder: PostboxDecoder) {
         self.description = decoder.decodeStringForKey("d", orElse: "")
-        if let photo = decoder.decodeObjectForKey("ph", decoder: { TelegramMediaImage(decoder: $0) }) as? TelegramMediaImage {
+        if let photo = decoder.decodeObjectForKey("ph", decoder: { FlowgramMediaImage(decoder: $0) }) as? FlowgramMediaImage {
             self.photo = photo
         } else {
             self.photo = nil
         }
-        if let video = decoder.decodeObjectForKey("vid", decoder: { TelegramMediaFile(decoder: $0) }) as? TelegramMediaFile {
+        if let video = decoder.decodeObjectForKey("vid", decoder: { FlowgramMediaFile(decoder: $0) }) as? FlowgramMediaFile {
             self.video = video
         } else {
             self.video = nil

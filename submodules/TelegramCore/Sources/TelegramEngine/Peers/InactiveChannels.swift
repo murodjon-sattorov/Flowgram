@@ -2,7 +2,7 @@
 import Foundation
 import SwiftSignalKit
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 public struct InactiveChannel : Equatable {
     public let peer: EnginePeer
@@ -27,7 +27,7 @@ func _internal_inactiveChannelList(network: Network) -> Signal<[InactiveChannel]
         case let .inactiveChats(inactiveChatsData):
             let (dates, chats) = (inactiveChatsData.dates, inactiveChatsData.chats)
             let channels = chats.compactMap {
-                parseTelegramGroupOrChannel(chat: $0)
+                parseFlowgramGroupOrChannel(chat: $0)
             }
             var participantsCounts: [PeerId: Int32] = [:]
             for chat in chats {

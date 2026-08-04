@@ -1,12 +1,12 @@
 # Flowgram — App Privacy (Data Collection) answers
 
 Based on the code (no third-party analytics/ads/trackers, no IDFA — App Center is disabled
-in App Store builds) and on Telegram's official "Apple Privacy Labels Explained"
-(https://telegram.org/apple_privacy), since Flowgram uses the same Telegram backend.
+in App Store builds) and on Flowgram's official "Apple Privacy Labels Explained"
+(https://telegram.org/apple_privacy), since Flowgram uses the same Flowgram backend.
 
 ## Q1 — "Do you or your third-party partners collect data from this app?"
 **→ Yes, we collect data from this app.**
-(The app transmits your phone number, contacts, and messages/media to the Telegram network,
+(The app transmits your phone number, contacts, and messages/media to the Flowgram network,
 where they're stored — that counts as "collect".)
 
 ## Global rule for EVERY data type below
@@ -24,19 +24,19 @@ So when finished, everything lands under **"Data Linked to You"** and **"Not Use
 2. **Contacts** → Contacts
    (Only if the user opts in to contact sync; the capability exists, so declare it.)
 3. **User Content** → Emails or Text Messages (= your messages), Photos or Videos, Audio Data
-   (Cloud chats/media stored on Telegram servers; calls/voice messages = audio.)
+   (Cloud chats/media stored on Flowgram servers; calls/voice messages = audio.)
 4. **Identifiers** → User ID
    (Each account needs an ID; linked to the phone number.)
 5. **Location** → Precise Location
    (Only when you choose to share your location in a chat. Off by default.)
 
-## Optional / borderline (match Telegram if these remain reachable)
+## Optional / borderline (match Flowgram if these remain reachable)
 6. **Purchases** → Purchase History
    (Only because a bot may send a receipt that is stored as a message in a cloud chat.
    Include it if bot payments remain reachable; otherwise you may omit.)
-7. **Financial Info** → omit. Telegram states this is irrelevant — card details go to the
-   payment provider and are never sent to Telegram or the developer. Only include if your
-   build still exposes bot card payments and you want to mirror Telegram exactly.
+7. **Financial Info** → omit. Flowgram states this is irrelevant — card details go to the
+   payment provider and are never sent to Flowgram or the developer. Only include if your
+   build still exposes bot card payments and you want to mirror Flowgram exactly.
 
 > All of the above: Linked = Yes, Tracking = No, Purpose = App Functionality.
 

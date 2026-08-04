@@ -7,7 +7,7 @@ import SceneKit
 import GZip
 import AppBundle
 import LegacyComponents
-import TelegramPresentationData
+import FlowgramPresentationData
 
 private let sceneVersion: Int = 7
 

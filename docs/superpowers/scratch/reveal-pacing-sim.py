@@ -3,7 +3,7 @@
 Synthetic simulator for TextRevealController.
 
 Mirrors the algorithm in
-submodules/TelegramUI/Components/Chat/ChatMessageTextBubbleContentNode/
+submodules/FlowgramUI/Components/Chat/ChatMessageTextBubbleContentNode/
 Sources/ChatMessageTextBubbleContentNode.swift verbatim (`TextRevealController`).
 
 Iterate here before changing the Swift code. To port a change back, update

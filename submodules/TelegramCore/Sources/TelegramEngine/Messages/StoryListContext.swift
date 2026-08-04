@@ -1,6 +1,6 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 import SwiftSignalKit
 import MtProtoKit
 
@@ -272,7 +272,7 @@ public extension EngineStoryItem {
             isMy: self.isMy,
             myReaction: self.myReaction,
             forwardInfo: self.forwardInfo?.storedForwardInfo,
-            music: self.music?._asMedia() as? TelegramMediaFile,
+            music: self.music?._asMedia() as? FlowgramMediaFile,
             authorId: self.author?.id,
             folderIds: self.folderIds
         )
@@ -639,7 +639,7 @@ public struct StoryListContextState: Equatable {
     public var loadMoreToken: AnyHashable?
     public var isCached: Bool
     public var hasCache: Bool
-    public var allEntityFiles: [MediaId: TelegramMediaFile]
+    public var allEntityFiles: [MediaId: FlowgramMediaFile]
     public var isLoading: Bool
     public init(
         peerReference: PeerReference?,
@@ -651,7 +651,7 @@ public struct StoryListContextState: Equatable {
         loadMoreToken: AnyHashable?,
         isCached: Bool,
         hasCache: Bool,
-        allEntityFiles: [MediaId: TelegramMediaFile],
+        allEntityFiles: [MediaId: FlowgramMediaFile],
         isLoading: Bool
     ) {
         self.peerReference = peerReference
@@ -710,7 +710,7 @@ public final class PeerStoryListContext: StoryListContext {
             
             self.stateValue = State(peerReference: nil, items: [], availableLanguages: [], availableFolders: [], pinnedIds: [], totalCount: 0, loadMoreToken: AnyHashable(0 as Int), isCached: true, hasCache: false, allEntityFiles: [:], isLoading: false)
             
-            let _ = (account.postbox.transaction { transaction -> (PeerReference?, [State.Item], [Int32], Int, [MediaId: TelegramMediaFile], [StoryListContext.State.Folder], Bool) in
+            let _ = (account.postbox.transaction { transaction -> (PeerReference?, [State.Item], [Int32], Int, [MediaId: FlowgramMediaFile], [StoryListContext.State.Folder], Bool) in
                 let key = ValueBoxKey(length: 8 + 1)
                 key.setInt64(0, value: peerId.toInt64())
                 key.setInt8(8, value: isArchived ? 1 : 0)
@@ -738,7 +738,7 @@ public final class PeerStoryListContext: StoryListContext {
                 }
                 
                 var items: [State.Item] = []
-                var allEntityFiles: [MediaId: TelegramMediaFile] = [:]
+                var allEntityFiles: [MediaId: FlowgramMediaFile] = [:]
                 for storedItem in cached.items {
                     if case let .item(item) = storedItem, let media = item.media {
                         let mappedItem = EngineStoryItem(
@@ -789,7 +789,7 @@ public final class PeerStoryListContext: StoryListContext {
                             if case let .CustomEmoji(_, fileId) = entity.type {
                                 let mediaId = MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)
                                 if allEntityFiles[mediaId] == nil {
-                                    if let file = transaction.getMedia(mediaId) as? TelegramMediaFile {
+                                    if let file = transaction.getMedia(mediaId) as? FlowgramMediaFile {
                                         allEntityFiles[file.fileId] = file
                                     }
                                 }
@@ -800,7 +800,7 @@ public final class PeerStoryListContext: StoryListContext {
                                 if case let .custom(fileId) = reaction {
                                     let mediaId = MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)
                                     if allEntityFiles[mediaId] == nil {
-                                        if let file = transaction.getMedia(mediaId) as? TelegramMediaFile {
+                                        if let file = transaction.getMedia(mediaId) as? FlowgramMediaFile {
                                             allEntityFiles[file.fileId] = file
                                         }
                                     }
@@ -1693,7 +1693,7 @@ public final class PeerStoryListContext: StoryListContext {
                                 return .unknown(name: name, isModified: isModified)
                             }
                         },
-                        music: item.music?._asMedia() as? TelegramMediaFile,
+                        music: item.music?._asMedia() as? FlowgramMediaFile,
                         authorId: item.author?.id,
                         folderIds: item.folderIds
                     )
@@ -2865,18 +2865,18 @@ public func _internal_pollPeerStories(postbox: Postbox, network: Network, accoun
                 var isContactOrMember = false
                 if transaction.isPeerContact(peerId: peerId) {
                     isContactOrMember = true
-                } else if let peer = transaction.getPeer(peerId) as? TelegramChannel {
+                } else if let peer = transaction.getPeer(peerId) as? FlowgramChannel {
                     if peer.participationStatus == .member {
                         isContactOrMember = true
                     }
-                } else if let peer = transaction.getPeer(peerId) as? TelegramGroup {
+                } else if let peer = transaction.getPeer(peerId) as? FlowgramGroup {
                     if case .Member = peer.membership {
                         isContactOrMember = true
                     }
                 }
                 
                 if !updatedPeerEntries.isEmpty, shouldKeepUserStoriesInFeed(peerId: peerId, isContactOrMember: isContactOrMember) {
-                    if let user = transaction.getPeer(peerId) as? TelegramUser, let storiesHidden = user.storiesHidden {
+                    if let user = transaction.getPeer(peerId) as? FlowgramUser, let storiesHidden = user.storiesHidden {
                         if storiesHidden {
                             if !transaction.storySubscriptionsContains(key: .hidden, peerId: peerId) {
                                 var (state, peerIds) = transaction.getAllStorySubscriptions(key: .hidden)
@@ -2890,7 +2890,7 @@ public func _internal_pollPeerStories(postbox: Postbox, network: Network, accoun
                                 transaction.replaceAllStorySubscriptions(key: .filtered, state: state, peerIds: peerIds)
                             }
                         }
-                    } else if let channel = transaction.getPeer(peerId) as? TelegramChannel, let storiesHidden = channel.storiesHidden {
+                    } else if let channel = transaction.getPeer(peerId) as? FlowgramChannel, let storiesHidden = channel.storiesHidden {
                         if storiesHidden {
                             if !transaction.storySubscriptionsContains(key: .hidden, peerId: peerId) {
                                 var (state, peerIds) = transaction.getAllStorySubscriptions(key: .hidden)
@@ -2916,7 +2916,7 @@ public final class BotPreviewStoryListContext: StoryListContext {
     private final class Impl {
         private let queue: Queue
         private let account: Account
-        private let engine: TelegramEngine
+        private let engine: FlowgramEngine
         private let peerId: EnginePeer.Id
         private let language: String?
         private let isArchived: Bool
@@ -2947,7 +2947,7 @@ public final class BotPreviewStoryListContext: StoryListContext {
         private var localItems: [State.Item] = []
         private var remoteItems: [State.Item] = []
         
-        init(queue: Queue, account: Account, engine: TelegramEngine, peerId: EnginePeer.Id, language: String?, assumeEmpty: Bool) {
+        init(queue: Queue, account: Account, engine: FlowgramEngine, peerId: EnginePeer.Id, language: String?, assumeEmpty: Bool) {
             self.queue = queue
             self.account = account
             self.engine = engine
@@ -2990,9 +2990,9 @@ public final class BotPreviewStoryListContext: StoryListContext {
             } else {
                 self.requestDisposable = (combineLatest(queue: queue,
                     engine.data.subscribe(
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: peerId),
-                        TelegramEngine.EngineData.Item.Peer.BotPreview(id: peerId),
-                        TelegramEngine.EngineData.Item.Configuration.LocalizationList()
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId),
+                        FlowgramEngine.EngineData.Item.Peer.BotPreview(id: peerId),
+                        FlowgramEngine.EngineData.Item.Configuration.LocalizationList()
                     ),
                     account.postbox.combinedView(keys: [
                         localStateKey
@@ -3434,10 +3434,10 @@ public final class BotPreviewStoryListContext: StoryListContext {
                 
                 var inputMedia: [Api.InputMedia] = []
                 for item in media {
-                    if let image = item as? TelegramMediaImage, let resource = image.representations.last?.resource as? CloudPhotoSizeMediaResource {
+                    if let image = item as? FlowgramMediaImage, let resource = image.representations.last?.resource as? CloudPhotoSizeMediaResource {
                         inputMedia.append(.inputMediaPhoto(.init(flags: 0, id: .inputPhoto(.init(id: resource.photoId, accessHash: resource.accessHash, fileReference: Buffer(data: resource.fileReference))), ttlSeconds: nil, video: nil)))
                         inputMedia.append(Api.InputMedia.inputMediaPhoto(.init(flags: 0, id: Api.InputPhoto.inputPhoto(.init(id: resource.photoId, accessHash: resource.accessHash, fileReference: Buffer(data: resource.fileReference))), ttlSeconds: nil, video: nil)))
-                    } else if let file = item as? TelegramMediaFile, let resource = file.resource as? CloudDocumentMediaResource {
+                    } else if let file = item as? FlowgramMediaFile, let resource = file.resource as? CloudDocumentMediaResource {
                         inputMedia.append(.inputMediaDocument(.init(flags: 0, id: .inputDocument(.init(id: resource.fileId, accessHash: resource.accessHash, fileReference: Buffer(data: resource.fileReference ?? Data()))), videoCover: nil, videoTimestamp: nil, ttlSeconds: nil, query: nil)))
                     }
                 }
@@ -3532,7 +3532,7 @@ public final class BotPreviewStoryListContext: StoryListContext {
     
     public let language: String?
     
-    public init(account: Account, engine: TelegramEngine, peerId: EnginePeer.Id, language: String?, assumeEmpty: Bool) {
+    public init(account: Account, engine: FlowgramEngine, peerId: EnginePeer.Id, language: String?, assumeEmpty: Bool) {
         self.language = language
         
         let queue = Queue.mainQueue()

@@ -3,10 +3,10 @@ import UIKit
 import MapKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AvatarNode
 import AppBundle
-import TelegramPresentationData
+import FlowgramPresentationData
 import LocationResources
 import AccountContext
 
@@ -37,7 +37,7 @@ public class LocationPinAnnotation: NSObject, MKAnnotation {
             self.didChangeValue(forKey: "coordinate")
         }
     }
-    let location: TelegramMediaMap?
+    let location: FlowgramMediaMap?
     let queryId: Int64?
     let resultId: String?
     
@@ -71,7 +71,7 @@ public class LocationPinAnnotation: NSObject, MKAnnotation {
         super.init()
     }
     
-    public init(context: AccountContext, theme: PresentationTheme, location: TelegramMediaMap, queryId: Int64?, resultId: String?, forcedSelection: Bool = false) {
+    public init(context: AccountContext, theme: PresentationTheme, location: FlowgramMediaMap, queryId: Int64?, resultId: String?, forcedSelection: Bool = false) {
         self.context = context
         self.theme = theme
         self.location = location

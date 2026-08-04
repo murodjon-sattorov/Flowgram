@@ -1,8 +1,8 @@
 import Foundation
 import UIKit
 import Display
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 
 public enum InstantPageFontStyle {
     case sans

@@ -7,7 +7,7 @@ CONFIGURATION="$1"
 MODE="$2"
 
 if [ -z "$CONFIGURATION" ] || [ -z "$MODE" ] ; then
-	echo "Usage: sh deploy-telegram.sh CONFIGURATION [cached|full]"
+	echo "Usage: sh deploy-flowgram.sh CONFIGURATION [cached|full]"
 	exit 1
 fi
 
@@ -26,7 +26,7 @@ OUTPUT_PATH="build/artifacts"
 
 if [ "$CONFIGURATION" == "appstore" ]; then
 	if [ -z "$IPA_PATH" ]; then
-		IPA_PATH="$OUTPUT_PATH/Telegram.ipa"
+		IPA_PATH="$OUTPUT_PATH/Flowgram.ipa"
 	fi
 else
 	echo "Unknown configuration $CONFIGURATION"
@@ -38,12 +38,12 @@ if [ ! -f "$IPA_PATH" ]; then
 	exit 1
 fi
 
-VERIFY_PATH="TelegramVerifyBuild.ipa"
+VERIFY_PATH="FlowgramVerifyBuild.ipa"
 
 rm -f "$VERIFY_PATH"
 cp "$IPA_PATH" "$VERIFY_PATH"
 
-BAZEL_HTTP_CACHE_URL="$BAZEL_HTTP_CACHE_URL" sh buildbox/build-telegram.sh verify
+BAZEL_HTTP_CACHE_URL="$BAZEL_HTTP_CACHE_URL" sh buildbox/build-flowgram.sh verify
 
 python3 tools/ipadiff.py "$IPA_PATH" "$VERIFY_PATH"
 retVal=$?

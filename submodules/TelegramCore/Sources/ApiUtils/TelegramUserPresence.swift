@@ -1,9 +1,9 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 
-extension TelegramUserPresence {
+extension FlowgramUserPresence {
     convenience init(apiStatus: Api.UserStatus) {
         switch apiStatus {
         case .userStatusEmpty:

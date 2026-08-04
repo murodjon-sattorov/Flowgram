@@ -2,13 +2,13 @@ import Foundation
 import UIKit
 import Display
 import AccountContext
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import PeerInfoUI
 import TextFormat
 import PhoneNumberFormat
 import SwiftSignalKit
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import AsyncDisplayKit
 import LocationResources
 import AttachmentUI
@@ -200,7 +200,7 @@ func infoItems(
                     birthdayAction = { node, _ in
                         birthdayContextAction(node, nil, nil)
                     }
-                } else if hasBirthdayToday && cachedData.disallowedGifts != TelegramDisallowedGifts.All {
+                } else if hasBirthdayToday && cachedData.disallowedGifts != FlowgramDisallowedGifts.All {
                     birthdayAction = { _, _ in
                         interaction.openPremiumGift()
                     }
@@ -1010,7 +1010,7 @@ func editingItems(data: PeerInfoScreenData?, boostStatus: ChannelBoostStatus?, s
                 }))
                 
                 if user.photo.first?.isPersonal == true || state.updatingAvatar != nil {
-                    var representation: TelegramMediaImageRepresentation?
+                    var representation: FlowgramMediaImageRepresentation?
                     var originalIsVideo: Bool?
                     if let cachedData = data.cachedData as? CachedUserData, case let .known(photo) = cachedData.photo {
                         representation = photo?.representationForDisplayAtSize(PixelDimensions(width: 28, height: 28))

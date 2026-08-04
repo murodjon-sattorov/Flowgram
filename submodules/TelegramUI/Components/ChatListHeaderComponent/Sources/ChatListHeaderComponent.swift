@@ -2,12 +2,12 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import ChatListTitleView
 import AppBundle
 import StoryPeerListComponent
-import TelegramCore
+import FlowgramCore
 import MoreHeaderButton
 import GlassBackgroundComponent
 

@@ -4,7 +4,7 @@
 
 ```bash
 xcodebuild test \
-  -project Telegram/Telegram.xcodeproj \
+  -project Flowgram/Flowgram.xcodeproj \
   -scheme iOSAppUITestSuite \
   -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.1'
 ```
@@ -15,15 +15,15 @@ Pick any available simulator. List them with `xcrun simctl list devices availabl
 
 Tests launch the app with the `--ui-test` argument. When the app detects this flag:
 
-- It uses an isolated data directory (`telegram-ui-tests-data/` inside the app group container), completely separate from production data.
+- It uses an isolated data directory (`flowgram-ui-tests-data/` inside the app group container), completely separate from production data.
 - That directory is wiped on every launch, so each test run starts with a clean slate.
-- The app connects to Telegram **test servers** (not production). Test server accounts are independent of production accounts.
+- The app connects to Flowgram **test servers** (not production). Test server accounts are independent of production accounts.
 
 This means every test begins with the app in its first-launch state: no accounts, no data, showing the welcome/auth screen.
 
 ## Writing Tests
 
-Test files live in `Telegram/Tests/Sources/`. The test target is `iOSAppUITestSuite`.
+Test files live in `Flowgram/Tests/Sources/`. The test target is `iOSAppUITestSuite`.
 
 Tests use Apple's XCUITest framework. Each test class extends `XCTestCase` and interacts with the app through `XCUIApplication`.
 
@@ -88,13 +88,13 @@ field.typeText("9996621234")
 
 ### Adding a New Test File
 
-1. Create a new `.swift` file in `Telegram/Tests/Sources/`.
+1. Create a new `.swift` file in `Flowgram/Tests/Sources/`.
 2. The file is automatically picked up by the `iOSAppUITestSuite` target via the Bazel build — no manual target membership changes needed.
 3. Run with the same `xcodebuild test` command.
 
-## Telegram Test Servers
+## Flowgram Test Servers
 
-The test environment uses 3 separate Telegram datacenters, completely independent from production.
+The test environment uses 3 separate Flowgram datacenters, completely independent from production.
 
 ### OS Environment
 

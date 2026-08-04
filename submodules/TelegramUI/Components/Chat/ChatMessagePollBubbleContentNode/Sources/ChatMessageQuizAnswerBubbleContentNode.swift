@@ -3,7 +3,7 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import ChatMessageBubbleContentNode
 import ChatMessageItemCommon
 import ChatMessageAttachedContentNode
@@ -48,8 +48,8 @@ public final class ChatMessageQuizAnswerBubbleContentNode: ChatMessageBubbleCont
             var text: String = ""
             var entities: [MessageTextEntity] = []
             var mediaAndFlags: ([EngineRawMedia], ChatMessageAttachedContentNodeMediaFlags)? = nil
-            var solution: TelegramMediaPollResults.Solution?
-            if let poll = item.message.media.first(where: { $0 is TelegramMediaPoll }) as? TelegramMediaPoll, let solutionValue = poll.results.solution {
+            var solution: FlowgramMediaPollResults.Solution?
+            if let poll = item.message.media.first(where: { $0 is FlowgramMediaPoll }) as? FlowgramMediaPoll, let solutionValue = poll.results.solution {
                 text = solutionValue.text
                 entities = solutionValue.entities
                 mediaAndFlags = solutionValue.media.flatMap { ([$0], []) }

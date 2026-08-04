@@ -2,11 +2,11 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramUIPreferences
-import TelegramAudio
+import FlowgramPresentationData
+import FlowgramUIPreferences
+import FlowgramAudio
 import AccountContext
 import LocalizedPeerData
 import PhotoResources

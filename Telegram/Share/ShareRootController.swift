@@ -1,9 +1,9 @@
 import UIKit
-import TelegramUI
+import FlowgramUI
 import BuildConfig
 import ShareExtensionContext
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 
 @objc(ShareRootController)
 class ShareRootController: UIViewController {
@@ -41,7 +41,7 @@ class ShareRootController: UIViewController {
                 return
             }
             
-            let rootPath = appGroupUrl.path + "/telegram-data"
+            let rootPath = appGroupUrl.path + "/flowgram-data"
             
             let deviceSpecificEncryptionParameters = BuildConfig.deviceSpecificEncryptionParameters(rootPath, baseAppBundleId: baseAppBundleId)
             let encryptionParameters: (Data, Data) = (deviceSpecificEncryptionParameters.key, deviceSpecificEncryptionParameters.salt)

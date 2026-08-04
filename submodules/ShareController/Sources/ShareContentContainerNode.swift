@@ -1,8 +1,8 @@
 import Foundation
 import UIKit
 import Display
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 
 public protocol ShareContentContainerNode: AnyObject {
     func activate()

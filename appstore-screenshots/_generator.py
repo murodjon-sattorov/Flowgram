@@ -26,7 +26,7 @@ GRAY        = (138,143,153)
 BUBBLE_IN   = (233,234,238)
 SCREEN_BG   = (244,245,247)
 
-PLANE_SVG = "/sessions/blissful-friendly-ramanujan/mnt/Flowgram-iOS/Telegram/Telegram-iOS/Telegram.icon/Assets/Plane.svg"
+PLANE_SVG = "/sessions/blissful-friendly-ramanujan/mnt/Flowgram-iOS/Flowgram/Flowgram-iOS/Flowgram.icon/Assets/Plane.svg"
 
 # ---------- plane logo from the real brand SVG ----------
 def _plane_d():

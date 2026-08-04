@@ -28,7 +28,7 @@ load("@build_bazel_rules_apple//apple:apple.bzl", "local_provisioning_profile")
 
 load(
     "@build_configuration//:variables.bzl",
-    "telegram_bazel_path",
+    "flowgram_bazel_path",
 )
 
 filegroup(
@@ -82,7 +82,7 @@ plist_fragment(
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>Telegram</string>
+    <string>Flowgram</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>NSMainStoryboardFile</key>
@@ -153,7 +153,7 @@ macos_application(
 xcodeproj(
     name = "LottieMetalMacTest_xcodeproj",
     build_mode = "bazel",
-    bazel_path = telegram_bazel_path,
+    bazel_path = flowgram_bazel_path,
     project_name = "LottieMetalMacTest",
     tags = ["manual"],
     top_level_targets = top_level_targets(

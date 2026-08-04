@@ -1,5 +1,5 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 
 private let dateFormatter: DateFormatter = {
     let formatter = DateFormatter()

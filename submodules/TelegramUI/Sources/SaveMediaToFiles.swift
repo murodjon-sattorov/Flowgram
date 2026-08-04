@@ -2,7 +2,7 @@ import Foundation
 import AVFoundation
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import OverlayStatusController
 import LegacyMediaPickerUI

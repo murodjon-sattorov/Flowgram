@@ -4,12 +4,12 @@ import Display
 import ComponentFlow
 import SwiftSignalKit
 import MultilineTextComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import AppBundle
 import BundleIconComponent
 import PlainButtonComponent
 import Markdown
-import TelegramCore
+import FlowgramCore
 import AccountContext
 
 public final class BirthdayPickerContentComponent: Component {
@@ -18,9 +18,9 @@ public final class BirthdayPickerContentComponent: Component {
     public let theme: PresentationTheme
     public let strings: PresentationStrings
     public let settings: Signal<AccountPrivacySettings?, NoError>
-    public let value: TelegramBirthday
+    public let value: FlowgramBirthday
     public let canHideYear: Bool
-    public let updateValue: (TelegramBirthday) -> Void
+    public let updateValue: (FlowgramBirthday) -> Void
     public let dismiss: () -> Void
     public let openSettings: () -> Void
     public let requestHideYear: (ComponentTransition) -> Void
@@ -31,9 +31,9 @@ public final class BirthdayPickerContentComponent: Component {
         theme: PresentationTheme,
         strings: PresentationStrings,
         settings: Signal<AccountPrivacySettings?, NoError>,
-        value: TelegramBirthday,
+        value: FlowgramBirthday,
         canHideYear: Bool,
-        updateValue: @escaping (TelegramBirthday) -> Void,
+        updateValue: @escaping (FlowgramBirthday) -> Void,
         dismiss: @escaping () -> Void,
         openSettings: @escaping () -> Void,
         requestHideYear: @escaping (ComponentTransition) -> Void
@@ -119,7 +119,7 @@ public final class BirthdayPickerContentComponent: Component {
             if self.disposable == nil {
                 let peer: Signal<EnginePeer?, NoError>
                 if case let .suggest(peerId) = component.mode {
-                    peer = component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+                    peer = component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
                 } else {
                     peer = .single(nil)
                 }
@@ -280,7 +280,7 @@ public final class BirthdayPickerContentComponent: Component {
                             guard let self, let component = self.component else {
                                 return
                             }
-                            component.updateValue(TelegramBirthday(day: component.value.day, month: component.value.month, year: nil))
+                            component.updateValue(FlowgramBirthday(day: component.value.day, month: component.value.month, year: nil))
                             component.requestHideYear(.spring(duration: 0.4).withUserData(BirthdayPickerComponent.TransitionHint(animate: true)))
                         }, animateScale: false)),
                         environment: {},

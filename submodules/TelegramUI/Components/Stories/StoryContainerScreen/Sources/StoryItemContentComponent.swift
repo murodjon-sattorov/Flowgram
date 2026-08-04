@@ -3,17 +3,17 @@ import UIKit
 import Display
 import ComponentFlow
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import PhotoResources
 import SwiftSignalKit
 import UniversalMediaPlayer
-import TelegramUniversalVideoContent
+import FlowgramUniversalVideoContent
 import HierarchyTrackingLayer
 import ButtonComponent
 import MultilineTextComponent
-import TelegramPresentationData
-import TelegramCallsUI
+import FlowgramPresentationData
+import FlowgramCallsUI
 
 final class StoryItemContentComponent: Component {
     typealias EnvironmentType = StoryContentItem.Environment
@@ -31,7 +31,7 @@ final class StoryItemContentComponent: Component {
     let peer: EnginePeer
     let item: EngineStoryItem
     let availableReactions: StoryAvailableReactions?
-    let entityFiles: [EngineMedia.Id: TelegramMediaFile]
+    let entityFiles: [EngineMedia.Id: FlowgramMediaFile]
     let audioMode: StoryContentItem.AudioMode
     let baseRate: Double
     let isVideoBuffering: Bool
@@ -43,7 +43,7 @@ final class StoryItemContentComponent: Component {
     let activateReaction: (UIView, MessageReaction.Reaction) -> Void
     let controller: () -> ViewController?
     
-    init(context: AccountContext, strings: PresentationStrings, peer: EnginePeer, item: EngineStoryItem, availableReactions: StoryAvailableReactions?, entityFiles: [EngineMedia.Id: TelegramMediaFile], audioMode: StoryContentItem.AudioMode, baseRate: Double, isVideoBuffering: Bool, isCurrent: Bool, isUIHidden: Bool, preferHighQuality: Bool, isEmbeddedInCamera: Bool, canManageLiveChatMessagesFromPeers: Set<EnginePeer.Id>, activateReaction: @escaping (UIView, MessageReaction.Reaction) -> Void, controller: @escaping () -> ViewController?) {
+    init(context: AccountContext, strings: PresentationStrings, peer: EnginePeer, item: EngineStoryItem, availableReactions: StoryAvailableReactions?, entityFiles: [EngineMedia.Id: FlowgramMediaFile], audioMode: StoryContentItem.AudioMode, baseRate: Double, isVideoBuffering: Bool, isCurrent: Bool, isUIHidden: Bool, preferHighQuality: Bool, isEmbeddedInCamera: Bool, canManageLiveChatMessagesFromPeers: Set<EnginePeer.Id>, activateReaction: @escaping (UIView, MessageReaction.Reaction) -> Void, controller: @escaping () -> ViewController?) {
 		self.context = context
         self.strings = strings
         self.peer = peer
@@ -1445,7 +1445,7 @@ final class StoryItemContentComponent: Component {
                     }
                 }
                 
-                if component.peer.id.isTelegramNotifications {
+                if component.peer.id.isFlowgramNotifications {
                     shimmeringMediaAreas = []
                 }
                 

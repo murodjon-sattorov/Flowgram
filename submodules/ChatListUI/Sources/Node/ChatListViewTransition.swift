@@ -1,10 +1,10 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
 import MergeLists
 import SearchUI
-import TelegramUIPreferences
+import FlowgramUIPreferences
 
 struct ChatListNodeView {
     let originalList: EngineChatList

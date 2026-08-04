@@ -7,7 +7,7 @@ import AsyncDisplayKit
 import Display
 import SwiftSignalKit
 import AccountContext
-import TelegramVoip
+import FlowgramVoip
 import AVFoundation
 import Metal
 import MetalPerformanceShaders
@@ -558,7 +558,7 @@ class MetalVideoRenderingContext {
 
         let mainBundle = Bundle(for: MetalVideoRenderingView.self)
 
-        guard let path = mainBundle.path(forResource: "TelegramCallsUIBundle", ofType: "bundle") else {
+        guard let path = mainBundle.path(forResource: "FlowgramCallsUIBundle", ofType: "bundle") else {
             return nil
         }
         guard let bundle = Bundle(path: path) else {

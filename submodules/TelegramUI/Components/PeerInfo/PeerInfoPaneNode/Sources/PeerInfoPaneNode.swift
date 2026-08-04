@@ -1,9 +1,9 @@
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import UIKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 
 public enum PeerInfoPaneKey: Int32 {
     case botPreview
@@ -24,7 +24,7 @@ public enum PeerInfoPaneKey: Int32 {
     case similarBots
     case storyArchive
     
-    public init(tab: TelegramProfileTab) {
+    public init(tab: FlowgramProfileTab) {
         switch tab {
         case .files:
             self = .files
@@ -45,7 +45,7 @@ public enum PeerInfoPaneKey: Int32 {
         }
     }
     
-    public var tab: TelegramProfileTab? {
+    public var tab: FlowgramProfileTab? {
         switch self {
         case .stories:
             return .posts

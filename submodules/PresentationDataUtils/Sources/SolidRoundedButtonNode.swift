@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import SolidRoundedButtonNode
-import TelegramPresentationData
+import FlowgramPresentationData
 
 public extension SolidRoundedButtonTheme {
     convenience init(theme: PresentationTheme) {

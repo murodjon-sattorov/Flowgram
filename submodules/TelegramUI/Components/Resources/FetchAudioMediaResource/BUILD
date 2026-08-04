@@ -11,7 +11,7 @@ swift_library(
     ],
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/LegacyComponents",
         "//submodules/FFMpegBinding",
         "//submodules/LocalMediaResources",

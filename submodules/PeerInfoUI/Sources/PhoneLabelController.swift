@@ -2,12 +2,12 @@ import Foundation
 import UIKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import ItemListUI
 import PresentationDataUtils
 import AccountContext
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 private struct PhoneLabelArguments {
     let selectLabel: (String) -> Void

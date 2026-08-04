@@ -1,7 +1,7 @@
 import Foundation
 import SwiftSignalKit
 import Postbox
-import TelegramCore
+import FlowgramCore
 import Contacts
 import Intents
 
@@ -74,7 +74,7 @@ func matchingDeviceContacts(stableIds: [String]) -> Signal<[MatchingDeviceContac
         
         var contactPeerId: PeerId?
         for address in contact.urlAddresses {
-            if address.label == "Telegram", let peerId = parseAppSpecificContactReference(address.value as String) {
+            if address.label == "Flowgram", let peerId = parseAppSpecificContactReference(address.value as String) {
                 contactPeerId = peerId
             }
         }
@@ -93,12 +93,12 @@ private func matchPhoneNumbers(_ lhs: String, _ rhs: String) -> Bool {
     }
 }
 
-func matchingCloudContacts(postbox: Postbox, contacts: [MatchingDeviceContact]) -> Signal<[(String, TelegramUser)], NoError> {
-    return postbox.transaction { transaction -> [(String, TelegramUser)] in
-        var result: [(String, TelegramUser)] = []
+func matchingCloudContacts(postbox: Postbox, contacts: [MatchingDeviceContact]) -> Signal<[(String, FlowgramUser)], NoError> {
+    return postbox.transaction { transaction -> [(String, FlowgramUser)] in
+        var result: [(String, FlowgramUser)] = []
         var matchingIds = Set<EnginePeer.Id>()
         outer: for peerId in transaction.getContactPeerIds() {
-            if let peer = transaction.getPeer(peerId) as? TelegramUser {
+            if let peer = transaction.getPeer(peerId) as? FlowgramUser {
                 for contact in contacts {
                     if let contactPeerId = contact.peerId, contactPeerId == peerId {
                         if !matchingIds.contains(peer.id) {
@@ -121,7 +121,7 @@ func matchingCloudContacts(postbox: Postbox, contacts: [MatchingDeviceContact]) 
             }
         }
         for contact in contacts {
-            if let peerId = contact.peerId, let peer = transaction.getPeer(peerId) as? TelegramUser {
+            if let peerId = contact.peerId, let peer = transaction.getPeer(peerId) as? FlowgramUser {
                 if !matchingIds.contains(peer.id) {
                     matchingIds.insert(peer.id)
                     result.append((contact.stableId, peer))
@@ -133,9 +133,9 @@ func matchingCloudContacts(postbox: Postbox, contacts: [MatchingDeviceContact]) 
     }
 }
 
-func matchingCloudContact(postbox: Postbox, peerId: PeerId) -> Signal<TelegramUser?, NoError> {
-    return postbox.transaction { transaction -> TelegramUser? in
-        if let user = transaction.getPeer(peerId) as? TelegramUser {
+func matchingCloudContact(postbox: Postbox, peerId: PeerId) -> Signal<FlowgramUser?, NoError> {
+    return postbox.transaction { transaction -> FlowgramUser? in
+        if let user = transaction.getPeer(peerId) as? FlowgramUser {
             return user
         } else {
             return nil
@@ -144,7 +144,7 @@ func matchingCloudContact(postbox: Postbox, peerId: PeerId) -> Signal<TelegramUs
 }
 
 @available(iOSApplicationExtension 10.0, iOS 10.0, *)
-func personWithUser(stableId: String, user: TelegramUser) -> INPerson {
+func personWithUser(stableId: String, user: FlowgramUser) -> INPerson {
     var nameComponents = PersonNameComponents()
     nameComponents.givenName = user.firstName
     nameComponents.familyName = user.lastName

@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import Postbox
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import ImageIO
 import MobileCoreServices
 import Display
@@ -13,10 +13,10 @@ import MediaResources
 import PhotoResources
 import LocationResources
 import ImageBlur
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import WallpaperResources
 import GZip
-import TelegramUniversalVideoContent
+import FlowgramUniversalVideoContent
 import GradientBackground
 import LegacyImpl
 import UniversalMediaPlayer
@@ -477,7 +477,7 @@ private func fetchCachedBlurredWallpaperRepresentation(resource: MediaResource, 
     }) |> runOn(Queue.concurrentDefaultQueue())
 }
 
-public func fetchCachedSharedResourceRepresentation(accountManager: AccountManager<TelegramAccountManagerTypes>, resource: MediaResource, representation: CachedMediaResourceRepresentation) -> Signal<CachedMediaResourceRepresentationResult, NoError> {
+public func fetchCachedSharedResourceRepresentation(accountManager: AccountManager<FlowgramAccountManagerTypes>, resource: MediaResource, representation: CachedMediaResourceRepresentation) -> Signal<CachedMediaResourceRepresentationResult, NoError> {
     if let representation = representation as? CachedScaledImageRepresentation {
         return accountManager.mediaBox.resourceData(resource, option: .complete(waitUntilFetchStatus: false))
         |> mapToSignal { data -> Signal<CachedMediaResourceRepresentationResult, NoError> in

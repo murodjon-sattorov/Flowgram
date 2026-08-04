@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import PresentationDataUtils
 import AccountContext
 @preconcurrency import WebKit
@@ -132,7 +132,7 @@ final class BrowserDocumentContent: UIView, BrowserContent, WKNavigationDelegate
         
         let fontFamily = state.isSerif ? "'Georgia, serif'" : "null"
         let textSizeAdjust = state.size != 100 ? "'\(state.size)%'" : "null"
-        let js = "\(setupFontFunctions) setTelegramFontOverrides(\(fontFamily), \(textSizeAdjust))";
+        let js = "\(setupFontFunctions) setFlowgramFontOverrides(\(fontFamily), \(textSizeAdjust))";
         self.webView.evaluateJavaScript(js) { _, _ in }
     }
     

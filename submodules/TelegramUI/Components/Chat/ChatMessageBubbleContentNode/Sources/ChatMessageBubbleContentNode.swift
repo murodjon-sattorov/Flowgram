@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
-import TelegramUIPreferences
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramUIPreferences
+import FlowgramPresentationData
 import AccountContext
 import ChatMessageBackground
 import ChatControllerInteraction
@@ -159,8 +159,8 @@ public struct ChatMessageBubbleContentTapAction {
         case openPollResults(Data)
         case copy(String)
         case date(Int32, String)
-        case largeEmoji(String, String?, TelegramMediaFile)
-        case customEmoji(TelegramMediaFile)
+        case largeEmoji(String, String?, FlowgramMediaFile)
+        case customEmoji(FlowgramMediaFile)
         case externalInstantPage(url: Url, webpageId: EngineMedia.Id, anchor: String?)
         case custom(() -> Void)
     }

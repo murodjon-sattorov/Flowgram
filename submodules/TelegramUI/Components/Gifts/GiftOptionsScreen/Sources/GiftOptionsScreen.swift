@@ -3,10 +3,10 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
-import TelegramNotices
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
+import FlowgramNotices
 import PresentationDataUtils
 import AccountContext
 import ComponentFlow
@@ -15,7 +15,7 @@ import MultilineTextComponent
 import BalancedTextComponent
 import BundleIconComponent
 import Markdown
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import PlainButtonComponent
 import BlurredBackgroundComponent
 import PremiumStarComponent
@@ -337,7 +337,7 @@ final class GiftOptionsScreenComponent: Component {
                                 let alertController = textAlertController(theme: theme, title: NSAttributedString(string: strings.Gift_Options_GiftLocked_Title, font: Font.semibold(theme.baseFontSize), textColor: theme.primaryColor, paragraphAlignment: .center), text: attributedText, actions: [TextAlertAction(type: .defaultAction, title: strings.Common_OK, action: {
                                     dismissImpl?()
                                 })], actionLayout: .horizontal, dismissOnOutsideTap: true, linkAction: { [weak controller] attributes, _ in
-                                    if let value = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] as? String {
+                                    if let value = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] as? String {
                                         dismissImpl?()
                                         if let navigationController = controller?.navigationController as? NavigationController {
                                             context.sharedContext.openExternalUrl(context: context, urlContext: .generic, url: value, forceExternal: false, presentationData: context.sharedContext.currentPresentationData.with { $0 }, navigationController: navigationController, dismissInput: {})
@@ -391,8 +391,8 @@ final class GiftOptionsScreenComponent: Component {
                                     mainController.push(giftController)
                                 } else {
                                     let _ = (context.engine.data.get(
-                                        TelegramEngine.EngineData.Item.Peer.Peer(id: currentBidPeerId),
-                                        TelegramEngine.EngineData.Item.Peer.Peer(id: component.peerId)
+                                        FlowgramEngine.EngineData.Item.Peer.Peer(id: currentBidPeerId),
+                                        FlowgramEngine.EngineData.Item.Peer.Peer(id: component.peerId)
                                     )
                                     |> deliverOnMainQueue).start(next: { [weak self, weak mainController] fromPeer, toPeer in
                                         guard let component = self?.component, let mainController, let fromPeer, let toPeer else {
@@ -1091,7 +1091,7 @@ final class GiftOptionsScreenComponent: Component {
                                 return
                             }
                             let _ = (component.context.engine.data.get(
-                                TelegramEngine.EngineData.Item.Peer.Peer(id: component.peerId)
+                                FlowgramEngine.EngineData.Item.Peer.Peer(id: component.peerId)
                             )
                             |> deliverOnMainQueue).start(next: { peer in
                                 guard let peer else {
@@ -1291,7 +1291,7 @@ final class GiftOptionsScreenComponent: Component {
                 self.chevronImage = (generateTintedImage(image: UIImage(bundleImageName: "Settings/TextArrowRight"), color: accentColor)!, theme)
             }
             let markdownAttributes = MarkdownAttributes(body: MarkdownAttributeSet(font: textFont, textColor: textColor), bold: MarkdownAttributeSet(font: boldTextFont, textColor: textColor), link: MarkdownAttributeSet(font: textFont, textColor: accentColor), linkAttribute: { contents in
-                return (TelegramTextAttributes.URL, contents)
+                return (FlowgramTextAttributes.URL, contents)
             })
             let peerName = state.peer?.compactDisplayTitle ?? ""
             
@@ -1325,8 +1325,8 @@ final class GiftOptionsScreenComponent: Component {
                     highlightColor: accentColor.withAlphaComponent(0.1),
                     highlightInset: UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: -8.0),
                     highlightAction: { attributes in
-                        if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                            return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                        if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                            return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                         } else {
                             return nil
                         }
@@ -1574,8 +1574,8 @@ final class GiftOptionsScreenComponent: Component {
                             highlightColor: accentColor.withAlphaComponent(0.1),
                             highlightInset: UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: -8.0),
                             highlightAction: { attributes in
-                                if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                                    return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                                if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                                    return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                                 } else {
                                     return nil
                                 }
@@ -1748,7 +1748,7 @@ final class GiftOptionsScreenComponent: Component {
         private var updateDisposable: Disposable?
         
         fileprivate var peer: EnginePeer?
-        fileprivate var disallowedGifts: TelegramDisallowedGifts?
+        fileprivate var disallowedGifts: FlowgramDisallowedGifts?
         fileprivate var premiumProducts: [PremiumGiftProduct]?
         fileprivate var starGifts: [StarGift]?
         fileprivate var starGiftsVersion: Int = 0
@@ -1777,10 +1777,10 @@ final class GiftOptionsScreenComponent: Component {
             self.disposable = combineLatest(
                 queue: Queue.mainQueue(),
                 context.engine.data.get(
-                    TelegramEngine.EngineData.Item.Peer.Peer.init(id: peerId)
+                    FlowgramEngine.EngineData.Item.Peer.Peer.init(id: peerId)
                 ),
                 context.engine.data.subscribe(
-                    TelegramEngine.EngineData.Item.Peer.DisallowedGifts(id: peerId)
+                    FlowgramEngine.EngineData.Item.Peer.DisallowedGifts(id: peerId)
                 ),
                 availableProducts,
                 context.engine.payments.cachedStarGifts(),

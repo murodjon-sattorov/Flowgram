@@ -1,6 +1,6 @@
 import SwiftSignalKit
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 public enum RequirementToContact {
     case premium
@@ -25,7 +25,7 @@ internal func _internal_updateIsPremiumRequiredToContact(account: Account, peerI
                             inputUsers.append(inputUser)
                             ids.append(id)
                         }
-                    } else if let peer = peer as? TelegramUser, peer.flags.contains(.requirePremium) || peer.flags.contains(.requireStars), !peer.flags.contains(.mutualContact) {
+                    } else if let peer = peer as? FlowgramUser, peer.flags.contains(.requirePremium) || peer.flags.contains(.requireStars), !peer.flags.contains(.mutualContact) {
                         inputUsers.append(inputUser)
                         ids.append(id)
                     }

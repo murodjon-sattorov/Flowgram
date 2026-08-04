@@ -10,14 +10,14 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/Display",
         "//submodules/AsyncDisplayKit",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
         "//submodules/ChatPresentationInterfaceState",
         "//submodules/ComponentFlow",
         "//submodules/AccountContext",
-        "//submodules/TelegramUI/Components/GlassBackgroundComponent",
+        "//submodules/FlowgramUI/Components/GlassBackgroundComponent",
     ],
     visibility = [
         "//visibility:public",

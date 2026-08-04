@@ -1,7 +1,7 @@
 import Foundation
 import SwiftSignalKit
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 
 public enum NotificationTokenType {

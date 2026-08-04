@@ -6,9 +6,9 @@ import ComponentFlow
 import SwiftSignalKit
 import ViewControllerComponent
 import ComponentDisplayAdapters
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import EmojiStatusComponent
 import Markdown
@@ -18,11 +18,11 @@ import AvatarNode
 import RadialStatusNode
 import UndoUI
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
-import TelegramStringFormatting
+import FlowgramAnimatedStickerNode
+import FlowgramStringFormatting
 import GalleryData
 import AnimatedTextComponent
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import SegmentControlComponent
 import GlassBackgroundComponent
 

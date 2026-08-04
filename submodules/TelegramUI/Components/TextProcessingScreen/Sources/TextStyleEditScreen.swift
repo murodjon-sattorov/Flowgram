@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import SwiftSignalKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import ComponentDisplayAdapters
 import AccountContext
@@ -10,13 +10,13 @@ import ViewControllerComponent
 import MultilineTextComponent
 import ButtonComponent
 import BundleIconComponent
-import TelegramCore
+import FlowgramCore
 import PresentationDataUtils
 import ResizableSheetComponent
 import GlassBarButtonComponent
 import ListSectionComponent
 import Markdown
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import ListMultilineTextFieldItemComponent
 import TextFieldComponent
 import ListActionItemComponent
@@ -32,7 +32,7 @@ final class TextStyleEditContentComponent: Component {
         let titleInputState = ListMultilineTextFieldItemComponent.ExternalState()
         let textInputState = ListMultilineTextFieldItemComponent.ExternalState()
         var isLinkToProfileEnabled: Bool = false
-        var emojiFile: TelegramMediaFile?
+        var emojiFile: FlowgramMediaFile?
     }
     
     let externalState: ExternalState
@@ -585,15 +585,15 @@ private final class TextStyleEditSheetComponent: Component {
 
     let context: AccountContext
     let mode: TextStyleEditScreen.Mode
-    let initialEmojiFile: TelegramMediaFile?
-    let completion: (TelegramComposeAIMessageMode.CloudStyle) -> Void
+    let initialEmojiFile: FlowgramMediaFile?
+    let completion: (FlowgramComposeAIMessageMode.CloudStyle) -> Void
     let styleDeleted: () -> Void
 
     init(
         context: AccountContext,
         mode: TextStyleEditScreen.Mode,
-        initialEmojiFile: TelegramMediaFile?,
-        completion: @escaping (TelegramComposeAIMessageMode.CloudStyle) -> Void,
+        initialEmojiFile: FlowgramMediaFile?,
+        completion: @escaping (FlowgramComposeAIMessageMode.CloudStyle) -> Void,
         styleDeleted: @escaping () -> Void
     ) {
         self.context = context
@@ -871,7 +871,7 @@ private final class TextStyleEditSheetComponent: Component {
 public class TextStyleEditScreen: ViewControllerComponentContainer {
     public enum Mode {
         case create
-        case edit(TelegramComposeAIMessageMode.CloudStyle)
+        case edit(FlowgramComposeAIMessageMode.CloudStyle)
     }
     
     private let context: AccountContext
@@ -880,12 +880,12 @@ public class TextStyleEditScreen: ViewControllerComponentContainer {
         context: AccountContext,
         theme: PresentationTheme? = nil,
         mode: Mode,
-        completion: @escaping (TelegramComposeAIMessageMode.CloudStyle) -> Void,
+        completion: @escaping (FlowgramComposeAIMessageMode.CloudStyle) -> Void,
         styleDeleted: @escaping () -> Void
     ) async {
         self.context = context
         
-        var initialEmojiFile: TelegramMediaFile?
+        var initialEmojiFile: FlowgramMediaFile?
         if case let .edit(style) = mode, case let .custom(style) = style.content, let emojiFileId = style.emojiFileId {
             initialEmojiFile = await context.engine.stickers.resolveInlineStickersLocal(fileIds: [emojiFileId]).get()[emojiFileId]
         }

@@ -1,12 +1,12 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
 import Display
 import UIKit
 import SwiftSignalKit
 import MobileCoreServices
-import TelegramVoip
+import FlowgramVoip
 import OverlayStatusController
 import AccountContext
 import ContextUI
@@ -14,16 +14,16 @@ import LegacyUI
 import AppBundle
 import SaveToCameraRoll
 import PresentationDataUtils
-import TelegramPresentationData
-import TelegramStringFormatting
+import FlowgramPresentationData
+import FlowgramStringFormatting
 import UndoUI
 import ShimmerEffect
 import AnimatedAvatarSetNode
 import AvatarNode
 import AdUI
-import TelegramNotices
+import FlowgramNotices
 import ReactionListContextMenuContent
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import TranslateUI
 import DebugSettingsUI
 import ChatPresentationInterfaceState
@@ -57,7 +57,7 @@ private func canEditMessage(accountPeerId: EnginePeer.Id, limitsConfiguration: E
     var unlimitedInterval = reschedule
     
     if message.id.namespace == Namespaces.Message.ScheduledCloud {
-        if let peer = message.peers[message.id.peerId], let channel = peer as? TelegramChannel {
+        if let peer = message.peers[message.id.peerId], let channel = peer as? FlowgramChannel {
             switch channel.info {
                 case .broadcast:
                     if channel.hasPermission(.editAllMessages) || !message.flags.contains(.Incoming) {
@@ -75,7 +75,7 @@ private func canEditMessage(accountPeerId: EnginePeer.Id, limitsConfiguration: E
         hasEditRights = false
     } else if let author = message.author, author.id == accountPeerId, let peer = message.peers[message.id.peerId] {
         hasEditRights = true
-        if let peer = peer as? TelegramChannel {
+        if let peer = peer as? FlowgramChannel {
             if peer.flags.contains(.isGigagroup) {
                 if peer.flags.contains(.isCreator) || peer.adminRights != nil {
                     hasEditRights = true
@@ -95,13 +95,13 @@ private func canEditMessage(accountPeerId: EnginePeer.Id, limitsConfiguration: E
             }
         }
     } else if let author = message.author, message.author?.id != message.id.peerId, author.id.namespace == Namespaces.Peer.CloudChannel && message.id.peerId.namespace == Namespaces.Peer.CloudChannel, !message.flags.contains(.Incoming) {
-        if message.media.contains(where: { $0 is TelegramMediaInvoice }) {
+        if message.media.contains(where: { $0 is FlowgramMediaInvoice }) {
             hasEditRights = false
         } else {
             hasEditRights = true
         }
     } else if message.author?.id == message.id.peerId, let peer = message.peers[message.id.peerId] {
-        if let peer = peer as? TelegramChannel {
+        if let peer = peer as? FlowgramChannel {
             switch peer.info {
             case .broadcast:
                 if peer.hasPermission(.editAllMessages) || !message.flags.contains(.Incoming) {
@@ -134,42 +134,42 @@ private func canEditMessage(accountPeerId: EnginePeer.Id, limitsConfiguration: E
         }
         
         for media in message.media {
-            if let file = media as? TelegramMediaFile {
+            if let file = media as? FlowgramMediaFile {
                 if file.isSticker || file.isAnimatedSticker || file.isInstantVideo {
                     hasUneditableAttributes = true
                     break
                 }
-            } else if let _ = media as? TelegramMediaContact {
+            } else if let _ = media as? FlowgramMediaContact {
                 hasUneditableAttributes = true
                 break
-            } else if let _ = media as? TelegramMediaExpiredContent {
+            } else if let _ = media as? FlowgramMediaExpiredContent {
                 hasUneditableAttributes = true
                 break
-            } else if let _ = media as? TelegramMediaMap {
+            } else if let _ = media as? FlowgramMediaMap {
                 hasUneditableAttributes = true
                 break
-            } else if let _ = media as? TelegramMediaPoll {
+            } else if let _ = media as? FlowgramMediaPoll {
                 hasUneditableAttributes = true
                 break
-            } else if let _ = media as? TelegramMediaDice {
+            } else if let _ = media as? FlowgramMediaDice {
                 hasUneditableAttributes = true
                 break
-            } else if let _ = media as? TelegramMediaGame {
+            } else if let _ = media as? FlowgramMediaGame {
                 hasUneditableAttributes = true
                 break
-            } else if let _ = media as? TelegramMediaInvoice {
+            } else if let _ = media as? FlowgramMediaInvoice {
                 hasUneditableAttributes = true
                 break
-            } else if let _ = media as? TelegramMediaStory {
+            } else if let _ = media as? FlowgramMediaStory {
                 hasUneditableAttributes = true
                 break
-            } else if let _ = media as? TelegramMediaGiveaway {
+            } else if let _ = media as? FlowgramMediaGiveaway {
                 hasUneditableAttributes = true
                 break
-            } else if let _ = media as? TelegramMediaGiveawayResults {
+            } else if let _ = media as? FlowgramMediaGiveawayResults {
                 hasUneditableAttributes = true
                 break
-            } else if let _ = media as? TelegramMediaTodo {
+            } else if let _ = media as? FlowgramMediaTodo {
                 unlimitedInterval = true
             }
         }
@@ -204,9 +204,9 @@ private func canViewReadStats(message: EngineRawMessage, participantCount: Int?,
     }
 
     for media in message.media {
-        if let _ = media as? TelegramMediaAction {
+        if let _ = media as? FlowgramMediaAction {
             return false
-        } else if let file = media as? TelegramMediaFile {
+        } else if let file = media as? FlowgramMediaFile {
             if file.isVoice || file.isInstantVideo {
                 var hasRead = false
                 for attribute in message.attributes {
@@ -231,7 +231,7 @@ private func canViewReadStats(message: EngineRawMessage, participantCount: Int?,
             maxParticipantCount = Int(value)
         }
         switch peer {
-        case _ as TelegramUser:
+        case _ as FlowgramUser:
             if let value = data["pm_read_date_expire_period"] as? Double {
                 maxTimeout = Int(value)
             }
@@ -243,7 +243,7 @@ private func canViewReadStats(message: EngineRawMessage, participantCount: Int?,
     }
 
     switch peer {
-    case let channel as TelegramChannel:
+    case let channel as FlowgramChannel:
         if case .broadcast = channel.info {
             return false
         } else {
@@ -255,11 +255,11 @@ private func canViewReadStats(message: EngineRawMessage, participantCount: Int?,
                 return false
             }
         }
-    case let group as TelegramGroup:
+    case let group as FlowgramGroup:
         if group.participantCount > maxParticipantCount {
             return false
         }
-    case let user as TelegramUser:
+    case let user as FlowgramUser:
         if user.botInfo != nil {
             return false
         }
@@ -320,7 +320,7 @@ func canReplyInChat(_ chatPresentationInterfaceState: ChatPresentationInterfaceS
         }
     }
     
-    if let channel = peer as? TelegramChannel, channel.isForumOrMonoForum {
+    if let channel = peer as? FlowgramChannel, channel.isForumOrMonoForum {
         if let threadData = chatPresentationInterfaceState.threadData {
             if threadData.isClosed {
                 var canManage = false
@@ -342,7 +342,7 @@ func canReplyInChat(_ chatPresentationInterfaceState: ChatPresentationInterfaceS
     var canReply = false
     switch chatPresentationInterfaceState.chatLocation {
     case .peer:
-        if let channel = peer as? TelegramChannel {
+        if let channel = peer as? FlowgramChannel {
             if case .member = channel.participationStatus {
                 let canBypassRestrictions = canBypassRestrictions(chatPresentationInterfaceState: chatPresentationInterfaceState)
                 canReply = channel.hasPermission(.sendSomething, ignoreDefault: canBypassRestrictions)
@@ -352,7 +352,7 @@ func canReplyInChat(_ chatPresentationInterfaceState: ChatPresentationInterfaceS
             } else if channel.isMonoForum {
                 canReply = true
             }
-        } else if let group = peer as? TelegramGroup {
+        } else if let group = peer as? FlowgramGroup {
             if case .Member = group.membership {
                 canReply = true
             }
@@ -396,9 +396,9 @@ func messageMediaEditingOptions(message: EngineRawMessage) -> MessageMediaEditin
     var options: MessageMediaEditingOptions = []
     
     for media in message.media {
-        if let _ = media as? TelegramMediaImage {
+        if let _ = media as? FlowgramMediaImage {
             options.formUnion([.imageOrVideo, .file])
-        } else if let file = media as? TelegramMediaFile {
+        } else if let file = media as? FlowgramMediaFile {
             for attribute in file.attributes {
                 switch attribute {
                     case .Sticker:
@@ -439,7 +439,7 @@ func messageMediaEditingOptions(message: EngineRawMessage) -> MessageMediaEditin
 func updatedChatEditInterfaceMessageState(context: AccountContext, state: ChatPresentationInterfaceState, message: EngineRawMessage) -> (ChatPresentationInterfaceState, (UrlPreviewState?, Disposable)?) {
     var updated = state
     for media in message.media {
-        if let webpage = media as? TelegramMediaWebpage, case let .Loaded(content) = webpage.content {
+        if let webpage = media as? FlowgramMediaWebpage, case let .Loaded(content) = webpage.content {
             let attribute = message.attributes.first(where: { $0 is WebpagePreviewMessageAttribute }) as? WebpagePreviewMessageAttribute
             var positionBelowText = true
             if let leadingPreview = attribute?.leadingPreview {
@@ -456,7 +456,7 @@ func updatedChatEditInterfaceMessageState(context: AccountContext, state: ChatPr
     }
     var isPlaintext = true
     for media in message.media {
-        if !(media is TelegramMediaWebpage) {
+        if !(media is FlowgramMediaWebpage) {
             isPlaintext = false
             break
         }
@@ -703,22 +703,22 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
     }
     
     var loadStickerSaveStatus: EngineMedia.Id?
-    var loadCopyMediaResource: TelegramMediaResource?
+    var loadCopyMediaResource: FlowgramMediaResource?
     var isAction = false
     var isGiveawayServiceMessage = false
     var diceEmoji: String?
     if messages.count == 1 {
         for media in messages[0].effectiveMedia {
-            if let file = media as? TelegramMediaFile {
+            if let file = media as? FlowgramMediaFile {
                 if file.isSticker {
                     loadStickerSaveStatus = file.fileId
                 }
                 if loadStickerSaveStatus == nil {
                     loadCopyMediaResource = file.resource
                 }
-            } else if media is TelegramMediaAction || media is TelegramMediaExpiredContent {
+            } else if media is FlowgramMediaAction || media is FlowgramMediaExpiredContent {
                 isAction = true
-                if let action = media as? TelegramMediaAction {
+                if let action = media as? FlowgramMediaAction {
                     switch action.action {
                     case .giveawayLaunched, .giveawayResults:
                         isGiveawayServiceMessage = true
@@ -726,13 +726,13 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                         break
                     }
                 }
-            } else if let image = media as? TelegramMediaImage {
+            } else if let image = media as? FlowgramMediaImage {
                 if !messages[0].containsSecretMedia {
                     loadCopyMediaResource = largestImageRepresentation(image.representations)?.resource
                 }
-            } else if let dice = media as? TelegramMediaDice {
+            } else if let dice = media as? FlowgramMediaDice {
                 diceEmoji = dice.emoji
-            } else if let story = media as? TelegramMediaStory {
+            } else if let story = media as? FlowgramMediaStory {
                 if story.isMention {
                     isAction = true
                 }
@@ -746,7 +746,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
     
     let message = messages[0]
     
-    if case .peer = chatPresentationInterfaceState.chatLocation, let channel = chatPresentationInterfaceState.renderedPeer?.peer as? TelegramChannel, channel.isForumOrMonoForum {
+    if case .peer = chatPresentationInterfaceState.chatLocation, let channel = chatPresentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, channel.isForumOrMonoForum {
         if message.threadId == nil {
             canReply = false
         }
@@ -758,11 +758,11 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
     } else if messages[0].flags.intersection([.Failed, .Unsent]).isEmpty {
         switch chatPresentationInterfaceState.chatLocation {
         case .peer, .replyThread, .customChatContents:
-            if let channel = messages[0].peers[messages[0].id.peerId] as? TelegramChannel {
+            if let channel = messages[0].peers[messages[0].id.peerId] as? FlowgramChannel {
                 if !isAction {
                     canPin = channel.hasPermission(.pinMessages)
                 }
-            } else if let group = messages[0].peers[messages[0].id.peerId] as? TelegramGroup {
+            } else if let group = messages[0].peers[messages[0].id.peerId] as? FlowgramGroup {
                 if !isAction {
                     switch group.role {
                     case .creator, .admin:
@@ -775,7 +775,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                         }
                     }
                 }
-            } else if let _ = messages[0].peers[messages[0].id.peerId] as? TelegramUser, chatPresentationInterfaceState.explicitelyCanPinMessages {
+            } else if let _ = messages[0].peers[messages[0].id.peerId] as? FlowgramUser, chatPresentationInterfaceState.explicitelyCanPinMessages {
                 if !isAction {
                     canPin = true
                 }
@@ -794,7 +794,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         if peer.isDeleted {
             canPin = false
         }
-        if !(peer is TelegramSecretChat) && messages[0].id.namespace != Namespaces.Message.Cloud {
+        if !(peer is FlowgramSecretChat) && messages[0].id.namespace != Namespaces.Message.Cloud {
             canPin = false
             canReply = false
         }
@@ -805,7 +805,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
     }
     
     for media in messages[0].media {
-        if let story = media as? TelegramMediaStory {
+        if let story = media as? FlowgramMediaStory {
             if let story = message.associatedStories[story.storyId], story.data.isEmpty {
                 canPin = false
             } else if story.isMention {
@@ -828,8 +828,8 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
     }
     
     let loadLimits = context.engine.data.get(
-        TelegramEngine.EngineData.Item.Configuration.Limits(),
-        TelegramEngine.EngineData.Item.Configuration.App()
+        FlowgramEngine.EngineData.Item.Configuration.Limits(),
+        FlowgramEngine.EngineData.Item.Configuration.App()
     )
     
     struct InfoSummaryData {
@@ -847,10 +847,10 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
     }
     
     let infoSummaryData = context.engine.data.get(
-        TelegramEngine.EngineData.Item.Peer.LinkedDiscussionPeerId(id: messages[0].id.peerId),
-        TelegramEngine.EngineData.Item.Peer.CanViewStats(id: messages[0].id.peerId),
-        TelegramEngine.EngineData.Item.Peer.ParticipantCount(id: messages[0].id.peerId),
-        TelegramEngine.EngineData.Item.Peer.MessageReadStatsAreHidden(id: messages[0].id.peerId)
+        FlowgramEngine.EngineData.Item.Peer.LinkedDiscussionPeerId(id: messages[0].id.peerId),
+        FlowgramEngine.EngineData.Item.Peer.CanViewStats(id: messages[0].id.peerId),
+        FlowgramEngine.EngineData.Item.Peer.ParticipantCount(id: messages[0].id.peerId),
+        FlowgramEngine.EngineData.Item.Peer.MessageReadStatsAreHidden(id: messages[0].id.peerId)
     )
     |> map { linkedDiscusionPeerId, canViewStats, participantCount, messageReadStatsAreHidden -> InfoSummaryData in
         return InfoSummaryData(
@@ -863,7 +863,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
 
     let readCounters: Signal<Bool, NoError>
     if case let .replyThread(threadMessage) = chatPresentationInterfaceState.chatLocation, threadMessage.isForumPost {
-        readCounters = context.engine.data.get(TelegramEngine.EngineData.Item.Peer.ThreadData(id: threadMessage.peerId, threadId: threadMessage.threadId))
+        readCounters = context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.ThreadData(id: threadMessage.peerId, threadId: threadMessage.threadId))
         |> map { threadData -> Bool in
             guard let threadData else {
                 return false
@@ -871,7 +871,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
             return threadData.maxOutgoingReadId >= message.id.id
         }
     } else {
-        readCounters = context.engine.data.get(TelegramEngine.EngineData.Item.Messages.PeerReadCounters(id: messages[0].id.peerId))
+        readCounters = context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.PeerReadCounters(id: messages[0].id.peerId))
         |> map { readCounters -> Bool in
             return readCounters.isOutgoingMessageIndexRead(message.index)
         }
@@ -892,7 +892,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         context.engine.stickers.availableReactions(),
         context.sharedContext.accountManager.sharedData(keys: [ApplicationSpecificSharedDataKeys.translationSettings, SharedDataKeys.loggingSettings]) |> take(1),
         context.engine.peers.notificationSoundList() |> take(1),
-        context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
+        context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
     )
     |> map { limitsAndAppConfig, stickerSaveStatus, resourceStatus, messageActions, updatingMessageMedia, infoSummaryData, isMessageRead, messageViewsPrivacyTips, availableReactions, sharedData, notificationSoundList, accountPeer -> (MessageContextMenuData, [EngineMessage.Id: ChatUpdatingMessageMedia], InfoSummaryData, AppConfiguration, Bool, Int32, AvailableReactions?, TranslationSettings, LoggingSettings, NotificationSoundList?, EnginePeer?) in
         let (limitsConfiguration, appConfig) = limitsAndAppConfig
@@ -987,7 +987,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         if let starStatus = data.starStatus {
             var isPremiumSticker = false
             for media in messages[0].media {
-                if let file = media as? TelegramMediaFile, file.isPremiumSticker {
+                if let file = media as? FlowgramMediaFile, file.isPremiumSticker {
                     isPremiumSticker = true
                     break
                 }
@@ -1006,7 +1006,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
             var callId: CallId?
             var isVideo: Bool = false
             for media in message.media {
-                if let action = media as? TelegramMediaAction, case let .phoneCall(id, discardReason, _, isVideoValue) = action.action {
+                if let action = media as? FlowgramMediaAction, case let .phoneCall(id, discardReason, _, isVideoValue) = action.action {
                     isVideo = isVideoValue
                     if discardReason != .busy && discardReason != .missed {
                         if let logName = callLogNameForId(id: id, account: context.account) {
@@ -1037,7 +1037,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                                         strongController.dismiss()
                                         
                                         let id = Int64.random(in: Int64.min ... Int64.max)
-                                        let file = TelegramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: id), partialReference: nil, resource: LocalFileReferenceMediaResource(localFilePath: logPath, randomId: id), previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "application/text", size: nil, attributes: [.FileName(fileName: "CallStats.log")], alternativeRepresentations: [])
+                                        let file = FlowgramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: id), partialReference: nil, resource: LocalFileReferenceMediaResource(localFilePath: logPath, randomId: id), previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "application/text", size: nil, attributes: [.FileName(fileName: "CallStats.log")], alternativeRepresentations: [])
                                         let message: EnqueueMessage = .message(text: "", attributes: [], inlineStickers: [:], mediaReference: .standalone(media: file), threadId: nil, replyToMessageId: nil, replyToStoryId: nil, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])
                                         
                                         let _ = enqueueMessages(account: context.account, peerId: peerId, messages: [message]).startStandalone()
@@ -1089,7 +1089,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         
         if !hasRateTranscription && message.minAutoremoveOrClearTimeout == nil {
             for media in message.effectiveMedia {
-                if let file = media as? TelegramMediaFile, let size = file.size, size < 1 * 1024 * 1024, let duration = file.duration, duration < 60, (["audio/mpeg", "audio/mp3", "audio/mpeg3", "audio/ogg"] as [String]).contains(file.mimeType.lowercased()) {
+                if let file = media as? FlowgramMediaFile, let size = file.size, size < 1 * 1024 * 1024, let duration = file.duration, duration < 60, (["audio/mpeg", "audio/mp3", "audio/mpeg3", "audio/ogg"] as [String]).contains(file.mimeType.lowercased()) {
                     let fileName = file.fileName ?? "Tone"
                     
                     var isAlreadyAdded = false
@@ -1144,7 +1144,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         if !isPremium && isDownloading {
             var isLargeFile = false
             for media in message.effectiveMedia {
-                if let file = media as? TelegramMediaFile {
+                if let file = media as? FlowgramMediaFile {
                     if let size = file.size, size >= 150 * 1024 * 1024 {
                         isLargeFile = true
                     }
@@ -1171,11 +1171,11 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
             }
         }
         
-        if data.messageActions.options.contains(.sendGift), !message.id.peerId.isTelegramNotifications {
+        if data.messageActions.options.contains(.sendGift), !message.id.peerId.isFlowgramNotifications {
             let sendGiftTitle: String
             var isIncoming = message.effectivelyIncoming(context.account.peerId)
             for media in message.media {
-                if let action = media as? TelegramMediaAction, case let .starGiftUnique(_, isUpgrade, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _) = action.action {
+                if let action = media as? FlowgramMediaAction, case let .starGiftUnique(_, isUpgrade, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _) = action.action {
                     if isUpgrade && message.author?.id == context.account.peerId {
                         isIncoming = true
                     }
@@ -1276,7 +1276,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         var isPoll = false
         if messageText.isEmpty {
             for media in message.media {
-                if let poll = media as? TelegramMediaPoll {
+                if let poll = media as? FlowgramMediaPoll {
                     isPoll = true
                     var text = poll.text
                     for option in poll.options {
@@ -1299,10 +1299,10 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         var isExpired = false
         var isImage = false
         for media in message.effectiveMedia {
-            if let _ = media as? TelegramMediaExpiredContent {
+            if let _ = media as? FlowgramMediaExpiredContent {
                 isExpired = true
             }
-            if media is TelegramMediaImage {
+            if media is FlowgramMediaImage {
                 isImage = true
             }
         }
@@ -1365,7 +1365,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                                 }
                                 if resourceAvailable {
                                     for media in message.effectiveMedia {
-                                        if let image = media as? TelegramMediaImage, let largest = largestImageRepresentation(image.representations) {
+                                        if let image = media as? FlowgramMediaImage, let largest = largestImageRepresentation(image.representations) {
                                             let _ = (context.engine.resources.data(resource: EngineMediaResource(largest.resource), incremental: true)
                                             |> take(1)
                                             |> deliverOnMainQueue).startStandalone(next: { data in
@@ -1404,7 +1404,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                 }
                 
                 var showTranslateIfTopical = false
-                if let peer = chatPresentationInterfaceState.renderedPeer?.chatMainPeer as? TelegramChannel, !(peer.addressName ?? "").isEmpty {
+                if let peer = chatPresentationInterfaceState.renderedPeer?.chatMainPeer as? FlowgramChannel, !(peer.addressName ?? "").isEmpty {
                     showTranslateIfTopical = true
                 }
                 
@@ -1455,10 +1455,10 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
             var mediaReference: AnyMediaReference?
             var isVideo = false
             for media in message.effectiveMedia {
-                if let image = media as? TelegramMediaImage, let _ = largestImageRepresentation(image.representations) {
+                if let image = media as? FlowgramMediaImage, let _ = largestImageRepresentation(image.representations) {
                     mediaReference = ImageMediaReference.standalone(media: image).abstract
                     break
-                } else if let file = media as? TelegramMediaFile, file.isVideo {
+                } else if let file = media as? FlowgramMediaFile, file.isVideo {
                     mediaReference = FileMediaReference.standalone(media: file).abstract
                     isVideo = true
                     break
@@ -1482,11 +1482,11 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         
         var downloadableMediaResourceInfos: [String] = []
         for media in message.effectiveMedia {
-            if let file = media as? TelegramMediaFile {
+            if let file = media as? FlowgramMediaFile {
                 if let info = extractMediaResourceDebugInfo(resource: file.resource) {
                     downloadableMediaResourceInfos.append(info)
                 }
-            } else if let image = media as? TelegramMediaImage {
+            } else if let image = media as? FlowgramMediaImage {
                 for representation in image.representations {
                     if let info = extractMediaResourceDebugInfo(resource: representation.resource) {
                         downloadableMediaResourceInfos.append(info)
@@ -1497,7 +1497,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         
         if !isCopyProtected {
             for media in message.effectiveMedia {
-                if let file = media as? TelegramMediaFile {
+                if let file = media as? FlowgramMediaFile {
                     if file.isMusic {
                         actions.append(.action(ContextMenuActionItem(text: chatPresentationInterfaceState.strings.Conversation_SaveToFiles, icon: { theme in
                             return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Save"), color: theme.actionSheet.primaryTextColor)
@@ -1524,7 +1524,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         
         var threadId: Int64?
         var threadMessageCount: Int = 0
-        if case .peer = chatPresentationInterfaceState.chatLocation, let channel = chatPresentationInterfaceState.renderedPeer?.peer as? TelegramChannel, case .group = channel.info {
+        if case .peer = chatPresentationInterfaceState.chatLocation, let channel = chatPresentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, case .group = channel.info {
             if case let .known(maybeValue) = infoSummaryData.linkedDiscusionPeerId, let _ = maybeValue {
                 if let value = messages[0].threadId {
                     threadId = value
@@ -1563,20 +1563,20 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         }
         
         let isMigrated: Bool
-        if chatPresentationInterfaceState.renderedPeer?.peer is TelegramChannel && message.id.peerId.namespace == Namespaces.Peer.CloudGroup {
+        if chatPresentationInterfaceState.renderedPeer?.peer is FlowgramChannel && message.id.peerId.namespace == Namespaces.Peer.CloudGroup {
             isMigrated = true
         } else {
             isMigrated = false
         }
         
-        var activePoll: TelegramMediaPoll?
-        var activeTodo: TelegramMediaTodo?
+        var activePoll: FlowgramMediaPoll?
+        var activeTodo: FlowgramMediaTodo?
         for media in message.media {
-            if let poll = media as? TelegramMediaPoll, !poll.isClosed, message.id.namespace == Namespaces.Message.Cloud, poll.pollId.namespace == Namespaces.Media.CloudPoll {
+            if let poll = media as? FlowgramMediaPoll, !poll.isClosed, message.id.namespace == Namespaces.Message.Cloud, poll.pollId.namespace == Namespaces.Media.CloudPoll {
                 if !isPollEffectivelyClosed(message: EngineMessage(message), poll: poll) {
                     activePoll = poll
                 }
-            } else if let todo = media as? TelegramMediaTodo {
+            } else if let todo = media as? FlowgramMediaTodo {
                 activeTodo = todo
             }
         }
@@ -1596,10 +1596,10 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
             })))
         }
         
-        if let message = messages.first, message.id.namespace == Namespaces.Message.Cloud, let channel = message.peers[message.id.peerId] as? TelegramChannel, channel.isMonoForum {
+        if let message = messages.first, message.id.namespace == Namespaces.Message.Cloud, let channel = message.peers[message.id.peerId] as? FlowgramChannel, channel.isMonoForum {
             var canSuggestPost = true
             for media in message.media {
-                if media is TelegramMediaAction {
+                if media is FlowgramMediaAction {
                     canSuggestPost = false
                 }
             }
@@ -1724,7 +1724,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                     } else if let author = message.author, author.id == context.account.peerId {
                         hasEditRights = true
                     } else if message.author?.id == message.id.peerId, let peer = message.peers[message.id.peerId] {
-                        if let peer = peer as? TelegramChannel, case .broadcast = peer.info {
+                        if let peer = peer as? FlowgramChannel, case .broadcast = peer.info {
                             if peer.hasPermission(.editAllMessages) {
                                 hasEditRights = true
                             }
@@ -1754,7 +1754,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
             }
         }
         
-        if let message = messages.first, message.id.namespace == Namespaces.Message.Cloud, let channel = message.peers[message.id.peerId] as? TelegramChannel, !channel.isMonoForum, !(message.media.first is TelegramMediaAction), !isReplyThreadHead, !isMigrated {
+        if let message = messages.first, message.id.namespace == Namespaces.Message.Cloud, let channel = message.peers[message.id.peerId] as? FlowgramChannel, !channel.isMonoForum, !(message.media.first is FlowgramMediaAction), !isReplyThreadHead, !isMigrated {
             actions.append(.action(ContextMenuActionItem(text: chatPresentationInterfaceState.strings.Conversation_ContextMenuCopyLink, icon: { theme in
                 return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Link"), color: theme.actionSheet.primaryTextColor)
             }, action: { _, f in
@@ -1808,8 +1808,8 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
             
             if !hasAutoremove {
                 for media in message.media {
-                    if let action = media as? TelegramMediaAction {
-                        if let channel = message.peers[message.id.peerId] as? TelegramChannel {
+                    if let action = media as? FlowgramMediaAction {
+                        if let channel = message.peers[message.id.peerId] as? FlowgramChannel {
                             if channel.flags.contains(.isCreator) || (channel.adminRights?.rights.contains(.canDeleteMessages) == true) {
                             } else {
                                 isUnremovableAction = true
@@ -1825,7 +1825,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                     }
                     if message.id.peerId.namespace == Namespaces.Peer.SecretChat {
                         
-                    } else if let file = media as? TelegramMediaFile, !isCopyProtected {
+                    } else if let file = media as? FlowgramMediaFile, !isCopyProtected {
                         if file.isVideo {
                             if file.isAnimated && !file.isVideoSticker {
                                 actions.append(.action(ContextMenuActionItem(text: chatPresentationInterfaceState.strings.Conversation_SaveGif, icon: { theme in
@@ -1868,9 +1868,9 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
             }
         }
         
-        var editStickerFile: TelegramMediaFile?
+        var editStickerFile: FlowgramMediaFile?
         for media in messages[0].media {
-            if let file = media as? TelegramMediaFile, file.isSticker && !file.isPremiumSticker {
+            if let file = media as? FlowgramMediaFile, file.isSticker && !file.isPremiumSticker {
                 editStickerFile = file
                 break
             }
@@ -1920,7 +1920,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         
         var clearCacheAsDelete = false
         var hasViewStats = false
-        if let channel = message.peers[message.id.peerId] as? TelegramChannel, case .broadcast = channel.info, !isMigrated {
+        if let channel = message.peers[message.id.peerId] as? FlowgramChannel, case .broadcast = channel.info, !isMigrated {
             var views: Int = 0
             var forwards: Int = 0
             for attribute in message.attributes {
@@ -1948,7 +1948,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         
         if !hasViewStats, messages[0].forwardInfo == nil {
             for media in message.media {
-                if let poll = media as? TelegramMediaPoll, message.id.namespace == Namespaces.Message.Cloud, poll.pollId.namespace == Namespaces.Media.CloudPoll, poll.results.canViewStats {
+                if let poll = media as? FlowgramMediaPoll, message.id.namespace == Namespaces.Message.Cloud, poll.pollId.namespace == Namespaces.Media.CloudPoll, poll.results.canViewStats {
                     actions.append(.action(ContextMenuActionItem(text: chatPresentationInterfaceState.strings.Conversation_ViewPollStats, icon: { theme in
                         return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Statistics"), color: theme.actionSheet.primaryTextColor)
                     }, action: { c, _ in
@@ -1962,9 +1962,9 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
             }
         }
         
-        if message.id.namespace == Namespaces.Message.Cloud, let channel = message.peers[message.id.peerId] as? TelegramChannel, case .broadcast = channel.info, canEditFactCheck(appConfig: appConfig) {
+        if message.id.namespace == Namespaces.Message.Cloud, let channel = message.peers[message.id.peerId] as? FlowgramChannel, case .broadcast = channel.info, canEditFactCheck(appConfig: appConfig) {
             var canAddFactCheck = true
-            if message.media.contains(where: { $0 is TelegramMediaAction || $0 is TelegramMediaGiveaway }) {
+            if message.media.contains(where: { $0 is FlowgramMediaAction || $0 is FlowgramMediaGiveaway }) {
                 canAddFactCheck = false
             }
             
@@ -2095,11 +2095,11 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         
         var canViewStats = false
         var canViewAuthor = false
-        if let channel = chatPresentationInterfaceState.renderedPeer?.peer as? TelegramChannel, channel.isMonoForum, let associatedPeerId = channel.associatedPeerId {
+        if let channel = chatPresentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, channel.isMonoForum, let associatedPeerId = channel.associatedPeerId {
             if message.effectivelyIncoming(context.account.peerId), message.author?.id == associatedPeerId {
                 canViewAuthor = true
                 for media in message.media {
-                    if media is TelegramMediaAction {
+                    if media is FlowgramMediaAction {
                         canViewAuthor = false
                     }
                 }
@@ -2135,7 +2135,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         
         if let peer = message.peers[message.id.peerId], (canViewStats || reactionCount != 0) {
             var hasReadReports = false
-            if let channel = peer as? TelegramChannel {
+            if let channel = peer as? FlowgramChannel {
                 if case .group = channel.info {
                     if canViewStats {
                         hasReadReports = true
@@ -2143,11 +2143,11 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                 } else {
                     reactionCount = 0
                 }
-            } else if let _ = peer as? TelegramGroup {
+            } else if let _ = peer as? FlowgramGroup {
                 if canViewStats {
                     hasReadReports = true
                 }
-            } else if let _ = peer as? TelegramUser {
+            } else if let _ = peer as? FlowgramUser {
                 reactionCount = 0
                 if canViewStats {
                     hasReadReports = true
@@ -2223,7 +2223,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
                         }
                         
                         let deleteReaction: ((EnginePeer, MessageReaction.Reaction) -> Void)?
-                        if let channel = message.peers[message.id.peerId] as? TelegramChannel, channel.hasPermission(.deleteAllMessages) {
+                        if let channel = message.peers[message.id.peerId] as? FlowgramChannel, channel.hasPermission(.deleteAllMessages) {
                             deleteReaction = { [weak c] peer, _ in
                                 c?.dismiss(completion: {
                                     guard let chatController = interfaceInteraction.chatController() as? ChatController else {
@@ -2352,7 +2352,7 @@ func contextMenuForChatPresentationInterfaceState(chatPresentationInterfaceState
         }
         
         for media in message.media {
-            if let poll = media as? TelegramMediaPoll, message.id.namespace == Namespaces.Message.Cloud, poll.pollId.namespace == Namespaces.Media.CloudPoll {
+            if let poll = media as? FlowgramMediaPoll, message.id.namespace == Namespaces.Message.Cloud, poll.pollId.namespace == Namespaces.Media.CloudPoll {
                 var restrictionText: String = ""
                 let peerName: String = chatPresentationInterfaceState.renderedPeer?.peer.flatMap(EnginePeer.init)?.compactDisplayTitle ?? ""
                 
@@ -2445,14 +2445,14 @@ private func canPerformDeleteActions(limits: LimitsConfiguration, accountPeerId:
     return false
 }
 
-func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: EnginePeer.Id, messageIds: Set<EngineMessage.Id>, messages: [EngineMessage.Id: EngineRawMessage] = [:], peers: [EnginePeer.Id: EngineRawPeer] = [:], keepUpdated: Bool) -> Signal<ChatAvailableMessageActions, NoError> {
+func chatAvailableMessageActionsImpl(engine: FlowgramEngine, accountPeerId: EnginePeer.Id, messageIds: Set<EngineMessage.Id>, messages: [EngineMessage.Id: EngineRawMessage] = [:], peers: [EnginePeer.Id: EngineRawPeer] = [:], keepUpdated: Bool) -> Signal<ChatAvailableMessageActions, NoError> {
     return engine.data.subscribe(
-        TelegramEngine.EngineData.Item.Configuration.Limits(),
-        EngineDataMap(Set(messageIds.map(\.peerId)).map(TelegramEngine.EngineData.Item.Peer.Peer.init)),
-        EngineDataMap(Set(messageIds).map(TelegramEngine.EngineData.Item.Messages.Message.init)),
-        EngineDataMap(Set(messageIds.map(\.peerId)).map(TelegramEngine.EngineData.Item.Peer.CopyProtectionEnabled.init)),
-        EngineDataMap(Set(messageIds.map(\.peerId)).map(TelegramEngine.EngineData.Item.Peer.MyCopyProtectionEnabled.init)),
-        TelegramEngine.EngineData.Item.Peer.Peer(id: accountPeerId)
+        FlowgramEngine.EngineData.Item.Configuration.Limits(),
+        EngineDataMap(Set(messageIds.map(\.peerId)).map(FlowgramEngine.EngineData.Item.Peer.Peer.init)),
+        EngineDataMap(Set(messageIds).map(FlowgramEngine.EngineData.Item.Messages.Message.init)),
+        EngineDataMap(Set(messageIds.map(\.peerId)).map(FlowgramEngine.EngineData.Item.Peer.CopyProtectionEnabled.init)),
+        EngineDataMap(Set(messageIds.map(\.peerId)).map(FlowgramEngine.EngineData.Item.Peer.MyCopyProtectionEnabled.init)),
+        FlowgramEngine.EngineData.Item.Peer.Peer(id: accountPeerId)
     )
     |> take(keepUpdated ? Int.max : 1)
     |> map { limitsConfiguration, peerMap, messageMap, copyProtectionMap, myCopyProtectionMap, accountPeer -> ChatAvailableMessageActions in
@@ -2540,18 +2540,18 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                 }
                 
                 for media in message.media {
-                    if let invoice = media as? TelegramMediaInvoice, let _ = invoice.extendedMedia {
+                    if let invoice = media as? FlowgramMediaInvoice, let _ = invoice.extendedMedia {
                         isShareProtected = true
-                    } else if let _ = media as? TelegramMediaPaidContent {
+                    } else if let _ = media as? FlowgramMediaPaidContent {
                         isExternalShareProtected = true
-                    } else if let file = media as? TelegramMediaFile, file.isSticker {
+                    } else if let file = media as? FlowgramMediaFile, file.isSticker {
                         for case let .Sticker(_, packReference, _) in file.attributes {
                             if let _ = packReference {
                                 optionsMap[id]!.insert(.viewStickerPack)
                             }
                             break
                         }
-                    } else if let action = media as? TelegramMediaAction {
+                    } else if let action = media as? FlowgramMediaAction {
                         switch action.action {
                         case .phoneCall:
                             optionsMap[id]!.insert(.rateCall)
@@ -2560,7 +2560,7 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                         default:
                             break
                         }
-                    } else if let story = media as? TelegramMediaStory {
+                    } else if let story = media as? FlowgramMediaStory {
                         if let story = message.associatedStories[story.storyId], story.data.isEmpty {
                             isShareProtected = true
                         } else if story.isMention {
@@ -2575,7 +2575,7 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                             optionsMap[id]!.insert(.editScheduledTime)
                         }
                     }
-                    if let peer = getPeer(id.peerId), let channel = peer as? TelegramChannel {
+                    if let peer = getPeer(id.peerId), let channel = peer as? FlowgramChannel {
                         if !message.flags.contains(.Incoming) {
                             optionsMap[id]!.insert(.deleteLocally)
                         } else {
@@ -2595,21 +2595,21 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                     var isAction = false
                     var isDice = false
                     for media in message.media {
-                        if media is TelegramMediaAction || media is TelegramMediaExpiredContent {
+                        if media is FlowgramMediaAction || media is FlowgramMediaExpiredContent {
                             isAction = true
                         }
-                        if media is TelegramMediaDice {
+                        if media is FlowgramMediaDice {
                             isDice = true
                         }
                     }
-                    if let channel = peer as? TelegramChannel {
+                    if let channel = peer as? FlowgramChannel {
                         if message.flags.contains(.Incoming) {
                             optionsMap[id]!.insert(.report)
                         }
                         if (channel.hasPermission(.banMembers) || channel.hasPermission(.deleteAllMessages)), case .group = channel.info {
                             if message.flags.contains(.Incoming) {
                                 if let author = message.author {
-                                    if author is TelegramUser {
+                                    if author is FlowgramUser {
                                         if !hadBanPeerId {
                                             hadBanPeerId = true
                                             banPeer = author
@@ -2620,7 +2620,7 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                                         if !banPeers.contains(where: { $0.id == author.id }) {
                                             banPeers.append(author)
                                         }
-                                    } else if author is TelegramChannel {
+                                    } else if author is FlowgramChannel {
                                         if !hadBanPeerId {
                                             hadBanPeerId = true
                                             banPeer = author
@@ -2656,7 +2656,7 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                                 optionsMap[id]!.insert(.deleteGlobally)
                             }
                         }
-                    } else if let group = peer as? TelegramGroup {
+                    } else if let group = peer as? FlowgramGroup {
                         if message.id.peerId.namespace != Namespaces.Peer.SecretChat && !message.containsSecretMedia {
                             if !isAction && !message.isCopyProtected() && !isShareProtected {
                                 if !(message.flags.isSending || message.flags.contains(.Failed)) {
@@ -2676,7 +2676,7 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                             }
                             optionsMap[id]!.insert(.report)
                         }
-                    } else if let user = peer as? TelegramUser {
+                    } else if let user = peer as? FlowgramUser {
                         if !isScheduled && message.id.peerId.namespace != Namespaces.Peer.SecretChat && !message.containsSecretMedia && !isAction && !message.id.peerId.isReplies && !message.isCopyProtected() && !isShareProtected {
                             if !(message.flags.isSending || message.flags.contains(.Failed)) {
                                 optionsMap[id]!.insert(.forward)
@@ -2704,7 +2704,7 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                             optionsMap[id]!.insert(.deleteGlobally)
                         }
                         for media in message.media {
-                            if let action = media as? TelegramMediaAction {
+                            if let action = media as? FlowgramMediaAction {
                                 if case .historyScreenshot = action.action {
                                     optionsMap[id]!.remove(.deleteLocally)
                                     optionsMap[id]!.remove(.deleteGlobally)
@@ -2715,10 +2715,10 @@ func chatAvailableMessageActionsImpl(engine: TelegramEngine, accountPeerId: Engi
                         if user.botInfo != nil && message.flags.contains(.Incoming) && !user.id.isReplies && !isAction {
                             optionsMap[id]!.insert(.report)
                         }
-                    } else if let _ = peer as? TelegramSecretChat {
+                    } else if let _ = peer as? FlowgramSecretChat {
                         var isNonRemovableServiceAction = false
                         for media in message.media {
-                            if let action = media as? TelegramMediaAction {
+                            if let action = media as? FlowgramMediaAction {
                                 switch action.action {
                                     case .historyScreenshot:
                                         isNonRemovableServiceAction = true
@@ -3211,9 +3211,9 @@ final class ChatReadReportContextItem: ContextMenuCustomItem {
     fileprivate let hasReadReports: Bool
     fileprivate let isEdit: Bool
     fileprivate let stats: MessageReadStats?
-    fileprivate let action: ((ContextControllerProtocol, @escaping (ContextMenuActionResult) -> Void, MessageReadStats?, [StickerPackCollectionInfo], TelegramMediaFile?) -> Void)?
+    fileprivate let action: ((ContextControllerProtocol, @escaping (ContextMenuActionResult) -> Void, MessageReadStats?, [StickerPackCollectionInfo], FlowgramMediaFile?) -> Void)?
 
-    init(context: AccountContext, message: EngineRawMessage, hasReadReports: Bool, isEdit: Bool, stats: MessageReadStats?, action: ((ContextControllerProtocol, @escaping (ContextMenuActionResult) -> Void, MessageReadStats?, [StickerPackCollectionInfo], TelegramMediaFile?) -> Void)?) {
+    init(context: AccountContext, message: EngineRawMessage, hasReadReports: Bool, isEdit: Bool, stats: MessageReadStats?, action: ((ContextControllerProtocol, @escaping (ContextMenuActionResult) -> Void, MessageReadStats?, [StickerPackCollectionInfo], FlowgramMediaFile?) -> Void)?) {
         self.context = context
         self.message = message
         self.hasReadReports = hasReadReports
@@ -3256,7 +3256,7 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
     
     private var customEmojiPacksDisposable: Disposable?
     private var customEmojiPacks: [StickerPackCollectionInfo] = []
-    private var firstCustomEmojiReaction: TelegramMediaFile?
+    private var firstCustomEmojiReaction: FlowgramMediaFile?
 
     init(presentationData: PresentationData, item: ChatReadReportContextItem, getController: @escaping () -> ContextControllerProtocol?, actionSelected: @escaping (ContextMenuActionResult) -> Void) {
         self.item = item
@@ -3331,10 +3331,10 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
         
         if !customEmojiFiles.isEmpty {
             self.customEmojiPacksDisposable = (item.context.engine.stickers.resolveInlineStickers(fileIds: Array(customEmojiFiles))
-            |> mapToSignal { customEmoji -> Signal<([StickerPackCollectionInfo], TelegramMediaFile?), NoError> in
+            |> mapToSignal { customEmoji -> Signal<([StickerPackCollectionInfo], FlowgramMediaFile?), NoError> in
                 var stickerPackSignals: [Signal<StickerPackCollectionInfo?, NoError>] = []
                 var existingIds = Set<Int64>()
-                var firstCustomEmojiReaction: TelegramMediaFile?
+                var firstCustomEmojiReaction: FlowgramMediaFile?
                 for (_, file) in customEmoji {
                     loop: for attribute in file.attributes {
                         if case let .CustomEmoji(_, _, _, packReference) = attribute, let packReference = packReference {
@@ -3365,7 +3365,7 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
                     }
                 }
                 return combineLatest(stickerPackSignals)
-                |> map { stickerPacks -> ([StickerPackCollectionInfo], TelegramMediaFile?) in
+                |> map { stickerPacks -> ([StickerPackCollectionInfo], FlowgramMediaFile?) in
                     return (stickerPacks.compactMap { $0 }, firstCustomEmojiReaction)
                 }
             }
@@ -3497,7 +3497,7 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
                     } else {
                         var text = self.presentationData.strings.Conversation_ContextMenuNoViews
                         for media in self.item.message.media {
-                            if let file = media as? TelegramMediaFile {
+                            if let file = media as? FlowgramMediaFile {
                                 if file.isVoice {
                                     text = self.presentationData.strings.Conversation_ContextMenuNobodyListened
                                 } else if file.isInstantVideo {
@@ -3538,7 +3538,7 @@ private final class ChatReadReportContextItemNode: ASDisplayNode, ContextMenuCus
                 } else {
                     var text = self.presentationData.strings.Conversation_ContextMenuSeen(Int32(currentStats.peers.count))
                     for media in self.item.message.media {
-                        if let file = media as? TelegramMediaFile {
+                        if let file = media as? FlowgramMediaFile {
                             if file.isVoice {
                                 text = self.presentationData.strings.Conversation_ContextMenuListened(Int32(currentStats.peers.count))
                             } else if file.isInstantVideo {

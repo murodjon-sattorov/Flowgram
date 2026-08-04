@@ -1,8 +1,8 @@
 import Foundation
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
-import TelegramStringFormatting
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
+import FlowgramStringFormatting
 import TextFormat
 import LocalizedPeerData
 import AccountContext
@@ -155,8 +155,8 @@ public func stringForMessageTimestampStatus(accountPeerId: EnginePeer.Id, messag
     
     var authorTitle: String?
     if let author = message.author, case .user = author {
-        if let peer = message.peers[message.id.peerId] as? TelegramChannel, case .broadcast = peer.info {
-            if let channel = message.peers[message.id.peerId] as? TelegramChannel, case let .broadcast(info) = channel.info, message.author?.id != channel.id, info.flags.contains(.messagesShouldHaveProfiles) {
+        if let peer = message.peers[message.id.peerId] as? FlowgramChannel, case .broadcast = peer.info {
+            if let channel = message.peers[message.id.peerId] as? FlowgramChannel, case let .broadcast(info) = channel.info, message.author?.id != channel.id, info.flags.contains(.messagesShouldHaveProfiles) {
             } else {
                 authorTitle = author.displayTitle(strings: strings, displayOrder: nameDisplayOrder)
             }
@@ -164,8 +164,8 @@ public func stringForMessageTimestampStatus(accountPeerId: EnginePeer.Id, messag
             authorTitle = forwardInfo.authorSignature
         }
     } else {
-        if let peer = message.peers[message.id.peerId] as? TelegramChannel, case .broadcast = peer.info {
-            if let channel = message.peers[message.id.peerId] as? TelegramChannel, case let .broadcast(info) = channel.info, message.author?.id != channel.id, info.flags.contains(.messagesShouldHaveProfiles) {
+        if let peer = message.peers[message.id.peerId] as? FlowgramChannel, case .broadcast = peer.info {
+            if let channel = message.peers[message.id.peerId] as? FlowgramChannel, case let .broadcast(info) = channel.info, message.author?.id != channel.id, info.flags.contains(.messagesShouldHaveProfiles) {
             } else {
                 for attribute in message.attributes {
                     if let attribute = attribute as? AuthorSignatureMessageAttribute {

@@ -1,4 +1,4 @@
-namespace TelegramCore;
+namespace FlowgramCore;
 
 table PeerCollectibleColor {
   collectibleId:long (id: 0);

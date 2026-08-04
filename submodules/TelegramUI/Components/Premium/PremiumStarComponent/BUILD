@@ -20,7 +20,7 @@ swift_library(
         "//submodules/LegacyComponents",
         "//submodules/AvatarNode",
         "//submodules/PhotoResources",
-        "//submodules/TelegramUI/Components/Chat/MergedAvatarsNode",
+        "//submodules/FlowgramUI/Components/Chat/MergedAvatarsNode",
         "//submodules/Components/MultilineTextComponent:MultilineTextComponent",
     ],
     visibility = [

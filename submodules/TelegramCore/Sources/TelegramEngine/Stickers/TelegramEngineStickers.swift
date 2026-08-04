@@ -1,8 +1,8 @@
 import SwiftSignalKit
 import Postbox
-import TelegramApi
+import FlowgramApi
 
-public extension TelegramEngine {
+public extension FlowgramEngine {
     final class Stickers {
         private let account: Account
 
@@ -126,7 +126,7 @@ public extension TelegramEngine {
             return _internal_getStickerSetShortNameSuggestion(account: self.account, title: title)
         }
         
-        public func toggleStickerSaved(file: TelegramMediaFile, saved: Bool) -> Signal<SavedStickerResult, AddSavedStickerError> {
+        public func toggleStickerSaved(file: FlowgramMediaFile, saved: Bool) -> Signal<SavedStickerResult, AddSavedStickerError> {
             return _internal_toggleStickerSaved(postbox: self.account.postbox, network: self.account.network, accountPeerId: self.account.peerId, file: file, saved: saved)
         }
         
@@ -166,21 +166,21 @@ public extension TelegramEngine {
             }
         }
         
-        public func savedMessageTags() -> Signal<([SavedMessageTags.Tag], [Int64: TelegramMediaFile]), NoError> {
+        public func savedMessageTags() -> Signal<([SavedMessageTags.Tag], [Int64: FlowgramMediaFile]), NoError> {
             return self.account.postbox.combinedView(keys: [PostboxViewKey.cachedItem(_internal_savedMessageTagsCacheKey())])
-            |> mapToSignal { views -> Signal<([SavedMessageTags.Tag], [Int64: TelegramMediaFile]), NoError> in
+            |> mapToSignal { views -> Signal<([SavedMessageTags.Tag], [Int64: FlowgramMediaFile]), NoError> in
                 guard let views = views.views[PostboxViewKey.cachedItem(_internal_savedMessageTagsCacheKey())] as? CachedItemView else {
                     return .single(([], [:]))
                 }
                 guard let savedMessageTags = views.value?.get(SavedMessageTags.self) else {
                     return .single(([], [:]))
                 }
-                return self.account.postbox.transaction { transaction -> ([SavedMessageTags.Tag], [Int64: TelegramMediaFile]) in
-                    var files: [Int64: TelegramMediaFile] = [:]
+                return self.account.postbox.transaction { transaction -> ([SavedMessageTags.Tag], [Int64: FlowgramMediaFile]) in
+                    var files: [Int64: FlowgramMediaFile] = [:]
                     for tag in savedMessageTags.tags {
                         if case let .custom(fileId) = tag.reaction {
                             let mediaId = MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)
-                            if let file = transaction.getMedia(mediaId) as? TelegramMediaFile {
+                            if let file = transaction.getMedia(mediaId) as? FlowgramMediaFile {
                                 files[fileId] = file
                             }
                         }
@@ -283,17 +283,17 @@ public extension TelegramEngine {
             |> ignoreValues
         }
         
-        public func resolveInlineStickers(fileIds: [Int64]) -> Signal<[Int64: TelegramMediaFile], NoError> {
+        public func resolveInlineStickers(fileIds: [Int64]) -> Signal<[Int64: FlowgramMediaFile], NoError> {
             return _internal_resolveInlineStickers(postbox: self.account.postbox, network: self.account.network, fileIds: fileIds)
         }
         
-        public func resolveInlineStickersLocal(fileIds: [Int64]) -> Signal<[Int64: TelegramMediaFile], NoError> {
+        public func resolveInlineStickersLocal(fileIds: [Int64]) -> Signal<[Int64: FlowgramMediaFile], NoError> {
             return _internal_resolveInlineStickersLocal(postbox: self.account.postbox, fileIds: fileIds)
         }
         
-        public func searchEmoji(query: String?, emoticon: [String], inputLanguageCode: String = "") -> Signal<(items: [TelegramMediaFile], isFinalResult: Bool), NoError> {
+        public func searchEmoji(query: String?, emoticon: [String], inputLanguageCode: String = "") -> Signal<(items: [FlowgramMediaFile], isFinalResult: Bool), NoError> {
             return _internal_searchEmoji(account: self.account, query: query, emoticon: emoticon, inputLanguageCode: inputLanguageCode)
-            |> map { items, isFinalResult -> (items: [TelegramMediaFile], isFinalResult: Bool) in
+            |> map { items, isFinalResult -> (items: [FlowgramMediaFile], isFinalResult: Bool) in
                 return (items.map(\.file), isFinalResult)
             }
         }
@@ -302,16 +302,16 @@ public extension TelegramEngine {
             return EmojiSearchContext(account: self.account, query: query, emoticon: emoticon, inputLanguageCode: inputLanguageCode, scope: scope)
         }
         
-        public func searchEmoji(category: EmojiSearchCategories.Group) -> Signal<(items: [TelegramMediaFile], isFinalResult: Bool), NoError> {
+        public func searchEmoji(category: EmojiSearchCategories.Group) -> Signal<(items: [FlowgramMediaFile], isFinalResult: Bool), NoError> {
             return _internal_searchEmoji(account: self.account, query: nil, emoticon: category.identifiers, inputLanguageCode: "")
-            |> map { items, isFinalResult -> (items: [TelegramMediaFile], isFinalResult: Bool) in
+            |> map { items, isFinalResult -> (items: [FlowgramMediaFile], isFinalResult: Bool) in
                 return (items.map(\.file), isFinalResult)
             }
         }
         
         public func addRecentlyUsedSticker(fileReference: FileMediaReference) {
             let _ = self.account.postbox.transaction({ transaction -> Void in
-                TelegramCore.addRecentlyUsedSticker(transaction: transaction, fileReference: fileReference)
+                FlowgramCore.addRecentlyUsedSticker(transaction: transaction, fileReference: fileReference)
             }).start()
         }
         
@@ -323,21 +323,21 @@ public extension TelegramEngine {
     }
 }
 
-public func _internal_resolveInlineStickers(postbox: Postbox, network: Network, fileIds: [Int64]) -> Signal<[Int64: TelegramMediaFile], NoError> {
+public func _internal_resolveInlineStickers(postbox: Postbox, network: Network, fileIds: [Int64]) -> Signal<[Int64: FlowgramMediaFile], NoError> {
     if fileIds.isEmpty {
         return .single([:])
     }
     
-    return postbox.transaction { transaction -> [Int64: TelegramMediaFile] in
-        var cachedFiles: [Int64: TelegramMediaFile] = [:]
+    return postbox.transaction { transaction -> [Int64: FlowgramMediaFile] in
+        var cachedFiles: [Int64: FlowgramMediaFile] = [:]
         for fileId in fileIds {
-            if let file = transaction.getMedia(MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)) as? TelegramMediaFile {
+            if let file = transaction.getMedia(MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)) as? FlowgramMediaFile {
                 cachedFiles[fileId] = file
             }
         }
         return cachedFiles
     }
-    |> mapToSignal { cachedFiles -> Signal<[Int64: TelegramMediaFile], NoError> in
+    |> mapToSignal { cachedFiles -> Signal<[Int64: FlowgramMediaFile], NoError> in
         if cachedFiles.count == fileIds.count {
             return .single(cachedFiles)
         }
@@ -363,13 +363,13 @@ public func _internal_resolveInlineStickers(postbox: Postbox, network: Network, 
         }
         
         return combineLatest(signals)
-        |> mapToSignal { documentSets -> Signal<[Int64: TelegramMediaFile], NoError> in
-            return postbox.transaction { transaction -> [Int64: TelegramMediaFile] in
-                var resultFiles: [Int64: TelegramMediaFile] = cachedFiles
+        |> mapToSignal { documentSets -> Signal<[Int64: FlowgramMediaFile], NoError> in
+            return postbox.transaction { transaction -> [Int64: FlowgramMediaFile] in
+                var resultFiles: [Int64: FlowgramMediaFile] = cachedFiles
                 for result in documentSets {
                     if let result = result {
                         for document in result {
-                            if let file = telegramMediaFileFromApiDocument(document, altDocuments: []) {
+                            if let file = flowgramMediaFileFromApiDocument(document, altDocuments: []) {
                                 resultFiles[file.fileId.id] = file
                                 transaction.storeMediaIfNotPresent(media: file)
                             }
@@ -382,21 +382,21 @@ public func _internal_resolveInlineStickers(postbox: Postbox, network: Network, 
     }
 }
 
-func _internal_resolveInlineStickersLocal(postbox: Postbox, fileIds: [Int64]) -> Signal<[Int64: TelegramMediaFile], NoError> {
+func _internal_resolveInlineStickersLocal(postbox: Postbox, fileIds: [Int64]) -> Signal<[Int64: FlowgramMediaFile], NoError> {
     if fileIds.isEmpty {
         return .single([:])
     }
     
-    return postbox.transaction { transaction -> [Int64: TelegramMediaFile] in
-        var cachedFiles: [Int64: TelegramMediaFile] = [:]
+    return postbox.transaction { transaction -> [Int64: FlowgramMediaFile] in
+        var cachedFiles: [Int64: FlowgramMediaFile] = [:]
         for fileId in fileIds {
-            if let file = transaction.getMedia(MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)) as? TelegramMediaFile {
+            if let file = transaction.getMedia(MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)) as? FlowgramMediaFile {
                 cachedFiles[fileId] = file
             }
         }
         return cachedFiles
     }
-    |> mapToSignal { cachedFiles -> Signal<[Int64: TelegramMediaFile], NoError> in
+    |> mapToSignal { cachedFiles -> Signal<[Int64: FlowgramMediaFile], NoError> in
         return .single(cachedFiles)
     }
 }

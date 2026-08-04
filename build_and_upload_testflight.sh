@@ -6,7 +6,7 @@
 # and uploads it to App Store Connect (TestFlight) in a single run.
 #
 #   1) build  ->  release_arm64, production APNS, App-Store-signed (app + extensions)
-#   2) IPA    ->  build-artifacts/Telegram.ipa
+#   2) IPA    ->  build-artifacts/Flowgram.ipa
 #   3) upload ->  App Store Connect (TestFlight)  [altool, app-specific password]
 #
 # >>> PREREQUISITE: you must first create the signing material described in
@@ -28,7 +28,7 @@ APP_SPECIFIC_PASSWORD="${APP_SPECIFIC_PASSWORD:-uzty-vxnl-yjwf-qqmq}"
 # ---------------------------------------------------------------------------
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 ARTIFACTS_DIR="$REPO_DIR/build-artifacts"
-IPA_PATH="$ARTIFACTS_DIR/Telegram.ipa"
+IPA_PATH="$ARTIFACTS_DIR/Flowgram.ipa"
 
 # ---- Build number: AUTO from current time (always unique & increasing) ----
 # CFBundleVersion must strictly increase for every TestFlight/App Store upload of
@@ -60,7 +60,7 @@ fi
 # => You can keep using Xcode → Run on device; this script never leaves it broken.
 #
 # One-time bootstrap of the dev config (so "Run" works in the first place):
-#   python3 build-system/Make/Make.py --overrideXcodeVersion --cacheDir ~/telegram-bazel-cache \
+#   python3 build-system/Make/Make.py --overrideXcodeVersion --cacheDir ~/flowgram-bazel-cache \
 #       generateProject --configurationPath build-system/appstore-configuration.json \
 #       --xcodeManagedCodesigning --buildNumber=1
 CONFIG_REPO="$REPO_DIR/build-input/configuration-repository"
@@ -93,7 +93,7 @@ echo ""
 echo "==> [1/3] Building signed release IPA (this takes a while)…"
 python3 build-system/Make/Make.py \
   --overrideXcodeVersion \
-  --cacheDir ~/telegram-bazel-cache \
+  --cacheDir ~/flowgram-bazel-cache \
   build \
   --configurationPath build-system/appstore-configuration.json \
   --codesigningInformationPath "$CODESIGN_DIR" \

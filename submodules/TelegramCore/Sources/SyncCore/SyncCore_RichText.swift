@@ -455,150 +455,150 @@ public extension RichText {
 }
 
 extension RichText {
-    public init(flatBuffersObject: TelegramCore_RichText) throws {
+    public init(flatBuffersObject: FlowgramCore_RichText) throws {
         switch flatBuffersObject.valueType {
         case .richtextEmpty:
             self = .empty
         case .richtextPlain:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Plain.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Plain.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .plain(value.text)
         case .richtextBold:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Bold.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Bold.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .bold(try RichText(flatBuffersObject: value.text))
         case .richtextItalic:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Italic.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Italic.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .italic(try RichText(flatBuffersObject: value.text))
         case .richtextUnderline:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Underline.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Underline.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .underline(try RichText(flatBuffersObject: value.text))
         case .richtextStrikethrough:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Strikethrough.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Strikethrough.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .strikethrough(try RichText(flatBuffersObject: value.text))
         case .richtextFixed:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Fixed.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Fixed.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .fixed(try RichText(flatBuffersObject: value.text))
         case .richtextUrl:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Url.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Url.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .url(text: try RichText(flatBuffersObject: value.text), url: value.url, webpageId: value.webpageId.flatMap { MediaId($0) })
         case .richtextEmail:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Email.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Email.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .email(text: try RichText(flatBuffersObject: value.text), 
                          email: value.email)
         case .richtextConcat:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Concat.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Concat.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .concat(try (0..<value.textsCount).map { try RichText(flatBuffersObject: value.texts(at: $0)!) })
         case .richtextSubscript:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Subscript.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Subscript.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .subscript(try RichText(flatBuffersObject: value.text))
         case .richtextSuperscript:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Superscript.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Superscript.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .superscript(try RichText(flatBuffersObject: value.text))
         case .richtextMarked:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Marked.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Marked.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .marked(try RichText(flatBuffersObject: value.text))
         case .richtextPhone:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Phone.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Phone.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .phone(text: try RichText(flatBuffersObject: value.text), 
                          phone: value.phone)
         case .richtextImage:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Image.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Image.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .image(id: MediaId(value.id), dimensions: PixelDimensions(value.dimensions))
         case .richtextAnchor:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Anchor.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Anchor.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .anchor(text: try RichText(flatBuffersObject: value.text), 
                           name: value.name)
         case .richtextFormula:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Formula.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Formula.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .formula(latex: value.latex)
         case .richtextCustomemoji:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_CustomEmoji.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_CustomEmoji.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .textCustomEmoji(fileId: value.fileId, alt: value.alt)
         case .richtextAutoemail:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_AutoEmail.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_AutoEmail.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .textAutoEmail(text: try RichText(flatBuffersObject: value.text))
         case .richtextAutophone:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_AutoPhone.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_AutoPhone.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .textAutoPhone(text: try RichText(flatBuffersObject: value.text))
         case .richtextAutourl:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_AutoUrl.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_AutoUrl.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .textAutoUrl(text: try RichText(flatBuffersObject: value.text))
         case .richtextBankcard:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_BankCard.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_BankCard.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .textBankCard(text: try RichText(flatBuffersObject: value.text))
         case .richtextBotcommand:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_BotCommand.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_BotCommand.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .textBotCommand(text: try RichText(flatBuffersObject: value.text))
         case .richtextCashtag:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Cashtag.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Cashtag.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .textCashtag(text: try RichText(flatBuffersObject: value.text))
         case .richtextHashtag:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Hashtag.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Hashtag.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .textHashtag(text: try RichText(flatBuffersObject: value.text))
         case .richtextMention:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Mention.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Mention.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .textMention(text: try RichText(flatBuffersObject: value.text))
         case .richtextMentionname:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_MentionName.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_MentionName.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .textMentionName(text: try RichText(flatBuffersObject: value.text), peerId: value.peerId)
         case .richtextSpoiler:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Spoiler.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Spoiler.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .textSpoiler(text: try RichText(flatBuffersObject: value.text))
         case .richtextDate:
-            guard let value = flatBuffersObject.value(type: TelegramCore_RichText_Date.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_RichText_Date.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             let formatValue = value.format
@@ -609,200 +609,200 @@ extension RichText {
     }
     
     public func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
-        let valueType: TelegramCore_RichText_Value
+        let valueType: FlowgramCore_RichText_Value
         let offset: Offset
         
         switch self {
         case .empty:
             valueType = .richtextEmpty
-            let start = TelegramCore_RichText_Empty.startRichText_Empty(&builder)
-            offset = TelegramCore_RichText_Empty.endRichText_Empty(&builder, start: start)
+            let start = FlowgramCore_RichText_Empty.startRichText_Empty(&builder)
+            offset = FlowgramCore_RichText_Empty.endRichText_Empty(&builder, start: start)
         case let .plain(text):
             valueType = .richtextPlain
             let textOffset = builder.create(string: text)
-            let start = TelegramCore_RichText_Plain.startRichText_Plain(&builder)
-            TelegramCore_RichText_Plain.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Plain.endRichText_Plain(&builder, start: start)
+            let start = FlowgramCore_RichText_Plain.startRichText_Plain(&builder)
+            FlowgramCore_RichText_Plain.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Plain.endRichText_Plain(&builder, start: start)
         case let .bold(text):
             valueType = .richtextBold
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Bold.startRichText_Bold(&builder)
-            TelegramCore_RichText_Bold.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Bold.endRichText_Bold(&builder, start: start)
+            let start = FlowgramCore_RichText_Bold.startRichText_Bold(&builder)
+            FlowgramCore_RichText_Bold.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Bold.endRichText_Bold(&builder, start: start)
         case let .italic(text):
             valueType = .richtextItalic
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Italic.startRichText_Italic(&builder)
-            TelegramCore_RichText_Italic.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Italic.endRichText_Italic(&builder, start: start)
+            let start = FlowgramCore_RichText_Italic.startRichText_Italic(&builder)
+            FlowgramCore_RichText_Italic.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Italic.endRichText_Italic(&builder, start: start)
         case let .underline(text):
             valueType = .richtextUnderline
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Underline.startRichText_Underline(&builder)
-            TelegramCore_RichText_Underline.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Underline.endRichText_Underline(&builder, start: start)
+            let start = FlowgramCore_RichText_Underline.startRichText_Underline(&builder)
+            FlowgramCore_RichText_Underline.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Underline.endRichText_Underline(&builder, start: start)
         case let .strikethrough(text):
             valueType = .richtextStrikethrough
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Strikethrough.startRichText_Strikethrough(&builder)
-            TelegramCore_RichText_Strikethrough.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Strikethrough.endRichText_Strikethrough(&builder, start: start)
+            let start = FlowgramCore_RichText_Strikethrough.startRichText_Strikethrough(&builder)
+            FlowgramCore_RichText_Strikethrough.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Strikethrough.endRichText_Strikethrough(&builder, start: start)
         case let .fixed(text):
             valueType = .richtextFixed
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Fixed.startRichText_Fixed(&builder)
-            TelegramCore_RichText_Fixed.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Fixed.endRichText_Fixed(&builder, start: start)
+            let start = FlowgramCore_RichText_Fixed.startRichText_Fixed(&builder)
+            FlowgramCore_RichText_Fixed.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Fixed.endRichText_Fixed(&builder, start: start)
         case let .url(text, url, webpageId):
             valueType = .richtextUrl
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
             let urlOffset = builder.create(string: url)
-            let start = TelegramCore_RichText_Url.startRichText_Url(&builder)
-            TelegramCore_RichText_Url.add(text: textOffset, &builder)
-            TelegramCore_RichText_Url.add(url: urlOffset, &builder)
+            let start = FlowgramCore_RichText_Url.startRichText_Url(&builder)
+            FlowgramCore_RichText_Url.add(text: textOffset, &builder)
+            FlowgramCore_RichText_Url.add(url: urlOffset, &builder)
             if let webpageId {
-                TelegramCore_RichText_Url.add(webpageId: webpageId.asFlatBuffersObject(), &builder)
+                FlowgramCore_RichText_Url.add(webpageId: webpageId.asFlatBuffersObject(), &builder)
             }
-            offset = TelegramCore_RichText_Url.endRichText_Url(&builder, start: start)
+            offset = FlowgramCore_RichText_Url.endRichText_Url(&builder, start: start)
         case let .email(text, email):
             valueType = .richtextEmail
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
             let emailOffset = builder.create(string: email)
-            let start = TelegramCore_RichText_Email.startRichText_Email(&builder)
-            TelegramCore_RichText_Email.add(text: textOffset, &builder)
-            TelegramCore_RichText_Email.add(email: emailOffset, &builder)
-            offset = TelegramCore_RichText_Email.endRichText_Email(&builder, start: start)
+            let start = FlowgramCore_RichText_Email.startRichText_Email(&builder)
+            FlowgramCore_RichText_Email.add(text: textOffset, &builder)
+            FlowgramCore_RichText_Email.add(email: emailOffset, &builder)
+            offset = FlowgramCore_RichText_Email.endRichText_Email(&builder, start: start)
         case let .concat(texts):
             valueType = .richtextConcat
             let textsOffsets = texts.map { $0.encodeToFlatBuffers(builder: &builder) }
             let textsOffset = builder.createVector(ofOffsets: textsOffsets, len: textsOffsets.count)
-            let start = TelegramCore_RichText_Concat.startRichText_Concat(&builder)
-            TelegramCore_RichText_Concat.addVectorOf(texts: textsOffset, &builder)
-            offset = TelegramCore_RichText_Concat.endRichText_Concat(&builder, start: start)
+            let start = FlowgramCore_RichText_Concat.startRichText_Concat(&builder)
+            FlowgramCore_RichText_Concat.addVectorOf(texts: textsOffset, &builder)
+            offset = FlowgramCore_RichText_Concat.endRichText_Concat(&builder, start: start)
         case let .subscript(text):
             valueType = .richtextSubscript
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Subscript.startRichText_Subscript(&builder)
-            TelegramCore_RichText_Subscript.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Subscript.endRichText_Subscript(&builder, start: start)
+            let start = FlowgramCore_RichText_Subscript.startRichText_Subscript(&builder)
+            FlowgramCore_RichText_Subscript.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Subscript.endRichText_Subscript(&builder, start: start)
         case let .superscript(text):
             valueType = .richtextSuperscript
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Superscript.startRichText_Superscript(&builder)
-            TelegramCore_RichText_Superscript.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Superscript.endRichText_Superscript(&builder, start: start)
+            let start = FlowgramCore_RichText_Superscript.startRichText_Superscript(&builder)
+            FlowgramCore_RichText_Superscript.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Superscript.endRichText_Superscript(&builder, start: start)
         case let .marked(text):
             valueType = .richtextMarked
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Marked.startRichText_Marked(&builder)
-            TelegramCore_RichText_Marked.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Marked.endRichText_Marked(&builder, start: start)
+            let start = FlowgramCore_RichText_Marked.startRichText_Marked(&builder)
+            FlowgramCore_RichText_Marked.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Marked.endRichText_Marked(&builder, start: start)
         case let .phone(text, phone):
             valueType = .richtextPhone
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
             let phoneOffset = builder.create(string: phone)
-            let start = TelegramCore_RichText_Phone.startRichText_Phone(&builder)
-            TelegramCore_RichText_Phone.add(text: textOffset, &builder)
-            TelegramCore_RichText_Phone.add(phone: phoneOffset, &builder)
-            offset = TelegramCore_RichText_Phone.endRichText_Phone(&builder, start: start)
+            let start = FlowgramCore_RichText_Phone.startRichText_Phone(&builder)
+            FlowgramCore_RichText_Phone.add(text: textOffset, &builder)
+            FlowgramCore_RichText_Phone.add(phone: phoneOffset, &builder)
+            offset = FlowgramCore_RichText_Phone.endRichText_Phone(&builder, start: start)
         case let .image(id, dimensions):
             valueType = .richtextImage
-            let start = TelegramCore_RichText_Image.startRichText_Image(&builder)
-            TelegramCore_RichText_Image.add(id: id.asFlatBuffersObject(), &builder)
-            TelegramCore_RichText_Image.add(dimensions: dimensions.asFlatBuffersObject(), &builder)
-            offset = TelegramCore_RichText_Image.endRichText_Image(&builder, start: start)
+            let start = FlowgramCore_RichText_Image.startRichText_Image(&builder)
+            FlowgramCore_RichText_Image.add(id: id.asFlatBuffersObject(), &builder)
+            FlowgramCore_RichText_Image.add(dimensions: dimensions.asFlatBuffersObject(), &builder)
+            offset = FlowgramCore_RichText_Image.endRichText_Image(&builder, start: start)
         case let .anchor(text, name):
             valueType = .richtextAnchor
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
             let nameOffset = builder.create(string: name)
-            let start = TelegramCore_RichText_Anchor.startRichText_Anchor(&builder)
-            TelegramCore_RichText_Anchor.add(text: textOffset, &builder)
-            TelegramCore_RichText_Anchor.add(name: nameOffset, &builder)
-            offset = TelegramCore_RichText_Anchor.endRichText_Anchor(&builder, start: start)
+            let start = FlowgramCore_RichText_Anchor.startRichText_Anchor(&builder)
+            FlowgramCore_RichText_Anchor.add(text: textOffset, &builder)
+            FlowgramCore_RichText_Anchor.add(name: nameOffset, &builder)
+            offset = FlowgramCore_RichText_Anchor.endRichText_Anchor(&builder, start: start)
         case let .formula(latex):
             valueType = .richtextFormula
             let latexOffset = builder.create(string: latex)
-            let start = TelegramCore_RichText_Formula.startRichText_Formula(&builder)
-            TelegramCore_RichText_Formula.add(latex: latexOffset, &builder)
-            offset = TelegramCore_RichText_Formula.endRichText_Formula(&builder, start: start)
+            let start = FlowgramCore_RichText_Formula.startRichText_Formula(&builder)
+            FlowgramCore_RichText_Formula.add(latex: latexOffset, &builder)
+            offset = FlowgramCore_RichText_Formula.endRichText_Formula(&builder, start: start)
         case let .textCustomEmoji(fileId, alt):
             valueType = .richtextCustomemoji
             let altOffset = builder.create(string: alt)
-            let start = TelegramCore_RichText_CustomEmoji.startRichText_CustomEmoji(&builder)
-            TelegramCore_RichText_CustomEmoji.add(fileId: fileId, &builder)
-            TelegramCore_RichText_CustomEmoji.add(alt: altOffset, &builder)
-            offset = TelegramCore_RichText_CustomEmoji.endRichText_CustomEmoji(&builder, start: start)
+            let start = FlowgramCore_RichText_CustomEmoji.startRichText_CustomEmoji(&builder)
+            FlowgramCore_RichText_CustomEmoji.add(fileId: fileId, &builder)
+            FlowgramCore_RichText_CustomEmoji.add(alt: altOffset, &builder)
+            offset = FlowgramCore_RichText_CustomEmoji.endRichText_CustomEmoji(&builder, start: start)
         case let .textAutoEmail(text):
             valueType = .richtextAutoemail
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_AutoEmail.startRichText_AutoEmail(&builder)
-            TelegramCore_RichText_AutoEmail.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_AutoEmail.endRichText_AutoEmail(&builder, start: start)
+            let start = FlowgramCore_RichText_AutoEmail.startRichText_AutoEmail(&builder)
+            FlowgramCore_RichText_AutoEmail.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_AutoEmail.endRichText_AutoEmail(&builder, start: start)
         case let .textAutoPhone(text):
             valueType = .richtextAutophone
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_AutoPhone.startRichText_AutoPhone(&builder)
-            TelegramCore_RichText_AutoPhone.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_AutoPhone.endRichText_AutoPhone(&builder, start: start)
+            let start = FlowgramCore_RichText_AutoPhone.startRichText_AutoPhone(&builder)
+            FlowgramCore_RichText_AutoPhone.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_AutoPhone.endRichText_AutoPhone(&builder, start: start)
         case let .textAutoUrl(text):
             valueType = .richtextAutourl
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_AutoUrl.startRichText_AutoUrl(&builder)
-            TelegramCore_RichText_AutoUrl.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_AutoUrl.endRichText_AutoUrl(&builder, start: start)
+            let start = FlowgramCore_RichText_AutoUrl.startRichText_AutoUrl(&builder)
+            FlowgramCore_RichText_AutoUrl.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_AutoUrl.endRichText_AutoUrl(&builder, start: start)
         case let .textBankCard(text):
             valueType = .richtextBankcard
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_BankCard.startRichText_BankCard(&builder)
-            TelegramCore_RichText_BankCard.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_BankCard.endRichText_BankCard(&builder, start: start)
+            let start = FlowgramCore_RichText_BankCard.startRichText_BankCard(&builder)
+            FlowgramCore_RichText_BankCard.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_BankCard.endRichText_BankCard(&builder, start: start)
         case let .textBotCommand(text):
             valueType = .richtextBotcommand
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_BotCommand.startRichText_BotCommand(&builder)
-            TelegramCore_RichText_BotCommand.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_BotCommand.endRichText_BotCommand(&builder, start: start)
+            let start = FlowgramCore_RichText_BotCommand.startRichText_BotCommand(&builder)
+            FlowgramCore_RichText_BotCommand.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_BotCommand.endRichText_BotCommand(&builder, start: start)
         case let .textCashtag(text):
             valueType = .richtextCashtag
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Cashtag.startRichText_Cashtag(&builder)
-            TelegramCore_RichText_Cashtag.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Cashtag.endRichText_Cashtag(&builder, start: start)
+            let start = FlowgramCore_RichText_Cashtag.startRichText_Cashtag(&builder)
+            FlowgramCore_RichText_Cashtag.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Cashtag.endRichText_Cashtag(&builder, start: start)
         case let .textHashtag(text):
             valueType = .richtextHashtag
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Hashtag.startRichText_Hashtag(&builder)
-            TelegramCore_RichText_Hashtag.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Hashtag.endRichText_Hashtag(&builder, start: start)
+            let start = FlowgramCore_RichText_Hashtag.startRichText_Hashtag(&builder)
+            FlowgramCore_RichText_Hashtag.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Hashtag.endRichText_Hashtag(&builder, start: start)
         case let .textMention(text):
             valueType = .richtextMention
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Mention.startRichText_Mention(&builder)
-            TelegramCore_RichText_Mention.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Mention.endRichText_Mention(&builder, start: start)
+            let start = FlowgramCore_RichText_Mention.startRichText_Mention(&builder)
+            FlowgramCore_RichText_Mention.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Mention.endRichText_Mention(&builder, start: start)
         case let .textMentionName(text, peerId):
             valueType = .richtextMentionname
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_MentionName.startRichText_MentionName(&builder)
-            TelegramCore_RichText_MentionName.add(text: textOffset, &builder)
-            TelegramCore_RichText_MentionName.add(peerId: peerId, &builder)
-            offset = TelegramCore_RichText_MentionName.endRichText_MentionName(&builder, start: start)
+            let start = FlowgramCore_RichText_MentionName.startRichText_MentionName(&builder)
+            FlowgramCore_RichText_MentionName.add(text: textOffset, &builder)
+            FlowgramCore_RichText_MentionName.add(peerId: peerId, &builder)
+            offset = FlowgramCore_RichText_MentionName.endRichText_MentionName(&builder, start: start)
         case let .textSpoiler(text):
             valueType = .richtextSpoiler
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Spoiler.startRichText_Spoiler(&builder)
-            TelegramCore_RichText_Spoiler.add(text: textOffset, &builder)
-            offset = TelegramCore_RichText_Spoiler.endRichText_Spoiler(&builder, start: start)
+            let start = FlowgramCore_RichText_Spoiler.startRichText_Spoiler(&builder)
+            FlowgramCore_RichText_Spoiler.add(text: textOffset, &builder)
+            offset = FlowgramCore_RichText_Spoiler.endRichText_Spoiler(&builder, start: start)
         case let .textDate(text, date, format):
             valueType = .richtextDate
             let textOffset = text.encodeToFlatBuffers(builder: &builder)
-            let start = TelegramCore_RichText_Date.startRichText_Date(&builder)
-            TelegramCore_RichText_Date.add(text: textOffset, &builder)
-            TelegramCore_RichText_Date.add(date: date, &builder)
-            TelegramCore_RichText_Date.add(format: format?.rawValue ?? -1, &builder)
-            offset = TelegramCore_RichText_Date.endRichText_Date(&builder, start: start)
+            let start = FlowgramCore_RichText_Date.startRichText_Date(&builder)
+            FlowgramCore_RichText_Date.add(text: textOffset, &builder)
+            FlowgramCore_RichText_Date.add(date: date, &builder)
+            FlowgramCore_RichText_Date.add(format: format?.rawValue ?? -1, &builder)
+            offset = FlowgramCore_RichText_Date.endRichText_Date(&builder, start: start)
         }
 
-        return TelegramCore_RichText.createRichText(&builder, valueType: valueType, valueOffset: offset)
+        return FlowgramCore_RichText.createRichText(&builder, valueType: valueType, valueOffset: offset)
     }
 }

@@ -3,14 +3,14 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import TextFormat
 import UrlEscaping
 import PhotoResources
 import AccountContext
 import UniversalMediaPlayer
-import TelegramUniversalVideoContent
+import FlowgramUniversalVideoContent
 import WallpaperBackgroundNode
 import ChatControllerInteraction
 import ChatMessageBubbleContentNode
@@ -28,15 +28,15 @@ private let messageFixedFont = UIFont(name: "Menlo-Regular", size: 16.0) ?? UIFo
 public final class ChatBotInfoItem: ListViewItem {
     fileprivate let title: String
     fileprivate let text: String
-    fileprivate let photo: TelegramMediaImage?
-    fileprivate let video: TelegramMediaFile?
+    fileprivate let photo: FlowgramMediaImage?
+    fileprivate let video: FlowgramMediaFile?
     fileprivate let peer: EnginePeer?
     fileprivate let managedByBot: EnginePeer?
     fileprivate let controllerInteraction: ChatControllerInteraction
     fileprivate let presentationData: ChatPresentationData
     fileprivate let context: AccountContext
     
-    public init(title: String, text: String, photo: TelegramMediaImage?, video: TelegramMediaFile?, peer: EnginePeer?, managedByBot: EnginePeer?, controllerInteraction: ChatControllerInteraction, presentationData: ChatPresentationData, context: AccountContext) {
+    public init(title: String, text: String, photo: FlowgramMediaImage?, video: FlowgramMediaFile?, peer: EnginePeer?, managedByBot: EnginePeer?, controllerInteraction: ChatControllerInteraction, presentationData: ChatPresentationData, context: AccountContext) {
         self.title = title
         self.text = text
         self.photo = photo
@@ -143,7 +143,7 @@ public final class ChatBotInfoItemNode: ListViewItemNode {
         self.fetchDisposable.dispose()
     }
     
-    private func setup(context: AccountContext, videoFile: TelegramMediaFile?) {
+    private func setup(context: AccountContext, videoFile: FlowgramMediaFile?) {
         guard self.videoNode == nil, let file = videoFile else {
             return
         }
@@ -264,7 +264,7 @@ public final class ChatBotInfoItemNode: ListViewItemNode {
                     bold: MarkdownAttributeSet(font: messageBoldFont, textColor: item.presentationData.theme.theme.chat.message.infoPrimaryTextColor),
                     link: MarkdownAttributeSet(font: messageFont, textColor: item.presentationData.theme.theme.chat.message.incoming.accentTextColor),
                     linkAttribute: { url in
-                        return (TelegramTextAttributes.URL, url)
+                        return (FlowgramTextAttributes.URL, url)
                     }
                 ))
                 textSpacing = 16.0
@@ -473,11 +473,11 @@ public final class ChatBotInfoItemNode: ListViewItemNode {
                 let textNodeFrame = self.textNode.frame
                 if let (index, attributes) = self.textNode.attributesAtPoint(CGPoint(x: point.x - self.offsetContainer.frame.minX - textNodeFrame.minX, y: point.y - self.offsetContainer.frame.minY - textNodeFrame.minY)) {
                     let possibleNames: [String] = [
-                        TelegramTextAttributes.URL,
-                        TelegramTextAttributes.PeerMention,
-                        TelegramTextAttributes.PeerTextMention,
-                        TelegramTextAttributes.BotCommand,
-                        TelegramTextAttributes.Hashtag
+                        FlowgramTextAttributes.URL,
+                        FlowgramTextAttributes.PeerMention,
+                        FlowgramTextAttributes.PeerTextMention,
+                        FlowgramTextAttributes.BotCommand,
+                        FlowgramTextAttributes.Hashtag
                     ]
                     for name in possibleNames {
                         if let _ = attributes[NSAttributedString.Key(rawValue: name)] {
@@ -511,7 +511,7 @@ public final class ChatBotInfoItemNode: ListViewItemNode {
     public func tapActionAtPoint(_ point: CGPoint, gesture: TapLongTapOrDoubleTapGesture, isEstimating: Bool) -> ChatMessageBubbleContentTapAction {
         let textNodeFrame = self.textNode.frame
         if let (index, attributes) = self.textNode.attributesAtPoint(CGPoint(x: point.x - self.offsetContainer.frame.minX - textNodeFrame.minX, y: point.y - self.offsetContainer.frame.minY - textNodeFrame.minY)) {
-            if let url = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] as? String {
+            if let url = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] as? String {
                 if url.isEmpty {
                     if let item = self.item, item.managedByBot != nil, case .tap = gesture {
                         return ChatMessageBubbleContentTapAction(content: .custom({ [weak self] in
@@ -526,17 +526,17 @@ public final class ChatBotInfoItemNode: ListViewItemNode {
                 }
                 
                 var concealed = true
-                if let (attributeText, fullText) = self.textNode.attributeSubstring(name: TelegramTextAttributes.URL, index: index) {
+                if let (attributeText, fullText) = self.textNode.attributeSubstring(name: FlowgramTextAttributes.URL, index: index) {
                     concealed = !doesUrlMatchText(url: url, text: attributeText, fullText: fullText)
                 }
                 return ChatMessageBubbleContentTapAction(content: .url(ChatMessageBubbleContentTapAction.Url(url: url, concealed: concealed)))
-            } else if let peerMention = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.PeerMention)] as? TelegramPeerMention {
+            } else if let peerMention = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.PeerMention)] as? FlowgramPeerMention {
                 return ChatMessageBubbleContentTapAction(content: .peerMention(peerId: peerMention.peerId, mention: peerMention.mention, openProfile: false))
-            } else if let peerName = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.PeerTextMention)] as? String {
+            } else if let peerName = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.PeerTextMention)] as? String {
                 return ChatMessageBubbleContentTapAction(content: .textMention(peerName))
-            } else if let botCommand = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.BotCommand)] as? String {
+            } else if let botCommand = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.BotCommand)] as? String {
                 return ChatMessageBubbleContentTapAction(content: .botCommand(botCommand))
-            } else if let hashtag = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.Hashtag)] as? TelegramHashtag {
+            } else if let hashtag = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.Hashtag)] as? FlowgramHashtag {
                 return ChatMessageBubbleContentTapAction(content: .hashtag(hashtag.peerName, hashtag.hashtag))
             } else {
                 return ChatMessageBubbleContentTapAction(content: .none)
@@ -560,7 +560,7 @@ public final class ChatBotInfoItemNode: ListViewItemNode {
                             self.item?.controllerInteraction.openUrl(ChatControllerInteraction.OpenUrl(url: url.url, concealed: url.concealed, progress: tapAction.activate?()))
                         case let .peerMention(peerId, _, _):
                             if let item = self.item {
-                                let _ = (item.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+                                let _ = (item.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
                                 |> deliverOnMainQueue).startStandalone(next: { [weak self] peer in
                                     if let peer = peer {
                                         self?.item?.controllerInteraction.openPeer(peer, .chat(textInputState: nil, subject: nil, peekData: nil), nil, .default)

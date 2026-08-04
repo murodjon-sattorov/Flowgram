@@ -2,15 +2,15 @@ import Foundation
 import UIKit
 import Display
 import AccountContext
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import PhoneNumberFormat
 import ItemListUI
 import SwiftSignalKit
 import PhotoResources
 import ItemListPeerItem
 import DeviceAccess
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import PeerNameColorItem
 
 enum SettingsSection: Int, CaseIterable {
@@ -249,7 +249,7 @@ func settingsItems(data: PeerInfoScreenData?, context: AccountContext, presentat
         interaction.openSettings(.language)
     }))
     
-    // Flowgram: payment/monetization settings (Telegram Premium, My Stars, My TON, Telegram Business, Send a Gift)
+    // Flowgram: payment/monetization settings (Flowgram Premium, My Stars, My TON, Flowgram Business, Send a Gift)
     // are hidden for App Store compliance (Guideline 3.1.1 — in-app digital purchases must use Apple IAP).
     if false {
     let premiumConfiguration = PremiumConfiguration.with(appConfiguration: context.currentAppConfiguration.with { $0 })
@@ -402,7 +402,7 @@ func settingsEditingItems(data: PeerInfoScreenData?, state: PeerInfoState, conte
         }))
     }
     
-    var birthday: TelegramBirthday?
+    var birthday: FlowgramBirthday?
     if let updatingBirthDate = state.updatingBirthDate {
         birthday = updatingBirthDate
     } else {

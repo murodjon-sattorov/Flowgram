@@ -1,5 +1,5 @@
 import Foundation
-import TelegramApi
+import FlowgramApi
 import Postbox
 import SwiftSignalKit
 
@@ -92,9 +92,9 @@ public final class AttachMenuBots: Equatable, Codable {
         
         private struct IconPair: Codable {
             var name: IconName
-            var value: TelegramMediaFile
+            var value: FlowgramMediaFile
             
-            init(_ name: IconName, value: TelegramMediaFile) {
+            init(_ name: IconName, value: FlowgramMediaFile) {
                 self.name = name
                 self.value = value
             }
@@ -105,7 +105,7 @@ public final class AttachMenuBots: Equatable, Codable {
                 self.name = IconName(rawValue: try container.decode(Int32.self, forKey: "k")) ?? .default
                 
                 let data = try container.decode(AdaptedPostboxDecoder.RawObjectData.self, forKey: "v")
-                self.value = TelegramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: data.data)))
+                self.value = FlowgramMediaFile(decoder: PostboxDecoder(buffer: MemoryBuffer(data: data.data)))
             }
 
             func encode(to encoder: Encoder) throws {
@@ -118,14 +118,14 @@ public final class AttachMenuBots: Equatable, Codable {
         
         public let peerId: PeerId
         public let name: String
-        public let icons: [IconName: TelegramMediaFile]
+        public let icons: [IconName: FlowgramMediaFile]
         public let peerTypes: PeerFlags
         public let flags: Flags
         
         public init(
             peerId: PeerId,
             name: String,
-            icons: [IconName: TelegramMediaFile],
+            icons: [IconName: FlowgramMediaFile],
             peerTypes: PeerFlags,
             flags: Flags
         ) {
@@ -164,7 +164,7 @@ public final class AttachMenuBots: Equatable, Codable {
             self.name = try container.decodeIfPresent(String.self, forKey: .name) ?? ""
             
             let iconPairs = try container.decodeIfPresent([IconPair].self, forKey: .botIcons) ?? []
-            var icons: [IconName: TelegramMediaFile] = [:]
+            var icons: [IconName: FlowgramMediaFile] = [:]
             for iconPair in iconPairs {
                 icons[iconPair.name] = iconPair.value
             }
@@ -307,12 +307,12 @@ func managedSynchronizeAttachMenuBots(accountPeerId: PeerId, postbox: Postbox, n
                                 switch bot {
                                     case let .attachMenuBot(attachMenuBotData):
                                         let (apiFlags, botId, name, apiPeerTypes, botIcons) = (attachMenuBotData.flags, attachMenuBotData.botId, attachMenuBotData.shortName, attachMenuBotData.peerTypes, attachMenuBotData.icons)
-                                        var icons: [AttachMenuBots.Bot.IconName: TelegramMediaFile] = [:]
+                                        var icons: [AttachMenuBots.Bot.IconName: FlowgramMediaFile] = [:]
                                         for icon in botIcons {
                                             switch icon {
                                                 case let .attachMenuBotIcon(attachMenuBotIconData):
                                                     let (_, name, icon, _) = (attachMenuBotIconData.flags, attachMenuBotIconData.name, attachMenuBotIconData.icon, attachMenuBotIconData.colors)
-                                                    if let iconName = AttachMenuBots.Bot.IconName(string: name), let icon = telegramMediaFileFromApiDocument(icon, altDocuments: []) {
+                                                    if let iconName = AttachMenuBots.Bot.IconName(string: name), let icon = flowgramMediaFileFromApiDocument(icon, altDocuments: []) {
                                                         icons[iconName] = icon
                                                     }
                                             }
@@ -477,11 +477,11 @@ func _internal_acceptAttachMenuBotDisclaimer(postbox: Postbox, botId: PeerId) ->
 public struct AttachMenuBot: Equatable {
     public let peer: EnginePeer
     public let shortName: String
-    public let icons: [AttachMenuBots.Bot.IconName: TelegramMediaFile]
+    public let icons: [AttachMenuBots.Bot.IconName: FlowgramMediaFile]
     public let peerTypes: AttachMenuBots.Bot.PeerFlags
     public let flags: AttachMenuBots.Bot.Flags
     
-    public init(peer: EnginePeer, shortName: String, icons: [AttachMenuBots.Bot.IconName: TelegramMediaFile], peerTypes: AttachMenuBots.Bot.PeerFlags, flags: AttachMenuBots.Bot.Flags) {
+    public init(peer: EnginePeer, shortName: String, icons: [AttachMenuBots.Bot.IconName: FlowgramMediaFile], peerTypes: AttachMenuBots.Bot.PeerFlags, flags: AttachMenuBots.Bot.Flags) {
         self.peer = peer
         self.shortName = shortName
         self.icons = icons
@@ -531,9 +531,9 @@ func _internal_getAttachMenuBot(accountPeerId: PeerId, postbox: Postbox, network
                         let (bot, users) = (attachMenuBotsBotData.bot, attachMenuBotsBotData.users)
                         var peer: Peer?
                         for user in users {
-                            let telegramUser = TelegramUser(user: user)
-                            if telegramUser.id == botId {
-                                peer = telegramUser
+                            let flowgramUser = FlowgramUser(user: user)
+                            if flowgramUser.id == botId {
+                                peer = flowgramUser
                             }
                         }
                         updatePeers(transaction: transaction, accountPeerId: accountPeerId, peers: AccumulatedPeers(users: users))
@@ -545,12 +545,12 @@ func _internal_getAttachMenuBot(accountPeerId: PeerId, postbox: Postbox, network
                         switch bot {
                             case let .attachMenuBot(attachMenuBotData):
                                 let (apiFlags, _, name, apiPeerTypes, botIcons) = (attachMenuBotData.flags, attachMenuBotData.botId, attachMenuBotData.shortName, attachMenuBotData.peerTypes, attachMenuBotData.icons)
-                                var icons: [AttachMenuBots.Bot.IconName: TelegramMediaFile] = [:]
+                                var icons: [AttachMenuBots.Bot.IconName: FlowgramMediaFile] = [:]
                                 for icon in botIcons {
                                     switch icon {
                                         case let .attachMenuBotIcon(attachMenuBotIconData):
                                             let (_, name, icon, _) = (attachMenuBotIconData.flags, attachMenuBotIconData.name, attachMenuBotIconData.icon, attachMenuBotIconData.colors)
-                                            if let iconName = AttachMenuBots.Bot.IconName(string: name), let icon = telegramMediaFileFromApiDocument(icon, altDocuments: []) {
+                                            if let iconName = AttachMenuBots.Bot.IconName(string: name), let icon = flowgramMediaFileFromApiDocument(icon, altDocuments: []) {
                                                 icons[iconName] = icon
                                             }
                                     }
@@ -637,8 +637,8 @@ public final class BotApp: Equatable, Codable {
     public let shortName: String
     public let title: String
     public let description: String
-    public let photo: TelegramMediaImage?
-    public let document: TelegramMediaFile?
+    public let photo: FlowgramMediaImage?
+    public let document: FlowgramMediaFile?
     public let hash: Int64
     public let flags: Flags
     
@@ -648,8 +648,8 @@ public final class BotApp: Equatable, Codable {
         shortName: String,
         title: String,
         description: String,
-        photo: TelegramMediaImage?,
-        document: TelegramMediaFile?,
+        photo: FlowgramMediaImage?,
+        document: FlowgramMediaFile?,
         hash: Int64,
         flags: Flags
     ) {
@@ -672,8 +672,8 @@ public final class BotApp: Equatable, Codable {
         self.shortName = try container.decode(String.self, forKey: .shortName)
         self.title = try container.decode(String.self, forKey: .title)
         self.description = try container.decode(String.self, forKey: .description)
-        self.photo = try container.decodeIfPresent(TelegramMediaImage.self, forKey: .photo)
-        self.document = try container.decodeIfPresent(TelegramMediaFile.self, forKey: .document)
+        self.photo = try container.decodeIfPresent(FlowgramMediaImage.self, forKey: .photo)
+        self.document = try container.decodeIfPresent(FlowgramMediaFile.self, forKey: .document)
         self.hash = try container.decode(Int64.self, forKey: .hash)
         self.flags = Flags(rawValue: try container.decode(Int32.self, forKey: .flags))
     }
@@ -763,7 +763,7 @@ func _internal_getBotApp(account: Account, reference: BotAppReference) -> Signal
                     if (botAppFlags & (1 << 2)) != 0 {
                         appFlags.insert(.hasSettings)
                     }
-                    return .single(BotApp(id: id, accessHash: accessHash, shortName: shortName, title: title, description: description, photo: telegramMediaImageFromApiPhoto(photo), document: document.flatMap { telegramMediaFileFromApiDocument($0, altDocuments: []) }, hash: hash, flags: appFlags))
+                    return .single(BotApp(id: id, accessHash: accessHash, shortName: shortName, title: title, description: description, photo: flowgramMediaImageFromApiPhoto(photo), document: document.flatMap { flowgramMediaFileFromApiDocument($0, altDocuments: []) }, hash: hash, flags: appFlags))
                 case .botAppNotModified:
                     return .complete()
                 }
@@ -779,7 +779,7 @@ extension BotApp {
         switch apiBotApp {
         case let .botApp(botAppData):
             let (id, accessHash, shortName, title, description, photo, document, hash) = (botAppData.id, botAppData.accessHash, botAppData.shortName, botAppData.title, botAppData.description, botAppData.photo, botAppData.document, botAppData.hash)
-            self.init(id: id, accessHash: accessHash, shortName: shortName, title: title, description: description, photo: telegramMediaImageFromApiPhoto(photo), document: document.flatMap { telegramMediaFileFromApiDocument($0, altDocuments: []) }, hash: hash, flags: [])
+            self.init(id: id, accessHash: accessHash, shortName: shortName, title: title, description: description, photo: flowgramMediaImageFromApiPhoto(photo), document: document.flatMap { flowgramMediaFileFromApiDocument($0, altDocuments: []) }, hash: hash, flags: [])
         case .botAppNotModified:
             return nil
         }

@@ -3,12 +3,12 @@ import BackgroundTasks
 import AVFAudio
 import UIKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramCallsUI
+import FlowgramCore
+import FlowgramCallsUI
 import AccountContext
 import UniversalMediaPlayer
-import TelegramAudio
-import TelegramPresentationData
+import FlowgramAudio
+import FlowgramPresentationData
 
 private struct AccountTasks {
     let stateSynchronization: Bool
@@ -316,7 +316,7 @@ public final class SharedWakeupManager {
                 return .single([:])
             }
             let signals: [Signal<[PendingStoryUploadKey: PendingStoryUploadStatus], NoError>] = accounts.map { accountId, account in
-                return TelegramEngine(account: account).messages.pendingStoryUploadStatuses()
+                return FlowgramEngine(account: account).messages.pendingStoryUploadStatuses()
                 |> map { pendingStoryUploadStatuses in
                     var result: [PendingStoryUploadKey: PendingStoryUploadStatus] = [:]
                     result.reserveCapacity(pendingStoryUploadStatuses.count)
@@ -480,7 +480,7 @@ public final class SharedWakeupManager {
                 continue
             }
             Logger.shared.log("Wakeup", "BG task external cancel: deleting \(messageIds.count) messages in account \(accountId.int64)")
-            let _ = TelegramEngine(account: account).messages.deleteMessagesInteractively(messageIds: messageIds, type: .forLocalPeer).startStandalone()
+            let _ = FlowgramEngine(account: account).messages.deleteMessagesInteractively(messageIds: messageIds, type: .forLocalPeer).startStandalone()
         }
     }
     
@@ -512,7 +512,7 @@ public final class SharedWakeupManager {
                 continue
             }
             Logger.shared.log("Wakeup", "Story BG task external cancel: cancelling \(stableIds.count) stories in account \(accountId.int64)")
-            let engineMessages = TelegramEngine(account: account).messages
+            let engineMessages = FlowgramEngine(account: account).messages
             for stableId in stableIds {
                 engineMessages.cancelStoryUpload(stableId: stableId)
             }

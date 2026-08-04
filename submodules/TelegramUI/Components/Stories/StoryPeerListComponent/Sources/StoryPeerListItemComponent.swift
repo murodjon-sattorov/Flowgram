@@ -5,9 +5,9 @@ import ComponentFlow
 import AppBundle
 import BundleIconComponent
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AvatarNode
 import ContextUI
 import AsyncDisplayKit

@@ -4,9 +4,9 @@ import AsyncDisplayKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import TextFormat
-import TelegramPresentationData
+import FlowgramPresentationData
 import MultilineTextComponent
 import AccountContext
 import ViewControllerComponent
@@ -233,7 +233,7 @@ private final class QuickShareScreenComponent: Component {
                 
                 self.disposable = combineLatest(queue: Queue.mainQueue(),
                     peers,
-                    component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: component.context.account.peerId))
+                    component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: component.context.account.peerId))
                 ).start(next: { [weak self] peers, accountPeer in
                     guard let self else {
                         return

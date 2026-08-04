@@ -4,10 +4,10 @@ import AsyncDisplayKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import Markdown
 import TextFormat
-import TelegramPresentationData
+import FlowgramPresentationData
 import ViewControllerComponent
 import SheetComponent
 import BalancedTextComponent
@@ -18,7 +18,7 @@ import ButtonComponent
 import AccountContext
 import PresentationDataUtils
 import ListSectionComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import UndoUI
 import ListActionItemComponent
 import PresentationDataUtils
@@ -88,7 +88,7 @@ private final class SheetContent: CombinedComponent {
             let textColor = theme.actionSheet.primaryTextColor
             let linkColor = theme.actionSheet.controlAccentColor
             let markdownAttributes = MarkdownAttributes(body: MarkdownAttributeSet(font: textFont, textColor: textColor), bold: MarkdownAttributeSet(font: boldTextFont, textColor: textColor), link: MarkdownAttributeSet(font: textFont, textColor: linkColor), linkAttribute: { contents in
-                return (TelegramTextAttributes.URL, contents)
+                return (FlowgramTextAttributes.URL, contents)
             })
            
             let description = description.update(
@@ -354,7 +354,7 @@ private final class SheetContent: CombinedComponent {
         
         var cachedChevronImage: (UIImage, PresentationTheme)?
 
-        var emojiFiles: [TelegramMediaFile]?
+        var emojiFiles: [FlowgramMediaFile]?
         var emojiFilesDisposable: Disposable?
         
         init(component: SheetContent) {
@@ -370,10 +370,10 @@ private final class SheetContent: CombinedComponent {
             super.init()
             
             self.emojiFilesDisposable = (self.context.engine.stickers.loadedStickerPack(reference: .dice("🎲"), forceActualized: false)
-            |> mapToSignal { stickerPack -> Signal<[TelegramMediaFile], NoError> in
+            |> mapToSignal { stickerPack -> Signal<[FlowgramMediaFile], NoError> in
                 switch stickerPack {
                     case let .result(_, items, _):
-                        var emojiStickers: [TelegramMediaFile] = []
+                        var emojiStickers: [FlowgramMediaFile] = []
                         for item in items {
                             emojiStickers.append(item.file._parse())
                         }
@@ -1231,14 +1231,14 @@ public final class AmountFieldComponent: Component {
 private final class ResultCellComponent: Component {
     let context: AccountContext
     let theme: PresentationTheme
-    let files: [TelegramMediaFile]?
+    let files: [FlowgramMediaFile]?
     let value: Int32
     let size: CGSize
     
     init(
         context: AccountContext,
         theme: PresentationTheme,
-        files: [TelegramMediaFile]?,
+        files: [FlowgramMediaFile]?,
         value: Int32,
         size: CGSize
     ) {

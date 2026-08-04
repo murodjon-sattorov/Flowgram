@@ -6,11 +6,11 @@ import AppBundle
 import BundleIconComponent
 import AnimatedAvatarSetNode
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MoreHeaderButton
 import SemanticStatusNode
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AnimatedCountLabelNode
 import MessageInputActionButtonComponent
 
@@ -25,10 +25,10 @@ public final class StoryFooterPanelComponent: Component {
     
     public struct MyReaction: Equatable {
         public let reaction: MessageReaction.Reaction
-        public let file: TelegramMediaFile?
+        public let file: FlowgramMediaFile?
         public let animationFileId: Int64?
         
-        public init(reaction: MessageReaction.Reaction, file: TelegramMediaFile?, animationFileId: Int64?) {
+        public init(reaction: MessageReaction.Reaction, file: FlowgramMediaFile?, animationFileId: Int64?) {
             self.reaction = reaction
             self.file = file
             self.animationFileId = animationFileId

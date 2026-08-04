@@ -11,7 +11,7 @@ swift_library(
     ],
     deps = [
         "//submodules/Display:Display",
-        "//submodules/TelegramPresentationData:TelegramPresentationData",
+        "//submodules/FlowgramPresentationData:FlowgramPresentationData",
         "//submodules/ComponentFlow",
         "//submodules/AnimatedCountLabelNode",
         "//submodules/Components/ComponentDisplayAdapters",

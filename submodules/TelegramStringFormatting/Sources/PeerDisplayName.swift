@@ -1,7 +1,7 @@
 import Foundation
-import TelegramPresentationData
-import TelegramUIPreferences
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
+import FlowgramCore
 
 public func stringForFullAuthorName(message: EngineMessage, strings: PresentationStrings, nameDisplayOrder: PresentationPersonNameOrder, accountPeerId: EnginePeer.Id) -> [String] {
     var authorString: [String] = []

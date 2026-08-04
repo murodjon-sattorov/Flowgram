@@ -1,18 +1,18 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import LocalizedPeerData
 import AlertUI
 import PresentationDataUtils
 import TextFormat
 import Markdown
-import TelegramNotices
+import FlowgramNotices
 import ChatPresentationInterfaceState
 import TextNodeWithEntities
 import AnimationCache
@@ -25,9 +25,9 @@ import AlertComponent
 func textStringForForwardedMessage(_ message: EngineRawMessage, strings: PresentationStrings) -> (text: String, entities: [MessageTextEntity], isMedia: Bool) {
     for media in message.media {
         switch media {
-        case _ as TelegramMediaImage:
+        case _ as FlowgramMediaImage:
             return (strings.Message_Photo, [], true)
-        case let file as TelegramMediaFile:
+        case let file as FlowgramMediaFile:
             if file.isVideoSticker || file.isAnimatedSticker {
                 return (strings.Message_Sticker, [], true)
             }
@@ -63,21 +63,21 @@ func textStringForForwardedMessage(_ message: EngineRawMessage, strings: Present
                 }
             }
             return (fileName, [], true)
-        case _ as TelegramMediaContact:
+        case _ as FlowgramMediaContact:
             return (strings.Message_Contact, [], true)
-        case let game as TelegramMediaGame:
+        case let game as FlowgramMediaGame:
             return (game.title, [], true)
-        case _ as TelegramMediaMap:
+        case _ as FlowgramMediaMap:
             return (strings.Message_Location, [], true)
-        case _ as TelegramMediaAction:
+        case _ as FlowgramMediaAction:
             return ("", [], true)
-        case _ as TelegramMediaPoll:
+        case _ as FlowgramMediaPoll:
             return (strings.ForwardedPolls(1), [], true)
-        case let todo as TelegramMediaTodo:
+        case let todo as FlowgramMediaTodo:
             return (todo.text, [], true)
-        case let dice as TelegramMediaDice:
+        case let dice as FlowgramMediaDice:
             return (dice.emoji, [], true)
-        case let invoice as TelegramMediaInvoice:
+        case let invoice as FlowgramMediaInvoice:
             return (invoice.title, [], true)
         default:
             break
@@ -164,7 +164,7 @@ public final class ForwardAccessoryPanelNode: AccessoryPanelNode {
             )
         }
         
-        self.messageDisposable.set((context.engine.data.get(EngineDataMap(messageIds.map(TelegramEngine.EngineData.Item.Messages.Message.init)))
+        self.messageDisposable.set((context.engine.data.get(EngineDataMap(messageIds.map(FlowgramEngine.EngineData.Item.Messages.Message.init)))
         |> map { messageMap -> [EngineRawMessage] in
             return messageIds.compactMap { messageMap[$0]??._asMessage() }
         }
@@ -327,7 +327,7 @@ public final class ForwardAccessoryPanelNode: AccessoryPanelNode {
                 case let .CustomEmoji(_, fileId):
                     let range = NSRange(location: entity.range.lowerBound, length: entity.range.upperBound - entity.range.lowerBound)
                     if range.lowerBound >= 0 && range.upperBound <= additionalText.length {
-                        additionalText.addAttribute(ChatTextInputAttributes.customEmoji, value: ChatTextInputTextCustomEmojiAttribute(interactivelySelectedFromPackId: nil, fileId: fileId, file: messages[0].associatedMedia[EngineMedia.Id(namespace: Namespaces.Media.CloudFile, id: fileId)] as? TelegramMediaFile), range: range)
+                        additionalText.addAttribute(ChatTextInputAttributes.customEmoji, value: ChatTextInputTextCustomEmojiAttribute(interactivelySelectedFromPackId: nil, fileId: fileId, file: messages[0].associatedMedia[EngineMedia.Id(namespace: Namespaces.Media.CloudFile, id: fileId)] as? FlowgramMediaFile), range: range)
                     }
                 default:
                     break

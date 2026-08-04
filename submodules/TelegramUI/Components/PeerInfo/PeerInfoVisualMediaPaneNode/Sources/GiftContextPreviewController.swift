@@ -6,10 +6,10 @@ import ComponentFlow
 import SwiftSignalKit
 import ViewControllerComponent
 import ComponentDisplayAdapters
-import TelegramPresentationData
-import TelegramStringFormatting
+import FlowgramPresentationData
+import FlowgramStringFormatting
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import GiftAnimationComponent
 

@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 public struct FoundPeer: Equatable {
@@ -18,7 +18,7 @@ public struct FoundPeer: Equatable {
     }
 }
 
-public enum TelegramSearchPeersScope: Equatable {
+public enum FlowgramSearchPeersScope: Equatable {
     case everywhere
     case channels
     case groups
@@ -26,7 +26,7 @@ public enum TelegramSearchPeersScope: Equatable {
     case globalPosts(allowPaidStars: Int?)
 }
 
-public func _internal_searchPeers(accountPeerId: PeerId, postbox: Postbox, network: Network, query: String, scope: TelegramSearchPeersScope) -> Signal<([FoundPeer], [FoundPeer]), NoError> {
+public func _internal_searchPeers(accountPeerId: PeerId, postbox: Postbox, network: Network, query: String, scope: FlowgramSearchPeersScope) -> Signal<([FoundPeer], [FoundPeer]), NoError> {
     let searchResult = network.request(Api.functions.contacts.search(flags: 0, q: query, limit: 20), automaticFloodWait: false)
     |> map(Optional.init)
     |> `catch` { _ in
@@ -44,7 +44,7 @@ public func _internal_searchPeers(accountPeerId: PeerId, postbox: Postbox, netwo
                     let parsedPeers = AccumulatedPeers(transaction: transaction, chats: chats, users: users)
                     
                     for chat in chats {
-                        if let groupOrChannel = parseTelegramGroupOrChannel(chat: chat) {
+                        if let groupOrChannel = parseFlowgramGroupOrChannel(chat: chat) {
                             switch chat {
                             case let .channel(channelData):
                                 let participantsCount = channelData.participantsCount
@@ -63,10 +63,10 @@ public func _internal_searchPeers(accountPeerId: PeerId, postbox: Postbox, netwo
                     for result in myResults {
                         let peerId: PeerId = result.peerId
                         if let peer = parsedPeers.get(peerId) {
-                            if let group = peer as? TelegramGroup, group.migrationReference != nil {
+                            if let group = peer as? FlowgramGroup, group.migrationReference != nil {
                                 continue
                             }
-                            if let user = peer as? TelegramUser {
+                            if let user = peer as? FlowgramUser {
                                 renderedMyPeers.append(FoundPeer(peer: EnginePeer(peer), subscribers: user.subscriberCount))
                             } else {
                                 renderedMyPeers.append(FoundPeer(peer: EnginePeer(peer), subscribers: subscribers[peerId]))
@@ -78,10 +78,10 @@ public func _internal_searchPeers(accountPeerId: PeerId, postbox: Postbox, netwo
                     for result in results {
                         let peerId: PeerId = result.peerId
                         if let peer = parsedPeers.get(peerId) {
-                            if let group = peer as? TelegramGroup, group.migrationReference != nil {
+                            if let group = peer as? FlowgramGroup, group.migrationReference != nil {
                                 continue
                             }
-                            if let user = peer as? TelegramUser {
+                            if let user = peer as? FlowgramUser {
                                 renderedPeers.append(FoundPeer(peer: EnginePeer(peer), subscribers: user.subscriberCount))
                             } else {
                                 renderedPeers.append(FoundPeer(peer: EnginePeer(peer), subscribers: subscribers[peerId]))

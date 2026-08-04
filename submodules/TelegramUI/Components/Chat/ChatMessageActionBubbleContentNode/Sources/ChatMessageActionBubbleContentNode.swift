@@ -3,17 +3,17 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import TextFormat
 import LocalizedPeerData
 import UrlEscaping
 import PhotoResources
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import UniversalMediaPlayer
-import TelegramUniversalVideoContent
+import FlowgramUniversalVideoContent
 import GalleryUI
 import WallpaperBackgroundNode
 import InvisibleInkDustNode
@@ -141,7 +141,7 @@ public class ChatMessageActionBubbleContentNode: ChatMessageBubbleContentNode {
         var currentMedia: EngineRawMedia?
         if let item = item {
             mediaLoop: for media in item.message.media {
-                if let media = media as? TelegramMediaAction {
+                if let media = media as? FlowgramMediaAction {
                     switch media.action {
                     case let .photoUpdated(image):
                         currentMedia = image
@@ -202,13 +202,13 @@ public class ChatMessageActionBubbleContentNode: ChatMessageBubbleContentNode {
                 
                 let attributedString = attributedServiceMessageString(theme: item.presentationData.theme, strings: item.presentationData.strings, nameDisplayOrder: item.presentationData.nameDisplayOrder, dateTimeFormat: item.presentationData.dateTimeFormat, message: item.message, messageCount: messageCount, accountPeerId: item.context.account.peerId, forForumOverview: forForumOverview)
             
-                var image: TelegramMediaImage?
-                var suggestedPost: TelegramMediaActionType.SuggestedPostApprovalStatus?
+                var image: FlowgramMediaImage?
+                var suggestedPost: FlowgramMediaActionType.SuggestedPostApprovalStatus?
                 
                 var leadingIcon: UIImage?
                 var isStory = false
                 for media in item.message.media {
-                    if let action = media as? TelegramMediaAction {
+                    if let action = media as? FlowgramMediaAction {
                         switch action.action {
                         case let .photoUpdated(img):
                             image = img
@@ -225,14 +225,14 @@ public class ChatMessageActionBubbleContentNode: ChatMessageBubbleContentNode {
                         default:
                             break
                         }
-                    } else if media is TelegramMediaStory {
+                    } else if media is FlowgramMediaStory {
                         leadingIcon = PresentationResourcesChat.chatExpiredStoryIndicatorIcon(item.presentationData.theme.theme, type: .free)
                         isStory = true
                     }
                 }
                 
                 var isUser = true
-                if let peer = item.message.peers[item.message.id.peerId] as? TelegramChannel, peer.isMonoForum, let linkedMonoforumId = peer.linkedMonoforumId, let mainChannel = item.message.peers[linkedMonoforumId] as? TelegramChannel, mainChannel.hasPermission(.manageDirect) {
+                if let peer = item.message.peers[item.message.id.peerId] as? FlowgramChannel, peer.isMonoForum, let linkedMonoforumId = peer.linkedMonoforumId, let mainChannel = item.message.peers[linkedMonoforumId] as? FlowgramChannel, mainChannel.hasPermission(.manageDirect) {
                     isUser = false
                 }
                 
@@ -253,7 +253,7 @@ public class ChatMessageActionBubbleContentNode: ChatMessageBubbleContentNode {
                     textAlignment = .left
                     
                     let channelName: String
-                    if let peer = item.message.peers[item.message.id.peerId] as? TelegramChannel, peer.isMonoForum, let linkedMonoforumId = peer.linkedMonoforumId, let mainChannel = item.message.peers[linkedMonoforumId] as? TelegramChannel {
+                    if let peer = item.message.peers[item.message.id.peerId] as? FlowgramChannel, peer.isMonoForum, let linkedMonoforumId = peer.linkedMonoforumId, let mainChannel = item.message.peers[linkedMonoforumId] as? FlowgramChannel {
                         channelName = EnginePeer(mainChannel).compactDisplayTitle
                     } else {
                         channelName = " "
@@ -372,7 +372,7 @@ public class ChatMessageActionBubbleContentNode: ChatMessageBubbleContentNode {
                 var titleLayoutAndApply: (TextNodeLayout, () -> TextNode)?
                 if let suggestedPost {
                     let channelName: String
-                    if let peer = item.message.peers[item.message.id.peerId] as? TelegramChannel, peer.isMonoForum, let linkedMonoforumId = peer.linkedMonoforumId, let mainChannel = item.message.peers[linkedMonoforumId] as? TelegramChannel {
+                    if let peer = item.message.peers[item.message.id.peerId] as? FlowgramChannel, peer.isMonoForum, let linkedMonoforumId = peer.linkedMonoforumId, let mainChannel = item.message.peers[linkedMonoforumId] as? FlowgramChannel {
                         channelName = EnginePeer(mainChannel).compactDisplayTitle
                     } else {
                         channelName = " "
@@ -551,7 +551,7 @@ public class ChatMessageActionBubbleContentNode: ChatMessageBubbleContentNode {
                             strongSelf.mediaBackgroundNode.image = backgroundImage
                             
                             if let image = image, let video = image.videoRepresentations.last, let id = image.id?.id {
-                                let videoFileReference = FileMediaReference.message(message: MessageReference(item.message), media: TelegramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: 0), partialReference: nil, resource: video.resource, previewRepresentations: image.representations, videoThumbnails: [], immediateThumbnailData: image.immediateThumbnailData, mimeType: "video/mp4", size: nil, attributes: [.Animated, .Video(duration: 0, size: video.dimensions, flags: [], preloadSize: nil, coverTime: nil, videoCodec: nil)], alternativeRepresentations: []))
+                                let videoFileReference = FileMediaReference.message(message: MessageReference(item.message), media: FlowgramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: 0), partialReference: nil, resource: video.resource, previewRepresentations: image.representations, videoThumbnails: [], immediateThumbnailData: image.immediateThumbnailData, mimeType: "video/mp4", size: nil, attributes: [.Animated, .Video(duration: 0, size: video.dimensions, flags: [], preloadSize: nil, coverTime: nil, videoCodec: nil)], alternativeRepresentations: []))
                                 let videoContent = NativeVideoContent(id: .profileVideo(id, "action"), userLocation: .peer(item.message.id.peerId), fileReference: videoFileReference, streamVideo: isMediaStreamable(resource: video.resource) ? .conservative : .none, loopVideo: true, enableSound: false, fetchAutomatically: true, onlyFullSizeThumbnail: false, useLargeThumbnail: true, autoFetchFullSizeThumbnail: true, continuePlayingWithoutSoundOnLostAudioSession: false, placeholderColor: .clear, storeAfterDownload: nil)
                                 if videoContent.id != strongSelf.videoContent?.id {
                                     let mediaManager = item.context.sharedContext.mediaManager
@@ -742,7 +742,7 @@ public class ChatMessageActionBubbleContentNode: ChatMessageBubbleContentNode {
                             
                             let baseBackgroundFrame = labelFrame.offsetBy(dx: 0.0, dy: -11.0)
 
-                            if var rect = strongSelf.labelNode.textNode.cachedLayout?.allAttributeRects(name: TelegramTextAttributes.Button).first?.1 {
+                            if var rect = strongSelf.labelNode.textNode.cachedLayout?.allAttributeRects(name: FlowgramTextAttributes.Button).first?.1 {
                                 rect = rect.insetBy(dx: -2.0, dy: 2.0).offsetBy(dx: 0.0, dy: 1.0 - UIScreenPixel)
                                 let highlightNode: LinkHighlightingNode
                                 if let current = strongSelf.expandHighlightingNode {
@@ -898,11 +898,11 @@ public class ChatMessageActionBubbleContentNode: ChatMessageBubbleContentNode {
             if let point = point {
                 if let (index, attributes) = self.labelNode.textNode.attributesAtPoint(CGPoint(x: point.x - textNodeFrame.minX, y: point.y - textNodeFrame.minY - 10.0)) {
                     let possibleNames: [String] = [
-                        TelegramTextAttributes.URL,
-                        TelegramTextAttributes.PeerMention,
-                        TelegramTextAttributes.PeerTextMention,
-                        TelegramTextAttributes.BotCommand,
-                        TelegramTextAttributes.Hashtag
+                        FlowgramTextAttributes.URL,
+                        FlowgramTextAttributes.PeerMention,
+                        FlowgramTextAttributes.PeerTextMention,
+                        FlowgramTextAttributes.BotCommand,
+                        FlowgramTextAttributes.Hashtag
                     ]
                     for name in possibleNames {
                         if let _ = attributes[NSAttributedString.Key(rawValue: name)] {
@@ -951,23 +951,23 @@ public class ChatMessageActionBubbleContentNode: ChatMessageBubbleContentNode {
         
         let textNodeFrame = self.labelNode.textNode.frame
         if let (index, attributes) = self.labelNode.textNode.attributesAtPoint(CGPoint(x: point.x - textNodeFrame.minX, y: point.y - textNodeFrame.minY - 10.0)), gesture == .tap {
-            if let url = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] as? String {
+            if let url = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] as? String {
                 var concealed = true
-                if let (attributeText, fullText) = self.labelNode.textNode.attributeSubstring(name: TelegramTextAttributes.URL, index: index) {
+                if let (attributeText, fullText) = self.labelNode.textNode.attributeSubstring(name: FlowgramTextAttributes.URL, index: index) {
                     concealed = !doesUrlMatchText(url: url, text: attributeText, fullText: fullText)
                 }
                 return ChatMessageBubbleContentTapAction(content: .url(ChatMessageBubbleContentTapAction.Url(url: url, concealed: concealed)))
-            } else if let peerMention = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.PeerMention)] as? TelegramPeerMention {
-                if peerMention.peerId == item.context.account.peerId, let action = item.message.media.first as? TelegramMediaAction, case .customText = action.action {
+            } else if let peerMention = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.PeerMention)] as? FlowgramPeerMention {
+                if peerMention.peerId == item.context.account.peerId, let action = item.message.media.first as? FlowgramMediaAction, case .customText = action.action {
                     return ChatMessageBubbleContentTapAction(content: .peerMention(peerId: peerMention.peerId, mention: peerMention.mention, openProfile: false))
                 } else {
                     return ChatMessageBubbleContentTapAction(content: .peerMention(peerId: peerMention.peerId, mention: peerMention.mention, openProfile: true))
                 }
-            } else if let peerName = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.PeerTextMention)] as? String {
+            } else if let peerName = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.PeerTextMention)] as? String {
                 return ChatMessageBubbleContentTapAction(content: .textMention(peerName))
-            } else if let botCommand = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.BotCommand)] as? String {
+            } else if let botCommand = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.BotCommand)] as? String {
                 return ChatMessageBubbleContentTapAction(content: .botCommand(botCommand))
-            } else if let hashtag = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.Hashtag)] as? TelegramHashtag {
+            } else if let hashtag = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.Hashtag)] as? FlowgramHashtag {
                 return ChatMessageBubbleContentTapAction(content: .hashtag(hashtag.peerName, hashtag.hashtag))
             }
         }
@@ -979,7 +979,7 @@ public class ChatMessageActionBubbleContentNode: ChatMessageBubbleContentNode {
         }
         
         if let backgroundNode = self.backgroundNode, backgroundNode.frame.contains(point) {
-            if let item = self.item, item.message.media.contains(where: { $0 is TelegramMediaStory }) {
+            if let item = self.item, item.message.media.contains(where: { $0 is FlowgramMediaStory }) {
                 return ChatMessageBubbleContentTapAction(content: .none)
             } else {
                 return ChatMessageBubbleContentTapAction(content: .openMessage)

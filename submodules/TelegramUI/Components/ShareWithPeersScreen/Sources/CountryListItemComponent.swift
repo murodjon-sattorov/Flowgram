@@ -5,10 +5,10 @@ import AsyncDisplayKit
 import ComponentFlow
 import SwiftSignalKit
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import AvatarNode
-import TelegramPresentationData
+import FlowgramPresentationData
 import CheckNode
 import BundleIconComponent
 

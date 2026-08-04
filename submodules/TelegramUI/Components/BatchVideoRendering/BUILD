@@ -14,7 +14,7 @@ swift_library(
         "//submodules/Display",
         "//submodules/AccountContext",
         "//submodules/SSignalKit/SwiftSignalKit",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
     ],
     visibility = [
         "//visibility:public",

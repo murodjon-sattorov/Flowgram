@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import Intents
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramUIPreferences
-import TelegramPresentationData
+import FlowgramUIPreferences
+import FlowgramPresentationData
 import AvatarNode
 import AccountContext
 
@@ -76,10 +76,10 @@ public func donateSendMessageIntent(account: Account, sharedContext: SharedAccou
                         return .single([])
                     }
                     
-                    return TelegramEngine(account: account).data.get(
-                        EngineDataMap(peerIds.map(TelegramEngine.EngineData.Item.Peer.Peer.init)),
-                        EngineDataMap(peerIds.map(TelegramEngine.EngineData.Item.Peer.IsContact.init)),
-                        EngineDataMap(peerIds.map(TelegramEngine.EngineData.Item.Messages.ChatListGroup.init))
+                    return FlowgramEngine(account: account).data.get(
+                        EngineDataMap(peerIds.map(FlowgramEngine.EngineData.Item.Peer.Peer.init)),
+                        EngineDataMap(peerIds.map(FlowgramEngine.EngineData.Item.Peer.IsContact.init)),
+                        EngineDataMap(peerIds.map(FlowgramEngine.EngineData.Item.Messages.ChatListGroup.init))
                     )
                     |> map { peerMap, isContactMap, chatListGroupMap -> [(EngineRawPeer, SendMessageIntentSubject)] in
                         var peers: [(EngineRawPeer, SendMessageIntentSubject)] = []
@@ -174,7 +174,7 @@ public func donateSendMessageIntent(account: Account, sharedContext: SharedAccou
                 let displayTitle: String
                 var nameComponents = PersonNameComponents()
                 
-                if let peer = peer as? TelegramUser {
+                if let peer = peer as? FlowgramUser {
                     if peer.botInfo != nil || peer.flags.contains(.isSupport) {
                         continue
                     }

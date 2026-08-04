@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramPresentationData
+import FlowgramPresentationData
 
 public func generateDisclosureActionBoostLevelBadgeImage(text: String) -> UIImage {
     let attributedText = NSAttributedString(string: text, attributes: [

@@ -3,10 +3,10 @@ import UIKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import Markdown
 import TextFormat
-import TelegramPresentationData
+import FlowgramPresentationData
 import ViewControllerComponent
 import SheetComponent
 import BalancedTextComponent
@@ -16,7 +16,7 @@ import ButtonComponent
 import GlassBarButtonComponent
 import AccountContext
 import PresentationDataUtils
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import UndoUI
 import DeviceAccess
 
@@ -29,7 +29,7 @@ public func requireAgeVerification(context: AccountContext) -> Bool {
 
 public func requireAgeVerification(context: AccountContext, peer: EnginePeer) -> Signal<Bool, NoError> {
     if requireAgeVerification(context: context), peer.hasSensitiveContent(platform: "ios") {
-        return context.engine.data.get(TelegramEngine.EngineData.Item.Configuration.ContentSettings())
+        return context.engine.data.get(FlowgramEngine.EngineData.Item.Configuration.ContentSettings())
         |> map { contentSettings in
             if !contentSettings.ignoreContentRestrictionReasons.contains("sensitive") {
                 return true
@@ -149,7 +149,7 @@ private final class SheetContent: CombinedComponent {
             let textColor = theme.actionSheet.primaryTextColor
             let linkColor = theme.actionSheet.controlAccentColor
             let markdownAttributes = MarkdownAttributes(body: MarkdownAttributeSet(font: textFont, textColor: textColor), bold: MarkdownAttributeSet(font: boldTextFont, textColor: textColor), link: MarkdownAttributeSet(font: textFont, textColor: linkColor), linkAttribute: { contents in
-                return (TelegramTextAttributes.URL, contents)
+                return (FlowgramTextAttributes.URL, contents)
             })
             
             var textString = environment.strings.AgeVerification_Text

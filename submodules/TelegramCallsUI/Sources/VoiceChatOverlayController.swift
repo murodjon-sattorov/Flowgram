@@ -3,12 +3,12 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramUIPreferences
-import TelegramVoip
-import TelegramAudio
+import FlowgramPresentationData
+import FlowgramUIPreferences
+import FlowgramVoip
+import FlowgramAudio
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import AppBundle
 import ContextUI
 import PresentationDataUtils

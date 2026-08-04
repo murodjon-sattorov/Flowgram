@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 func _internal_removePeerChat(account: Account, peerId: PeerId, reportChatSpam: Bool, deleteGloballyIfPossible: Bool = false) -> Signal<Void, NoError> {
@@ -15,7 +15,7 @@ func _internal_terminateSecretChat(transaction: Transaction, peerId: PeerId, req
         let updatedState = addSecretChatOutgoingOperation(transaction: transaction, peerId: peerId, operation: SecretChatOutgoingOperationContents.terminate(reportSpam: false, requestRemoteHistoryRemoval: requestRemoteHistoryRemoval), state: state).withUpdatedEmbeddedState(.terminated)
         if updatedState != state {
             transaction.setPeerChatState(peerId, state: updatedState)
-            if let peer = transaction.getPeer(peerId) as? TelegramSecretChat {
+            if let peer = transaction.getPeer(peerId) as? FlowgramSecretChat {
                 updatePeersCustom(transaction: transaction, peers: [peer.withUpdatedEmbeddedState(updatedState.embeddedState.peerState)], update: { _, updated in
                     return updated
                 })
@@ -52,7 +52,7 @@ func _internal_removePeerChat(account: Account, transaction: Transaction, mediaB
             let updatedState = addSecretChatOutgoingOperation(transaction: transaction, peerId: peerId, operation: SecretChatOutgoingOperationContents.terminate(reportSpam: reportChatSpam, requestRemoteHistoryRemoval: deleteGloballyIfPossible), state: state).withUpdatedEmbeddedState(.terminated)
             if updatedState != state {
                 transaction.setPeerChatState(peerId, state: updatedState)
-                if let peer = transaction.getPeer(peerId) as? TelegramSecretChat {
+                if let peer = transaction.getPeer(peerId) as? FlowgramSecretChat {
                     updatePeersCustom(transaction: transaction, peers: [peer.withUpdatedEmbeddedState(updatedState.embeddedState.peerState)], update: { _, updated in
                         return updated
                     })
@@ -95,7 +95,7 @@ func _internal_getFutureCreatorAfterLeave(account: Account, peerId: EnginePeer.I
             return .single(nil)
         }
         |> map { user in
-            return user.flatMap { TelegramUser(user: $0) }.map(EnginePeer.init)
+            return user.flatMap { FlowgramUser(user: $0) }.map(EnginePeer.init)
         }
     }
 }

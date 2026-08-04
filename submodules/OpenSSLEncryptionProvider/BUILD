@@ -13,7 +13,7 @@ objc_library(
         "PublicHeaders",
     ],
     copts = [
-        "-DTELEGRAM_USE_BORINGSSL=1",
+        "-DFLOWGRAM_USE_BORINGSSL=1",
         "-Werror",
     ],
     deps = [

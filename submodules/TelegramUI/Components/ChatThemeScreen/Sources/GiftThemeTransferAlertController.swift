@@ -3,8 +3,8 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import ComponentFlow
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AccountContext
 import AlertComponent
 import AlertTransferHeaderComponent

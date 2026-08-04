@@ -1,6 +1,6 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import ChatPresentationInterfaceState
 import ChatControllerInteraction
@@ -28,10 +28,10 @@ private func inputQueryResultPriority(_ result: ChatPresentationInputQueryResult
 }
 
 private func hasBannedInlineContent(chatPresentationInterfaceState: ChatPresentationInterfaceState) -> Bool {
-    if let channel = chatPresentationInterfaceState.renderedPeer?.peer as? TelegramChannel {
+    if let channel = chatPresentationInterfaceState.renderedPeer?.peer as? FlowgramChannel {
         let canBypass = canBypassRestrictions(chatPresentationInterfaceState: chatPresentationInterfaceState)
         return channel.hasBannedPermission(.banSendInline, ignoreDefault: canBypass) != nil
-    } else if let group = chatPresentationInterfaceState.renderedPeer?.peer as? TelegramGroup {
+    } else if let group = chatPresentationInterfaceState.renderedPeer?.peer as? FlowgramGroup {
         return group.hasBannedPermission(.banSendInline)
     } else {
         return false
@@ -99,7 +99,7 @@ func textInputContextPanel(context: AccountContext, chatPresentationInterfaceSta
         }*/
     case let .hashtags(results, query):
         var peer: EnginePeer?
-        if let chatPeer = chatPresentationInterfaceState.renderedPeer?.peer as? TelegramChannel, chatPeer.addressName != nil {
+        if let chatPeer = chatPresentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, chatPeer.addressName != nil {
             peer = EnginePeer(chatPeer)
         }
         if !results.isEmpty || (peer != nil && query.count >= 4) {

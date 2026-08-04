@@ -2,12 +2,12 @@ import Foundation
 import UIKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import MediaResources
 import StickerResources
 import ShimmerEffect
@@ -16,9 +16,9 @@ public final class LargeEmojiActionSheetItem: ActionSheetItem {
     let context: AccountContext
     let text: String
     let fitz: String?
-    let file: TelegramMediaFile
+    let file: FlowgramMediaFile
     
-    public init(context: AccountContext, text: String, fitz: String?, file: TelegramMediaFile) {
+    public init(context: AccountContext, text: String, fitz: String?, file: FlowgramMediaFile) {
         self.context = context
         self.text = text
         self.fitz = fitz
@@ -47,7 +47,7 @@ private final class LargeEmojiActionSheetItemNode: ActionSheetItemNode {
     
     private var setupTimestamp: Double?
     
-    init(theme: ActionSheetControllerTheme, context: AccountContext, text: String, fitz: String?, file: TelegramMediaFile) {
+    init(theme: ActionSheetControllerTheme, context: AccountContext, text: String, fitz: String?, file: FlowgramMediaFile) {
         self.theme = theme
         
         let textFont = Font.regular(floor(theme.baseFontSize * 13.0 / 17.0))

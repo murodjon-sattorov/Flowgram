@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import ChatPresentationInterfaceState
 import ChatInputPanelNode
 import GlassBackgroundComponent
@@ -96,7 +96,7 @@ final class ChatUnblockInputPanelNode: ChatInputPanelNode {
         }
         
         let string: String
-        if let user = interfaceState.renderedPeer?.peer as? TelegramUser, user.botInfo != nil {
+        if let user = interfaceState.renderedPeer?.peer as? FlowgramUser, user.botInfo != nil {
             string = strings.Bot_Unblock
         } else {
             string = strings.Conversation_Unblock

@@ -1,12 +1,12 @@
 import Foundation
 import UIKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AsyncDisplayKit
 import AccountContext
-import TelegramPresentationData
-import TelegramStringFormatting
+import FlowgramPresentationData
+import FlowgramStringFormatting
 import Photos
 import CheckNode
 import LegacyComponents

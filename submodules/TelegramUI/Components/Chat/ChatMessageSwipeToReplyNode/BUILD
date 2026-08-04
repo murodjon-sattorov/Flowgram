@@ -14,7 +14,7 @@ swift_library(
         "//submodules/AsyncDisplayKit",
         "//submodules/AppBundle",
         "//submodules/WallpaperBackgroundNode",
-        "//submodules/TelegramUI/Components/ChatControllerInteraction",
+        "//submodules/FlowgramUI/Components/ChatControllerInteraction",
     ],
     visibility = [
         "//visibility:public",

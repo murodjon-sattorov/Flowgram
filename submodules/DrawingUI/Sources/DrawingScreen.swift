@@ -5,9 +5,9 @@ import AsyncDisplayKit
 import Display
 import ComponentFlow
 import LegacyComponents
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import AppBundle
 import PresentationDataUtils
@@ -20,7 +20,7 @@ import MultilineTextComponent
 import ContextUI
 import ChatEntityKeyboardInputNode
 import EntityKeyboard
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import FastBlur
 import MediaEditor
 import StickerPickerScreen
@@ -2310,8 +2310,8 @@ public class DrawingScreen: ViewController, TGPhotoDrawingInterfaceController, U
                                 if let cgImage = strongSelf.drawingView.drawingImage?.cgImage {
                                     c.draw(cgImage, in: bounds)
                                 }
-                                telegramFastBlurMore(Int32(imageContext.size.width * imageContext.scale), Int32(imageContext.size.height * imageContext.scale), Int32(imageContext.bytesPerRow), imageContext.bytes)
-                                telegramFastBlurMore(Int32(imageContext.size.width * imageContext.scale), Int32(imageContext.size.height * imageContext.scale), Int32(imageContext.bytesPerRow), imageContext.bytes)
+                                flowgramFastBlurMore(Int32(imageContext.size.width * imageContext.scale), Int32(imageContext.size.height * imageContext.scale), Int32(imageContext.bytesPerRow), imageContext.bytes)
+                                flowgramFastBlurMore(Int32(imageContext.size.width * imageContext.scale), Int32(imageContext.size.height * imageContext.scale), Int32(imageContext.bytesPerRow), imageContext.bytes)
                             }
                             return imageContext.generateImage()
                         } else {

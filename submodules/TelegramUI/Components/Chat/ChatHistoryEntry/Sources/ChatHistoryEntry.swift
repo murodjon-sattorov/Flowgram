@@ -1,5 +1,5 @@
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import MergeLists
 import TemporaryCachedPeerDataManager
 import AccountContext
@@ -47,7 +47,7 @@ public struct ChatMessageEntryAttributes: Equatable {
 }
 
 public enum ChatInfoData: Equatable {
-    case botInfo(title: String, text: String, photo: TelegramMediaImage?, video: TelegramMediaFile?, peer: EnginePeer?, managedByBot: EnginePeer?)
+    case botInfo(title: String, text: String, photo: FlowgramMediaImage?, video: FlowgramMediaFile?, peer: EnginePeer?, managedByBot: EnginePeer?)
     case userInfo(peer: EnginePeer, verification: PeerVerification?, registrationDate: String?, phoneCountry: String?, groupsInCommonCount: Int32)
     case newThreadInfo
 }

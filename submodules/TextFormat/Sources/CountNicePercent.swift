@@ -1,5 +1,5 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 
 private struct PercentCounterItem: Comparable  {
     var index: Int = 0

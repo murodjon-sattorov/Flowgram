@@ -2,8 +2,8 @@ import Foundation
 import SwiftSignalKit
 import CoreMedia
 import AVFoundation
-import TelegramCore
-import TelegramAudio
+import FlowgramCore
+import FlowgramAudio
 import UniversalMediaPlayer
 import AccountContext
 import OpusBinding

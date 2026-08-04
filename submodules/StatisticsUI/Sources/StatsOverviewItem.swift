@@ -3,14 +3,14 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import ItemListUI
 import PresentationDataUtils
 import EmojiTextAttachmentView
 import TextFormat
 import AccountContext
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 protocol Stats {
     

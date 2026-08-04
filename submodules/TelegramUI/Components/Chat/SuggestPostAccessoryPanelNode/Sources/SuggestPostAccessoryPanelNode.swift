@@ -1,22 +1,22 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import LocalizedPeerData
 import PhotoResources
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextFormat
 import ChatPresentationInterfaceState
 import TextNodeWithEntities
 import AnimationCache
 import MultiAnimationRenderer
 import AccessoryPanelNode
-import TelegramNotices
+import FlowgramNotices
 import AppBundle
 import CompositeTextNode
 

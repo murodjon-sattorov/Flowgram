@@ -3,18 +3,18 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import LocalizedPeerData
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextFormat
 import Markdown
 import AccountContext
 import MoreButtonNode
 import ContextUI
 import TranslateUI
-import TelegramUIPreferences
-import TelegramNotices
+import FlowgramUIPreferences
+import FlowgramNotices
 import PremiumUI
 import ComponentFlow
 import ComponentDisplayAdapters
@@ -392,7 +392,7 @@ final class ChatTranslationPanelNode: ASDisplayNode {
             items.append(.separator)
             
             let cocoonPath = getAppBundle().url(forResource: "Cocoon", withExtension: "tgs")?.path ?? ""
-            let cocoonFile = TelegramMediaFile(
+            let cocoonFile = FlowgramMediaFile(
                 fileId: EngineMedia.Id(namespace: Namespaces.Media.CloudFile, id: -123456789),
                 partialReference: nil,
                 resource: BundleResource(name: "Cocoon", path: cocoonPath),

@@ -2,14 +2,14 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import AvatarNode
 import AppBundle
 import AccountContext
 import HierarchyTrackingLayer
 import LokiRng
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 
 private let gradientColors: [NSArray] = [
     [UIColor(rgb: 0xff516a).cgColor, UIColor(rgb: 0xff885e).cgColor],
@@ -93,7 +93,7 @@ private func avatarViewLettersImage(size: CGSize, peerId: EnginePeer.Id, letters
     return image
 }
 
-private func makePeerBadgeImage(engine: TelegramEngine, peer: EnginePeer, count: Int) async -> UIImage {
+private func makePeerBadgeImage(engine: FlowgramEngine, peer: EnginePeer, count: Int) async -> UIImage {
     let avatarSize: CGFloat = 16.0
     let avatarInset: CGFloat = 2.0
     let avatarIconSpacing: CGFloat = 2.0
@@ -173,10 +173,10 @@ private actor LiveChatReactionItemTaskQueue {
         }
     }
     
-    private let engine: TelegramEngine
+    private let engine: FlowgramEngine
     private var tasks: [PeerTask] = []
     
-    init(engine: TelegramEngine) {
+    init(engine: FlowgramEngine) {
         self.engine = engine
     }
     

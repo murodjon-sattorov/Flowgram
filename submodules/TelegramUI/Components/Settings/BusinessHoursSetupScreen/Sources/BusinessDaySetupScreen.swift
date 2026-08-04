@@ -3,9 +3,9 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import PresentationDataUtils
 import AccountContext
 import ComponentFlow
@@ -18,7 +18,7 @@ import BundleIconComponent
 import LottieComponent
 import Markdown
 import LocationUI
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextFormat
 import PlainButtonComponent
 import ChatTimerScreen

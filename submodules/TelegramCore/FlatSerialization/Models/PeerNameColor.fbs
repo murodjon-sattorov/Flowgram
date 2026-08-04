@@ -1,4 +1,4 @@
-namespace TelegramCore;
+namespace FlowgramCore;
 
 table PeerNameColor {
     value:int32 (id: 0);

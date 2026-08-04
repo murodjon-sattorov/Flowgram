@@ -6,18 +6,18 @@ import ComponentFlow
 import SwiftSignalKit
 import ViewControllerComponent
 import ComponentDisplayAdapters
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import ListActionItemComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import AvatarNode
 import BundleIconComponent
 import PhotoResources
 import StarsAvatarComponent
 import GiftAnimationComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 private extension StarsContext.State.Transaction {
     var extendedId: String {
@@ -300,7 +300,7 @@ final class StarsTransactionsListPanelComponent: Component {
                     let itemSubtitle: String?
                     var itemDate: String
                     var itemPeer: StarsAvatarComponent.Peer = .transactionPeer(item.peer)
-                    var itemFile: TelegramMediaFile?
+                    var itemFile: FlowgramMediaFile?
                     var itemGift: StarGift?
                     switch item.peer {
                     case let .peer(peer):

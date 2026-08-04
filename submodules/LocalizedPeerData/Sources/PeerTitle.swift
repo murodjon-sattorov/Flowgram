@@ -1,7 +1,7 @@
 import Foundation
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 //import PhoneNumberFormat
 
 public extension EnginePeer {

@@ -2,11 +2,11 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import LocalizedPeerData
-import TelegramStringFormatting
-import TelegramNotices
+import FlowgramStringFormatting
+import FlowgramNotices
 import AnimatedAvatarSetNode
 import AccountContext
 import ChatPresentationInterfaceState

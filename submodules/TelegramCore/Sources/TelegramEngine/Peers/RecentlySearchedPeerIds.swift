@@ -33,12 +33,12 @@ public struct RecentlySearchedPeerSubpeerSummary: Equatable {
 
 public struct RecentlySearchedPeer: Equatable {
     public let peer: RenderedPeer
-    public let presence: TelegramUserPresence?
-    public let notificationSettings: TelegramPeerNotificationSettings?
+    public let presence: FlowgramUserPresence?
+    public let notificationSettings: FlowgramPeerNotificationSettings?
     public let unreadCount: Int32
     public let subpeerSummary: RecentlySearchedPeerSubpeerSummary?
     
-    public init(peer: RenderedPeer, presence: TelegramUserPresence?, notificationSettings: TelegramPeerNotificationSettings?, unreadCount: Int32, subpeerSummary: RecentlySearchedPeerSubpeerSummary?) {
+    public init(peer: RenderedPeer, presence: FlowgramUserPresence?, notificationSettings: FlowgramPeerNotificationSettings?, unreadCount: Int32, subpeerSummary: RecentlySearchedPeerSubpeerSummary?) {
         self.peer = peer
         self.presence = presence
         self.notificationSettings = notificationSettings
@@ -77,7 +77,7 @@ public func _internal_recentlySearchedPeers(postbox: Postbox) -> Signal<[Recentl
             var migratedPeerIds: [EnginePeer.Id: EnginePeer.Id] = [:]
             for peerId in peerIds {
                 if let peerView = view.views[.peer(peerId: peerId, components: .all)] as? PeerView {
-                    var presence: TelegramUserPresence?
+                    var presence: FlowgramUserPresence?
                     var unreadCount = unreadCounts[peerId] ?? 0
                     var subpeerSummary: RecentlySearchedPeerSubpeerSummary?
                     
@@ -87,13 +87,13 @@ public func _internal_recentlySearchedPeers(postbox: Postbox) -> Signal<[Recentl
                     }
                     
                     if let peer = peerView.peers[peerId] {
-                        if peer is TelegramSecretChat, let associatedPeerId = peer.associatedPeerId {
-                            presence = peerView.peerPresences[associatedPeerId] as? TelegramUserPresence
+                        if peer is FlowgramSecretChat, let associatedPeerId = peer.associatedPeerId {
+                            presence = peerView.peerPresences[associatedPeerId] as? FlowgramUserPresence
                         } else {
-                            presence = peerView.peerPresences[peerId] as? TelegramUserPresence
+                            presence = peerView.peerPresences[peerId] as? FlowgramUserPresence
                         }
                         
-                        if let channel = peer as? TelegramChannel {
+                        if let channel = peer as? FlowgramChannel {
                             if case .member = channel.participationStatus {
                             } else {
                                 unreadCount = 0
@@ -109,12 +109,12 @@ public func _internal_recentlySearchedPeers(postbox: Postbox) -> Signal<[Recentl
                             }
                         }
                         
-                        if let group = peer as? TelegramGroup, let migrationReference = group.migrationReference {
+                        if let group = peer as? FlowgramGroup, let migrationReference = group.migrationReference {
                             migratedPeerIds = [group.id: migrationReference.peerId]
                         }
                     }
                     
-                    result.append(RecentlySearchedPeer(peer: RenderedPeer(peerId: peerId, peers: SimpleDictionary(peerView.peers), associatedMedia: peerView.media), presence: presence, notificationSettings: peerView.notificationSettings as? TelegramPeerNotificationSettings, unreadCount: unreadCount, subpeerSummary: subpeerSummary))
+                    result.append(RecentlySearchedPeer(peer: RenderedPeer(peerId: peerId, peers: SimpleDictionary(peerView.peers), associatedMedia: peerView.media), presence: presence, notificationSettings: peerView.notificationSettings as? FlowgramPeerNotificationSettings, unreadCount: unreadCount, subpeerSummary: subpeerSummary))
                 }
             }
             

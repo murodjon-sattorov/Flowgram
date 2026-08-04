@@ -3,13 +3,13 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramUIPreferences
-import TelegramStringFormatting
-import TelegramVoip
-import TelegramAudio
+import FlowgramPresentationData
+import FlowgramUIPreferences
+import FlowgramStringFormatting
+import FlowgramVoip
+import FlowgramAudio
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import AppBundle
 import PresentationDataUtils
 import AvatarNode
@@ -629,7 +629,7 @@ final class VoiceChatMainStageNode: ASDisplayNode {
                 self.speakingAudioLevelView = nil
             }
             
-            self.speakingPeerDisposable.set((self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+            self.speakingPeerDisposable.set((self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
             |> mapToSignal { peer -> Signal<EnginePeer, NoError> in
                 if let peer {
                     return .single(peer)

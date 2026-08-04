@@ -1,13 +1,13 @@
 import Foundation
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import Display
 import ComponentFlow
 import MessageInputPanelComponent
 import UndoUI
 import AttachmentUI
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import MediaPickerUI
 import LegacyMediaPickerUI
 import LocationUI
@@ -15,7 +15,7 @@ import ChatEntityKeyboardInputNode
 import ChatScheduleTimeController
 import TextFormat
 import PhoneNumberFormat
-import TelegramIntents
+import FlowgramIntents
 import LegacyUI
 import ChatTimerScreen
 import PremiumUI
@@ -23,9 +23,9 @@ import ICloudResources
 import LegacyComponents
 import LegacyCamera
 import StoryFooterPanelComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import LegacyInstantVideoController
-import TelegramPresentationData
+import FlowgramPresentationData
 import ChatPresentationInterfaceState
 import OverlayStatusController
 import PresentationDataUtils
@@ -41,7 +41,7 @@ import Speak
 import TranslateUI
 import TextProcessingScreen
 import Pasteboard
-import TelegramNotices
+import FlowgramNotices
 import ObjectiveC
 import LocationUI
 import ReactionSelectionNode
@@ -234,7 +234,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
             self.sendAsDisposable = combineLatest(
                 queue: Queue.mainQueue(),
                 component.context.engine.data.subscribe(
-                    TelegramEngine.EngineData.Item.Peer.Peer(id: component.context.account.peerId)
+                    FlowgramEngine.EngineData.Item.Peer.Peer(id: component.context.account.peerId)
                 ),
                 component.context.engine.peers.liveStorySendAsAvailablePeers(peerId: peerId)
             ).startStrict(next: { [weak self, weak view] accountPeer, peers in
@@ -622,7 +622,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
 
         let _ = (combineLatest(
             component.context.engine.data.get(
-                TelegramEngine.EngineData.Item.Configuration.StoryConfigurationState()
+                FlowgramEngine.EngineData.Item.Configuration.StoryConfigurationState()
             ),
             ApplicationSpecificNotice.storyStealthModeReplyCount(accountManager: component.context.sharedContext.accountManager)
         )
@@ -835,7 +835,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                         messageAttributes.append(PaidStarsMessageAttribute(stars: sendPaidMessageStars, postponeSending: false))
                     }
 
-                    let messages: [EnqueueMessage] = [.message(text: "", attributes: messageAttributes, inlineStickers: [:], mediaReference: .standalone(media: TelegramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: Int64.random(in: Int64.min ... Int64.max)), partialReference: nil, resource: audio.resource, previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "audio/ogg", size: Int64(audio.fileSize), attributes: [.Audio(isVoice: true, duration: Int(audio.duration), title: nil, performer: nil, waveform: waveformBuffer)], alternativeRepresentations: [])), threadId: nil, replyToMessageId: nil, replyToStoryId: focusedStoryId, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])]
+                    let messages: [EnqueueMessage] = [.message(text: "", attributes: messageAttributes, inlineStickers: [:], mediaReference: .standalone(media: FlowgramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: Int64.random(in: Int64.min ... Int64.max)), partialReference: nil, resource: audio.resource, previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "audio/ogg", size: Int64(audio.fileSize), attributes: [.Audio(isVoice: true, duration: Int(audio.duration), title: nil, performer: nil, waveform: waveformBuffer)], alternativeRepresentations: [])), threadId: nil, replyToMessageId: nil, replyToStoryId: focusedStoryId, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])]
 
                     let _ = enqueueMessages(account: component.context.account, peerId: peerId, messages: messages).start()
 
@@ -1062,12 +1062,12 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                 let resource = LocalFileMediaResource(fileId: Int64.random(in: Int64.min ... Int64.max))
                 component.context.engine.resources.storeResourceData(id: EngineMediaResource.Id(resource.id), data: data)
 
-                var fileAttributes: [TelegramMediaFileAttribute] = []
+                var fileAttributes: [FlowgramMediaFileAttribute] = []
                 fileAttributes.append(.FileName(fileName: "sticker.webp"))
                 fileAttributes.append(.Sticker(displayText: "", packReference: nil, maskData: nil))
                 fileAttributes.append(.ImageSize(size: PixelDimensions(size)))
 
-                let media = TelegramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: Int64.random(in: Int64.min ... Int64.max)), partialReference: nil, resource: resource, previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "image/webp", size: Int64(data.count), attributes: fileAttributes, alternativeRepresentations: [])
+                let media = FlowgramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: Int64.random(in: Int64.min ... Int64.max)), partialReference: nil, resource: resource, previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "image/webp", size: Int64(data.count), attributes: fileAttributes, alternativeRepresentations: [])
                 let message = EnqueueMessage.message(text: "", attributes: [], inlineStickers: [:], mediaReference: .standalone(media: media), threadId: nil, replyToMessageId: nil, replyToStoryId: nil, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])
 
                 self.presentPaidMessageAlertIfNeeded(view: view, completion: { [weak self] in
@@ -1097,7 +1097,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
         }
         let focusedStoryId = EngineStoryId(peerId: peerId, id: focusedItem.storyItem.id)
         let _ = (component.context.engine.data.get(
-            TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+            FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
         )
         |> deliverOnMainQueue).start(next: { [weak view] peer in
             guard let view, let component = view.component, let peer else {
@@ -1186,7 +1186,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                                     guard let self, let view else {
                                         return
                                     }
-                                    self.sendMessages(view: view, peer: peer, messages: [.message(text: "", attributes: [], inlineStickers: [:], mediaReference: .standalone(media: TelegramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: randomId), partialReference: nil, resource: resource, previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "audio/ogg", size: Int64(data.compressedData.count), attributes: [.Audio(isVoice: true, duration: Int(data.duration), title: nil, performer: nil, waveform: waveformBuffer)], alternativeRepresentations: [])), threadId: nil, replyToMessageId: nil, replyToStoryId: focusedStoryId, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])])
+                                    self.sendMessages(view: view, peer: peer, messages: [.message(text: "", attributes: [], inlineStickers: [:], mediaReference: .standalone(media: FlowgramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: randomId), partialReference: nil, resource: resource, previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "audio/ogg", size: Int64(data.compressedData.count), attributes: [.Audio(isVoice: true, duration: Int(data.duration), title: nil, performer: nil, waveform: waveformBuffer)], alternativeRepresentations: [])), threadId: nil, replyToMessageId: nil, replyToStoryId: focusedStoryId, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])])
 
                                     HapticFeedback().tap()
                                 })
@@ -1325,7 +1325,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
             }
 
             let shareController = component.context.sharedContext.makeShareController(context: component.context, params: ShareControllerParams(
-                subject: .media(AnyMediaReference.standalone(media: TelegramMediaStory(storyId: EngineStoryId(peerId: peerId, id: focusedItem.storyItem.id), isMention: false)), nil),
+                subject: .media(AnyMediaReference.standalone(media: FlowgramMediaStory(storyId: EngineStoryId(peerId: peerId, id: focusedItem.storyItem.id), isMention: false)), nil),
                 preferredAction: preferredAction ?? .default,
                 externalShare: false,
                 immediateExternalShare: false,
@@ -1344,7 +1344,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
 
                     let _ = (component.context.engine.data.get(
                         EngineDataList(
-                            peerIds.map(TelegramEngine.EngineData.Item.Peer.Peer.init)
+                            peerIds.map(FlowgramEngine.EngineData.Item.Peer.Peer.init)
                         )
                     )
                     |> deliverOnMainQueue).start(next: { [weak view] peerList in
@@ -1389,7 +1389,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                                 animateInAsReplacement: false,
                                 action: { [weak controller] action in
                                     if savedMessages, action == .info {
-                                        let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
+                                        let _ = (context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
                                         |> deliverOnMainQueue).start(next: { peer in
                                             guard let controller, let peer else {
                                                 return
@@ -1685,7 +1685,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
         }
 
         let _ = (component.context.engine.data.get(
-            TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+            FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
         )
         |> deliverOnMainQueue).start(next: { [weak self, weak view] peer in
             guard let self, let view, let component = view.component else {
@@ -1982,7 +1982,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                         } else {
                             selfPeerId = component.context.account.peerId
                         }
-                        let _ = (component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: selfPeerId))
+                        let _ = (component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: selfPeerId))
                         |> deliverOnMainQueue).start(next: { [weak self, weak view] selfPeer in
                             guard let self, let view, let component = view.component, let selfPeer else {
                                 return
@@ -2044,7 +2044,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                                     enqueueMessages.append(textEnqueueMessage)
                                 }
                                 for peer in peers {
-                                    var media: TelegramMediaContact?
+                                    var media: FlowgramMediaContact?
                                     switch peer {
                                     case let .peer(contact, _, _):
                                         guard case let .user(contact) = contact, let phoneNumber = contact.phone else {
@@ -2053,7 +2053,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                                         let contactData = DeviceContactExtendedData(basicData: DeviceContactBasicData(firstName: contact.firstName ?? "", lastName: contact.lastName ?? "", phoneNumbers: [DeviceContactPhoneNumberData(label: "_$!<Mobile>!$_", value: phoneNumber)]), middleName: "", prefix: "", suffix: "", organization: "", jobTitle: "", department: "", emailAddresses: [], urls: [], addresses: [], birthdayDate: nil, socialProfiles: [], instantMessagingProfiles: [], note: "")
 
                                         let phone = contactData.basicData.phoneNumbers[0].value
-                                        media = TelegramMediaContact(firstName: contactData.basicData.firstName, lastName: contactData.basicData.lastName, phoneNumber: phone, peerId: contact.id, vCardData: nil)
+                                        media = FlowgramMediaContact(firstName: contactData.basicData.firstName, lastName: contactData.basicData.lastName, phoneNumber: phone, peerId: contact.id, vCardData: nil)
                                     case let .deviceContact(_, basicData):
                                         guard !basicData.phoneNumbers.isEmpty else {
                                             continue
@@ -2061,7 +2061,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                                         let contactData = DeviceContactExtendedData(basicData: basicData, middleName: "", prefix: "", suffix: "", organization: "", jobTitle: "", department: "", emailAddresses: [], urls: [], addresses: [], birthdayDate: nil, socialProfiles: [], instantMessagingProfiles: [], note: "")
 
                                         let phone = contactData.basicData.phoneNumbers[0].value
-                                        media = TelegramMediaContact(firstName: contactData.basicData.firstName, lastName: contactData.basicData.lastName, phoneNumber: phone, peerId: nil, vCardData: nil)
+                                        media = FlowgramMediaContact(firstName: contactData.basicData.firstName, lastName: contactData.basicData.lastName, phoneNumber: phone, peerId: nil, vCardData: nil)
                                     }
 
                                     if let media = media {
@@ -2123,7 +2123,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                                     }
                                     if contactData.isPrimitive {
                                         let phone = contactData.basicData.phoneNumbers[0].value
-                                        let media = TelegramMediaContact(firstName: contactData.basicData.firstName, lastName: contactData.basicData.lastName, phoneNumber: phone, peerId: peerAndContactData.0?.id, vCardData: nil)
+                                        let media = FlowgramMediaContact(firstName: contactData.basicData.firstName, lastName: contactData.basicData.lastName, phoneNumber: phone, peerId: peerAndContactData.0?.id, vCardData: nil)
                                         var enqueueMessages: [EnqueueMessage] = []
                                         if let textEnqueueMessage = textEnqueueMessage {
                                             enqueueMessages.append(textEnqueueMessage)
@@ -2146,7 +2146,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                                             }
                                             let phone = contactData.basicData.phoneNumbers[0].value
                                             if let vCardData = contactData.serializedVCard() {
-                                                let media = TelegramMediaContact(firstName: contactData.basicData.firstName, lastName: contactData.basicData.lastName, phoneNumber: phone, peerId: peer?.id, vCardData: vCardData)
+                                                let media = FlowgramMediaContact(firstName: contactData.basicData.firstName, lastName: contactData.basicData.lastName, phoneNumber: phone, peerId: peer?.id, vCardData: vCardData)
 
                                                 var enqueueMessages: [EnqueueMessage] = []
                                                 if let textEnqueueMessage = textEnqueueMessage {
@@ -2270,7 +2270,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
         let _ = (component.context.sharedContext.accountManager.transaction { transaction -> Signal<(GeneratedMediaStoreSettings, EngineConfiguration.SearchBots), NoError> in
             let entry = transaction.getSharedData(ApplicationSpecificSharedDataKeys.generatedMediaStoreSettings)?.get(GeneratedMediaStoreSettings.self)
 
-            return engine.data.get(TelegramEngine.EngineData.Item.Configuration.SearchBots())
+            return engine.data.get(FlowgramEngine.EngineData.Item.Configuration.SearchBots())
             |> map { configuration -> (GeneratedMediaStoreSettings, EngineConfiguration.SearchBots) in
                 return (entry ?? GeneratedMediaStoreSettings.defaultSettings, configuration)
             }
@@ -2373,9 +2373,9 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
             return
         }
         let _ = (component.context.engine.data.get(
-            TelegramEngine.EngineData.Item.Peer.Peer(id: component.context.account.peerId),
-            TelegramEngine.EngineData.Item.Configuration.UserLimits(isPremium: false),
-            TelegramEngine.EngineData.Item.Configuration.UserLimits(isPremium: true)
+            FlowgramEngine.EngineData.Item.Peer.Peer(id: component.context.account.peerId),
+            FlowgramEngine.EngineData.Item.Configuration.UserLimits(isPremium: false),
+            FlowgramEngine.EngineData.Item.Configuration.UserLimits(isPremium: true)
         )
         |> deliverOnMainQueue).start(next: { [weak self, weak view] result in
             guard let self, let view, let component = view.component else {
@@ -2442,17 +2442,17 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                                 if let item = item {
                                     let fileId = Int64.random(in: Int64.min ... Int64.max)
                                     let mimeType = guessMimeTypeByFileExtension((item.fileName as NSString).pathExtension)
-                                    var previewRepresentations: [TelegramMediaImageRepresentation] = []
+                                    var previewRepresentations: [FlowgramMediaImageRepresentation] = []
                                     if mimeType.hasPrefix("image/") || mimeType == "application/pdf" || item.audioMetadata?.hasAudioArtwork == true {
-                                        previewRepresentations.append(TelegramMediaImageRepresentation(dimensions: PixelDimensions(width: 320, height: 320), resource: ICloudFileResource(urlData: item.urlData, thumbnail: true), progressiveSizes: [], immediateThumbnailData: nil, hasVideo: false, isPersonal: false))
+                                        previewRepresentations.append(FlowgramMediaImageRepresentation(dimensions: PixelDimensions(width: 320, height: 320), resource: ICloudFileResource(urlData: item.urlData, thumbnail: true), progressiveSizes: [], immediateThumbnailData: nil, hasVideo: false, isPersonal: false))
                                     }
-                                    var attributes: [TelegramMediaFileAttribute] = []
+                                    var attributes: [FlowgramMediaFileAttribute] = []
                                     attributes.append(.FileName(fileName: item.fileName))
                                     if let audioMetadata = item.audioMetadata {
                                         attributes.append(.Audio(isVoice: false, duration: audioMetadata.duration, title: audioMetadata.title, performer: audioMetadata.performer, waveform: nil))
                                     }
 
-                                    let file = TelegramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: fileId), partialReference: nil, resource: ICloudFileResource(urlData: item.urlData, thumbnail: false), previewRepresentations: previewRepresentations, videoThumbnails: [], immediateThumbnailData: nil, mimeType: mimeType, size: Int64(item.fileSize), attributes: attributes, alternativeRepresentations: [])
+                                    let file = FlowgramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: fileId), partialReference: nil, resource: ICloudFileResource(urlData: item.urlData, thumbnail: false), previewRepresentations: previewRepresentations, videoThumbnails: [], immediateThumbnailData: nil, mimeType: mimeType, size: Int64(item.fileSize), attributes: attributes, alternativeRepresentations: [])
                                     let message: EnqueueMessage = .message(text: "", attributes: [], inlineStickers: [:], mediaReference: .standalone(media: file), threadId: nil, replyToMessageId: replyMessageId.flatMap { EngineMessageReplySubject(messageId: $0, quote: nil, innerSubject: nil) }, replyToStoryId: replyToStoryId, localGroupingKey: groupingKey, correlationId: nil, bubbleUpEmojiOrStickersets: [])
                                     messages.append(message)
                                 }
@@ -2743,7 +2743,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
             return
         }
         let _ = (component.context.engine.data.get(
-            TelegramEngine.EngineData.Item.Peer.Presence(id: peer.id)
+            FlowgramEngine.EngineData.Item.Peer.Presence(id: peer.id)
         )
         |> deliverOnMainQueue).start(next: { [weak view] presence in
             guard let view, let component = view.component else {
@@ -2986,7 +2986,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                         }))
                     }
                 case .info:
-                    let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId.id))
+                    let _ = (context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId.id))
                     |> mapToSignal { peer -> Signal<EnginePeer, NoError> in
                         if let peer {
                             return .single(peer)
@@ -3039,7 +3039,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
         guard let component = view.component else {
             return
         }
-        let _ = (component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: messageId.peerId))
+        let _ = (component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: messageId.peerId))
         |> deliverOnMainQueue).start(next: { [weak view] peer in
             guard let view, let component = view.component, let controller = component.controller(), let peer = peer else {
                 return
@@ -3138,7 +3138,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                 return .single(result)
             }
         } else {
-            resolveSignal = component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+            resolveSignal = component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
             |> mapToSignal { peer -> Signal<EnginePeer?, NoError> in
                 if let peer {
                     return .single(peer)
@@ -3207,7 +3207,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
         guard let component = view.component else {
             return
         }
-        let _ = (component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+        let _ = (component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
         |> deliverOnMainQueue).start(next: { [weak self, weak view] peer in
             guard let self, let view, let peer else {
                 return
@@ -3221,7 +3221,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
             return
         }
 
-        let peerSignal: Signal<EnginePeer?, NoError> = component.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peer.id))
+        let peerSignal: Signal<EnginePeer?, NoError> = component.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peer.id))
         |> mapToSignal { peer -> Signal<EnginePeer, NoError> in
             if let peer {
                 return .single(peer)
@@ -3429,8 +3429,8 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
         }
 
         let _ = (component.context.engine.data.get(
-            TelegramEngine.EngineData.Item.Configuration.StoryConfigurationState(),
-            TelegramEngine.EngineData.Item.Configuration.App()
+            FlowgramEngine.EngineData.Item.Configuration.StoryConfigurationState(),
+            FlowgramEngine.EngineData.Item.Configuration.App()
         )
         |> deliverOnMainQueue).start(next: { [weak self, weak view] config, appConfig in
             guard let self, let view, let component = view.component, let controller = component.controller() else {
@@ -3549,8 +3549,8 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
         }
 
         let _ = (component.context.engine.data.get(
-            TelegramEngine.EngineData.Item.Configuration.StoryConfigurationState(),
-            TelegramEngine.EngineData.Item.Configuration.App()
+            FlowgramEngine.EngineData.Item.Configuration.StoryConfigurationState(),
+            FlowgramEngine.EngineData.Item.Configuration.App()
         )
         |> deliverOnMainQueue).start(next: { [weak self, weak view] config, appConfig in
             guard let self, let view, let component = view.component, let controller = component.controller() else {
@@ -3666,7 +3666,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
                     }
                     switch error {
                     case .privateChannel:
-                        let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: messageId.peerId))
+                        let _ = (context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: messageId.peerId))
                         |> deliverOnMainQueue).startStandalone(next: { [weak self, weak view] peer in
                             guard let self, let view else {
                                 return
@@ -3871,7 +3871,7 @@ final class StoryItemSetContainerSendMessage: @unchecked(Sendable) {
             let _ = (component.context.engine.stickers.resolveInlineStickers(fileIds: [fileId])
             |> deliverOnMainQueue).start(next: { files in
                 if let itemFile = files[fileId] {
-                    let itemFile = TelegramMediaFile.Accessor(itemFile)
+                    let itemFile = FlowgramMediaFile.Accessor(itemFile)
                     let reactionItem = ReactionItem(
                         reaction: ReactionItem.Reaction(rawValue: .custom(itemFile.fileId.id)),
                         appearAnimation: itemFile,

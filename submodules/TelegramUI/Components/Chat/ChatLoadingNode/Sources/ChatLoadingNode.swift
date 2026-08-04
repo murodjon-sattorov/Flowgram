@@ -3,8 +3,8 @@ import UIKit
 import AsyncDisplayKit
 import SwiftSignalKit
 import Display
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import ActivityIndicator
 import WallpaperBackgroundNode
 import ShimmerEffect
@@ -23,7 +23,7 @@ public final class ChatLoadingNode: ASDisplayNode {
     private let activityIndicator: ActivityIndicator
     private let offset: CGPoint
     
-    public init(context: AccountContext, theme: PresentationTheme, chatWallpaper: TelegramWallpaper, bubbleCorners: PresentationChatBubbleCorners) {
+    public init(context: AccountContext, theme: PresentationTheme, chatWallpaper: FlowgramWallpaper, bubbleCorners: PresentationChatBubbleCorners) {
         self.backgroundNode = NavigationBackgroundNode(color: selectDateFillStaticColor(theme: theme, wallpaper: chatWallpaper), enableBlur: context.sharedContext.energyUsageSettings.fullTranslucency && dateFillNeedsBlur(theme: theme, wallpaper: chatWallpaper))
         
         let serviceColor = serviceMessageColorComponents(theme: theme, wallpaper: chatWallpaper)
@@ -174,7 +174,7 @@ public final class ChatLoadingPlaceholderNode: ASDisplayNode {
     
     private var validLayout: (CGSize, Bool, UIEdgeInsets, LayoutMetrics)?
     
-    public init(context: AccountContext, theme: PresentationTheme, chatWallpaper: TelegramWallpaper, bubbleCorners: PresentationChatBubbleCorners, backgroundNode: WallpaperBackgroundNode) {
+    public init(context: AccountContext, theme: PresentationTheme, chatWallpaper: FlowgramWallpaper, bubbleCorners: PresentationChatBubbleCorners, backgroundNode: WallpaperBackgroundNode) {
         self.context = context
         self.backgroundNode = backgroundNode
         

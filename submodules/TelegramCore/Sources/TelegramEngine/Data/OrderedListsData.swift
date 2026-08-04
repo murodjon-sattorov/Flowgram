@@ -1,9 +1,9 @@
 import SwiftSignalKit
 import Postbox
 
-public extension TelegramEngine.EngineData.Item {
+public extension FlowgramEngine.EngineData.Item {
     enum Collections {
-        public struct FeaturedStickerPacks: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct FeaturedStickerPacks: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = [FeaturedStickerPackItem]
             
             public init() {
@@ -23,7 +23,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct FeaturedEmojiPacks: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct FeaturedEmojiPacks: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = [FeaturedStickerPackItem]
             
             public init() {
@@ -45,7 +45,7 @@ public extension TelegramEngine.EngineData.Item {
     }
     
     enum OrderedLists {
-        public struct NewBotConnectionReviews: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct NewBotConnectionReviews: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = [NewBotConnectionReview]
 
             public init() {
@@ -65,7 +65,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
 
-        public struct ListItems: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct ListItems: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = [OrderedItemListEntry]
 
             private let collectionId: Int32
@@ -88,7 +88,7 @@ public extension TelegramEngine.EngineData.Item {
     }
 
     enum ItemCollections {
-        public struct InstalledPackInfos: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct InstalledPackInfos: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = [EngineRawItemCollectionInfoEntry]
 
             private let namespace: ItemCollectionId.Namespace
@@ -109,7 +109,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
 
-        public struct InstalledPackIds: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct InstalledPackIds: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = [ItemCollectionId]
 
             private let namespace: ItemCollectionId.Namespace

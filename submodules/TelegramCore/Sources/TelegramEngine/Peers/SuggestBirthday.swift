@@ -1,14 +1,14 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 public enum SuggestBirthdayError {
     case generic
 }
 
-func _internal_suggestBirthday(account: Account, peerId: EnginePeer.Id, birthday: TelegramBirthday) -> Signal<Never, SuggestBirthdayError> {
+func _internal_suggestBirthday(account: Account, peerId: EnginePeer.Id, birthday: FlowgramBirthday) -> Signal<Never, SuggestBirthdayError> {
     return account.postbox.loadedPeerWithId(peerId)
     |> castError(SuggestBirthdayError.self)
     |> mapToSignal { peer in

@@ -2,12 +2,12 @@ import Foundation
 import UIKit
 import Display
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import Postbox
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import PresentationDataUtils
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ComponentFlow
 import ComponentDisplayAdapters
 import AppBundle
@@ -50,8 +50,8 @@ public final class ComposedPoll {
         }
     }
     
-    public let publicity: TelegramMediaPollPublicity
-    public let kind: TelegramMediaPollKind
+    public let publicity: FlowgramMediaPollPublicity
+    public let kind: FlowgramMediaPollKind
     
     public let openAnswers: Bool
     public let revotingDisabled: Bool
@@ -63,16 +63,16 @@ public final class ComposedPoll {
     public let text: Text
     public let description: Text
     public let media: AnyMediaReference?
-    public let options: [TelegramMediaPollOption]
+    public let options: [FlowgramMediaPollOption]
     public let correctAnswers: [Data]?
-    public let results: TelegramMediaPollResults
+    public let results: FlowgramMediaPollResults
     public let deadlineTimeout: Int32?
     public let deadlineDate: Int32?
-    public let usedCustomEmojiFiles: [Int64: TelegramMediaFile]
+    public let usedCustomEmojiFiles: [Int64: FlowgramMediaFile]
 
     public init(
-        publicity: TelegramMediaPollPublicity,
-        kind: TelegramMediaPollKind,
+        publicity: FlowgramMediaPollPublicity,
+        kind: FlowgramMediaPollKind,
         openAnswers: Bool,
         revotingDisabled: Bool,
         shuffleAnswers: Bool,
@@ -82,12 +82,12 @@ public final class ComposedPoll {
         text: Text,
         description: Text,
         media: AnyMediaReference?,
-        options: [TelegramMediaPollOption],
+        options: [FlowgramMediaPollOption],
         correctAnswers: [Data]?,
-        results: TelegramMediaPollResults,
+        results: FlowgramMediaPollResults,
         deadlineTimeout: Int32?,
         deadlineDate: Int32?,
-        usedCustomEmojiFiles: [Int64: TelegramMediaFile]
+        usedCustomEmojiFiles: [Int64: FlowgramMediaFile]
     ) {
         self.publicity = publicity
         self.kind = kind
@@ -153,13 +153,13 @@ final class ComposePollScreenComponent: Component {
         }
         
         var requiresUpload: Bool {
-            if let image = self.media.media as? TelegramMediaImage, let largest = largestImageRepresentation(image.representations), !(largest.resource is CloudPhotoSizeMediaResource) {
+            if let image = self.media.media as? FlowgramMediaImage, let largest = largestImageRepresentation(image.representations), !(largest.resource is CloudPhotoSizeMediaResource) {
                 return true
             }
-            if let file = self.media.media as? TelegramMediaFile, !(file.resource is CloudDocumentMediaResource) {
+            if let file = self.media.media as? FlowgramMediaFile, !(file.resource is CloudDocumentMediaResource) {
                 return true
             }
-            if let webpage = self.media.media as? TelegramMediaWebpage, webpage.id?.namespace == Namespaces.Media.LocalFile {
+            if let webpage = self.media.media as? FlowgramMediaWebpage, webpage.id?.namespace == Namespaces.Media.LocalFile {
                 return true
             }
             return false
@@ -516,7 +516,7 @@ final class ComposePollScreenComponent: Component {
                 return .questionNeeded
             }
                         
-            var mappedOptions: [TelegramMediaPollOption] = []
+            var mappedOptions: [FlowgramMediaPollOption] = []
             var selectedQuizOptions: [Data] = []
             for pollOption in self.pollOptions {
                 if pollOption.textInputState.text.length == 0 {
@@ -540,7 +540,7 @@ final class ComposePollScreenComponent: Component {
                     return .isUploading
                 }
                 
-                mappedOptions.append(TelegramMediaPollOption(
+                mappedOptions.append(FlowgramMediaPollOption(
                     text: pollOption.textInputState.text.string,
                     entities: entities,
                     opaqueIdentifier: optionData,
@@ -550,7 +550,7 @@ final class ComposePollScreenComponent: Component {
                 ))
             }
             
-            let mappedKind: TelegramMediaPollKind
+            let mappedKind: FlowgramMediaPollKind
             if self.isQuiz {
                 mappedKind = .quiz(multipleAnswers: self.effectiveIsMultiAnswer)
             } else {
@@ -613,7 +613,7 @@ final class ComposePollScreenComponent: Component {
                 }
             }
             
-            let usedCustomEmojiFiles: [Int64: TelegramMediaFile] = [:]
+            let usedCustomEmojiFiles: [Int64: FlowgramMediaFile] = [:]
             
             var deadlineTimeout: Int32?
             var deadlineDate: Int32?
@@ -644,12 +644,12 @@ final class ComposePollScreenComponent: Component {
                 media: self.pollDescriptionMedia?.media,
                 options: mappedOptions,
                 correctAnswers: mappedCorrectAnswers,
-                results: TelegramMediaPollResults(
+                results: FlowgramMediaPollResults(
                     voters: nil,
                     totalVoters: nil,
                     recentVoters: [],
                     solution: mappedSolution.flatMap { mappedSolution in
-                        return TelegramMediaPollResults.Solution(
+                        return FlowgramMediaPollResults.Solution(
                             text: mappedSolution.0,
                             entities: mappedSolution.1,
                             media: mappedSolution.2?.media
@@ -917,7 +917,7 @@ final class ComposePollScreenComponent: Component {
             
             self.deactivateInput()
             
-            if !replace, case .pollOption = subject, let webpage = self.attachedMedia(for: subject)?.media.media as? TelegramMediaWebpage, let link = webpage.content.url {
+            if !replace, case .pollOption = subject, let webpage = self.attachedMedia(for: subject)?.media.media as? FlowgramMediaWebpage, let link = webpage.content.url {
                 self.openAttachedLinkMedia(subject: subject, link: link)
                 return
             }
@@ -1007,12 +1007,12 @@ final class ComposePollScreenComponent: Component {
             guard let component = self.component, media.requiresUpload, media.uploadDisposable == nil else {
                 return
             }
-            if media.media.media is TelegramMediaWebpage {
+            if media.media.media is FlowgramMediaWebpage {
             } else {
                 media.progress = 0.0
             }
             
-            if let image = media.media.media as? TelegramMediaImage, let largest = largestImageRepresentation(image.representations) {
+            if let image = media.media.media as? FlowgramMediaImage, let largest = largestImageRepresentation(image.representations) {
                 media.uploadDisposable = (standaloneUploadedImage(
                     postbox: component.context.account.postbox,
                     network: component.context.account.network,
@@ -1032,7 +1032,7 @@ final class ComposePollScreenComponent: Component {
                     case let .result(result):
                         switch result {
                         case let .media(resultMedia):
-                            if let resultImage = resultMedia.media as? TelegramMediaImage, let resultLargest = largestImageRepresentation(resultImage.representations) {
+                            if let resultImage = resultMedia.media as? FlowgramMediaImage, let resultLargest = largestImageRepresentation(resultImage.representations) {
                                 component.context.engine.resources.moveResourceData(from: EngineMediaResource.Id(largest.resource.id), to: EngineMediaResource.Id(resultLargest.resource.id), synchronous: true)
                             }
                             
@@ -1048,7 +1048,7 @@ final class ComposePollScreenComponent: Component {
                     }
                 })
             }
-            if let file = media.media.media as? TelegramMediaFile {
+            if let file = media.media.media as? FlowgramMediaFile {
                 media.uploadDisposable = (standaloneUploadedFile(
                     postbox: component.context.account.postbox,
                     network: component.context.account.network,
@@ -1071,7 +1071,7 @@ final class ComposePollScreenComponent: Component {
                     case let .result(result):
                         switch result {
                         case let .media(resultMedia):
-                            if let resultFile = resultMedia.media as? TelegramMediaFile {
+                            if let resultFile = resultMedia.media as? FlowgramMediaFile {
                                 component.context.engine.resources.moveResourceData(from: EngineMediaResource.Id(file.resource.id), to: EngineMediaResource.Id(resultFile.resource.id), synchronous: true)
                             }
                             media.media = resultMedia
@@ -1086,7 +1086,7 @@ final class ComposePollScreenComponent: Component {
                     }
                 })
             }
-            if let webpage = media.media.media as? TelegramMediaWebpage, case let .Loaded(content) = webpage.content {
+            if let webpage = media.media.media as? FlowgramMediaWebpage, case let .Loaded(content) = webpage.content {
                 media.uploadDisposable = (webpagePreview(account: component.context.account, urls: [content.url])
                 |> deliverOnMainQueue).startStrict(next: { [weak self] result in
                     guard let self else {
@@ -1122,7 +1122,7 @@ final class ComposePollScreenComponent: Component {
             } else {
                 let presentationData = component.context.sharedContext.currentPresentationData.with { $0 }
                 
-                if let file = media.media.media as? TelegramMediaFile, file.isSticker || file.isCustomEmoji {
+                if let file = media.media.media as? FlowgramMediaFile, file.isSticker || file.isCustomEmoji {
                     var items: [ContextMenuItem] = []
                     
                     items.append(.action(ContextMenuActionItem(text: presentationData.strings.CreatePoll_Media_Replace, icon: { theme in
@@ -1191,7 +1191,7 @@ final class ComposePollScreenComponent: Component {
                     
                     let source: ContextContentSource
                     
-                    if let _ = media.media.media as? TelegramMediaMap {
+                    if let _ = media.media.media as? FlowgramMediaMap {
                         let controller = LocationViewController(
                             context: component.context,
                             subject: EngineMessage(message),
@@ -2679,7 +2679,7 @@ final class ComposePollScreenComponent: Component {
             
             for (_, suggestionTextInputState) in textInputStates {
                 var hasTrackingView = suggestionTextInputState.hasTrackingView
-                if let currentEmojiSuggestion = suggestionTextInputState.currentEmojiSuggestion, let value = currentEmojiSuggestion.value as? [TelegramMediaFile], value.isEmpty {
+                if let currentEmojiSuggestion = suggestionTextInputState.currentEmojiSuggestion, let value = currentEmojiSuggestion.value as? [FlowgramMediaFile], value.isEmpty {
                     hasTrackingView = false
                 }
                 if !suggestionTextInputState.isEditing {
@@ -2703,7 +2703,7 @@ final class ComposePollScreenComponent: Component {
                 }
             }
             
-            if let (suggestionTextInputView, suggestionTextInputState) = textInputStates.first(where: { $0.state.isEditing && $0.state.currentEmojiSuggestion != nil }), let emojiSuggestion = suggestionTextInputState.currentEmojiSuggestion, let value = emojiSuggestion.value as? [TelegramMediaFile] {
+            if let (suggestionTextInputView, suggestionTextInputState) = textInputStates.first(where: { $0.state.isEditing && $0.state.currentEmojiSuggestion != nil }), let emojiSuggestion = suggestionTextInputState.currentEmojiSuggestion, let value = emojiSuggestion.value as? [FlowgramMediaFile] {
                 let currentEmojiSuggestionView: ComponentHostView<Empty>
                 if let current = self.currentEmojiSuggestionView {
                     currentEmojiSuggestionView = current

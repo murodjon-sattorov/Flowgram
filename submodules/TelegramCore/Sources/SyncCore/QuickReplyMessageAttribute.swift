@@ -1,6 +1,6 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 public final class OutgoingQuickReplyMessageAttribute: Equatable, MessageAttribute {
     public let shortcut: String

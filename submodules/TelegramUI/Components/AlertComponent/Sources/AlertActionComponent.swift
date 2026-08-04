@@ -5,7 +5,7 @@ import Display
 import ComponentFlow
 import SwiftSignalKit
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import MultilineTextComponent
 import GlassBackgroundComponent
 import ActivityIndicatorComponent

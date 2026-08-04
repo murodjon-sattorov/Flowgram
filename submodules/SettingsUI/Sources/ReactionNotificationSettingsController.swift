@@ -3,18 +3,18 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import DeviceAccess
 import ItemListUI
 import PresentationDataUtils
 import AccountContext
 import AlertUI
 import PresentationDataUtils
-import TelegramNotices
+import FlowgramNotices
 import NotificationSoundSelectionUI
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ContextUI
 
 private final class ReactionNotificationSettingsControllerArguments {
@@ -398,7 +398,7 @@ public func reactionNotificationSettingsController(
         }
     )
     
-    let preferences = context.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.globalNotifications))
+    let preferences = context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.globalNotifications))
     
     let signal = combineLatest(queue: .mainQueue(),
         context.sharedContext.presentationData,

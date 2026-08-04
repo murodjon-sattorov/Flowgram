@@ -3,9 +3,9 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import PresentationDataUtils
 import AccountContext
 import ComponentFlow
@@ -18,7 +18,7 @@ import BundleIconComponent
 import LottieComponent
 import Markdown
 import LocationUI
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TimezoneSelectionScreen
 import TextFormat
 
@@ -54,13 +54,13 @@ final class BusinessHoursSetupScreenComponent: Component {
     typealias EnvironmentType = ViewControllerComponentContainer.Environment
     
     let context: AccountContext
-    let initialValue: TelegramBusinessHours?
-    let completion: (TelegramBusinessHours?) -> Void
+    let initialValue: FlowgramBusinessHours?
+    let completion: (FlowgramBusinessHours?) -> Void
 
     init(
         context: AccountContext,
-        initialValue: TelegramBusinessHours?,
-        completion: @escaping (TelegramBusinessHours?) -> Void
+        initialValue: FlowgramBusinessHours?,
+        completion: @escaping (FlowgramBusinessHours?) -> Void
     ) {
         self.context = context
         self.initialValue = initialValue
@@ -130,7 +130,7 @@ final class BusinessHoursSetupScreenComponent: Component {
             self.validate()
         }
         
-        init(businessHours: TelegramBusinessHours) {
+        init(businessHours: FlowgramBusinessHours) {
             self.timezoneId = businessHours.timezoneId
             
             self.days = businessHours.splitIntoWeekDays().map { day in
@@ -195,8 +195,8 @@ final class BusinessHoursSetupScreenComponent: Component {
             self.validate()
         }
         
-        func asBusinessHours() throws -> TelegramBusinessHours {
-            var mappedIntervals: [TelegramBusinessHours.WorkingTimeInterval] = []
+        func asBusinessHours() throws -> FlowgramBusinessHours {
+            var mappedIntervals: [FlowgramBusinessHours.WorkingTimeInterval] = []
             
             var filledMinutes = IndexSet()
             for i in 0 ..< self.days.count {
@@ -216,24 +216,24 @@ final class BusinessHoursSetupScreenComponent: Component {
                         throw ValidationError.intersectingRanges
                     }
                     filledMinutes.formUnion(wrappedMinutes)
-                    mappedIntervals.append(TelegramBusinessHours.WorkingTimeInterval(startMinute: minuteRange.lowerBound, endMinute: minuteRange.upperBound))
+                    mappedIntervals.append(FlowgramBusinessHours.WorkingTimeInterval(startMinute: minuteRange.lowerBound, endMinute: minuteRange.upperBound))
                 }
             }
             
-            var mergedIntervals: [TelegramBusinessHours.WorkingTimeInterval] = []
+            var mergedIntervals: [FlowgramBusinessHours.WorkingTimeInterval] = []
             for interval in mappedIntervals {
                 if mergedIntervals.isEmpty {
                     mergedIntervals.append(interval)
                 } else {
                     if mergedIntervals[mergedIntervals.count - 1].endMinute >= interval.startMinute {
-                        mergedIntervals[mergedIntervals.count - 1] = TelegramBusinessHours.WorkingTimeInterval(startMinute: mergedIntervals[mergedIntervals.count - 1].startMinute, endMinute: interval.endMinute)
+                        mergedIntervals[mergedIntervals.count - 1] = FlowgramBusinessHours.WorkingTimeInterval(startMinute: mergedIntervals[mergedIntervals.count - 1].startMinute, endMinute: interval.endMinute)
                     } else {
                         mergedIntervals.append(interval)
                     }
                 }
             }
             
-            return TelegramBusinessHours(timezoneId: self.timezoneId, weeklyTimeIntervals: mergedIntervals)
+            return FlowgramBusinessHours(timezoneId: self.timezoneId, weeklyTimeIntervals: mergedIntervals)
         }
     }
     
@@ -830,7 +830,7 @@ final class BusinessHoursSetupScreenComponent: Component {
 public final class BusinessHoursSetupScreen: ViewControllerComponentContainer {
     private let context: AccountContext
     
-    public init(context: AccountContext, initialValue: TelegramBusinessHours?, completion: @escaping (TelegramBusinessHours?) -> Void) {
+    public init(context: AccountContext, initialValue: FlowgramBusinessHours?, completion: @escaping (FlowgramBusinessHours?) -> Void) {
         self.context = context
         
         super.init(context: context, component: BusinessHoursSetupScreenComponent(

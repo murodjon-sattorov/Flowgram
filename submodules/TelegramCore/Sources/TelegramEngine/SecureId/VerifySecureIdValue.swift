@@ -2,7 +2,7 @@ import Foundation
 import Postbox
 import MtProtoKit
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 
 public enum SecureIdPreparePhoneVerificationError {

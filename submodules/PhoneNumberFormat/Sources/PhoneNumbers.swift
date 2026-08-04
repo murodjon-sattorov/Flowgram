@@ -1,7 +1,7 @@
 import Foundation
 import libphonenumber
 import AccountContext
-import TelegramCore
+import FlowgramCore
 
 private let phoneNumberUtil = NBPhoneNumberUtil()
 

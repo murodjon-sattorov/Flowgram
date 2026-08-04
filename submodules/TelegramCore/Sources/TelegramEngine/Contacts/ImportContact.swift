@@ -1,5 +1,5 @@
 import Postbox
-import TelegramApi
+import FlowgramApi
 import SwiftSignalKit
 
 
@@ -58,7 +58,7 @@ func _internal_addContactInteractively(account: Account, peerId: PeerId, firstNa
     let accountPeerId = account.peerId
     
     return account.postbox.transaction { transaction -> (Api.InputUser, String)? in
-        if let user = transaction.getPeer(peerId) as? TelegramUser, let inputUser = apiInputUser(user) {
+        if let user = transaction.getPeer(peerId) as? FlowgramUser, let inputUser = apiInputUser(user) {
             return (inputUser, user.phone == nil ? phoneNumber : "")
         } else {
             return nil

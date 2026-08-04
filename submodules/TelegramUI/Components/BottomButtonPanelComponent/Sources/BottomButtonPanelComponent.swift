@@ -4,7 +4,7 @@ import Display
 import AsyncDisplayKit
 import ComponentFlow
 import ComponentDisplayAdapters
-import TelegramPresentationData
+import FlowgramPresentationData
 import AnimatedTextComponent
 import ButtonComponent
 import EdgeEffect

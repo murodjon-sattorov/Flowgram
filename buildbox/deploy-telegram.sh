@@ -12,12 +12,12 @@ esac
 CONFIGURATION="$1"
 
 if [ -z "$CONFIGURATION" ]; then
-	echo "Usage: sh deploy-telegram.sh CONFIGURATION"
+	echo "Usage: sh deploy-flowgram.sh CONFIGURATION"
 	exit 1
 fi
 
-if [ ! `which setup-telegram-build.sh` ]; then
-	echo "setup-telegram-build.sh not found in PATH $PATH"
+if [ ! `which setup-flowgram-build.sh` ]; then
+	echo "setup-flowgram-build.sh not found in PATH $PATH"
 	exit 1
 fi
 
@@ -25,8 +25,8 @@ BASE_DIR=$(pwd)
 BUILDBOX_DIR="buildbox"
 mkdir -p "$BUILDBOX_DIR/transient-data"
 
-source `which setup-telegram-build.sh`
-setup_telegram_build "$CONFIGURATION" "$BASE_DIR/$BUILDBOX_DIR/transient-data"
+source `which setup-flowgram-build.sh`
+setup_flowgram_build "$CONFIGURATION" "$BASE_DIR/$BUILDBOX_DIR/transient-data"
 
 COMMIT_ID=$(git rev-parse HEAD)
 COMMIT_AUTHOR=$(git log -1 --pretty=format:'%an')
@@ -42,17 +42,17 @@ if [ "$CONFIGURATION" == "hockeyapp" ] || [ "$CONFIGURATION" == "appcenter-exper
 	FASTLANE_PASSWORD=""
 	FASTLANE_ITC_TEAM_NAME=""
 elif [ "$CONFIGURATION" == "appstore" ]; then
-	FASTLANE_PASSWORD="$TELEGRAM_BUILD_APPSTORE_PASSWORD"
-	FASTLANE_ITC_TEAM_NAME="$TELEGRAM_BUILD_APPSTORE_TEAM_NAME"
-	FASTLANE_ITC_USERNAME="$TELEGRAM_BUILD_APPSTORE_USERNAME"
+	FASTLANE_PASSWORD="$FLOWGRAM_BUILD_APPSTORE_PASSWORD"
+	FASTLANE_ITC_TEAM_NAME="$FLOWGRAM_BUILD_APPSTORE_TEAM_NAME"
+	FASTLANE_ITC_USERNAME="$FLOWGRAM_BUILD_APPSTORE_USERNAME"
 else
 	echo "Unknown configuration $CONFIGURATION"
 	exit 1
 fi
 
 OUTPUT_PATH="build/artifacts"
-IPA_PATH="$OUTPUT_PATH/Telegram.ipa"
-DSYM_PATH="$OUTPUT_PATH/Telegram.DSYMs.zip"
+IPA_PATH="$OUTPUT_PATH/Flowgram.ipa"
+DSYM_PATH="$OUTPUT_PATH/Flowgram.DSYMs.zip"
 
 if [ ! -f "$IPA_PATH" ]; then
 	echo "$IPA_PATH not found"

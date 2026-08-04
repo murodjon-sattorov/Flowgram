@@ -2,16 +2,16 @@ import UIKit
 import UserNotifications
 import UserNotificationsUI
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import Tuples
 import StickerResources
 import PhotoResources
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import OpenSSLEncryptionProvider
 import AppLock
 
@@ -32,7 +32,7 @@ private func setupSharedLogger(rootPath: String, path: String) {
 
 public struct NotificationViewControllerInitializationData {
     public let appBundleId: String
-    public let appBuildType: TelegramAppBuildType
+    public let appBuildType: FlowgramAppBuildType
     public let appGroupPath: String
     public let apiId: Int32
     public let apiHash: String
@@ -42,7 +42,7 @@ public struct NotificationViewControllerInitializationData {
     public let bundleData: Data?
     public let useBetaFeatures: Bool
     
-    public init(appBundleId: String, appBuildType: TelegramAppBuildType, appGroupPath: String, apiId: Int32, apiHash: String, languagesCategory: String, encryptionParameters: (Data, Data), appVersion: String, bundleData: Data?, useBetaFeatures: Bool) {
+    public init(appBundleId: String, appBuildType: FlowgramAppBuildType, appGroupPath: String, apiId: Int32, apiHash: String, languagesCategory: String, encryptionParameters: (Data, Data), appVersion: String, bundleData: Data?, useBetaFeatures: Bool) {
         self.appBundleId = appBundleId
         self.appBuildType = appBuildType
         self.appGroupPath = appGroupPath
@@ -97,7 +97,7 @@ public final class NotificationViewControllerImpl {
         
         if sharedAccountContext == nil {
             initializeAccountManagement()
-            let accountManager = AccountManager<TelegramAccountManagerTypes>(basePath: rootPath + "/accounts-metadata", isTemporary: true, isReadOnly: false, useCaches: false, removeDatabaseOnError: false)
+            let accountManager = AccountManager<FlowgramAccountManagerTypes>(basePath: rootPath + "/accounts-metadata", isTemporary: true, isReadOnly: false, useCaches: false, removeDatabaseOnError: false)
             
             var initialPresentationDataAndSettings: InitialPresentationDataAndSettings?
             let semaphore = DispatchSemaphore(value: 0)
@@ -107,7 +107,7 @@ public final class NotificationViewControllerImpl {
             })
             semaphore.wait()
             
-            let applicationBindings = TelegramApplicationBindings(isMainApp: false, appBundleId: self.initializationData.appBundleId, appBuildType: self.initializationData.appBuildType, containerPath: self.initializationData.appGroupPath, appSpecificScheme: "tgapp", openUrl: { _ in
+            let applicationBindings = FlowgramApplicationBindings(isMainApp: false, appBundleId: self.initializationData.appBundleId, appBuildType: self.initializationData.appBuildType, containerPath: self.initializationData.appGroupPath, appSpecificScheme: "tgapp", openUrl: { _ in
             }, openUniversalUrl: { _, completion in
                 completion.completion(false)
                 return
@@ -180,7 +180,7 @@ public final class NotificationViewControllerImpl {
         
         let messageId = EngineMessage.Id(peerId: EnginePeer.Id(peerIdValue), namespace: messageIdNamespace, id: messageIdId)
         
-        if let image = media as? TelegramMediaImage, let thumbnailRepresentation = imageRepresentationLargerThan(image.representations, size: PixelDimensions(width: 120, height: 120)), let largestRepresentation = largestImageRepresentation(image.representations) {
+        if let image = media as? FlowgramMediaImage, let thumbnailRepresentation = imageRepresentationLargerThan(image.representations, size: PixelDimensions(width: 120, height: 120)), let largestRepresentation = largestImageRepresentation(image.representations) {
             let dimensions = largestRepresentation.dimensions
             let fittedSize = dimensions.cgSize.fitted(CGSize(width: view.bounds.width, height: 1000.0))
             view.frame = CGRect(origin: view.frame.origin, size: fittedSize)
@@ -224,7 +224,7 @@ public final class NotificationViewControllerImpl {
                         var imageReference: ImageMediaReference?
                         if let message = message {
                             for media in message.media {
-                                if let image = media as? TelegramMediaImage {
+                                if let image = media as? FlowgramMediaImage {
                                     imageReference = .message(message: MessageReference(message), media: image)
                                 }
                             }
@@ -245,7 +245,7 @@ public final class NotificationViewControllerImpl {
                     strongSelf.fetchedDisposable.set(standaloneChatMessagePhotoInteractiveFetched(account: accountAndImage.0, userLocation: .other, photoReference: imageReference).startStrict())
                 }
             }))
-        } else if let file = media as? TelegramMediaFile, let dimensions = file.dimensions {
+        } else if let file = media as? FlowgramMediaFile, let dimensions = file.dimensions {
             guard let sharedAccountContext = sharedAccountContext else {
                 return
             }
@@ -275,7 +275,7 @@ public final class NotificationViewControllerImpl {
                     var fileReference: FileMediaReference?
                     if let message = message {
                         for media in message.media {
-                            if let file = media as? TelegramMediaFile {
+                            if let file = media as? FlowgramMediaFile {
                                 fileReference = .message(message: MessageReference(message), media: file)
                             }
                         }

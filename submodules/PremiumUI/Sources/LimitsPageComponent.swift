@@ -3,12 +3,12 @@ import UIKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import MultilineTextComponent
 import BlurredBackgroundComponent
 import Markdown
-import TelegramPresentationData
+import FlowgramPresentationData
 import ScrollComponent
 
 private final class LimitComponent: CombinedComponent {
@@ -329,8 +329,8 @@ private final class LimitsListComponent: CombinedComponent {
             super.init()
             
             self.disposable = (context.engine.data.get(
-                TelegramEngine.EngineData.Item.Configuration.UserLimits(isPremium: false),
-                TelegramEngine.EngineData.Item.Configuration.UserLimits(isPremium: true)
+                FlowgramEngine.EngineData.Item.Configuration.UserLimits(isPremium: false),
+                FlowgramEngine.EngineData.Item.Configuration.UserLimits(isPremium: true)
             )
             |> deliverOnMainQueue).start(next: { [weak self] limits, premiumLimits in
                 if let strongSelf = self {

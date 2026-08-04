@@ -4,10 +4,10 @@ import Display
 import ComponentFlow
 import MultilineTextComponent
 import AccountContext
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import SwiftSignalKit
-import TelegramCallsUI
+import FlowgramCallsUI
 import AsyncListComponent
 import AvatarNode
 import ContextUI

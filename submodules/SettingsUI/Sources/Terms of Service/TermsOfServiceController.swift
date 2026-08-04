@@ -1,11 +1,11 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
 import AsyncDisplayKit
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import PresentationDataUtils
 import ProgressNavigationButtonNode
 import AccountContext

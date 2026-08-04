@@ -2,7 +2,7 @@ import Foundation
 import Postbox
 import MtProtoKit
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 private let minLayer: Int32 = 65
 
@@ -475,9 +475,9 @@ private final class IncomingConferenceInvitationContext {
             }
             let state: State
             if let message = message {
-                var foundAction: TelegramMediaAction? 
+                var foundAction: FlowgramMediaAction? 
                 for media in message.media {
-                    if let action = media as? TelegramMediaAction {
+                    if let action = media as? FlowgramMediaAction {
                         foundAction = action
                         break
                     }

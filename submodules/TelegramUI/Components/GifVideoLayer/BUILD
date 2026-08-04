@@ -11,9 +11,9 @@ swift_library(
     ],
     deps = [
         "//submodules/Display",
-        "//submodules/TelegramUI/Components/BatchVideoRendering",
+        "//submodules/FlowgramUI/Components/BatchVideoRendering",
         "//submodules/AccountContext",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/SSignalKit/SwiftSignalKit",
         "//submodules/PhotoResources",
     ],

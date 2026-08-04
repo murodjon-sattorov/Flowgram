@@ -3,10 +3,10 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import PeerInfoVisualMediaPaneNode
 import ViewControllerComponent
 import ChatListHeaderComponent
@@ -241,7 +241,7 @@ public final class StorySearchGridScreen: ViewControllerComponentContainer {
         guard case let .location(_, venue) = self.scope else {
             return
         }
-        let locationMap = TelegramMediaMap(latitude: venue.latitude, longitude: venue.longitude, heading: nil, accuracyRadius: nil, venue: nil, address: venue.address, liveBroadcastingTimeout: nil, liveProximityNotificationRadius: nil)
+        let locationMap = FlowgramMediaMap(latitude: venue.latitude, longitude: venue.longitude, heading: nil, accuracyRadius: nil, venue: nil, address: venue.address, liveBroadcastingTimeout: nil, liveProximityNotificationRadius: nil)
         
         let presentationData = self.context.sharedContext.currentPresentationData.with({ $0 })
         

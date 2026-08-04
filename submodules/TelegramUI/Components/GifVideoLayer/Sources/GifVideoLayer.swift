@@ -3,7 +3,7 @@ import UIKit
 import Display
 import BatchVideoRendering
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import AVFoundation
 import SwiftSignalKit
 import PhotoResources

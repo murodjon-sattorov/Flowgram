@@ -1,11 +1,11 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import AccountContext
 import ViewControllerComponent
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
 import MultilineTextComponent
@@ -15,7 +15,7 @@ import PlainButtonComponent
 import Markdown
 import BundleIconComponent
 import TextFormat
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import GlassBarButtonComponent
 import GiftItemComponent
 import EdgeEffect
@@ -701,7 +701,7 @@ private final class ActiveAuctionComponent: Component {
             let boldTextFont = Font.semibold(15.0)
             let textColor = subtitleTextColor
             let markdownAttributes = MarkdownAttributes(body: MarkdownAttributeSet(font: textFont, textColor: textColor), bold: MarkdownAttributeSet(font: boldTextFont, textColor: textColor), link: MarkdownAttributeSet(font: textFont, textColor: textColor), linkAttribute: { contents in
-                return (TelegramTextAttributes.URL, contents)
+                return (FlowgramTextAttributes.URL, contents)
             })
             let attributedString = parseMarkdownIntoAttributedString(subtitleText, attributes: markdownAttributes, textAlignment: .center).mutableCopy() as! NSMutableAttributedString
             if let range = attributedString.string.range(of: "#") {

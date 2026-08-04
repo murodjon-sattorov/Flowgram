@@ -3,9 +3,9 @@ import UIKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramStringFormatting
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramStringFormatting
 import ViewControllerComponent
 import BundleIconComponent
 import BalancedTextComponent
@@ -20,18 +20,18 @@ final class PasskeysScreenComponent: Component {
     
     let context: AccountContext
     let displaySkip: Bool
-    let initialPasskeysData: [TelegramPasskey]?
+    let initialPasskeysData: [FlowgramPasskey]?
     let forceCreate: Bool
-    let passkeysDataUpdated: ([TelegramPasskey]) -> Void
+    let passkeysDataUpdated: ([FlowgramPasskey]) -> Void
     let completion: () -> Void
     let cancel: () -> Void
     
     init(
         context: AccountContext,
         displaySkip: Bool,
-        initialPasskeysData: [TelegramPasskey]?,
+        initialPasskeysData: [FlowgramPasskey]?,
         forceCreate: Bool,
-        passkeysDataUpdated: @escaping ([TelegramPasskey]) -> Void,
+        passkeysDataUpdated: @escaping ([FlowgramPasskey]) -> Void,
         completion: @escaping () -> Void,
         cancel: @escaping () -> Void
     ) {
@@ -57,7 +57,7 @@ final class PasskeysScreenComponent: Component {
         private var environment: EnvironmentType?
         private weak var state: EmptyComponentState?
 
-        private var passkeysData: [TelegramPasskey]?
+        private var passkeysData: [FlowgramPasskey]?
         private var loadPasskeysDataDisposable: Disposable?
         
         override init(frame: CGRect) {
@@ -413,9 +413,9 @@ public final class PasskeysScreen: ViewControllerComponentContainer {
     public init(
         context: AccountContext,
         displaySkip: Bool,
-        initialPasskeysData: [TelegramPasskey]?,
+        initialPasskeysData: [FlowgramPasskey]?,
         forceCreate: Bool = false,
-        passkeysDataUpdated: @escaping ([TelegramPasskey]) -> Void,
+        passkeysDataUpdated: @escaping ([FlowgramPasskey]) -> Void,
         completion: @escaping () -> Void,
         cancel: @escaping () -> Void
     ) {

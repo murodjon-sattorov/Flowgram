@@ -3,11 +3,11 @@ import UIKit
 import Display
 import ComponentFlow
 import ListSectionComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import AppBundle
 import ChatListUI
 import AccountContext
-import TelegramCore
+import FlowgramCore
 
 final class GreetingMessageListItemComponent: Component {
     let context: AccountContext

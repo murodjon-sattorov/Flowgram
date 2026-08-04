@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import SearchBarNode
 import SearchUI
@@ -17,7 +17,7 @@ import ChatTextLinkEditUI
 import AnimationCache
 import MultiAnimationRenderer
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import SolidRoundedButtonNode
 import ContextUI
 import TextFormat
@@ -261,7 +261,7 @@ final class PeerSelectionControllerNode: ASDisplayNode {
 
             if let (peerId, isMonoforum) = self.forumPeerId, isMonoforum {
                 let _ = (self.context.engine.data.get(
-                    TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                    FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
                 )
                 |> deliverOnMainQueue).startStandalone(next: { [weak self] mainPeer in
                     guard let self, let mainPeer else {
@@ -282,7 +282,7 @@ final class PeerSelectionControllerNode: ASDisplayNode {
 
             if let (peerId, isMonoforum) = self.forumPeerId, isMonoforum {
                 let _ = (self.context.engine.data.get(
-                    TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                    FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
                 )
                 |> deliverOnMainQueue).startStandalone(next: { [weak self] mainPeer in
                     guard let self, let mainPeer else {
@@ -467,11 +467,11 @@ final class PeerSelectionControllerNode: ASDisplayNode {
 
                     var isDice = false
                     for media in message.media {
-                        if media is TelegramMediaDice {
+                        if media is FlowgramMediaDice {
                             isDice = true
-                        } else if (media as? TelegramMediaFile)?.isMusic != true {
+                        } else if (media as? FlowgramMediaFile)?.isMusic != true {
                             if !message.text.isEmpty {
-                                if media is TelegramMediaImage || media is TelegramMediaFile {
+                                if media is FlowgramMediaImage || media is FlowgramMediaFile {
                                     hasCaptions = true
                                 }
                             }
@@ -1485,7 +1485,7 @@ final class PeerSelectionControllerNode: ASDisplayNode {
                     } else {
                         switch peer {
                             case let .peer(peer, _, _):
-                                let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peer.id))
+                                let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peer.id))
                                 |> deliverOnMainQueue).start(next: { peer in
                                     if let strongSelf = self, let peer = peer {
                                         strongSelf.requestOpenPeerFromSearch?(peer, nil)
@@ -1677,7 +1677,7 @@ final class PeerSelectionControllerNode: ASDisplayNode {
     }
 }
 
-public func stringForAdminRights(strings: PresentationStrings, adminRights: TelegramChatAdminRights, isChannel: Bool) -> String {
+public func stringForAdminRights(strings: PresentationStrings, adminRights: FlowgramChatAdminRights, isChannel: Bool) -> String {
     var rights: [String] = []
     func append(_ string: String) {
         rights.append("•  \(string)")

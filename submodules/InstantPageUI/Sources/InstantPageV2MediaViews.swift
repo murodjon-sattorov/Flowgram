@@ -4,8 +4,8 @@ import AsyncDisplayKit
 import Display
 import SwiftSignalKit
 import AccountContext
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import GalleryUI
 import UniversalMediaPlayer
 
@@ -23,7 +23,7 @@ private final class WrapperRef {
 func makeMediaWrapper(
     frame: CGRect,
     media: InstantPageMedia,
-    webPage: TelegramMediaWebpage,
+    webPage: FlowgramMediaWebpage,
     attributes: [InstantPageImageAttribute],
     renderContext: InstantPageV2RenderContext,
     theme: InstantPageTheme,
@@ -427,8 +427,8 @@ final class InstantPageV2MediaAudioView: UIView, InstantPageItemView {
 
         let presentationData = renderContext.context.sharedContext.currentPresentationData.with { $0 }
         let incoming = renderContext.message?.isIncoming == true
-        let audioFile: TelegramMediaFile
-        if case let .file(f) = item.media.media { audioFile = f } else { audioFile = TelegramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: 0), partialReference: nil, resource: EmptyMediaResource(), previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "audio/mpeg", size: nil, attributes: [], alternativeRepresentations: []) }
+        let audioFile: FlowgramMediaFile
+        if case let .file(f) = item.media.media { audioFile = f } else { audioFile = FlowgramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: 0), partialReference: nil, resource: EmptyMediaResource(), previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "audio/mpeg", size: nil, attributes: [], alternativeRepresentations: []) }
         self.audioNode = InstantPageV2AudioContentNode(context: renderContext.context, message: renderContext.message, file: audioFile, incoming: incoming, presentationData: presentationData)
 
         super.init(frame: item.frame)

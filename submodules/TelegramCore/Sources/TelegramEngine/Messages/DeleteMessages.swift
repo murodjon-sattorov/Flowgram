@@ -1,14 +1,14 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 func addMessageMediaResourceIdsToRemove(media: Media, resourceIds: inout [MediaResourceId]) {
-    if let image = media as? TelegramMediaImage {
+    if let image = media as? FlowgramMediaImage {
         for representation in image.representations {
             resourceIds.append(representation.resource.id)
         }
-    } else if let file = media as? TelegramMediaFile {
+    } else if let file = media as? FlowgramMediaFile {
         for representation in file.previewRepresentations {
             resourceIds.append(representation.resource.id)
         }

@@ -3,14 +3,14 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import TextFormat
 import AccountContext
 import WallpaperBackgroundNode
 import ChatMessageItem
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import Markdown
 
 public final class ChatMessageSuggestedPostInfoNode: ASDisplayNode {
@@ -92,14 +92,14 @@ public final class ChatMessageSuggestedPostInfoNode: ASDisplayNode {
                         changedText = true
                     }
                     let filteredMediaIds = item.message.media.compactMap { media -> EngineMedia.Id? in
-                        if media is TelegramMediaImage || media is TelegramMediaFile {
+                        if media is FlowgramMediaImage || media is FlowgramMediaFile {
                             return media.id
                         } else {
                             return nil
                         }
                     }
                     let filteredPreviousMediaIds = previousMessage.media.compactMap { media -> EngineMedia.Id? in
-                        if media is TelegramMediaImage || media is TelegramMediaFile {
+                        if media is FlowgramMediaImage || media is FlowgramMediaFile {
                             return media.id
                         } else {
                             return nil

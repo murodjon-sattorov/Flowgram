@@ -3,10 +3,10 @@ import UIKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import GiftItemComponent
 import PlainButtonComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import TabSelectorComponent
 import CollectionTabItemComponent

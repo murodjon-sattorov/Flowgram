@@ -1,10 +1,10 @@
 import Foundation
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import PresentationDataUtils
 import QuickReplyNameAlertController
 import BusinessLinkNameAlertController

@@ -12,8 +12,8 @@ swift_library(
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit",
         "//submodules/Display",
-        "//submodules/TelegramCore",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramCore",
+        "//submodules/FlowgramPresentationData",
         "//submodules/AccountContext",
         "//submodules/ComponentFlow",
         "//submodules/Components/ViewControllerComponent",

@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 public class AdPeer: Equatable {
     public let opaqueId: Data
@@ -57,7 +57,7 @@ func _internal_searchAdPeers(account: Account, query: String) -> Signal<[AdPeer]
                 
                 var subscribers: [PeerId: Int32] = [:]
                 for chat in chats {
-                    if let groupOrChannel = parseTelegramGroupOrChannel(chat: chat) {
+                    if let groupOrChannel = parseFlowgramGroupOrChannel(chat: chat) {
                         switch chat {
                         case let .channel(channelData):
                             let participantsCount = channelData.participantsCount

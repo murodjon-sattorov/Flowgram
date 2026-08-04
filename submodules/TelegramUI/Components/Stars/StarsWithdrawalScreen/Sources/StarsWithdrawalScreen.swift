@@ -4,10 +4,10 @@ import AsyncDisplayKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import Markdown
 import TextFormat
-import TelegramPresentationData
+import FlowgramPresentationData
 import ViewControllerComponent
 import SheetComponent
 import BalancedTextComponent
@@ -18,7 +18,7 @@ import ItemListUI
 import AccountContext
 import PresentationDataUtils
 import ListSectionComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import UndoUI
 import ListActionItemComponent
 import ChatScheduleTimeController
@@ -385,7 +385,7 @@ private final class SheetContent: CombinedComponent {
                 bold: MarkdownAttributeSet(font: boldAmountFont, textColor: amountTextColor),
                 link: MarkdownAttributeSet(font: amountFont, textColor: theme.list.itemAccentColor),
                 linkAttribute: { contents in
-                return (TelegramTextAttributes.URL, contents)
+                return (FlowgramTextAttributes.URL, contents)
                 }
             )
             if state.cachedChevronImage == nil || state.cachedChevronImage?.1 !== environment.theme {
@@ -404,8 +404,8 @@ private final class SheetContent: CombinedComponent {
                     highlightColor: environment.theme.list.itemAccentColor.withAlphaComponent(0.1),
                     highlightInset: UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: -8.0),
                     highlightAction: { attributes in
-                        if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                            return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                        if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                            return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                         } else {
                             return nil
                         }

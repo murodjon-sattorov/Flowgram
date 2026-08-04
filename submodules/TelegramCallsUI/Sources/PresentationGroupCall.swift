@@ -2,14 +2,14 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Postbox
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
 import AVFoundation
-import TelegramVoip
-import TelegramAudio
-import TelegramUIPreferences
-import TelegramPresentationData
+import FlowgramVoip
+import FlowgramAudio
+import FlowgramUIPreferences
+import FlowgramPresentationData
 import PresentationDataUtils
 import DeviceAccess
 import UniversalMediaPlayer
@@ -222,7 +222,7 @@ private final class PendingConferenceInvitationContext {
         case privacy(peer: EnginePeer?)
     }
     
-    private let engine: TelegramEngine
+    private let engine: FlowgramEngine
     private var requestDisposable: Disposable?
     private var stateDisposable: Disposable?
     private(set) var messageId: EngineMessage.Id?
@@ -230,7 +230,7 @@ private final class PendingConferenceInvitationContext {
     private var hadMessage: Bool = false
     private var didNotifyEnded: Bool = false
     
-    init(engine: TelegramEngine, reference: InternalGroupCallReference, peerId: PeerId, isVideo: Bool, onStateUpdated: @escaping (State) -> Void, onEnded: @escaping (Bool) -> Void, onError: @escaping (InvitationError) -> Void) {
+    init(engine: FlowgramEngine, reference: InternalGroupCallReference, peerId: PeerId, isVideo: Bool, onStateUpdated: @escaping (State) -> Void, onEnded: @escaping (Bool) -> Void, onError: @escaping (InvitationError) -> Void) {
         self.engine = engine
         self.requestDisposable = ((engine.calls.inviteConferenceCallParticipant(reference: reference, peerId: peerId, isVideo: isVideo) |> deliverOnMainQueue).startStrict(next: { [weak self] messageId in
             guard let self else {
@@ -249,7 +249,7 @@ private final class PendingConferenceInvitationContext {
             let startTime = CFAbsoluteTimeGetCurrent()
             self.stateDisposable = (combineLatest(queue: .mainQueue(),
                 engine.data.subscribe(
-                    TelegramEngine.EngineData.Item.Messages.Message(id: messageId)
+                    FlowgramEngine.EngineData.Item.Messages.Message(id: messageId)
                 ),
                 timerSignal
             )
@@ -267,9 +267,9 @@ private final class PendingConferenceInvitationContext {
                     } else {
                         var isActive = false
                         var isAccepted = false
-                        var foundAction: TelegramMediaAction?
+                        var foundAction: FlowgramMediaAction?
                         for media in message.media {
-                            if let action = media as? TelegramMediaAction {
+                            if let action = media as? FlowgramMediaAction {
                                 foundAction = action
                                 break
                             }
@@ -547,7 +547,7 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
     public private(set) var hasScreencast: Bool
     private let isVideoEnabled: Bool
     
-    private let keyPair: TelegramKeyPair?
+    private let keyPair: FlowgramKeyPair?
     
     private var temporaryJoinTimestamp: Int32
     private var temporaryActivityTimestamp: Double?
@@ -857,7 +857,7 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
         joinAsPeerId: EnginePeer.Id?,
         isStream: Bool,
         streamPeerId: EnginePeer.Id?,
-        keyPair: TelegramKeyPair?,
+        keyPair: FlowgramKeyPair?,
         conferenceSourceId: CallSessionInternalId?,
         isConference: Bool,
         beginWithVideo: Bool,
@@ -1182,7 +1182,7 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
         })
         
         if let peerId {
-            let _ = (self.accountContext.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+            let _ = (self.accountContext.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
             |> mapToSignal { peer -> Signal<EnginePeer, NoError> in
                 if let peer {
                     return .single(peer)
@@ -1307,8 +1307,8 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
         let myPeerId = self.joinAsPeerId
         let accountContext = self.accountContext
         let myPeerData = self.accountContext.engine.data.get(
-            TelegramEngine.EngineData.Item.Peer.Peer(id: myPeerId),
-            TelegramEngine.EngineData.Item.Peer.AboutText(id: myPeerId)
+            FlowgramEngine.EngineData.Item.Peer.Peer(id: myPeerId),
+            FlowgramEngine.EngineData.Item.Peer.AboutText(id: myPeerId)
         )
         |> map { peer, aboutText -> (EnginePeer, String?)? in
             guard let peer = peer else {
@@ -1512,7 +1512,7 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
                 |> runOn(.mainQueue())
             } else {
                 rawAdminIds = accountContext.engine.data.subscribe(
-                    TelegramEngine.EngineData.Item.Peer.LegacyGroupParticipants(id: peerId)
+                    FlowgramEngine.EngineData.Item.Peer.LegacyGroupParticipants(id: peerId)
                 )
                 |> map { participants -> Set<PeerId> in
                     guard case let .known(participants) = participants else {
@@ -1535,7 +1535,7 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
         
         let peer: Signal<EnginePeer?, NoError>
         if let peerId {
-            peer = accountContext.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+            peer = accountContext.engine.data.subscribe(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
         } else {
             peer = .single(nil)
         }
@@ -1589,8 +1589,8 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
         
         let myPeerId = self.joinAsPeerId
         let myPeerData = self.accountContext.engine.data.get(
-            TelegramEngine.EngineData.Item.Peer.Peer(id: myPeerId),
-            TelegramEngine.EngineData.Item.Peer.AboutText(id: myPeerId)
+            FlowgramEngine.EngineData.Item.Peer.Peer(id: myPeerId),
+            FlowgramEngine.EngineData.Item.Peer.AboutText(id: myPeerId)
         )
         |> map { peer, aboutText -> (EnginePeer, String?)? in
             guard let peer = peer else {
@@ -1997,7 +1997,7 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
                         |> runOn(.mainQueue())
                     } else {
                         peerAdminIds = self.accountContext.engine.data.get(
-                            TelegramEngine.EngineData.Item.Peer.LegacyGroupParticipants(id: peerId)
+                            FlowgramEngine.EngineData.Item.Peer.LegacyGroupParticipants(id: peerId)
                         )
                         |> map { participants -> [EnginePeer.Id] in
                             guard case let .known(participants) = participants else {
@@ -2341,7 +2341,7 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
                         |> runOn(.mainQueue())
                     } else {
                         rawAdminIds = accountContext.engine.data.subscribe(
-                            TelegramEngine.EngineData.Item.Peer.LegacyGroupParticipants(id: peerId)
+                            FlowgramEngine.EngineData.Item.Peer.LegacyGroupParticipants(id: peerId)
                         )
                         |> map { participants -> Set<PeerId> in
                             guard case let .known(participants) = participants else {
@@ -2364,7 +2364,7 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
                 
                 let peer: Signal<EnginePeer?, NoError>
                 if let peerId = peerId ?? self.streamPeerId {
-                    peer = accountContext.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+                    peer = accountContext.engine.data.subscribe(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
                 } else {
                     peer = .single(nil)
                 }
@@ -2757,9 +2757,9 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
                 self.memberEventsPipeDisposable.set((participantsContext.memberEvents
                 |> mapToSignal { event -> Signal<PresentationGroupCallMemberEvent, NoError> in
                     return engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: event.peerId),
-                        TelegramEngine.EngineData.Item.Peer.IsContact(id: event.peerId),
-                        TelegramEngine.EngineData.Item.Messages.ChatListIndex(id: event.peerId)
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: event.peerId),
+                        FlowgramEngine.EngineData.Item.Peer.IsContact(id: event.peerId),
+                        FlowgramEngine.EngineData.Item.Messages.ChatListIndex(id: event.peerId)
                     )
                     |> mapToSignal { peer, isContact, chatListIndex -> Signal<PresentationGroupCallMemberEvent, NoError> in
                         if let peer = peer {
@@ -2997,7 +2997,7 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
         if peerId == self.joinAsPeerId {
             return
         }
-        let _ = (self.accountContext.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+        let _ = (self.accountContext.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
         |> deliverOnMainQueue).start(next: { [weak self] myPeer in
             guard let self, let myPeer = myPeer else {
                 return
@@ -3805,7 +3805,7 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
                     case let .privacy(peer):
                         if let peer {
                             if let currentInviteLinks = self.currentInviteLinks {
-                                let inviteLinkScreen = self.accountContext.sharedContext.makeSendInviteLinkScreen(context: self.accountContext, subject: .groupCall(.existing(link: currentInviteLinks.listenerLink)), peers: [TelegramForbiddenInvitePeer(peer: peer, canInviteWithPremium: false, premiumRequiredToContact: false)], theme: defaultDarkColorPresentationTheme)
+                                let inviteLinkScreen = self.accountContext.sharedContext.makeSendInviteLinkScreen(context: self.accountContext, subject: .groupCall(.existing(link: currentInviteLinks.listenerLink)), peers: [FlowgramForbiddenInvitePeer(peer: peer, canInviteWithPremium: false, premiumRequiredToContact: false)], theme: defaultDarkColorPresentationTheme)
                                 if let navigationController = self.accountContext.sharedContext.mainWindow?.viewController as? NavigationController {
                                     navigationController.pushViewController(inviteLinkScreen)
                                 }
@@ -4134,20 +4134,20 @@ public final class PresentationGroupCallImpl: PresentationGroupCall {
     }
 }
 
-public final class TelegramE2EEncryptionProviderImpl: TelegramE2EEncryptionProvider {
-    public static let shared = TelegramE2EEncryptionProviderImpl()
+public final class FlowgramE2EEncryptionProviderImpl: FlowgramE2EEncryptionProvider {
+    public static let shared = FlowgramE2EEncryptionProviderImpl()
     
-    public func generateKeyPair() -> TelegramKeyPair? {
+    public func generateKeyPair() -> FlowgramKeyPair? {
         guard let keyPair = TdKeyPair.generate() else {
             return nil
         }
-        guard let publicKey = TelegramPublicKey(data: keyPair.publicKey) else {
+        guard let publicKey = FlowgramPublicKey(data: keyPair.publicKey) else {
             return nil
         }
-        return TelegramKeyPair(id: keyPair.keyId, publicKey: publicKey)
+        return FlowgramKeyPair(id: keyPair.keyId, publicKey: publicKey)
     }
     
-    public func generateCallZeroBlock(keyPair: TelegramKeyPair, userId: Int64) -> Data? {
+    public func generateCallZeroBlock(keyPair: FlowgramKeyPair, userId: Int64) -> Data? {
         guard let keyPair = TdKeyPair(keyId: keyPair.id, publicKey: keyPair.publicKey.data) else {
             return nil
         }

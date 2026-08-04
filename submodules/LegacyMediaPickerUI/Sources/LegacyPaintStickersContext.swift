@@ -3,16 +3,16 @@ import UIKit
 import Display
 import Postbox
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import YuvConversion
 import StickerResources
 import SolidRoundedButtonNode
 import MediaEditor
 import DrawingUI
-import TelegramPresentationData
+import FlowgramPresentationData
 import ContextUI
 import AnimatedCountLabelNode
 import CoreMedia
@@ -84,7 +84,7 @@ private class LegacyPaintStickerEntity: LegacyPaintEntity {
     }
     
     let postbox: Postbox
-    let file: TelegramMediaFile?
+    let file: FlowgramMediaFile?
     let entity: DrawingStickerEntity
     let animated: Bool
     let durationPromise = Promise<Double>()

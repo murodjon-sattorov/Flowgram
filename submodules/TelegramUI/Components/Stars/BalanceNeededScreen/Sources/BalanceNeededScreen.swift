@@ -10,10 +10,10 @@ import LottieComponent
 import MultilineTextComponent
 import BalancedTextComponent
 import Markdown
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import BundleIconComponent
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import GlassBarButtonComponent
 
 private final class BalanceNeededSheetContentComponent: Component {

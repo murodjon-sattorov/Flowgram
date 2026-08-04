@@ -3,15 +3,15 @@ import UIKit
 import AVFoundation
 import SwiftSignalKit
 import UniversalMediaPlayer
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramAudio
+import FlowgramAudio
 import Display
-import TelegramVoip
+import FlowgramVoip
 import RangeSet
 import ManagedFile
 import FFMpegBinding
-import TelegramUniversalVideoContent
+import FlowgramUniversalVideoContent
 
 final class LivestreamVideoViewV1: UIView {
     private final class PartContext {

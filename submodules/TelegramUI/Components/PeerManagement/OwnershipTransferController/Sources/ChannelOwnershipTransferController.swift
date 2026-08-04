@@ -3,8 +3,8 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import TextFormat
 import AccountContext
 import PresentationDataUtils
@@ -18,7 +18,7 @@ private func commitChannelOwnershipTransferController(
     context: AccountContext,
     updatedPresentationData: (initial: PresentationData, signal: Signal<PresentationData, NoError>)? = nil,
     peer: EnginePeer,
-    member: TelegramUser,
+    member: FlowgramUser,
     present: @escaping (ViewController, Any?) -> Void,
     push: @escaping (ViewController) -> Void,
     completion: @escaping (EnginePeer.Id?) -> Void
@@ -168,7 +168,7 @@ private func confirmChannelOwnershipTransferController(
     context: AccountContext,
     updatedPresentationData: (initial: PresentationData, signal: Signal<PresentationData, NoError>)? = nil,
     peer: EnginePeer,
-    member: TelegramUser,
+    member: FlowgramUser,
     onLeave: Bool,
     present: @escaping (ViewController, Any?) -> Void,
     push: @escaping (ViewController) -> Void,
@@ -211,7 +211,7 @@ public func channelOwnershipTransferController(
     context: AccountContext,
     updatedPresentationData: (initial: PresentationData, signal: Signal<PresentationData, NoError>)? = nil,
     peer: EnginePeer,
-    member: TelegramUser,
+    member: FlowgramUser,
     onLeave: Bool,
     initialError: ChatOwnershipTransferError,
     present: @escaping (ViewController, Any?) -> Void,

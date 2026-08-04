@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AccountContext
 import ChatMessageBubbleContentNode
@@ -11,7 +11,7 @@ import ChatMessageItemCommon
 import ChatControllerInteraction
 import InstantPageUI
 import TextFormat
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import TextLoadingEffect
 import TextSelectionNode
 import StreamingTextReveal
@@ -118,7 +118,7 @@ public class ChatMessageRichDataBubbleContentNode: ChatMessageBubbleContentNode 
     /// Builds (or reuses) the V2View. Same-message stableVersion bumps (streamed AI chunks) reuse
     /// the existing view, updating only the webpage content in place. The view is rebuilt only when
     /// the bubble is recycled with a different message/webpage (different message id).
-    private func ensurePageView(item: ChatMessageBubbleContentItem, webpage: TelegramMediaWebpage, showMoreExpanded: Bool) -> InstantPageV2View {
+    private func ensurePageView(item: ChatMessageBubbleContentItem, webpage: FlowgramMediaWebpage, showMoreExpanded: Bool) -> InstantPageV2View {
         let key = (id: item.message.id, stableVersion: item.message.stableVersion, showMoreExpanded: showMoreExpanded)
         if let existing = self.pageView, let current = self.pageViewMessageKey, current.id == key.id {
             if current.stableVersion == key.stableVersion && current.showMoreExpanded == key.showMoreExpanded {
@@ -233,7 +233,7 @@ public class ChatMessageRichDataBubbleContentNode: ChatMessageBubbleContentNode 
 
                 var pageLayout: InstantPageV2Layout?
                 // Built alongside pageLayout so the apply closure can hand it to ensurePageView.
-                var pageWebpage: TelegramMediaWebpage?
+                var pageWebpage: FlowgramMediaWebpage?
 
                 // Horizontal text inset baked into the InstantPage layout. The pageView sits at
                 // self-x 0 (containerNode at 1, pageView at -1 inside it), so the page's text
@@ -368,7 +368,7 @@ public class ChatMessageRichDataBubbleContentNode: ChatMessageBubbleContentNode 
                     let instantPage = (showMoreExpanded ? attribute.fullInstantPage : nil) ?? attribute.instantPage
                     #endif
 
-                    let webpage = TelegramMediaWebpage(webpageId: EngineMedia.Id(namespace: 0, id: 0), content: .Loaded(TelegramMediaWebpageLoadedContent(
+                    let webpage = FlowgramMediaWebpage(webpageId: EngineMedia.Id(namespace: 0, id: 0), content: .Loaded(FlowgramMediaWebpageLoadedContent(
                         url: "",
                         displayUrl: "",
                         hash: 0,
@@ -489,7 +489,7 @@ public class ChatMessageRichDataBubbleContentNode: ChatMessageBubbleContentNode 
                     } else if let attribute = attribute as? ViewCountMessageAttribute {
                         viewCount = attribute.count
                     } else if let attribute = attribute as? ReplyThreadMessageAttribute, case .peer = item.chatLocation {
-                        if let channel = item.message.peers[item.message.id.peerId] as? TelegramChannel, case .group = channel.info {
+                        if let channel = item.message.peers[item.message.id.peerId] as? FlowgramChannel, case .group = channel.info {
                             dateReplies = Int(attribute.count)
                         }
                     } else if let attribute = attribute as? PaidStarsMessageAttribute, item.message.id.peerId.namespace == Namespaces.Peer.CloudChannel {
@@ -1022,7 +1022,7 @@ public class ChatMessageRichDataBubbleContentNode: ChatMessageBubbleContentNode 
             }), rects: rects)
         }
 
-        if case .tap = gesture, !self.displayContentsUnderSpoilers, let entityHit = self.entityForTapLocation(point), entityHit.attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.Spoiler)] != nil {
+        if case .tap = gesture, !self.displayContentsUnderSpoilers, let entityHit = self.entityForTapLocation(point), entityHit.attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.Spoiler)] != nil {
             return ChatMessageBubbleContentTapAction(content: .custom({ [weak self] in
                 self?.revealSpoilers(atContentPoint: point)
             }))
@@ -1115,19 +1115,19 @@ public class ChatMessageRichDataBubbleContentNode: ChatMessageBubbleContentNode 
     }
 
     private func entityTapContent(_ attributes: [NSAttributedString.Key: Any]) -> ChatMessageBubbleContentTapAction.Content? {
-        if let mention = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.PeerMention)] as? TelegramPeerMention {
+        if let mention = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.PeerMention)] as? FlowgramPeerMention {
             return .peerMention(peerId: mention.peerId, mention: mention.mention, openProfile: false)
-        } else if let peerName = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.PeerTextMention)] as? String {
+        } else if let peerName = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.PeerTextMention)] as? String {
             return .textMention(peerName)
-        } else if let botCommand = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.BotCommand)] as? String {
+        } else if let botCommand = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.BotCommand)] as? String {
             return .botCommand(botCommand)
-        } else if let hashtag = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.Hashtag)] as? TelegramHashtag {
+        } else if let hashtag = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.Hashtag)] as? FlowgramHashtag {
             // Cashtags are carried as a Hashtag attribute (no dedicated cashtag key/tap-action exists);
             // the leading "$" in the string distinguishes them, and the chat hashtag handler searches both.
             return .hashtag(hashtag.peerName, hashtag.hashtag)
-        } else if let bankCard = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.BankCard)] as? String {
+        } else if let bankCard = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.BankCard)] as? String {
             return .bankCard(bankCard)
-        } else if let date = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.Date)] as? Int32 {
+        } else if let date = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.Date)] as? Int32 {
             // The displayed string is unused downstream (ChatMessageBubbleItemNode matches `.date(date, _)`).
             return .date(date, "")
         }
@@ -1424,7 +1424,7 @@ public class ChatMessageRichDataBubbleContentNode: ChatMessageBubbleContentNode 
         return (url, nil)
     }
 
-    private func currentLoadedWebpage() -> TelegramMediaWebpage? {
+    private func currentLoadedWebpage() -> FlowgramMediaWebpage? {
         return nil   // V2 V0: media items are placeholders; no inline webpage resolution.
     }
 

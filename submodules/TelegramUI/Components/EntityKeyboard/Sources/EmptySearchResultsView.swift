@@ -3,8 +3,8 @@ import UIKit
 import Display
 import ComponentFlow
 import AccountContext
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import EmojiStatusComponent
 
 final class EmptySearchResultsView: UIView {
@@ -33,7 +33,7 @@ final class EmptySearchResultsView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
     
-    func update(context: AccountContext, theme: PresentationTheme, useOpaqueTheme: Bool, text: String, file: TelegramMediaFile?, size: CGSize, searchInitiallyHidden: Bool, transition: ComponentTransition) {
+    func update(context: AccountContext, theme: PresentationTheme, useOpaqueTheme: Bool, text: String, file: FlowgramMediaFile?, size: CGSize, searchInitiallyHidden: Bool, transition: ComponentTransition) {
         let titleColor: UIColor
         if useOpaqueTheme {
             titleColor = theme.chat.inputMediaPanel.panelContentOpaqueSearchOverlayColor

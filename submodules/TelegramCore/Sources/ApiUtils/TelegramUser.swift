@@ -1,30 +1,30 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
-func parsedTelegramProfilePhoto(_ photo: Api.UserProfilePhoto) -> [TelegramMediaImageRepresentation] {
-    var representations: [TelegramMediaImageRepresentation] = []
+func parsedFlowgramProfilePhoto(_ photo: Api.UserProfilePhoto) -> [FlowgramMediaImageRepresentation] {
+    var representations: [FlowgramMediaImageRepresentation] = []
     switch photo {
         case let .userProfilePhoto(userProfilePhotoData):
             let (flags, id, strippedThumb, dcId) = (userProfilePhotoData.flags, userProfilePhotoData.photoId, userProfilePhotoData.strippedThumb, userProfilePhotoData.dcId)
             let hasVideo = (flags & (1 << 0)) != 0
             let isPersonal = (flags & (1 << 2)) != 0
             
-            let smallResource: TelegramMediaResource
-            let fullSizeResource: TelegramMediaResource
+            let smallResource: FlowgramMediaResource
+            let fullSizeResource: FlowgramMediaResource
 
             smallResource = CloudPeerPhotoSizeMediaResource(datacenterId: dcId, photoId: id, sizeSpec: .small, volumeId: nil, localId: nil)
             fullSizeResource = CloudPeerPhotoSizeMediaResource(datacenterId: dcId, photoId: id, sizeSpec: .fullSize, volumeId: nil, localId: nil)
 
-            representations.append(TelegramMediaImageRepresentation(dimensions: PixelDimensions(width: 80, height: 80), resource: smallResource, progressiveSizes: [], immediateThumbnailData: strippedThumb?.makeData(), hasVideo: hasVideo, isPersonal: isPersonal))
-            representations.append(TelegramMediaImageRepresentation(dimensions: PixelDimensions(width: 640, height: 640), resource: fullSizeResource, progressiveSizes: [], immediateThumbnailData: strippedThumb?.makeData(), hasVideo: hasVideo, isPersonal: isPersonal))
+            representations.append(FlowgramMediaImageRepresentation(dimensions: PixelDimensions(width: 80, height: 80), resource: smallResource, progressiveSizes: [], immediateThumbnailData: strippedThumb?.makeData(), hasVideo: hasVideo, isPersonal: isPersonal))
+            representations.append(FlowgramMediaImageRepresentation(dimensions: PixelDimensions(width: 640, height: 640), resource: fullSizeResource, progressiveSizes: [], immediateThumbnailData: strippedThumb?.makeData(), hasVideo: hasVideo, isPersonal: isPersonal))
         case .userProfilePhotoEmpty:
             break
     }
     return representations
 }
 
-extension TelegramPeerUsername {
+extension FlowgramPeerUsername {
     init(apiUsername: Api.Username) {
         switch apiUsername {
         case let .username(usernameData):
@@ -49,15 +49,15 @@ extension PeerVerification {
 }
 
 
-extension TelegramUser {
+extension FlowgramUser {
     convenience init(user: Api.User) {
         switch user {
         case let .user(userData):
             let (flags, flags2, id, accessHash, firstName, lastName, username, phone, photo, _, _, restrictionReason, botInlinePlaceholder, _, emojiStatus, usernames, _, color, profileColor, subscriberCount, verificationIconFileId, _) = (userData.flags, userData.flags2, userData.id, userData.accessHash, userData.firstName, userData.lastName, userData.username, userData.phone, userData.photo, userData.status, userData.botInfoVersion, userData.restrictionReason, userData.botInlinePlaceholder, userData.langCode, userData.emojiStatus, userData.usernames, userData.storiesMaxId, userData.color, userData.profileColor, userData.botActiveUsers, userData.botVerificationIcon, userData.sendPaidMessagesStars)
-            let representations: [TelegramMediaImageRepresentation] = photo.flatMap(parsedTelegramProfilePhoto) ?? []
+            let representations: [FlowgramMediaImageRepresentation] = photo.flatMap(parsedFlowgramProfilePhoto) ?? []
             
             let isMin = (flags & (1 << 20)) != 0
-            let accessHashValue = accessHash.flatMap { value -> TelegramPeerAccessHash in
+            let accessHashValue = accessHash.flatMap { value -> FlowgramPeerAccessHash in
                 if isMin {
                     return .genericPublic(value)
                 } else {
@@ -182,30 +182,30 @@ extension TelegramUser {
                 }
             }
             
-            self.init(id: PeerId(namespace: Namespaces.Peer.CloudUser, id: PeerId.Id._internalFromInt64Value(id)), accessHash: accessHashValue, firstName: firstName, lastName: lastName, username: username, phone: phone, photo: representations, botInfo: botInfo, restrictionInfo: restrictionInfo, flags: userFlags, emojiStatus: emojiStatus.flatMap(PeerEmojiStatus.init(apiStatus:)), usernames: usernames?.map(TelegramPeerUsername.init(apiUsername:)) ?? [], storiesHidden: storiesHidden, nameColor: nameColor, backgroundEmojiId: backgroundEmojiId, profileColor: profileColorIndex.flatMap { PeerNameColor(rawValue: $0) }, profileBackgroundEmojiId: profileBackgroundEmojiId, subscriberCount: subscriberCount, verificationIconFileId: verificationIconFileId)
+            self.init(id: PeerId(namespace: Namespaces.Peer.CloudUser, id: PeerId.Id._internalFromInt64Value(id)), accessHash: accessHashValue, firstName: firstName, lastName: lastName, username: username, phone: phone, photo: representations, botInfo: botInfo, restrictionInfo: restrictionInfo, flags: userFlags, emojiStatus: emojiStatus.flatMap(PeerEmojiStatus.init(apiStatus:)), usernames: usernames?.map(FlowgramPeerUsername.init(apiUsername:)) ?? [], storiesHidden: storiesHidden, nameColor: nameColor, backgroundEmojiId: backgroundEmojiId, profileColor: profileColorIndex.flatMap { PeerNameColor(rawValue: $0) }, profileBackgroundEmojiId: profileBackgroundEmojiId, subscriberCount: subscriberCount, verificationIconFileId: verificationIconFileId)
         case let .userEmpty(userEmptyData):
             let id = userEmptyData.id
             self.init(id: PeerId(namespace: Namespaces.Peer.CloudUser, id: PeerId.Id._internalFromInt64Value(id)), accessHash: nil, firstName: nil, lastName: nil, username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: nil, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
         }
     }
     
-    static func merge(_ lhs: TelegramUser?, rhs: Api.User) -> TelegramUser? {
+    static func merge(_ lhs: FlowgramUser?, rhs: Api.User) -> FlowgramUser? {
         switch rhs {
             case let .user(userData):
                 let (flags, _, _, rhsAccessHash, _, _, _, _, photo, _, _, restrictionReason, botInlinePlaceholder, _, emojiStatus, _, _, color, profileColor, subscriberCount, _, _) = (userData.flags, userData.flags2, userData.id, userData.accessHash, userData.firstName, userData.lastName, userData.username, userData.phone, userData.photo, userData.status, userData.botInfoVersion, userData.restrictionReason, userData.botInlinePlaceholder, userData.langCode, userData.emojiStatus, userData.usernames, userData.storiesMaxId, userData.color, userData.profileColor, userData.botActiveUsers, userData.botVerificationIcon, userData.sendPaidMessagesStars)
                 let isMin = (flags & (1 << 20)) != 0
                 if !isMin {
-                    return TelegramUser(user: rhs)
+                    return FlowgramUser(user: rhs)
                 } else {
                     let applyMinPhoto = (flags & (1 << 25)) != 0
                     
-                    let telegramPhoto: [TelegramMediaImageRepresentation]
+                    let flowgramPhoto: [FlowgramMediaImageRepresentation]
                     if let photo = photo, applyMinPhoto {
-                        telegramPhoto = parsedTelegramProfilePhoto(photo)
+                        flowgramPhoto = parsedFlowgramProfilePhoto(photo)
                     } else if let currentPhoto = lhs?.photo {
-                        telegramPhoto = currentPhoto
+                        flowgramPhoto = currentPhoto
                     } else {
-                        telegramPhoto = []
+                        flowgramPhoto = []
                     }
 
                     if let lhs = lhs {
@@ -258,7 +258,7 @@ extension TelegramUser {
                         
                         let restrictionInfo: PeerAccessRestrictionInfo? = restrictionReason.flatMap(PeerAccessRestrictionInfo.init)
                         
-                        let rhsAccessHashValue = rhsAccessHash.flatMap { value -> TelegramPeerAccessHash in
+                        let rhsAccessHashValue = rhsAccessHash.flatMap { value -> FlowgramPeerAccessHash in
                             if isMin {
                                 return .genericPublic(value)
                             } else {
@@ -266,7 +266,7 @@ extension TelegramUser {
                             }
                         }
                         
-                        let accessHash: TelegramPeerAccessHash?
+                        let accessHash: FlowgramPeerAccessHash?
                         if let rhsAccessHashValue = rhsAccessHashValue, case .personal = rhsAccessHashValue {
                             accessHash = rhsAccessHashValue
                         } else {
@@ -313,17 +313,17 @@ extension TelegramUser {
                             }
                         }
                         
-                        return TelegramUser(id: lhs.id, accessHash: accessHash, firstName: lhs.firstName, lastName: lhs.lastName, username: lhs.username, phone: lhs.phone, photo: telegramPhoto, botInfo: botInfo, restrictionInfo: restrictionInfo, flags: userFlags, emojiStatus: emojiStatus.flatMap(PeerEmojiStatus.init(apiStatus:)), usernames: lhs.usernames, storiesHidden: lhs.storiesHidden, nameColor: nameColor, backgroundEmojiId: backgroundEmojiId, profileColor: profileColorIndex.flatMap { PeerNameColor(rawValue: $0) }, profileBackgroundEmojiId: profileBackgroundEmojiId, subscriberCount: subscriberCount, verificationIconFileId: lhs.verificationIconFileId)
+                        return FlowgramUser(id: lhs.id, accessHash: accessHash, firstName: lhs.firstName, lastName: lhs.lastName, username: lhs.username, phone: lhs.phone, photo: flowgramPhoto, botInfo: botInfo, restrictionInfo: restrictionInfo, flags: userFlags, emojiStatus: emojiStatus.flatMap(PeerEmojiStatus.init(apiStatus:)), usernames: lhs.usernames, storiesHidden: lhs.storiesHidden, nameColor: nameColor, backgroundEmojiId: backgroundEmojiId, profileColor: profileColorIndex.flatMap { PeerNameColor(rawValue: $0) }, profileBackgroundEmojiId: profileBackgroundEmojiId, subscriberCount: subscriberCount, verificationIconFileId: lhs.verificationIconFileId)
                     } else {
-                        return TelegramUser(user: rhs)
+                        return FlowgramUser(user: rhs)
                     }
                 }
             case .userEmpty:
-                return TelegramUser(user: rhs)
+                return FlowgramUser(user: rhs)
         }
     }
     
-    static func merge(lhs: TelegramUser?, rhs: TelegramUser) -> TelegramUser {
+    static func merge(lhs: FlowgramUser?, rhs: FlowgramUser) -> FlowgramUser {
         guard let lhs = lhs else {
             return rhs
         }
@@ -353,14 +353,14 @@ extension TelegramUser {
             
             let restrictionInfo: PeerAccessRestrictionInfo? = rhs.restrictionInfo
             
-            let accessHash: TelegramPeerAccessHash?
+            let accessHash: FlowgramPeerAccessHash?
             if let rhsAccessHashValue = rhs.accessHash, case .personal = rhsAccessHashValue {
                 accessHash = rhsAccessHashValue
             } else {
                 accessHash = lhs.accessHash ?? rhs.accessHash
             }
             
-            let photo: [TelegramMediaImageRepresentation]
+            let photo: [FlowgramMediaImageRepresentation]
             if case .genericPublic = rhs.accessHash {
                 photo = lhs.photo
             } else {
@@ -374,7 +374,7 @@ extension TelegramUser {
                 storiesHidden = lhs.storiesHidden
             }
             
-            return TelegramUser(id: lhs.id, accessHash: accessHash, firstName: lhs.firstName, lastName: lhs.lastName, username: lhs.username, phone: lhs.phone, photo: photo, botInfo: botInfo, restrictionInfo: restrictionInfo, flags: userFlags, emojiStatus: emojiStatus, usernames: lhs.usernames, storiesHidden: storiesHidden, nameColor: rhs.nameColor, backgroundEmojiId: rhs.backgroundEmojiId, profileColor: rhs.profileColor, profileBackgroundEmojiId: rhs.profileBackgroundEmojiId, subscriberCount: rhs.subscriberCount, verificationIconFileId: rhs.verificationIconFileId)
+            return FlowgramUser(id: lhs.id, accessHash: accessHash, firstName: lhs.firstName, lastName: lhs.lastName, username: lhs.username, phone: lhs.phone, photo: photo, botInfo: botInfo, restrictionInfo: restrictionInfo, flags: userFlags, emojiStatus: emojiStatus, usernames: lhs.usernames, storiesHidden: storiesHidden, nameColor: rhs.nameColor, backgroundEmojiId: rhs.backgroundEmojiId, profileColor: rhs.profileColor, profileBackgroundEmojiId: rhs.profileBackgroundEmojiId, subscriberCount: rhs.subscriberCount, verificationIconFileId: rhs.verificationIconFileId)
         }
     }
 }

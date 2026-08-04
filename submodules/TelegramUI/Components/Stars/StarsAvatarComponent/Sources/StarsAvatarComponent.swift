@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import ComponentFlow
-import TelegramPresentationData
+import FlowgramPresentationData
 import PhotoResources
 import AvatarNode
 import AccountContext
@@ -21,7 +21,7 @@ public final class StarsAvatarComponent: Component {
     let context: AccountContext
     let theme: PresentationTheme
     let peer: StarsAvatarComponent.Peer?
-    let photo: TelegramMediaWebFile?
+    let photo: FlowgramMediaWebFile?
     let media: [EngineRawMedia]
     let gift: StarGift?
     let backgroundColor: UIColor
@@ -31,7 +31,7 @@ public final class StarsAvatarComponent: Component {
         context: AccountContext,
         theme: PresentationTheme,
         peer: StarsAvatarComponent.Peer?,
-        photo: TelegramMediaWebFile?,
+        photo: FlowgramMediaWebFile?,
         media: [EngineRawMedia],
         gift: StarGift?,
         backgroundColor: UIColor,
@@ -165,7 +165,7 @@ public final class StarsAvatarComponent: Component {
                     self.imageNode = imageNode
                 }
                 
-                if let image = component.media.first as? TelegramMediaImage {
+                if let image = component.media.first as? FlowgramMediaImage {
                     if let imageDimensions = largestImageRepresentation(image.representations)?.dimensions {
                         dimensions = imageDimensions.cgSize.aspectFilled(size)
                     }
@@ -173,7 +173,7 @@ public final class StarsAvatarComponent: Component {
                         imageNode.setSignal(chatMessagePhotoThumbnail(account: component.context.account, userLocation: .other, photoReference: .standalone(media: image), onlyFullSize: false, blurred: false))
                         self.fetchDisposable.add(chatMessagePhotoInteractiveFetched(context: component.context, userLocation: .other, photoReference: .standalone(media: image), displayAtSize: nil, storeToDownloadsPeerId: nil).startStrict())
                     }
-                } else if let file = component.media.first as? TelegramMediaFile {
+                } else if let file = component.media.first as? FlowgramMediaFile {
                     if let videoDimensions = file.dimensions {
                         dimensions = videoDimensions.cgSize.aspectFilled(size)
                     }
@@ -210,7 +210,7 @@ public final class StarsAvatarComponent: Component {
                         self.imageFrameNode = imageFrameNode
                     }
                     
-                    if let image = component.media[1] as? TelegramMediaImage {
+                    if let image = component.media[1] as? FlowgramMediaImage {
                         if let imageDimensions = largestImageRepresentation(image.representations)?.dimensions {
                             secondDimensions = imageDimensions.cgSize.aspectFilled(size)
                         }
@@ -218,7 +218,7 @@ public final class StarsAvatarComponent: Component {
                             secondImageNode.setSignal(chatMessagePhotoThumbnail(account: component.context.account, userLocation: .other, photoReference: .standalone(media: image), onlyFullSize: false, blurred: false))
                             self.fetchDisposable.add(chatMessagePhotoInteractiveFetched(context: component.context, userLocation: .other, photoReference: .standalone(media: image), displayAtSize: nil, storeToDownloadsPeerId: nil).startStrict())
                         }
-                    } else if let file = component.media[1] as? TelegramMediaFile {
+                    } else if let file = component.media[1] as? FlowgramMediaFile {
                         if let videoDimensions = file.dimensions {
                             secondDimensions = videoDimensions.cgSize.aspectFilled(size)
                         }

@@ -5,10 +5,10 @@ import Display
 import AccountContext
 import SwiftSignalKit
 import AVKit
-import TelegramCore
+import FlowgramCore
 
 import UndoUI
-import TelegramPresentationData
+import FlowgramPresentationData
 import PresentationDataUtils
 import LottieAnimationComponent
 import ContextUI
@@ -113,7 +113,7 @@ public final class MediaStreamComponent: CombinedComponent {
             
             let callPeer: Signal<EnginePeer?, NoError>
             if let peerId = call.peerId {
-                callPeer = call.accountContext.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+                callPeer = call.accountContext.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
             } else {
                 callPeer = .single(nil)
             }
@@ -1141,8 +1141,8 @@ public final class MediaStreamComponentController: ViewControllerComponentContai
             }
             
             let _ = (strongSelf.context.engine.data.get(
-                TelegramEngine.EngineData.Item.Peer.Peer(id: peerId),
-                TelegramEngine.EngineData.Item.Peer.ExportedInvitation(id: peerId)
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId),
+                FlowgramEngine.EngineData.Item.Peer.ExportedInvitation(id: peerId)
             )
             |> map { peer, exportedInvitation -> GroupCallInviteLinks? in
                 if let inviteLinks = inviteLinks {
@@ -1184,7 +1184,7 @@ public final class MediaStreamComponentController: ViewControllerComponentContai
             return
         }
         
-        let sharedPeerSignal = self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+        let sharedPeerSignal = self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
         |> mapToSignal { peer -> Signal<EnginePeer, NoError> in
             if let peer {
                 return .single(peer)
@@ -1218,7 +1218,7 @@ public final class MediaStreamComponentController: ViewControllerComponentContai
                     if let strongSelf = self {
                         let _ = (strongSelf.context.engine.data.get(
                             EngineDataList(
-                                peerIds.map(TelegramEngine.EngineData.Item.Peer.Peer.init)
+                                peerIds.map(FlowgramEngine.EngineData.Item.Peer.Peer.init)
                             )
                         )
                         |> deliverOnMainQueue).start(next: { [weak self] peerList in

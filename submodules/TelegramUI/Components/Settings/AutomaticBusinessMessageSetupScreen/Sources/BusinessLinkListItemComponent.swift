@@ -3,10 +3,10 @@ import UIKit
 import Display
 import ComponentFlow
 import ListSectionComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import AppBundle
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import TextNodeWithEntities
 import MultilineTextComponent
 import TextFormat
@@ -16,7 +16,7 @@ final class BusinessLinkListItemComponent: Component {
     let context: AccountContext
     let theme: PresentationTheme
     let strings: PresentationStrings
-    let link: TelegramBusinessChatLinks.Link
+    let link: FlowgramBusinessChatLinks.Link
     let action: () -> Void
     let deleteAction: () -> Void
     let shareAction: () -> Void
@@ -26,7 +26,7 @@ final class BusinessLinkListItemComponent: Component {
         context: AccountContext,
         theme: PresentationTheme,
         strings: PresentationStrings,
-        link: TelegramBusinessChatLinks.Link,
+        link: FlowgramBusinessChatLinks.Link,
         action: @escaping () -> Void,
         deleteAction: @escaping () -> Void,
         shareAction: @escaping () -> Void,

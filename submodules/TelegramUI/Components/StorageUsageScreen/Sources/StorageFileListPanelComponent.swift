@@ -6,12 +6,12 @@ import ComponentFlow
 import SwiftSignalKit
 import ViewControllerComponent
 import ComponentDisplayAdapters
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import EmojiStatusComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import CheckNode
 import AvatarNode
 import PhotoResources
@@ -101,8 +101,8 @@ private let smallExtensionFont = Font.with(size: 12.0, design: .round, weight: .
 private final class FileListItemComponent: Component {
     enum Icon: Equatable {
         case fileExtension(String)
-        case mediaFile(TelegramMediaFile, TelegramMediaImageRepresentation)
-        case mediaImage(TelegramMediaImage, TelegramMediaImageRepresentation)
+        case mediaFile(FlowgramMediaFile, FlowgramMediaImageRepresentation)
+        case mediaImage(FlowgramMediaImage, FlowgramMediaImageRepresentation)
         case audio
 
         static func ==(lhs: Icon, rhs: Icon) -> Bool {
@@ -431,7 +431,7 @@ private final class FileListItemComponent: Component {
                 }
             }
             
-            let mediaRepresentation: TelegramMediaImageRepresentation?
+            let mediaRepresentation: FlowgramMediaImageRepresentation?
             switch component.icon {
             case let .mediaFile(_, representation), let .mediaImage(_, representation):
                 mediaRepresentation = representation
@@ -891,7 +891,7 @@ final class StorageFileListPanelComponent: Component {
                     var imageIconValue: FileListItemComponent.Icon?
                     
                     for media in item.message.media {
-                        if let file = media as? TelegramMediaFile {
+                        if let file = media as? FlowgramMediaFile {
                             let isInstantVideo = file.isInstantVideo
                             
                             for attribute in file.attributes {
@@ -982,7 +982,7 @@ final class StorageFileListPanelComponent: Component {
                                     imageIconValue = .mediaFile(file, representation)
                                 }
                             }
-                        } else if let image = media as? TelegramMediaImage {
+                        } else if let image = media as? FlowgramMediaImage {
                             title = environment.strings.Message_Photo
                             
                             if let representation = largestImageRepresentation(image.representations) {

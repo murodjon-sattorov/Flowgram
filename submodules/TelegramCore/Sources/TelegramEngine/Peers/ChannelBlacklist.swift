@@ -1,10 +1,10 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
-func _internal_updateChannelMemberBannedRights(account: Account, peerId: PeerId, memberId: PeerId, rights: TelegramChatBannedRights?) -> Signal<(ChannelParticipant?, RenderedChannelParticipant?, Bool), NoError> {
+func _internal_updateChannelMemberBannedRights(account: Account, peerId: PeerId, memberId: PeerId, rights: FlowgramChatBannedRights?) -> Signal<(ChannelParticipant?, RenderedChannelParticipant?, Bool), NoError> {
     return _internal_fetchChannelParticipant(account: account, peerId: peerId, participantId: memberId)
     |> mapToSignal { currentParticipant -> Signal<(ChannelParticipant?, RenderedChannelParticipant?, Bool), NoError> in
         return account.postbox.transaction { transaction -> Signal<(ChannelParticipant?, RenderedChannelParticipant?, Bool), NoError> in
@@ -105,7 +105,7 @@ func _internal_updateChannelMemberBannedRights(account: Account, peerId: PeerId,
                                     }
                                 }
                                 
-                                if let memberPeer = memberPeer as? TelegramUser, let _ = memberPeer.botInfo {
+                                if let memberPeer = memberPeer as? FlowgramUser, let _ = memberPeer.botInfo {
                                     if isMember != wasMember {
                                         if isMember {
 //                                            var updatedBotInfos = updatedData.botInfos
@@ -148,7 +148,7 @@ func _internal_updateChannelMemberBannedRights(account: Account, peerId: PeerId,
     }
 }
 
-func _internal_updateDefaultChannelMemberBannedRights(account: Account, peerId: PeerId, rights: TelegramChatBannedRights) -> Signal<Never, NoError> {
+func _internal_updateDefaultChannelMemberBannedRights(account: Account, peerId: PeerId, rights: FlowgramChatBannedRights) -> Signal<Never, NoError> {
     return account.postbox.transaction { transaction -> Signal<Never, NoError> in
         guard let peer = transaction.getPeer(peerId), let inputPeer = apiInputPeer(peer), let _ = transaction.getPeer(account.peerId) else {
             return .complete()
@@ -167,11 +167,11 @@ func _internal_updateDefaultChannelMemberBannedRights(account: Account, peerId: 
                 guard let peer = transaction.getPeer(peerId) else {
                     return
                 }
-                if let peer = peer as? TelegramGroup {
+                if let peer = peer as? FlowgramGroup {
                     updatePeersCustom(transaction: transaction, peers: [peer.updateDefaultBannedRights(rights, version: peer.version)], update: { _, updated in
                         return updated
                     })
-                } else if let peer = peer as? TelegramChannel {
+                } else if let peer = peer as? FlowgramChannel {
                     updatePeersCustom(transaction: transaction, peers: [peer.withUpdatedDefaultBannedRights(rights)], update: { _, updated in
                         return updated
                     })

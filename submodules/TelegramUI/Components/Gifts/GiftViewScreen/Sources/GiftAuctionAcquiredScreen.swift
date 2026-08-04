@@ -1,11 +1,11 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import AccountContext
 import ViewControllerComponent
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
 import MultilineTextComponent
@@ -15,7 +15,7 @@ import PlainButtonComponent
 import Markdown
 import BundleIconComponent
 import TextFormat
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import GlassBarButtonComponent
 import GiftItemComponent
 import EdgeEffect

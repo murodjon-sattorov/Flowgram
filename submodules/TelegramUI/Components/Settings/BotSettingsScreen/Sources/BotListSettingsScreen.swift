@@ -1,8 +1,8 @@
 import UIKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import ItemListUI
 import ItemListPeerItem
 import AccountContext
@@ -140,7 +140,7 @@ public func botListSettingsScreen(context: AccountContext) -> ViewController {
     |> distinctUntilChanged
     |> mapToSignal { peerIds -> Signal<[EnginePeer], NoError> in
         return context.engine.data.subscribe(
-            EngineDataList(peerIds.map(TelegramEngine.EngineData.Item.Peer.Peer.init(id:)))
+            EngineDataList(peerIds.map(FlowgramEngine.EngineData.Item.Peer.Peer.init(id:)))
         )
         |> map { peers -> [EnginePeer] in
             return peers.compactMap { $0 }

@@ -3,10 +3,10 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramUIPreferences
-import TelegramPresentationData
+import FlowgramUIPreferences
+import FlowgramPresentationData
 import AvatarNode
 
 private let backgroundCornerRadius: CGFloat = 11.0

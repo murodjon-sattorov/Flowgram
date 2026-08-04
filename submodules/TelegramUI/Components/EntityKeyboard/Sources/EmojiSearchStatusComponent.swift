@@ -3,8 +3,8 @@ import UIKit
 import Display
 import ComponentFlow
 import PagerComponent
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import AnimationCache
 import MultiAnimationRenderer
 import AccountContext

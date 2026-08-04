@@ -1,7 +1,7 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramNotices
+import FlowgramNotices
 
 final class InteractiveChatLinkPreviewsResult {
     let f: (Bool) -> Void
@@ -11,7 +11,7 @@ final class InteractiveChatLinkPreviewsResult {
     }
 }
 
-func interactiveChatLinkPreviewsEnabled(accountManager: AccountManager<TelegramAccountManagerTypes>, displayAlert: @escaping (InteractiveChatLinkPreviewsResult) -> Void) -> Signal<Bool, NoError> {
+func interactiveChatLinkPreviewsEnabled(accountManager: AccountManager<FlowgramAccountManagerTypes>, displayAlert: @escaping (InteractiveChatLinkPreviewsResult) -> Void) -> Signal<Bool, NoError> {
     return ApplicationSpecificNotice.getSecretChatLinkPreviews(accountManager: accountManager)
     |> mapToSignal { value -> Signal<Bool, NoError> in
         if let value = value {

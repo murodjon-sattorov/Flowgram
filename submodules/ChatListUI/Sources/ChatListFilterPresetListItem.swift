@@ -3,10 +3,10 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import ItemListUI
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import AccountContext
 import TextNodeWithEntities
 

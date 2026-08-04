@@ -1,7 +1,7 @@
 import Foundation
 import SwiftSignalKit
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 public func canShareLinkToPeer(peer: EnginePeer) -> Bool {
     var isEnabled = false
@@ -404,7 +404,7 @@ func _internal_joinChatFolderLink(account: Account, slug: String, peerIds: [Engi
             if transaction.getPeerChatListIndex(peerId) == nil {
                 var canJoin = true
                 if let peer = transaction.getPeer(peerId) {
-                    if let channel = peer as? TelegramChannel {
+                    if let channel = peer as? FlowgramChannel {
                         if case .kicked = channel.participationStatus {
                             canJoin = false
                         }

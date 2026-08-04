@@ -3,9 +3,9 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import PresentationDataUtils
 import AccountContext
 import ComponentFlow
@@ -724,7 +724,7 @@ public final class MiniAppListScreen: ViewControllerComponentContainer {
                 return .single([])
             }
             return context.engine.data.get(
-                EngineDataList(peerIds.map(TelegramEngine.EngineData.Item.Peer.Peer.init(id:)))
+                EngineDataList(peerIds.map(FlowgramEngine.EngineData.Item.Peer.Peer.init(id:)))
             )
             |> map { peers -> [EnginePeer] in
                 return peers.compactMap { $0 }

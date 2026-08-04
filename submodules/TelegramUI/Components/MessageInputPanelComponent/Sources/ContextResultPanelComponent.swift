@@ -3,9 +3,9 @@ import UIKit
 import Display
 import ComponentFlow
 import ComponentDisplayAdapters
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import PeerListItemComponent
 
 final class ContextResultPanelComponent: Component {

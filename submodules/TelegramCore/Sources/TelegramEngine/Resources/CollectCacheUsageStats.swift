@@ -490,16 +490,16 @@ func _internal_clearStorage(account: Account, peerIds: Set<EnginePeer.Id>, inclu
 
 private func extractMediaResourceIds(message: Message, resourceIds: inout Set<MediaResourceId>) {
     for media in message.media {
-        if let image = media as? TelegramMediaImage {
+        if let image = media as? FlowgramMediaImage {
             for representation in image.representations {
                 resourceIds.insert(representation.resource.id)
             }
-        } else if let file = media as? TelegramMediaFile {
+        } else if let file = media as? FlowgramMediaFile {
             for representation in file.previewRepresentations {
                 resourceIds.insert(representation.resource.id)
             }
             resourceIds.insert(file.resource.id)
-        } else if let webpage = media as? TelegramMediaWebpage {
+        } else if let webpage = media as? FlowgramMediaWebpage {
             if case let .Loaded(content) = webpage.content {
                 if let image = content.image {
                     for representation in image.representations {
@@ -513,7 +513,7 @@ private func extractMediaResourceIds(message: Message, resourceIds: inout Set<Me
                     resourceIds.insert(file.resource.id)
                 }
             }
-        } else if let game = media as? TelegramMediaGame {
+        } else if let game = media as? FlowgramMediaGame {
             if let image = game.image {
                 for representation in image.representations {
                     resourceIds.insert(representation.resource.id)
@@ -598,11 +598,11 @@ func _internal_reindexCacheInBackground(account: Account, lowImpact: Bool) -> Si
                         continue
                     }
                     
-                    if let image = media as? TelegramMediaImage {
+                    if let image = media as? FlowgramMediaImage {
                         for representation in image.representations {
                             processResource(mediaMessages, representation.resource, .image)
                         }
-                    } else if let file = media as? TelegramMediaFile {
+                    } else if let file = media as? FlowgramMediaFile {
                         for representation in file.previewRepresentations {
                             processResource(mediaMessages, representation.resource, MediaResourceUserContentType(file: file))
                         }
@@ -613,7 +613,7 @@ func _internal_reindexCacheInBackground(account: Account, lowImpact: Bool) -> Si
                             }
                             processResource(mediaMessages, alternativeRepresentation.resource, MediaResourceUserContentType(file: file))
                         }
-                    } else if let webpage = media as? TelegramMediaWebpage {
+                    } else if let webpage = media as? FlowgramMediaWebpage {
                         if case let .Loaded(content) = webpage.content {
                             if let image = content.image {
                                 for representation in image.representations {
@@ -627,7 +627,7 @@ func _internal_reindexCacheInBackground(account: Account, lowImpact: Bool) -> Si
                                 processResource(mediaMessages, file.resource, MediaResourceUserContentType(file: file))
                             }
                         }
-                    } else if let game = media as? TelegramMediaGame {
+                    } else if let game = media as? FlowgramMediaGame {
                         if let image = game.image {
                             for representation in image.representations {
                                 processResource(mediaMessages, representation.resource, .image)
@@ -741,9 +741,9 @@ func _internal_collectCacheUsageStats(account: Account, peerId: PeerId? = nil, a
                                                 continue
                                             }
                                             var category: PeerCacheUsageCategory?
-                                            if let _ = mediaItem as? TelegramMediaImage {
+                                            if let _ = mediaItem as? FlowgramMediaImage {
                                                 category = .image
-                                            } else if let mediaItem = mediaItem as? TelegramMediaFile {
+                                            } else if let mediaItem = mediaItem as? FlowgramMediaFile {
                                                 if mediaItem.isMusic || mediaItem.isVoice {
                                                     category = .audio
                                                 } else if mediaItem.isVideo {

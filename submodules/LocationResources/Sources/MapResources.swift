@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import Display
-import TelegramCore
+import FlowgramCore
 import MapKit
 import SwiftSignalKit
 
@@ -88,7 +88,7 @@ private func fetchMapSnapshotResource(resource: MapSnapshotMediaResource) -> Sig
     }
 }
 
-public func chatMapSnapshotData(engine: TelegramEngine, resource: MapSnapshotMediaResource) -> Signal<Data?, NoError> {
+public func chatMapSnapshotData(engine: FlowgramEngine, resource: MapSnapshotMediaResource) -> Signal<Data?, NoError> {
     return Signal<Data?, NoError> { subscriber in
         let dataDisposable = engine.resources.custom(
             id: resource.id.stringRepresentation,
@@ -108,7 +108,7 @@ public func chatMapSnapshotData(engine: TelegramEngine, resource: MapSnapshotMed
     }
 }
 
-public func chatMapSnapshotImage(engine: TelegramEngine, resource: MapSnapshotMediaResource) -> Signal<(TransformImageArguments) -> DrawingContext?, NoError> {
+public func chatMapSnapshotImage(engine: FlowgramEngine, resource: MapSnapshotMediaResource) -> Signal<(TransformImageArguments) -> DrawingContext?, NoError> {
     let signal = chatMapSnapshotData(engine: engine, resource: resource)
     
     return signal |> map { fullSizeData in

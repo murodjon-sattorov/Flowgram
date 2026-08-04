@@ -1,6 +1,6 @@
 import Foundation
-import TelegramCore
-import TelegramVoip
+import FlowgramCore
+import FlowgramVoip
 import SwiftSignalKit
 
 protocol ScreencastContext: AnyObject {

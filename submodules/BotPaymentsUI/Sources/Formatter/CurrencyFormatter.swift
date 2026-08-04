@@ -7,7 +7,7 @@
 
 import Foundation
 
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 // MARK: - Currency protocols
 

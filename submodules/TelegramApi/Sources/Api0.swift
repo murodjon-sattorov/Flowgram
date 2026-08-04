@@ -1686,7 +1686,7 @@ public extension Api {
         if let parser = parsers[signature] {
             return parser(reader)
         } else {
-            telegramApiLog("Type constructor \(String(UInt32(bitPattern: signature), radix: 16, uppercase: false)) not found")
+            flowgramApiLog("Type constructor \(String(UInt32(bitPattern: signature), radix: 16, uppercase: false)) not found")
             return nil
         }
     }

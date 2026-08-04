@@ -1,5 +1,5 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 
 struct ChatSearchState: Equatable {
     let query: String

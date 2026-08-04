@@ -1,17 +1,17 @@
 import Foundation
 import ReplayKit
 import CoreVideo
-import TelegramVoip
+import FlowgramVoip
 import SwiftSignalKit
 import BuildConfig
 import BroadcastUploadHelpers
 import AudioToolbox
-import TelegramCore
+import FlowgramCore
 import CoreMedia
 import AVFoundation
 
 private func rootPathForBasePath(_ appGroupPath: String) -> String {
-    return appGroupPath + "/telegram-data"
+    return appGroupPath + "/flowgram-data"
 }
 
 private protocol BroadcastUploadImpl: AnyObject {

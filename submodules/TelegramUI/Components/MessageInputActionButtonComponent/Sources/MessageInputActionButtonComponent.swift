@@ -3,10 +3,10 @@ import UIKit
 import Display
 import ComponentFlow
 import AppBundle
-import TelegramCore
+import FlowgramCore
 import ChatTextInputMediaRecordingButton
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import ChatPresentationInterfaceState
 import MoreHeaderButton
 import ContextUI
@@ -148,7 +148,7 @@ public final class MessageInputActionButtonComponent: Component {
         case attach
         case forward
         case more
-        case like(reaction: MessageReaction.Reaction?, file: TelegramMediaFile?, animationFileId: Int64?)
+        case like(reaction: MessageReaction.Reaction?, file: FlowgramMediaFile?, animationFileId: Int64?)
         case repost
         case captionUp
         case captionDown

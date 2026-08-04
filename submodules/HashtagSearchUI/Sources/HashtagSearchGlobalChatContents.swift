@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 
 final class HashtagSearchGlobalChatContents: ChatCustomContentsProtocol {
@@ -190,7 +190,7 @@ final class HashtagSearchGlobalChatContents: ChatCustomContentsProtocol {
         
     }
     
-    func businessLinkUpdate(message: String, entities: [TelegramCore.MessageTextEntity], title: String?) {
+    func businessLinkUpdate(message: String, entities: [FlowgramCore.MessageTextEntity], title: String?) {
         
     }
     

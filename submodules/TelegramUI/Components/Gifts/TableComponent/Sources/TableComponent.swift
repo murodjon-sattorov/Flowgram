@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import ComponentFlow
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import MultilineTextComponent
 
 public final class TableComponent: CombinedComponent {

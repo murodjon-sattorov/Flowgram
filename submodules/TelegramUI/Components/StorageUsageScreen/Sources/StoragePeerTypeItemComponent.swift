@@ -6,12 +6,12 @@ import ComponentFlow
 import SwiftSignalKit
 import ViewControllerComponent
 import ComponentDisplayAdapters
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import EmojiStatusComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import CheckNode
 
 final class StoragePeerTypeItemComponent: Component {

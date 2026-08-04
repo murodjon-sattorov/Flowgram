@@ -248,9 +248,9 @@ public extension EngineConfiguration.Links {
     }
 }
 
-public extension TelegramEngine.EngineData.Item {
+public extension FlowgramEngine.EngineData.Item {
     enum Configuration {
-        public struct App: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct App: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = AppConfiguration
 
             public init() {
@@ -271,7 +271,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct Limits: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct Limits: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = EngineConfiguration.Limits
 
             public init() {
@@ -292,7 +292,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct UserLimits: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct UserLimits: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = EngineConfiguration.UserLimits
             
             fileprivate let isPremium: Bool
@@ -315,7 +315,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct SuggestedLocalization: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct SuggestedLocalization: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = SuggestedLocalizationEntry?
             
             public init() {
@@ -336,7 +336,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
 
-        public struct SearchBots: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct SearchBots: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = EngineConfiguration.SearchBots
             
             public init() {
@@ -357,7 +357,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct ApplicationSpecificPreference: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct ApplicationSpecificPreference: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = PreferencesEntry?
             
             private let itemKey: ValueBoxKey
@@ -380,7 +380,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct ContentSettings: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct ContentSettings: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = EngineContentSettings
             
             public init() {
@@ -401,7 +401,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct LocalizationList: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct LocalizationList: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = LocalizationListState
             
             public init() {
@@ -422,7 +422,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct PremiumPromo: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct PremiumPromo: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = PremiumPromoConfiguration
             
             public init() {
@@ -443,7 +443,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct GlobalAutoremoveTimeout: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct GlobalAutoremoveTimeout: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = Int32?
             
             public init() {
@@ -464,7 +464,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct Links: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct Links: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = EngineConfiguration.Links
             
             public init() {
@@ -485,7 +485,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct GlobalPrivacy: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct GlobalPrivacy: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = GlobalPrivacySettings
             
             public init() {
@@ -506,7 +506,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct StoryConfigurationState: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct StoryConfigurationState: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = Stories.ConfigurationState
             
             public init() {
@@ -527,7 +527,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct AudioTranscriptionTrial: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct AudioTranscriptionTrial: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = AudioTranscription.TrialState
             
             public init() {
@@ -548,7 +548,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct AvailableColorOptions: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct AvailableColorOptions: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = EngineAvailableColorOptions
             
             public let scope: PeerColorsScope
@@ -580,8 +580,8 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct ContactsSettings: TelegramEngineDataItem, PostboxViewDataItem {
-            public typealias Result = TelegramCore.ContactsSettings
+        public struct ContactsSettings: FlowgramEngineDataItem, PostboxViewDataItem {
+            public typealias Result = FlowgramCore.ContactsSettings
 
             public init() {
             }
@@ -594,14 +594,14 @@ public extension TelegramEngine.EngineData.Item {
                 guard let view = view as? PreferencesView else {
                     preconditionFailure()
                 }
-                guard let value = view.values[PreferencesKeys.contactsSettings]?.get(TelegramCore.ContactsSettings.self) else {
-                    return TelegramCore.ContactsSettings.defaultSettings
+                guard let value = view.values[PreferencesKeys.contactsSettings]?.get(FlowgramCore.ContactsSettings.self) else {
+                    return FlowgramCore.ContactsSettings.defaultSettings
                 }
                 return value
             }
         }
 
-        public struct EmojiGame: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct EmojiGame: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = EmojiGameInfo
 
             public init() {

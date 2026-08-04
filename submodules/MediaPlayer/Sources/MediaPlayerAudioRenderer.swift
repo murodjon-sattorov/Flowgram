@@ -2,8 +2,8 @@ import Foundation
 import SwiftSignalKit
 import CoreMedia
 import AVFoundation
-import TelegramCore
-import TelegramAudio
+import FlowgramCore
+import FlowgramAudio
 
 private enum AudioPlayerRendererState {
     case paused

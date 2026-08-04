@@ -11,10 +11,10 @@ swift_library(
     ],
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/AccountContext",
-        "//submodules/TelegramUIPreferences",
-        "//submodules/TelegramCallsUI",
+        "//submodules/FlowgramUIPreferences",
+        "//submodules/FlowgramCallsUI",
         "//submodules/Display",
         "//submodules/UndoUI",
     ],

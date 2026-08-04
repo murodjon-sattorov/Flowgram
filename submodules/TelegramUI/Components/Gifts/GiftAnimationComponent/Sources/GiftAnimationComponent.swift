@@ -2,8 +2,8 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AppBundle
 import AccountContext
 import EmojiTextAttachmentView
@@ -12,14 +12,14 @@ import TextFormat
 public final class GiftAnimationComponent: Component {
     let context: AccountContext
     let theme: PresentationTheme
-    let file: TelegramMediaFile?
+    let file: FlowgramMediaFile?
     let still: Bool
     let size: CGSize?
     
     public init(
         context: AccountContext,
         theme: PresentationTheme,
-        file: TelegramMediaFile?,
+        file: FlowgramMediaFile?,
         still: Bool = false,
         size: CGSize? = nil
     ) {

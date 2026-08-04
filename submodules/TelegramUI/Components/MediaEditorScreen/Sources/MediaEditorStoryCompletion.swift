@@ -3,7 +3,7 @@ import UIKit
 import Display
 import AVFoundation
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import TextFormat
 import Photos
 import MediaEditor
@@ -113,7 +113,7 @@ extension MediaEditorScreenImpl {
             mediaAreas = self.initialMediaAreas ?? []
         }
         
-        var stickers: [TelegramMediaFile] = []
+        var stickers: [FlowgramMediaFile] = []
         for entity in codableEntities {
             switch entity {
             case let .sticker(stickerEntity):
@@ -639,7 +639,7 @@ extension MediaEditorScreenImpl {
         let itemMediaEditor = setupMediaEditorForItem(item: item)
             
         var mediaAreas: [MediaArea] = []
-        var stickers: [TelegramMediaFile] = []
+        var stickers: [FlowgramMediaFile] = []
         
         if let entities = item.values?.entities {
             for entity in entities {
@@ -748,7 +748,7 @@ extension MediaEditorScreenImpl {
         caption = convertMarkdownToAttributes(caption)
         
         var mediaAreas: [MediaArea] = []
-        var stickers: [TelegramMediaFile] = []
+        var stickers: [FlowgramMediaFile] = []
         
         if let entities = item.values?.entities {
             for entity in entities {
@@ -849,7 +849,7 @@ extension MediaEditorScreenImpl {
         )
     }
 
-    private func extractStickersFromEntity(_ entity: CodableDrawingEntity, into stickers: inout [TelegramMediaFile]) {
+    private func extractStickersFromEntity(_ entity: CodableDrawingEntity, into stickers: inout [FlowgramMediaFile]) {
         switch entity {
         case let .sticker(stickerEntity):
             if case let .file(file, fileType) = stickerEntity.content, case .sticker = fileType {
@@ -868,7 +868,7 @@ extension MediaEditorScreenImpl {
         }
     }
 
-    private func createEmptyResult(randomId: Int64, music: TelegramMediaFile? = nil) -> MediaEditorScreenImpl.Result {
+    private func createEmptyResult(randomId: Int64, music: FlowgramMediaFile? = nil) -> MediaEditorScreenImpl.Result {
         let emptyImage = UIImage()
         return MediaEditorScreenImpl.Result(
             media: .image(

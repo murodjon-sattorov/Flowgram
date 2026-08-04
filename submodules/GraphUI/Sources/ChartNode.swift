@@ -5,7 +5,7 @@ import Display
 import AsyncDisplayKit
 import AppBundle
 import GraphCore
-import TelegramPresentationData
+import FlowgramPresentationData
 
 public enum ChartType {
     case lines

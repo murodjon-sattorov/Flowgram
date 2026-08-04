@@ -1,6 +1,6 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 public final class ScheduledRepeatAttribute: Equatable, MessageAttribute {
     public let repeatPeriod: Int32

@@ -3,14 +3,14 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import TextFormat
 import AccountContext
 import WallpaperBackgroundNode
 import ChatControllerInteraction
 import ChatMessageBubbleContentNode
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ChatControllerInteraction
 import ComponentFlow
 import BundleIconComponent

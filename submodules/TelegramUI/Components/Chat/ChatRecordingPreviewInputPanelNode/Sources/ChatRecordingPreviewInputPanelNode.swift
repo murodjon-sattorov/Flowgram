@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import UniversalMediaPlayer
 import AppBundle
 import ContextUI
@@ -15,7 +15,7 @@ import ChatSendButtonRadialStatusNode
 import AudioWaveformNode
 import ChatInputPanelNode
 import TooltipUI
-import TelegramNotices
+import FlowgramNotices
 import ComponentFlow
 import MediaScrubberComponent
 import AnimatedCountLabelNode

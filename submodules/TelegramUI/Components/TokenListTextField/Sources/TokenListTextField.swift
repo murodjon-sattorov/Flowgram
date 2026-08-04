@@ -3,9 +3,9 @@ import UIKit
 import Display
 import ComponentFlow
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import ComponentDisplayAdapters
 
 public final class TokenListTextField: Component {

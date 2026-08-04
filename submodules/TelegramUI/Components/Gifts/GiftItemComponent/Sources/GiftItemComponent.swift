@@ -3,8 +3,8 @@ import UIKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AppBundle
 import AccountContext
 import MultilineTextComponent
@@ -347,7 +347,7 @@ public final class GiftItemComponent: Component {
         private var outlineLayer: SimpleLayer?
         private var outlineRenderState: OutlineRenderState?
         
-        private var animationFile: TelegramMediaFile?
+        private var animationFile: FlowgramMediaFile?
         
         private var disposables = DisposableSet()
         private var fetchedFiles = Set<Int64>()
@@ -529,12 +529,12 @@ public final class GiftItemComponent: Component {
                 self.loadingBackground = nil
             }
             
-            var animationFile: TelegramMediaFile?
+            var animationFile: FlowgramMediaFile?
             var backgroundColor: UIColor?
             var secondBackgroundColor: UIColor?
             var patternColor: UIColor?
-            var patternFile: TelegramMediaFile?
-            var files: [Int64: TelegramMediaFile] = [:]
+            var patternFile: FlowgramMediaFile?
+            var files: [Int64: FlowgramMediaFile] = [:]
             
             var animatedBadgeItems: [AnimatedTextComponent.Item] = []
             
@@ -1059,7 +1059,7 @@ public final class GiftItemComponent: Component {
                         bold: MarkdownAttributeSet(font: Font.semibold(11.0), textColor: labelColor),
                         link: MarkdownAttributeSet(font: Font.regular(11.0), textColor: labelColor),
                         linkAttribute: { contents in
-                            return (TelegramTextAttributes.URL, contents)
+                            return (FlowgramTextAttributes.URL, contents)
                         }
                     )
                     let labelText = NSMutableAttributedString(attributedString: parseMarkdownIntoAttributedString(label, attributes: attributes))
@@ -1396,7 +1396,7 @@ public final class GiftItemComponent: Component {
                     bold: MarkdownAttributeSet(font: Font.semibold(11.0), textColor: labelColor),
                     link: MarkdownAttributeSet(font: Font.regular(11.0), textColor: labelColor),
                     linkAttribute: { contents in
-                        return (TelegramTextAttributes.URL, contents)
+                        return (FlowgramTextAttributes.URL, contents)
                     }
                 )
                 let dateTimeFormat = component.context.sharedContext.currentPresentationData.with { $0 }.dateTimeFormat

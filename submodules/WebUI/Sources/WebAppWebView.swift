@@ -3,7 +3,7 @@ import UIKit
 import Display
 import WebKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 
 private let findActiveElementY = """
 function getOffset(el) {
@@ -46,11 +46,11 @@ private func jsStringLiteral(_ value: String) -> String {
 private func eventProxySource() -> String {
     return """
     (function() {
-        var TelegramWebviewProxyProto = function() {};
-        TelegramWebviewProxyProto.prototype.postEvent = function(eventName, eventData) {
+        var FlowgramWebviewProxyProto = function() {};
+        FlowgramWebviewProxyProto.prototype.postEvent = function(eventName, eventData) {
             window.webkit.messageHandlers.performAction.postMessage({'eventName': eventName, 'eventData': eventData});
         };
-        window.TelegramWebviewProxy = new TelegramWebviewProxyProto();
+        window.FlowgramWebviewProxy = new FlowgramWebviewProxyProto();
     })();
     """
 }
@@ -61,11 +61,11 @@ private func securedEventProxySource(trustedOrigin: String) -> String {
         if (window.location.origin !== \(jsStringLiteral(trustedOrigin))) {
             return;
         }
-        var TelegramWebviewProxyProto = function() {};
-        TelegramWebviewProxyProto.prototype.postEvent = function(eventName, eventData) {
+        var FlowgramWebviewProxyProto = function() {};
+        FlowgramWebviewProxyProto.prototype.postEvent = function(eventName, eventData) {
             window.webkit.messageHandlers.performAction.postMessage({'eventName': eventName, 'eventData': eventData});
         };
-        window.TelegramWebviewProxy = new TelegramWebviewProxyProto();
+        window.FlowgramWebviewProxy = new FlowgramWebviewProxyProto();
     })();
     """
 }
@@ -138,20 +138,20 @@ final class WebAppWebView: WKWebView {
                 
         if #available(iOS 17.0, *) {
             var uuid: UUID?
-            if let current = UserDefaults.standard.object(forKey: "TelegramWebStoreUUID_\(account.id.int64)") as? String {
+            if let current = UserDefaults.standard.object(forKey: "FlowgramWebStoreUUID_\(account.id.int64)") as? String {
                 uuid = UUID(uuidString: current)!
             } else {
                 let mainAccountId: Int64
-                if let current = UserDefaults.standard.object(forKey: "TelegramWebStoreMainAccountId") as? Int64 {
+                if let current = UserDefaults.standard.object(forKey: "FlowgramWebStoreMainAccountId") as? Int64 {
                     mainAccountId = current
                 } else {
                     mainAccountId = account.id.int64
-                    UserDefaults.standard.set(mainAccountId, forKey: "TelegramWebStoreMainAccountId")
+                    UserDefaults.standard.set(mainAccountId, forKey: "FlowgramWebStoreMainAccountId")
                 }
                 
                 if account.id.int64 != mainAccountId {
                     uuid = UUID()
-                    UserDefaults.standard.set(uuid!.uuidString, forKey: "TelegramWebStoreUUID_\(account.id.int64)")
+                    UserDefaults.standard.set(uuid!.uuidString, forKey: "FlowgramWebStoreUUID_\(account.id.int64)")
                 }
             }
             
@@ -296,7 +296,7 @@ final class WebAppWebView: WKWebView {
                 return
             }
         }
-        let script = "window.TelegramGameProxy && window.TelegramGameProxy.receiveEvent && window.TelegramGameProxy.receiveEvent(\"\(name)\", \(data ?? "null"))"
+        let script = "window.FlowgramGameProxy && window.FlowgramGameProxy.receiveEvent && window.FlowgramGameProxy.receiveEvent(\"\(name)\", \(data ?? "null"))"
         self.evaluateJavaScript(script, completionHandler: { _, _ in
         })
     }

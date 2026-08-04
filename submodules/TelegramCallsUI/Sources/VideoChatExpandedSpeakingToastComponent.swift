@@ -4,9 +4,9 @@ import Display
 import ComponentFlow
 import MultilineTextComponent
 import AvatarNode
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import Markdown
 import TextFormat
 

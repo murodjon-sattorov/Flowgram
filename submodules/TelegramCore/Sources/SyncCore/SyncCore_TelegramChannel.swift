@@ -2,7 +2,7 @@ import Postbox
 import FlatBuffers
 import FlatSerialization
 
-public enum TelegramChannelParticipationStatus: Int32 {
+public enum FlowgramChannelParticipationStatus: Int32 {
     case member = 0
     case left = 1
     case kicked = 2
@@ -21,7 +21,7 @@ public enum TelegramChannelParticipationStatus: Int32 {
     }
 }
 
-public struct TelegramChannelBroadcastFlags: OptionSet {
+public struct FlowgramChannelBroadcastFlags: OptionSet {
     public var rawValue: Int32
     
     public init() {
@@ -32,25 +32,25 @@ public struct TelegramChannelBroadcastFlags: OptionSet {
         self.rawValue = rawValue
     }
     
-    public static let messagesShouldHaveSignatures = TelegramChannelBroadcastFlags(rawValue: 1 << 0)
-    public static let hasDiscussionGroup = TelegramChannelBroadcastFlags(rawValue: 1 << 1)
-    public static let messagesShouldHaveProfiles = TelegramChannelBroadcastFlags(rawValue: 1 << 2)
-    public static let hasMonoforum = TelegramChannelBroadcastFlags(rawValue: 1 << 3)
+    public static let messagesShouldHaveSignatures = FlowgramChannelBroadcastFlags(rawValue: 1 << 0)
+    public static let hasDiscussionGroup = FlowgramChannelBroadcastFlags(rawValue: 1 << 1)
+    public static let messagesShouldHaveProfiles = FlowgramChannelBroadcastFlags(rawValue: 1 << 2)
+    public static let hasMonoforum = FlowgramChannelBroadcastFlags(rawValue: 1 << 3)
 }
 
-public struct TelegramChannelBroadcastInfo: Equatable {
-    public let flags: TelegramChannelBroadcastFlags
+public struct FlowgramChannelBroadcastInfo: Equatable {
+    public let flags: FlowgramChannelBroadcastFlags
     
-    public init(flags: TelegramChannelBroadcastFlags) {
+    public init(flags: FlowgramChannelBroadcastFlags) {
         self.flags = flags
     }
     
-    public static func ==(lhs: TelegramChannelBroadcastInfo, rhs: TelegramChannelBroadcastInfo) -> Bool {
+    public static func ==(lhs: FlowgramChannelBroadcastInfo, rhs: FlowgramChannelBroadcastInfo) -> Bool {
         return lhs.flags == rhs.flags
     }
 }
 
-public struct TelegramChannelGroupFlags: OptionSet {
+public struct FlowgramChannelGroupFlags: OptionSet {
     public var rawValue: Int32
     
     public init() {
@@ -60,26 +60,26 @@ public struct TelegramChannelGroupFlags: OptionSet {
     public init(rawValue: Int32) {
         self.rawValue = rawValue
     }
-    public static let slowModeEnabled = TelegramChannelGroupFlags(rawValue: 1 << 0)
+    public static let slowModeEnabled = FlowgramChannelGroupFlags(rawValue: 1 << 0)
 }
 
-public struct TelegramChannelGroupInfo: Equatable {
-    public let flags: TelegramChannelGroupFlags
+public struct FlowgramChannelGroupInfo: Equatable {
+    public let flags: FlowgramChannelGroupFlags
     
-    public init(flags: TelegramChannelGroupFlags) {
+    public init(flags: FlowgramChannelGroupFlags) {
         self.flags = flags
     }
 
-    public static func ==(lhs: TelegramChannelGroupInfo, rhs: TelegramChannelGroupInfo) -> Bool {
+    public static func ==(lhs: FlowgramChannelGroupInfo, rhs: FlowgramChannelGroupInfo) -> Bool {
         return lhs.flags == rhs.flags
     }
 }
 
-public enum TelegramChannelInfo: Equatable {
-    case broadcast(TelegramChannelBroadcastInfo)
-    case group(TelegramChannelGroupInfo)
+public enum FlowgramChannelInfo: Equatable {
+    case broadcast(FlowgramChannelBroadcastInfo)
+    case group(FlowgramChannelGroupInfo)
     
-    public static func ==(lhs: TelegramChannelInfo, rhs: TelegramChannelInfo) -> Bool {
+    public static func ==(lhs: FlowgramChannelInfo, rhs: FlowgramChannelInfo) -> Bool {
         switch lhs {
             case let .broadcast(lhsInfo):
                 switch rhs {
@@ -109,57 +109,57 @@ public enum TelegramChannelInfo: Equatable {
         }
     }
     
-    fileprivate static func decode(decoder: PostboxDecoder) -> TelegramChannelInfo {
+    fileprivate static func decode(decoder: PostboxDecoder) -> FlowgramChannelInfo {
         let type: Int32 = decoder.decodeInt32ForKey("i.t", orElse: 0)
         if type == 0 {
-            return .broadcast(TelegramChannelBroadcastInfo(flags: TelegramChannelBroadcastFlags(rawValue: decoder.decodeInt32ForKey("i.f", orElse: 0))))
+            return .broadcast(FlowgramChannelBroadcastInfo(flags: FlowgramChannelBroadcastFlags(rawValue: decoder.decodeInt32ForKey("i.f", orElse: 0))))
         } else {
-            return .group(TelegramChannelGroupInfo(flags: TelegramChannelGroupFlags(rawValue: decoder.decodeInt32ForKey("i.f", orElse: 0))))
+            return .group(FlowgramChannelGroupInfo(flags: FlowgramChannelGroupFlags(rawValue: decoder.decodeInt32ForKey("i.f", orElse: 0))))
         }
     }
     
-    public init(flatBuffersObject: TelegramCore_TelegramChannelInfo) throws {
+    public init(flatBuffersObject: FlowgramCore_FlowgramChannelInfo) throws {
         switch flatBuffersObject.valueType {
-        case .telegramchannelinfoBroadcast:
-            guard let value = flatBuffersObject.value(type: TelegramCore_TelegramChannelInfo_Broadcast.self) else {
+        case .flowgramchannelinfoBroadcast:
+            guard let value = flatBuffersObject.value(type: FlowgramCore_FlowgramChannelInfo_Broadcast.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
-            self = .broadcast(TelegramChannelBroadcastInfo(flags: TelegramChannelBroadcastFlags(rawValue: value.flags)))
-        case .telegramchannelinfoGroup:
-            guard let value = flatBuffersObject.value(type: TelegramCore_TelegramChannelInfo_Group.self) else {
+            self = .broadcast(FlowgramChannelBroadcastInfo(flags: FlowgramChannelBroadcastFlags(rawValue: value.flags)))
+        case .flowgramchannelinfoGroup:
+            guard let value = flatBuffersObject.value(type: FlowgramCore_FlowgramChannelInfo_Group.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
-            self = .group(TelegramChannelGroupInfo(flags: TelegramChannelGroupFlags(rawValue: value.flags)))
+            self = .group(FlowgramChannelGroupInfo(flags: FlowgramChannelGroupFlags(rawValue: value.flags)))
         case .none_:
             throw FlatBuffersError.missingRequiredField()
         }
     }
     
     public func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
-        let valueType: TelegramCore_TelegramChannelInfo_Value
+        let valueType: FlowgramCore_FlowgramChannelInfo_Value
         let valueOffset: Offset
         
         switch self {
         case let .broadcast(info):
-            valueType = .telegramchannelinfoBroadcast
-            let start = TelegramCore_TelegramChannelInfo_Broadcast.startTelegramChannelInfo_Broadcast(&builder)
-            TelegramCore_TelegramChannelInfo_Broadcast.add(flags: info.flags.rawValue, &builder)
-            valueOffset = TelegramCore_TelegramChannelInfo_Broadcast.endTelegramChannelInfo_Broadcast(&builder, start: start)
+            valueType = .flowgramchannelinfoBroadcast
+            let start = FlowgramCore_FlowgramChannelInfo_Broadcast.startFlowgramChannelInfo_Broadcast(&builder)
+            FlowgramCore_FlowgramChannelInfo_Broadcast.add(flags: info.flags.rawValue, &builder)
+            valueOffset = FlowgramCore_FlowgramChannelInfo_Broadcast.endFlowgramChannelInfo_Broadcast(&builder, start: start)
         case let .group(info):
-            valueType = .telegramchannelinfoGroup
-            let start = TelegramCore_TelegramChannelInfo_Group.startTelegramChannelInfo_Group(&builder)
-            TelegramCore_TelegramChannelInfo_Group.add(flags: info.flags.rawValue, &builder)
-            valueOffset = TelegramCore_TelegramChannelInfo_Group.endTelegramChannelInfo_Group(&builder, start: start)
+            valueType = .flowgramchannelinfoGroup
+            let start = FlowgramCore_FlowgramChannelInfo_Group.startFlowgramChannelInfo_Group(&builder)
+            FlowgramCore_FlowgramChannelInfo_Group.add(flags: info.flags.rawValue, &builder)
+            valueOffset = FlowgramCore_FlowgramChannelInfo_Group.endFlowgramChannelInfo_Group(&builder, start: start)
         }
         
-        let start = TelegramCore_TelegramChannelInfo.startTelegramChannelInfo(&builder)
-        TelegramCore_TelegramChannelInfo.add(valueType: valueType, &builder)
-        TelegramCore_TelegramChannelInfo.add(value: valueOffset, &builder)
-        return TelegramCore_TelegramChannelInfo.endTelegramChannelInfo(&builder, start: start)
+        let start = FlowgramCore_FlowgramChannelInfo.startFlowgramChannelInfo(&builder)
+        FlowgramCore_FlowgramChannelInfo.add(valueType: valueType, &builder)
+        FlowgramCore_FlowgramChannelInfo.add(value: valueOffset, &builder)
+        return FlowgramCore_FlowgramChannelInfo.endFlowgramChannelInfo(&builder, start: start)
     }
 }
 
-public struct TelegramChannelFlags: OptionSet {
+public struct FlowgramChannelFlags: OptionSet {
     public var rawValue: Int32
     
     public init() {
@@ -170,39 +170,39 @@ public struct TelegramChannelFlags: OptionSet {
         self.rawValue = rawValue
     }
     
-    public static let isVerified = TelegramChannelFlags(rawValue: 1 << 0)
-    public static let isCreator = TelegramChannelFlags(rawValue: 1 << 1)
-    public static let isScam = TelegramChannelFlags(rawValue: 1 << 2)
-    public static let hasGeo = TelegramChannelFlags(rawValue: 1 << 3)
-    public static let hasVoiceChat = TelegramChannelFlags(rawValue: 1 << 4)
-    public static let hasActiveVoiceChat = TelegramChannelFlags(rawValue: 1 << 5)
-    public static let isFake = TelegramChannelFlags(rawValue: 1 << 6)
-    public static let isGigagroup = TelegramChannelFlags(rawValue: 1 << 7)
-    public static let copyProtectionEnabled = TelegramChannelFlags(rawValue: 1 << 8)
-    public static let joinToSend = TelegramChannelFlags(rawValue: 1 << 9)
-    public static let requestToJoin = TelegramChannelFlags(rawValue: 1 << 10)
-    public static let isForum = TelegramChannelFlags(rawValue: 1 << 11)
-    public static let autoTranslateEnabled = TelegramChannelFlags(rawValue: 1 << 12)
-    public static let isMonoforum = TelegramChannelFlags(rawValue: 1 << 13)
-    public static let displayForumAsTabs = TelegramChannelFlags(rawValue: 1 << 14)
+    public static let isVerified = FlowgramChannelFlags(rawValue: 1 << 0)
+    public static let isCreator = FlowgramChannelFlags(rawValue: 1 << 1)
+    public static let isScam = FlowgramChannelFlags(rawValue: 1 << 2)
+    public static let hasGeo = FlowgramChannelFlags(rawValue: 1 << 3)
+    public static let hasVoiceChat = FlowgramChannelFlags(rawValue: 1 << 4)
+    public static let hasActiveVoiceChat = FlowgramChannelFlags(rawValue: 1 << 5)
+    public static let isFake = FlowgramChannelFlags(rawValue: 1 << 6)
+    public static let isGigagroup = FlowgramChannelFlags(rawValue: 1 << 7)
+    public static let copyProtectionEnabled = FlowgramChannelFlags(rawValue: 1 << 8)
+    public static let joinToSend = FlowgramChannelFlags(rawValue: 1 << 9)
+    public static let requestToJoin = FlowgramChannelFlags(rawValue: 1 << 10)
+    public static let isForum = FlowgramChannelFlags(rawValue: 1 << 11)
+    public static let autoTranslateEnabled = FlowgramChannelFlags(rawValue: 1 << 12)
+    public static let isMonoforum = FlowgramChannelFlags(rawValue: 1 << 13)
+    public static let displayForumAsTabs = FlowgramChannelFlags(rawValue: 1 << 14)
 }
 
-public final class TelegramChannel: Peer, Equatable {
+public final class FlowgramChannel: Peer, Equatable {
     public let id: PeerId
-    public let accessHash: TelegramPeerAccessHash?
+    public let accessHash: FlowgramPeerAccessHash?
     public let title: String
     public let username: String?
-    public let photo: [TelegramMediaImageRepresentation]
+    public let photo: [FlowgramMediaImageRepresentation]
     public let creationDate: Int32
     public let version: Int32
-    public let participationStatus: TelegramChannelParticipationStatus
-    public let info: TelegramChannelInfo
-    public let flags: TelegramChannelFlags
+    public let participationStatus: FlowgramChannelParticipationStatus
+    public let info: FlowgramChannelInfo
+    public let flags: FlowgramChannelFlags
     public let restrictionInfo: PeerAccessRestrictionInfo?
-    public let adminRights: TelegramChatAdminRights?
-    public let bannedRights: TelegramChatBannedRights?
-    public let defaultBannedRights: TelegramChatBannedRights?
-    public let usernames: [TelegramPeerUsername]
+    public let adminRights: FlowgramChatAdminRights?
+    public let bannedRights: FlowgramChatBannedRights?
+    public let defaultBannedRights: FlowgramChatBannedRights?
+    public let usernames: [FlowgramPeerUsername]
     public let storiesHidden: Bool?
     public let nameColor: PeerNameColor?
     public let backgroundEmojiId: Int64?
@@ -276,20 +276,20 @@ public final class TelegramChannel: Peer, Equatable {
     
     public init(
         id: PeerId,
-        accessHash: TelegramPeerAccessHash?,
+        accessHash: FlowgramPeerAccessHash?,
         title: String,
         username: String?,
-        photo: [TelegramMediaImageRepresentation],
+        photo: [FlowgramMediaImageRepresentation],
         creationDate: Int32,
         version: Int32,
-        participationStatus: TelegramChannelParticipationStatus,
-        info: TelegramChannelInfo,
-        flags: TelegramChannelFlags,
+        participationStatus: FlowgramChannelParticipationStatus,
+        info: FlowgramChannelInfo,
+        flags: FlowgramChannelFlags,
         restrictionInfo: PeerAccessRestrictionInfo?,
-        adminRights: TelegramChatAdminRights?,
-        bannedRights: TelegramChatBannedRights?,
-        defaultBannedRights: TelegramChatBannedRights?,
-        usernames: [TelegramPeerUsername],
+        adminRights: FlowgramChatAdminRights?,
+        bannedRights: FlowgramChatBannedRights?,
+        defaultBannedRights: FlowgramChatBannedRights?,
+        usernames: [FlowgramPeerUsername],
         storiesHidden: Bool?,
         nameColor: PeerNameColor?,
         backgroundEmojiId: Int64?,
@@ -348,13 +348,13 @@ public final class TelegramChannel: Peer, Equatable {
         self.photo = decoder.decodeObjectArrayForKey("ph")
         self.creationDate = decoder.decodeInt32ForKey("d", orElse: 0)
         self.version = decoder.decodeInt32ForKey("v", orElse: 0)
-        self.participationStatus = TelegramChannelParticipationStatus(rawValue: decoder.decodeInt32ForKey("ps", orElse: 0))
-        self.info = TelegramChannelInfo.decode(decoder: decoder)
-        self.flags = TelegramChannelFlags(rawValue: decoder.decodeInt32ForKey("fl", orElse: 0))
+        self.participationStatus = FlowgramChannelParticipationStatus(rawValue: decoder.decodeInt32ForKey("ps", orElse: 0))
+        self.info = FlowgramChannelInfo.decode(decoder: decoder)
+        self.flags = FlowgramChannelFlags(rawValue: decoder.decodeInt32ForKey("fl", orElse: 0))
         self.restrictionInfo = decoder.decodeObjectForKey("ri") as? PeerAccessRestrictionInfo
-        self.adminRights = decoder.decodeObjectForKey("ar", decoder: { TelegramChatAdminRights(decoder: $0) }) as? TelegramChatAdminRights
-        self.bannedRights = decoder.decodeObjectForKey("br", decoder: { TelegramChatBannedRights(decoder: $0) }) as? TelegramChatBannedRights
-        self.defaultBannedRights = decoder.decodeObjectForKey("dbr", decoder: { TelegramChatBannedRights(decoder: $0) }) as? TelegramChatBannedRights
+        self.adminRights = decoder.decodeObjectForKey("ar", decoder: { FlowgramChatAdminRights(decoder: $0) }) as? FlowgramChatAdminRights
+        self.bannedRights = decoder.decodeObjectForKey("br", decoder: { FlowgramChatBannedRights(decoder: $0) }) as? FlowgramChatBannedRights
+        self.defaultBannedRights = decoder.decodeObjectForKey("dbr", decoder: { FlowgramChatBannedRights(decoder: $0) }) as? FlowgramChatBannedRights
         self.usernames = decoder.decodeObjectArrayForKey("uns")
         self.storiesHidden = decoder.decodeOptionalBoolForKey("sth")
         self.nameColor = decoder.decodeOptionalInt32ForKey("nclr").flatMap { PeerNameColor(rawValue: $0) }
@@ -485,14 +485,14 @@ public final class TelegramChannel: Peer, Equatable {
     }
     
     public func isEqual(_ other: Peer) -> Bool {
-        guard let other = other as? TelegramChannel else {
+        guard let other = other as? FlowgramChannel else {
             return false
         }
         
         return self == other
     }
 
-    public static func ==(lhs: TelegramChannel, rhs: TelegramChannel) -> Bool {
+    public static func ==(lhs: FlowgramChannel, rhs: FlowgramChannel) -> Bool {
         if lhs.id != rhs.id || lhs.accessHash != rhs.accessHash || lhs.title != rhs.title || lhs.username != rhs.username || lhs.photo != rhs.photo {
             return false
         }
@@ -555,87 +555,87 @@ public final class TelegramChannel: Peer, Equatable {
         return true
     }
     
-    public func withUpdatedAddressName(_ addressName: String?) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: addressName, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedAddressName(_ addressName: String?) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: addressName, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedAddressNames(_ addressNames: [TelegramPeerUsername]) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: addressNames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedAddressNames(_ addressNames: [FlowgramPeerUsername]) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: addressNames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedDefaultBannedRights(_ defaultBannedRights: TelegramChatBannedRights?) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedDefaultBannedRights(_ defaultBannedRights: FlowgramChatBannedRights?) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedFlags(_ flags: TelegramChannelFlags) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedFlags(_ flags: FlowgramChannelFlags) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedInfo(_ info: TelegramChannelInfo) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedInfo(_ info: FlowgramChannelInfo) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedSendPaidMessageStars(_ sendPaidMessageStars: StarsAmount?) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedSendPaidMessageStars(_ sendPaidMessageStars: StarsAmount?) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedStoriesHidden(_ storiesHidden: Bool?) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedStoriesHidden(_ storiesHidden: Bool?) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedNameColor(_ nameColor: PeerNameColor?) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedNameColor(_ nameColor: PeerNameColor?) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedBackgroundEmojiId(_ backgroundEmojiId: Int64?) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedBackgroundEmojiId(_ backgroundEmojiId: Int64?) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedProfileColor(_ profileColor: PeerNameColor?) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedProfileColor(_ profileColor: PeerNameColor?) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedProfileBackgroundEmojiId(_ profileBackgroundEmojiId: Int64?) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedProfileBackgroundEmojiId(_ profileBackgroundEmojiId: Int64?) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedEmojiStatus(_ emojiStatus: PeerEmojiStatus?) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedEmojiStatus(_ emojiStatus: PeerEmojiStatus?) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedApproximateBoostLevel(_ approximateBoostLevel: Int32?) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedApproximateBoostLevel(_ approximateBoostLevel: Int32?) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedSubscriptionUntilDate(_ subscriptionUntilDate: Int32?) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedSubscriptionUntilDate(_ subscriptionUntilDate: Int32?) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: subscriptionUntilDate, verificationIconFileId: self.verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public func withUpdatedVerificationIconFileId(_ verificationIconFileId: Int64?) -> TelegramChannel {
-        return TelegramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
+    public func withUpdatedVerificationIconFileId(_ verificationIconFileId: Int64?) -> FlowgramChannel {
+        return FlowgramChannel(id: self.id, accessHash: self.accessHash, title: self.title, username: self.username, photo: self.photo, creationDate: self.creationDate, version: self.version, participationStatus: self.participationStatus, info: self.info, flags: self.flags, restrictionInfo: self.restrictionInfo, adminRights: self.adminRights, bannedRights: self.bannedRights, defaultBannedRights: self.defaultBannedRights, usernames: self.usernames, storiesHidden: self.storiesHidden, nameColor: self.nameColor, backgroundEmojiId: self.backgroundEmojiId, profileColor: self.profileColor, profileBackgroundEmojiId: self.profileBackgroundEmojiId, emojiStatus: self.emojiStatus, approximateBoostLevel: self.approximateBoostLevel, subscriptionUntilDate: self.subscriptionUntilDate, verificationIconFileId: verificationIconFileId, sendPaidMessageStars: self.sendPaidMessageStars, linkedMonoforumId: self.linkedMonoforumId)
     }
     
-    public init(flatBuffersObject: TelegramCore_TelegramChannel) throws {
+    public init(flatBuffersObject: FlowgramCore_FlowgramChannel) throws {
         self.id = PeerId(flatBuffersObject: flatBuffersObject.id)
-        self.accessHash = try flatBuffersObject.accessHash.flatMap(TelegramPeerAccessHash.init)
+        self.accessHash = try flatBuffersObject.accessHash.flatMap(FlowgramPeerAccessHash.init)
         self.title = flatBuffersObject.title
         self.username = flatBuffersObject.username
-        self.photo = try (0 ..< flatBuffersObject.photoCount).map { try TelegramMediaImageRepresentation(flatBuffersObject: flatBuffersObject.photo(at: $0)!) }
+        self.photo = try (0 ..< flatBuffersObject.photoCount).map { try FlowgramMediaImageRepresentation(flatBuffersObject: flatBuffersObject.photo(at: $0)!) }
         self.creationDate = flatBuffersObject.creationDate
         self.version = flatBuffersObject.version
-        self.participationStatus = TelegramChannelParticipationStatus(rawValue: flatBuffersObject.participationStatus)
+        self.participationStatus = FlowgramChannelParticipationStatus(rawValue: flatBuffersObject.participationStatus)
         
         guard let infoObj = flatBuffersObject.info else {
             throw FlatBuffersError.missingRequiredField()
         }
-        self.info = try TelegramChannelInfo(flatBuffersObject: infoObj)
+        self.info = try FlowgramChannelInfo(flatBuffersObject: infoObj)
         
-        self.flags = TelegramChannelFlags(rawValue: flatBuffersObject.flags)
+        self.flags = FlowgramChannelFlags(rawValue: flatBuffersObject.flags)
         self.restrictionInfo = try flatBuffersObject.restrictionInfo.flatMap { try PeerAccessRestrictionInfo(flatBuffersObject: $0) }
-        self.adminRights = try flatBuffersObject.adminRights.flatMap { try TelegramChatAdminRights(flatBuffersObject: $0) }
-        self.bannedRights = try flatBuffersObject.bannedRights.flatMap { try TelegramChatBannedRights(flatBuffersObject: $0) }
-        self.defaultBannedRights = try flatBuffersObject.defaultBannedRights.map { try TelegramChatBannedRights(flatBuffersObject: $0) }
-        self.usernames = try (0 ..< flatBuffersObject.usernamesCount).map { try TelegramPeerUsername(flatBuffersObject: flatBuffersObject.usernames(at: $0)!) }
+        self.adminRights = try flatBuffersObject.adminRights.flatMap { try FlowgramChatAdminRights(flatBuffersObject: $0) }
+        self.bannedRights = try flatBuffersObject.bannedRights.flatMap { try FlowgramChatBannedRights(flatBuffersObject: $0) }
+        self.defaultBannedRights = try flatBuffersObject.defaultBannedRights.map { try FlowgramChatBannedRights(flatBuffersObject: $0) }
+        self.usernames = try (0 ..< flatBuffersObject.usernamesCount).map { try FlowgramPeerUsername(flatBuffersObject: flatBuffersObject.usernames(at: $0)!) }
         self.storiesHidden = flatBuffersObject.storiesHidden?.value
         self.nameColor = try flatBuffersObject.nameColor.flatMap(PeerNameColor.init(flatBuffersObject:))
         self.backgroundEmojiId = flatBuffersObject.backgroundEmojiId == Int64.min ? nil : flatBuffersObject.backgroundEmojiId
@@ -672,59 +672,59 @@ public final class TelegramChannel: Peer, Equatable {
         let emojiStatusOffset = self.emojiStatus?.encodeToFlatBuffers(builder: &builder)
         let sendPaidMessageStarsOffset = self.sendPaidMessageStars?.encodeToFlatBuffers(builder: &builder)
         
-        let start = TelegramCore_TelegramChannel.startTelegramChannel(&builder)
+        let start = FlowgramCore_FlowgramChannel.startFlowgramChannel(&builder)
         
-        TelegramCore_TelegramChannel.add(id: self.id.asFlatBuffersObject(), &builder)
+        FlowgramCore_FlowgramChannel.add(id: self.id.asFlatBuffersObject(), &builder)
         if let accessHashOffset {
-            TelegramCore_TelegramChannel.add(accessHash: accessHashOffset, &builder)
+            FlowgramCore_FlowgramChannel.add(accessHash: accessHashOffset, &builder)
         }
-        TelegramCore_TelegramChannel.add(title: titleOffset, &builder)
+        FlowgramCore_FlowgramChannel.add(title: titleOffset, &builder)
         if let usernameOffset {
-            TelegramCore_TelegramChannel.add(username: usernameOffset, &builder)
+            FlowgramCore_FlowgramChannel.add(username: usernameOffset, &builder)
         }
-        TelegramCore_TelegramChannel.addVectorOf(photo: photoOffset, &builder)
-        TelegramCore_TelegramChannel.add(creationDate: self.creationDate, &builder)
-        TelegramCore_TelegramChannel.add(version: self.version, &builder)
-        TelegramCore_TelegramChannel.add(participationStatus: self.participationStatus.rawValue, &builder)
-        TelegramCore_TelegramChannel.add(info: infoOffset, &builder)
-        TelegramCore_TelegramChannel.add(flags: self.flags.rawValue, &builder)
+        FlowgramCore_FlowgramChannel.addVectorOf(photo: photoOffset, &builder)
+        FlowgramCore_FlowgramChannel.add(creationDate: self.creationDate, &builder)
+        FlowgramCore_FlowgramChannel.add(version: self.version, &builder)
+        FlowgramCore_FlowgramChannel.add(participationStatus: self.participationStatus.rawValue, &builder)
+        FlowgramCore_FlowgramChannel.add(info: infoOffset, &builder)
+        FlowgramCore_FlowgramChannel.add(flags: self.flags.rawValue, &builder)
         
         if let restrictionInfoOffset {
-            TelegramCore_TelegramChannel.add(restrictionInfo: restrictionInfoOffset, &builder)
+            FlowgramCore_FlowgramChannel.add(restrictionInfo: restrictionInfoOffset, &builder)
         }
         if let adminRightsOffset {
-            TelegramCore_TelegramChannel.add(adminRights: adminRightsOffset, &builder)
+            FlowgramCore_FlowgramChannel.add(adminRights: adminRightsOffset, &builder)
         }
         if let bannedRightsOffset {
-            TelegramCore_TelegramChannel.add(bannedRights: bannedRightsOffset, &builder)
+            FlowgramCore_FlowgramChannel.add(bannedRights: bannedRightsOffset, &builder)
         }
         if let defaultBannedRightsOffset {
-            TelegramCore_TelegramChannel.add(defaultBannedRights: defaultBannedRightsOffset, &builder)
+            FlowgramCore_FlowgramChannel.add(defaultBannedRights: defaultBannedRightsOffset, &builder)
         }
         
-        TelegramCore_TelegramChannel.addVectorOf(usernames: usernamesOffset, &builder)
+        FlowgramCore_FlowgramChannel.addVectorOf(usernames: usernamesOffset, &builder)
         
         if let storiesHidden = self.storiesHidden {
-            TelegramCore_TelegramChannel.add(storiesHidden: TelegramCore_OptionalBool(value: storiesHidden), &builder)
+            FlowgramCore_FlowgramChannel.add(storiesHidden: FlowgramCore_OptionalBool(value: storiesHidden), &builder)
         }
         if let nameColorOffset {
-            TelegramCore_TelegramChannel.add(nameColor: nameColorOffset, &builder)
+            FlowgramCore_FlowgramChannel.add(nameColor: nameColorOffset, &builder)
         }
-        TelegramCore_TelegramChannel.add(backgroundEmojiId: self.backgroundEmojiId ?? Int64.min, &builder)
+        FlowgramCore_FlowgramChannel.add(backgroundEmojiId: self.backgroundEmojiId ?? Int64.min, &builder)
         if let profileColorOffset {
-            TelegramCore_TelegramChannel.add(profileColor: profileColorOffset, &builder)
+            FlowgramCore_FlowgramChannel.add(profileColor: profileColorOffset, &builder)
         }
-        TelegramCore_TelegramChannel.add(profileBackgroundEmojiId: self.profileBackgroundEmojiId ?? Int64.min, &builder)
+        FlowgramCore_FlowgramChannel.add(profileBackgroundEmojiId: self.profileBackgroundEmojiId ?? Int64.min, &builder)
         if let emojiStatusOffset {
-            TelegramCore_TelegramChannel.add(emojiStatus: emojiStatusOffset, &builder)
+            FlowgramCore_FlowgramChannel.add(emojiStatus: emojiStatusOffset, &builder)
         }
-        TelegramCore_TelegramChannel.add(approximateBoostLevel: self.approximateBoostLevel ?? Int32.min, &builder)
-        TelegramCore_TelegramChannel.add(subscriptionUntilDate: self.subscriptionUntilDate ?? Int32.min, &builder)
-        TelegramCore_TelegramChannel.add(verificationIconFileId: self.verificationIconFileId ?? Int64.min, &builder)
+        FlowgramCore_FlowgramChannel.add(approximateBoostLevel: self.approximateBoostLevel ?? Int32.min, &builder)
+        FlowgramCore_FlowgramChannel.add(subscriptionUntilDate: self.subscriptionUntilDate ?? Int32.min, &builder)
+        FlowgramCore_FlowgramChannel.add(verificationIconFileId: self.verificationIconFileId ?? Int64.min, &builder)
         if let sendPaidMessageStarsOffset {
-            TelegramCore_TelegramChannel.add(sendPaidMessageStars: sendPaidMessageStarsOffset, &builder)
+            FlowgramCore_FlowgramChannel.add(sendPaidMessageStars: sendPaidMessageStarsOffset, &builder)
         }
         
-        return TelegramCore_TelegramChannel.endTelegramChannel(&builder, start: start)
+        return FlowgramCore_FlowgramChannel.endFlowgramChannel(&builder, start: start)
     }
 }

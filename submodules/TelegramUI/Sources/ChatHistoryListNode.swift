@@ -3,9 +3,9 @@ import UIKit
 import SwiftSignalKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import MediaResources
 import AccountContext
 import TemporaryCachedPeerDataManager
@@ -19,7 +19,7 @@ import ChatListUI
 import ComponentFlow
 import ReactionSelectionNode
 import ChatPresentationInterfaceState
-import TelegramNotices
+import FlowgramNotices
 import ChatControllerInteraction
 import TranslateUI
 import ChatHistoryEntry
@@ -362,7 +362,7 @@ private func extractAssociatedData(
     maxReadStoryId: Int32?,
     recommendedChannels: RecommendedChannels?,
     audioTranscriptionTrial: AudioTranscription.TrialState,
-    chatThemes: [TelegramTheme],
+    chatThemes: [FlowgramTheme],
     deviceContactsNumbers: Set<String>,
     isInline: Bool,
     showSensitiveContent: Bool,
@@ -398,7 +398,7 @@ private func extractAssociatedData(
         } else if peerId.namespace == Namespaces.Peer.CloudChannel {
             for entry in view.additionalData {
                 if case let .peer(_, value) = entry {
-                    if let channel = value as? TelegramChannel {
+                    if let channel = value as? FlowgramChannel {
                         if case .group = channel.info {
                             automaticMediaDownloadPeerType = .group
                         }
@@ -680,7 +680,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
     
     private var messageReadMetricsTracker: MessageReadMetricsTracker?
     private var messageReadMetricsTrackerDisposable: Disposable?
-    private var messageReadMetricsTrackerPendingMetrics: [TelegramMessageReadMetric] = []
+    private var messageReadMetricsTrackerPendingMetrics: [FlowgramMessageReadMetric] = []
     private var messageReadMetricsTrackerPendingMetricTimer: Foundation.Timer?
     
     public private(set) var hasAnyMessages: Bool = false
@@ -714,14 +714,14 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
     var isSelectionGestureEnabled = true
 
     private var overscrollView: ComponentHostView<Empty>?
-    var nextChannelToRead: (peer: EnginePeer, threadData: (id: Int64, data: MessageHistoryThreadData)?, unreadCount: Int, location: TelegramEngine.NextUnreadChannelLocation)?
+    var nextChannelToRead: (peer: EnginePeer, threadData: (id: Int64, data: MessageHistoryThreadData)?, unreadCount: Int, location: FlowgramEngine.NextUnreadChannelLocation)?
     var offerNextChannelToRead: Bool = false
     var nextChannelToReadDisplayName: Bool = false
     private var currentOverscrollExpandProgress: CGFloat = 0.0
     private var freezeOverscrollControl: Bool = false
     private var freezeOverscrollControlProgress: Bool = false
     private var feedback: HapticFeedback?
-    var openNextChannelToRead: ((EnginePeer, (id: Int64, data: MessageHistoryThreadData)?, TelegramEngine.NextUnreadChannelLocation) -> Void)?
+    var openNextChannelToRead: ((EnginePeer, (id: Int64, data: MessageHistoryThreadData)?, FlowgramEngine.NextUnreadChannelLocation) -> Void)?
     private var contentInsetAnimator: DisplayLinkAnimator?
 
     private let adMessagesContext: AdMessagesHistoryContext?
@@ -834,14 +834,14 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
             } else {
                 if context.sharedContext.immediateExperimentalUISettings.fakeAds {
                     adMessages = context.engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
                     )
                     |> map { peer -> (interPostInterval: Int32?, messages: [Message], startDelay: Int32?, betweenDelay: Int32?) in
                         let fakeAdMessages: [Message] = (0 ..< 10).map { i -> Message in
                             var attributes: [MessageAttribute] = []
                             
                             let mappedMessageType: AdMessageAttribute.MessageType = .sponsored
-                            attributes.append(AdMessageAttribute(opaqueId: "fake_ad_\(i)".data(using: .utf8)!, messageType: mappedMessageType, url: "t.me/telegram", buttonText: "VIEW", sponsorInfo: nil, additionalInfo: nil, canReport: false, hasContentMedia: false, minDisplayDuration: nil, maxDisplayDuration: nil))
+                            attributes.append(AdMessageAttribute(opaqueId: "fake_ad_\(i)".data(using: .utf8)!, messageType: mappedMessageType, url: "t.me/flowgram", buttonText: "VIEW", sponsorInfo: nil, additionalInfo: nil, canReport: false, hasContentMedia: false, minDisplayDuration: nil, maxDisplayDuration: nil))
                             
                             var messagePeers = SimpleDictionary<PeerId, Peer>()
                             
@@ -849,7 +849,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                                 messagePeers[peer.id] = peer._asPeer()
                             }
                             
-                            let author: Peer = TelegramChannel(
+                            let author: Peer = FlowgramChannel(
                                 id: PeerId(namespace: Namespaces.Peer.CloudChannel, id: PeerId.Id._internalFromInt64Value(1)),
                                 accessHash: nil,
                                 title: "Fake Ad",
@@ -858,7 +858,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                                 creationDate: 0,
                                 version: 0,
                                 participationStatus: .left,
-                                info: .broadcast(TelegramChannelBroadcastInfo(flags: [])),
+                                info: .broadcast(FlowgramChannelBroadcastInfo(flags: [])),
                                 flags: [],
                                 restrictionInfo: nil,
                                 adminRights: nil,
@@ -1622,8 +1622,8 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
         let customChannelDiscussionReadState: Signal<MessageId?, NoError>
         if case let .peer(peerId) = chatLocation, peerId.namespace == Namespaces.Peer.CloudChannel {
             customChannelDiscussionReadState = context.engine.data.subscribe(
-                TelegramEngine.EngineData.Item.Peer.LinkedDiscussionPeerId(id: peerId),
-                TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                FlowgramEngine.EngineData.Item.Peer.LinkedDiscussionPeerId(id: peerId),
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
             )
             |> mapToSignal { linkedDiscussionPeerId, peer -> Signal<PeerId?, NoError> in
                 guard case let .channel(peer) = peer, case .broadcast = peer.info else {
@@ -1640,7 +1640,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                     return .single(nil)
                 }
                 
-                return context.engine.data.subscribe(TelegramEngine.EngineData.Item.Messages.PeerReadCounters(id: discussionPeerId))
+                return context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Messages.PeerReadCounters(id: discussionPeerId))
                 |> map { readCounters -> MessageId? in
                     guard let state = readCounters._asReadCounters() else {
                         return nil
@@ -1683,7 +1683,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
         let peerReactionSettings: Signal<EnginePeerCachedInfoItem<PeerReactionSettings>?, NoError>
         if let peerId = chatLocation.peerId {
             peerReactionSettings = self.context.engine.data.subscribe(
-                TelegramEngine.EngineData.Item.Peer.ReactionSettings(id: peerId)
+                FlowgramEngine.EngineData.Item.Peer.ReactionSettings(id: peerId)
             )
             |> map(Optional.init)
         } else {
@@ -1692,10 +1692,10 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
         
         let defaultReaction: Signal<(MessageReaction.Reaction?, Bool), NoError> = combineLatest(
             self.context.engine.data.subscribe(
-                TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId)
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId)
             ),
             peerReactionSettings,
-            self.context.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.reactionSettings))
+            self.context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.reactionSettings))
         )
         |> map { peer, peerReactionSettings, preferencesView -> (MessageReaction.Reaction?, Bool) in
             var areStarsEnabled: Bool = false
@@ -1719,7 +1719,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
             return lhs.0 == rhs.0 && lhs.1 == rhs.1
         })
         
-        let accountPeer = context.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
+        let accountPeer = context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
         |> map { peer -> EnginePeer? in
             return peer
         }
@@ -1755,8 +1755,8 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
         let topicAuthorId: Signal<EnginePeer.Id?, NoError>
         if let peerId = chatLocation.peerId, let threadId = chatLocation.threadId {
             topicAuthorId = context.engine.data.subscribe(
-                TelegramEngine.EngineData.Item.Peer.Peer(id: peerId),
-                TelegramEngine.EngineData.Item.Peer.ThreadData(id: peerId, threadId: threadId)
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId),
+                FlowgramEngine.EngineData.Item.Peer.ThreadData(id: peerId, threadId: threadId)
             )
             |> map { peer, data -> EnginePeer.Id? in
                 guard let peer else {
@@ -1795,7 +1795,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
             self.allAdMessagesPromise.get()
         )
         
-        let contentSettings = self.context.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.ContentSettings())
+        let contentSettings = self.context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.ContentSettings())
         
         let maxReadStoryId: Signal<Int32?, NoError>
         if let peerId = self.chatLocation.peerId, peerId.namespace == Namespaces.Peer.CloudUser {
@@ -1822,7 +1822,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
             recommendedChannels = .single(nil)
         }
         
-        let audioTranscriptionTrial = self.context.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.AudioTranscriptionTrial())
+        let audioTranscriptionTrial = self.context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.AudioTranscriptionTrial())
         
         let chatThemes = self.context.engine.themes.getChatThemes(accountManager: self.context.sharedContext.accountManager)
         
@@ -1838,7 +1838,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
             }
             |> distinctUntilChanged,
             context.engine.data.subscribe(
-                TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId)
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId)
             )
         )
         |> map { setting, peer -> Bool in
@@ -2115,7 +2115,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                         if !isCopyProtectionEnabled {
                             isCopyProtectionEnabled = peer.isCopyProtectionEnabled
                         }
-                        if let channel = peer as? TelegramChannel {
+                        if let channel = peer as? FlowgramChannel {
                             autoTranslate = channel.flags.contains(.autoTranslateEnabled)
                             if let boostLevel = channel.approximateBoostLevel, boostLevel >= premiumConfiguration.minGroupAudioTranscriptionLevel {
                                 audioTranscriptionProvidedByBoost = true
@@ -2390,7 +2390,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                     var hadAd = false
                     for entry in previous.filteredEntries.reversed() {
                         if case let .MessageEntry(message, _, _, _, _, _) = entry {
-                            if let action = message.media.first(where: { $0 is TelegramMediaAction }) as? TelegramMediaAction, case .joinedChannel = action.action {
+                            if let action = message.media.first(where: { $0 is FlowgramMediaAction }) as? FlowgramMediaAction, case .joinedChannel = action.action {
                                 hadJoin = true
                                 break
                             } else if message.adAttribute != nil {
@@ -2403,7 +2403,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                         for entry in processedView.filteredEntries.reversed() {
                             if case let .MessageEntry(message, _, _, _, _, _) = entry {
                                 if message.adAttribute == nil {
-                                    if let action = message.media.first(where: { $0 is TelegramMediaAction }) as? TelegramMediaAction, case .joinedChannel = action.action {
+                                    if let action = message.media.first(where: { $0 is FlowgramMediaAction }) as? FlowgramMediaAction, case .joinedChannel = action.action {
                                         updatedScrollPosition = .index(subject: MessageHistoryScrollToSubject(index: .message(message.index), quote: nil), position: .top(0.0), directionHint: .Up, animated: true, highlight: false, displayLink: false, setupReply: false)
                                     }
                                     break
@@ -2541,7 +2541,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
     }
     
     private func beginPresentationDataManagement(updated: Signal<PresentationData, NoError>) {
-        let appConfiguration = self.context.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration))
+        let appConfiguration = self.context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Configuration.ApplicationSpecificPreference(key: PreferencesKeys.appConfiguration))
         |> take(1)
         |> map { view in
             return view?.get(AppConfiguration.self) ?? .defaultValue
@@ -2864,7 +2864,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                             }
                             if !message.text.isEmpty {
                                 messageIdsToTranslate.append(message.id)
-                            } else if let _ = message.media.first(where: { $0 is TelegramMediaPoll }) {
+                            } else if let _ = message.media.first(where: { $0 is FlowgramMediaPoll }) {
                                 messageIdsToTranslate.append(message.id)
                             } else if let audioTranscription = message.attributes.first(where: { $0 is AudioTranscriptionMessageAttribute }) as? AudioTranscriptionMessageAttribute, !audioTranscription.text.isEmpty && !audioTranscription.isPending {
                                 messageIdsToTranslate.append(message.id)
@@ -2918,7 +2918,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                     
                     switch historyView.filteredEntries[i] {
                     case let .MessageEntry(message, _, _, _, _, _):
-                        if let author = message.author as? TelegramUser {
+                        if let author = message.author as? FlowgramUser {
                             peerIdsWithRefreshStories.append(author.id)
                         }
                         
@@ -2963,19 +2963,19 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                         }
                         
                         for media in message.effectiveMedia {
-                            if let _ = media as? TelegramMediaUnsupported {
+                            if let _ = media as? FlowgramMediaUnsupported {
                                 contentRequiredValidation = true
-                            } else if message.flags.contains(.Incoming), let media = media as? TelegramMediaMap, let liveBroadcastingTimeout = media.liveBroadcastingTimeout {
+                            } else if message.flags.contains(.Incoming), let media = media as? FlowgramMediaMap, let liveBroadcastingTimeout = media.liveBroadcastingTimeout {
                                 let timestamp = Int32(CFAbsoluteTimeGetCurrent() + kCFAbsoluteTimeIntervalSince1970)
                                 if liveBroadcastingTimeout == liveLocationIndefinitePeriod || message.timestamp + liveBroadcastingTimeout > timestamp {
                                     messageIdsWithLiveLocation.append(message.id)
                                 }
-                            } else if let telegramFile = media as? TelegramMediaFile {
-                                if telegramFile.isAnimatedSticker, (message.id.peerId.namespace == Namespaces.Peer.SecretChat || !telegramFile.previewRepresentations.isEmpty), let size = telegramFile.size, size > 0 && size <= 128 * 1024 {
+                            } else if let flowgramFile = media as? FlowgramMediaFile {
+                                if flowgramFile.isAnimatedSticker, (message.id.peerId.namespace == Namespaces.Peer.SecretChat || !flowgramFile.previewRepresentations.isEmpty), let size = flowgramFile.size, size > 0 && size <= 128 * 1024 {
                                     if message.id.peerId.namespace == Namespaces.Peer.SecretChat {
-                                        if telegramFile.fileId.namespace == Namespaces.Media.CloudFile {
+                                        if flowgramFile.fileId.namespace == Namespaces.Media.CloudFile {
                                             var isValidated = false
-                                            attributes: for attribute in telegramFile.attributes {
+                                            attributes: for attribute in flowgramFile.attributes {
                                                 if case .hintIsValidated = attribute {
                                                     isValidated = true
                                                     break attributes
@@ -2988,23 +2988,23 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                                         }
                                     }
                                 }
-                                downloadableResourceIds.append((message.id, telegramFile.resource.id.stringRepresentation))
-                            } else if let image = media as? TelegramMediaImage {
+                                downloadableResourceIds.append((message.id, flowgramFile.resource.id.stringRepresentation))
+                            } else if let image = media as? FlowgramMediaImage {
                                 if let representation = image.representations.last {
                                     downloadableResourceIds.append((message.id, representation.resource.id.stringRepresentation))
                                 }
-                            } else if let invoice = media as? TelegramMediaInvoice, let extendedMedia = invoice.extendedMedia, case .preview = extendedMedia {
+                            } else if let invoice = media as? FlowgramMediaInvoice, let extendedMedia = invoice.extendedMedia, case .preview = extendedMedia {
                                 messageIdsWithInactiveExtendedMedia.insert(message.id)
-                                if invoice.version != TelegramMediaInvoice.lastVersion {
+                                if invoice.version != FlowgramMediaInvoice.lastVersion {
                                     contentRequiredValidation = true
                                 }
-                            } else if let paidContent = media as? TelegramMediaPaidContent, let extendedMedia = paidContent.extendedMedia.first, case .preview = extendedMedia {
+                            } else if let paidContent = media as? FlowgramMediaPaidContent, let extendedMedia = paidContent.extendedMedia.first, case .preview = extendedMedia {
                                 messageIdsWithInactiveExtendedMedia.insert(message.id)
-                            } else if let _ = media as? TelegramMediaStory {
+                            } else if let _ = media as? FlowgramMediaStory {
                                 storiesRequiredValidation = true
-                            } else if let webpage = media as? TelegramMediaWebpage, case let .Loaded(content) = webpage.content, let _ = content.story {
+                            } else if let webpage = media as? FlowgramMediaWebpage, case let .Loaded(content) = webpage.content, let _ = content.story {
                                 storiesRequiredValidation = true
-                            } else if let poll = media as? TelegramMediaPoll {
+                            } else if let poll = media as? FlowgramMediaPoll {
                                 if poll.results.hasUnseenVotes == true {
                                     hasUnseenReactionsOrPollVotes = true
                                 }
@@ -3041,7 +3041,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                             allVisibleAnchorMessageIds.append((message.id, nodeIndex))
                         }
                     case let .MessageGroupEntry(_, messages, _):
-                        if let author = messages.first?.0.author as? TelegramUser {
+                        if let author = messages.first?.0.author as? FlowgramUser {
                             peerIdsWithRefreshStories.append(author.id)
                         }
                         
@@ -3058,13 +3058,13 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                                 }
                             }
                             for media in message.media {
-                                if let telegramFile = media as? TelegramMediaFile {
-                                    downloadableResourceIds.append((message.id, telegramFile.resource.id.stringRepresentation))
-                                } else if let image = media as? TelegramMediaImage {
+                                if let flowgramFile = media as? FlowgramMediaFile {
+                                    downloadableResourceIds.append((message.id, flowgramFile.resource.id.stringRepresentation))
+                                } else if let image = media as? FlowgramMediaImage {
                                     if let representation = image.representations.last {
                                         downloadableResourceIds.append((message.id, representation.resource.id.stringRepresentation))
                                     }
-                                } else if let poll = media as? TelegramMediaPoll {
+                                } else if let poll = media as? FlowgramMediaPoll {
                                     if poll.results.hasUnseenVotes == true {
                                         hasUnseenReactionsOrPollVotes = true
                                     }
@@ -3177,7 +3177,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
             }
             
             func addMediaToPrefetch(_ message: Message, _ media: Media, _ messages: inout [(Message, Media)]) -> Bool {
-                if media is TelegramMediaImage || media is TelegramMediaFile {
+                if media is FlowgramMediaImage || media is FlowgramMediaFile {
                     messages.append((message, media))
                 }
                 if messages.count >= 3 {
@@ -3483,10 +3483,10 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
         guard let historyView = self.historyView?.originalView else {
             return
         }
-        var channelPeer: TelegramChannel?
+        var channelPeer: FlowgramChannel?
         for entry in historyView.additionalData {
             if case let .peer(_, value) = entry {
-                if let channel = value as? TelegramChannel, case .broadcast = channel.info {
+                if let channel = value as? FlowgramChannel, case .broadcast = channel.info {
                     channelPeer = channel
                 }
             }
@@ -3797,7 +3797,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                 if let firstEntry = transition.historyView.originalView.entries.first {
                     var isPeerJoined = false
                     for media in firstEntry.message.media {
-                        if let action = media as? TelegramMediaAction, action.action == .peerJoined {
+                        if let action = media as? FlowgramMediaAction, action.action == .peerJoined {
                             isPeerJoined = true
                             break
                         }
@@ -4149,7 +4149,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                         } else if let firstEntry = historyView.originalView.entries.first {
                             var emptyType = ChatHistoryNodeLoadState.EmptyType.generic
                             for media in firstEntry.message.media {
-                                if let action = media as? TelegramMediaAction {
+                                if let action = media as? FlowgramMediaAction {
                                     if action.action == .peerJoined {
                                         emptyType = .joined
                                         break
@@ -4171,7 +4171,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                                         case let .message(id, messages) where id == replyThreadMessage.effectiveTopId:
                                             if let message = messages.first {
                                                 for media in message.media {
-                                                    if let action = media as? TelegramMediaAction {
+                                                    if let action = media as? FlowgramMediaAction {
                                                         if case .topicCreated = action.action {
                                                             emptyType = .topic
                                                             break
@@ -4527,8 +4527,8 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                     }
                 }
             case let .custom(fileId):
-                if let itemFile = item.message.associatedMedia[MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)] as? TelegramMediaFile {
-                    let itemFile = TelegramMediaFile.Accessor(itemFile)
+                if let itemFile = item.message.associatedMedia[MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)] as? FlowgramMediaFile {
+                    let itemFile = FlowgramMediaFile.Accessor(itemFile)
                     reactionItem = ReactionItem(
                         reaction: ReactionItem.Reaction(rawValue: updatedReaction),
                         appearAnimation: itemFile,
@@ -5025,7 +5025,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
                         if state.selecting != isSelected {
                             let messageIds = messages.filter { message -> Bool in
                                 for media in message.media {
-                                    if media is TelegramMediaAction {
+                                    if media is FlowgramMediaAction {
                                         return false
                                     }
                                 }
@@ -5090,7 +5090,7 @@ public final class ChatHistoryListNodeImpl: ListViewImpl, ChatHistoryNode, ChatH
     
     func voicePlaylistItemChanged(_ previousItem: SharedMediaPlaylistItem?, _ currentItem: SharedMediaPlaylistItem?) -> Void {
         if let currentItemId = currentItem?.id as? PeerMessagesMediaPlaylistItemId {
-            if let source = currentItem?.playbackData?.source, case let .telegramFile(_, _, isViewOnce) = source, isViewOnce {
+            if let source = currentItem?.playbackData?.source, case let .flowgramFile(_, _, isViewOnce) = source, isViewOnce {
                 self.currentlyPlayingMessageIdPromise.set(.single(nil))
             } else {
                 let isVideo = currentItem?.playbackData?.type == .instantVideo

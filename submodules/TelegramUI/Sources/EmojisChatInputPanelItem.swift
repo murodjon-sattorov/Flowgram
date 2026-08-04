@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AnimationCache
 import MultiAnimationRenderer
 import EmojiTextAttachmentView
@@ -16,14 +16,14 @@ final class EmojisChatInputPanelItem: ListViewItem {
     fileprivate let theme: PresentationTheme
     fileprivate let symbol: String
     fileprivate let text: String
-    let file: TelegramMediaFile?
+    let file: FlowgramMediaFile?
     fileprivate let animationCache: AnimationCache
     fileprivate let animationRenderer: MultiAnimationRenderer
-    private let emojiSelected: (String, TelegramMediaFile?) -> Void
+    private let emojiSelected: (String, FlowgramMediaFile?) -> Void
     
     let selectable: Bool = true
     
-    public init(context: AccountContext, theme: PresentationTheme, symbol: String, text: String, file: TelegramMediaFile?, animationCache: AnimationCache, animationRenderer: MultiAnimationRenderer, emojiSelected: @escaping (String, TelegramMediaFile?) -> Void) {
+    public init(context: AccountContext, theme: PresentationTheme, symbol: String, text: String, file: FlowgramMediaFile?, animationCache: AnimationCache, animationRenderer: MultiAnimationRenderer, emojiSelected: @escaping (String, FlowgramMediaFile?) -> Void) {
         self.context = context
         self.theme = theme
         self.symbol = symbol

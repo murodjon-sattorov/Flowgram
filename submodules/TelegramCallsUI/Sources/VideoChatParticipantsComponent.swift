@@ -2,12 +2,12 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import PlainButtonComponent
 import SwiftSignalKit
 import MultilineTextComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import PeerListItemComponent
 import ContextUI
 import CallScreen

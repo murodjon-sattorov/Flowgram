@@ -4,7 +4,7 @@ import Display
 import ComponentFlow
 import SwiftSignalKit
 import WebKit
-import TelegramPresentationData
+import FlowgramPresentationData
 
 final class BrowserContentState: Equatable {
     enum ContentType: Equatable {

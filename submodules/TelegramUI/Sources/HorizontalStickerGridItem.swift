@@ -1,27 +1,27 @@
 import Foundation
 import UIKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AsyncDisplayKit
 import StickerResources
 import AccountContext
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import ShimmerEffect
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 
 final class HorizontalStickerGridItem: GridItem {
     let context: AccountContext
-    let file: TelegramMediaFile
+    let file: FlowgramMediaFile
     let theme: PresentationTheme
     let isPreviewed: (HorizontalStickerGridItem) -> Bool
     let sendSticker: (FileMediaReference, UIView, CGRect) -> Void
     
     let section: GridSection? = nil
     
-    init(context: AccountContext, file: TelegramMediaFile, theme: PresentationTheme, isPreviewed: @escaping (HorizontalStickerGridItem) -> Bool, sendSticker: @escaping (FileMediaReference, UIView, CGRect) -> Void) {
+    init(context: AccountContext, file: FlowgramMediaFile, theme: PresentationTheme, isPreviewed: @escaping (HorizontalStickerGridItem) -> Bool, sendSticker: @escaping (FileMediaReference, UIView, CGRect) -> Void) {
         self.context = context
         self.file = file
         self.theme = theme

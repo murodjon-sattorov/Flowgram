@@ -2,7 +2,7 @@ import Foundation
 import SwiftSignalKit
 import Postbox
 
-public final class TelegramEngine {
+public final class FlowgramEngine {
     public let account: Account
 
     public init(account: Account) {
@@ -94,7 +94,7 @@ public final class TelegramEngine {
     }()
 }
 
-public final class TelegramEngineUnauthorized {
+public final class FlowgramEngineUnauthorized {
     public let account: UnauthorizedAccount
 
     public init(account: UnauthorizedAccount) {
@@ -122,7 +122,7 @@ public final class TelegramEngineUnauthorized {
     }()
 }
 
-public extension TelegramEngineUnauthorized {
+public extension FlowgramEngineUnauthorized {
     final class UnauthorizedResources {
         private let account: UnauthorizedAccount
 
@@ -136,7 +136,7 @@ public extension TelegramEngineUnauthorized {
     }
 }
 
-public enum SomeTelegramEngine {
-    case unauthorized(TelegramEngineUnauthorized)
-    case authorized(TelegramEngine)
+public enum SomeFlowgramEngine {
+    case unauthorized(FlowgramEngineUnauthorized)
+    case authorized(FlowgramEngine)
 }

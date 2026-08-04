@@ -3,9 +3,9 @@ import UIKit
 import Display
 import SwiftSignalKit
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import StickerResources
 import MediaEditor
 

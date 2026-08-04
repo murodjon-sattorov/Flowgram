@@ -3,9 +3,9 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramUIPreferences
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramUIPreferences
+import FlowgramPresentationData
 import ItemListUI
 import PresentationDataUtils
 import ComponentFlow

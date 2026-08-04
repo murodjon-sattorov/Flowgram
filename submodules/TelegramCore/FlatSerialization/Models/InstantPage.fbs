@@ -2,7 +2,7 @@ include "InstantPageBlock.fbs";
 include "MediaId.fbs";
 include "Media.fbs";
 
-namespace TelegramCore;
+namespace FlowgramCore;
 
 table InstantPage {
     blocks:[InstantPageBlock] (id: 0, required);

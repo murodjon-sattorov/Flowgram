@@ -171,10 +171,10 @@ public enum EnginePeer: Equatable {
         }
     }
 
-    case user(TelegramUser)
-    case legacyGroup(TelegramGroup)
-    case channel(TelegramChannel)
-    case secretChat(TelegramSecretChat)
+    case user(FlowgramUser)
+    case legacyGroup(FlowgramGroup)
+    case channel(FlowgramChannel)
+    case secretChat(FlowgramSecretChat)
 
     public static func ==(lhs: EnginePeer, rhs: EnginePeer) -> Bool {
         switch lhs {
@@ -337,7 +337,7 @@ public extension EnginePeer.NotificationSettings.DisplayPreviews {
 }
 
 public extension EnginePeer.NotificationSettings {
-    init(_ notificationSettings: TelegramPeerNotificationSettings) {
+    init(_ notificationSettings: FlowgramPeerNotificationSettings) {
         self.init(
             muteState: MuteState(notificationSettings.muteState),
             messageSound: MessageSound(notificationSettings.messageSound),
@@ -346,8 +346,8 @@ public extension EnginePeer.NotificationSettings {
         )
     }
 
-    func _asNotificationSettings() -> TelegramPeerNotificationSettings {
-        return TelegramPeerNotificationSettings(
+    func _asNotificationSettings() -> FlowgramPeerNotificationSettings {
+        return FlowgramPeerNotificationSettings(
             muteState: self.muteState._asMuteState(),
             messageSound: self.messageSound._asMessageSound(),
             displayPreviews: self.displayPreviews._asDisplayPreviews(),
@@ -369,7 +369,7 @@ public extension EnginePeer.StatusSettings {
 
 public extension EnginePeer.Presence {
     init(_ presence: PeerPresence) {
-        if let presence = presence as? TelegramUserPresence {
+        if let presence = presence as? FlowgramUserPresence {
             let mappedStatus: Status
             switch presence.status {
             case .none:
@@ -390,7 +390,7 @@ public extension EnginePeer.Presence {
         }
     }
 
-    func _asPresence() -> TelegramUserPresence {
+    func _asPresence() -> FlowgramUserPresence {
         let mappedStatus: UserPresenceStatus
         switch self.status {
         case .longTimeAgo:
@@ -404,7 +404,7 @@ public extension EnginePeer.Presence {
         case let .lastMonth(isHidden):
             mappedStatus = .lastMonth(isHidden: isHidden)
         }
-        return TelegramUserPresence(status: mappedStatus, lastActivity: self.lastActivity)
+        return FlowgramUserPresence(status: mappedStatus, lastActivity: self.lastActivity)
     }
 }
 
@@ -458,7 +458,7 @@ public extension EnginePeer {
         return self._asPeer().addressName
     }
     
-    var usernames: [TelegramPeerUsername] {
+    var usernames: [FlowgramPeerUsername] {
         return self._asPeer().usernames
     }
 
@@ -478,15 +478,15 @@ public extension EnginePeer {
         return self._asPeer().displayLetters
     }
 
-    var profileImageRepresentations: [TelegramMediaImageRepresentation] {
+    var profileImageRepresentations: [FlowgramMediaImageRepresentation] {
         return self._asPeer().profileImageRepresentations
     }
 
-    var smallProfileImage: TelegramMediaImageRepresentation? {
+    var smallProfileImage: FlowgramMediaImageRepresentation? {
         return self._asPeer().smallProfileImage
     }
 
-    var largeProfileImage: TelegramMediaImageRepresentation? {
+    var largeProfileImage: FlowgramMediaImageRepresentation? {
         return self._asPeer().largeProfileImage
     }
 
@@ -579,13 +579,13 @@ public extension EnginePeer {
 public extension EnginePeer {
     init(_ peer: Peer) {
         switch peer {
-        case let user as TelegramUser:
+        case let user as FlowgramUser:
             self = .user(user)
-        case let group as TelegramGroup:
+        case let group as FlowgramGroup:
             self = .legacyGroup(group)
-        case let channel as TelegramChannel:
+        case let channel as FlowgramChannel:
             self = .channel(channel)
-        case let secretChat as TelegramSecretChat:
+        case let secretChat as FlowgramSecretChat:
             self = .secretChat(secretChat)
         default:
             preconditionFailure("Unknown peer type")

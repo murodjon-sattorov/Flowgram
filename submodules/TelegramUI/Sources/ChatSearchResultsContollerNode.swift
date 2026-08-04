@@ -4,9 +4,9 @@ import Display
 import AsyncDisplayKit
 import SwiftSignalKit
 import Postbox
-import TelegramCore
-import TelegramPresentationData
-import TelegramStringFormatting
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramStringFormatting
 import MergeLists
 import ChatListUI
 import AccountContext
@@ -216,7 +216,7 @@ class ChatSearchResultsControllerNode: ViewControllerTracingNode, ASScrollViewDe
             
             for message in searchResult.messages {
                 var peer = RenderedPeer(message: message)
-                if let group = message.peers[message.id.peerId] as? TelegramGroup, let migrationReference = group.migrationReference {
+                if let group = message.peers[message.id.peerId] as? FlowgramGroup, let migrationReference = group.migrationReference {
                     if let channelPeer = message.peers[migrationReference.peerId] {
                         peer = RenderedPeer(peer: channelPeer)
                     }
@@ -361,7 +361,7 @@ class ChatSearchResultsControllerNode: ViewControllerTracingNode, ASScrollViewDe
                 
                 for message in updatedResult.messages {
                     var peer = RenderedPeer(message: message)
-                    if let group = message.peers[message.id.peerId] as? TelegramGroup, let migrationReference = group.migrationReference {
+                    if let group = message.peers[message.id.peerId] as? FlowgramGroup, let migrationReference = group.migrationReference {
                         if let channelPeer = message.peers[migrationReference.peerId] {
                             peer = RenderedPeer(peer: channelPeer)
                         }

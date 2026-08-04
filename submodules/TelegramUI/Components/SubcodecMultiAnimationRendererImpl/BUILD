@@ -12,9 +12,9 @@ swift_library(
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/Display:Display",
-        "//submodules/TelegramUI/Components/AnimationCache:AnimationCache",
-        "//submodules/TelegramUI/Components/MultiAnimationRenderer:MultiAnimationRenderer",
-        "//submodules/TelegramUI/Components/SubcodecAnimationCacheImpl:SubcodecAnimationCacheImpl",
+        "//submodules/FlowgramUI/Components/AnimationCache:AnimationCache",
+        "//submodules/FlowgramUI/Components/MultiAnimationRenderer:MultiAnimationRenderer",
+        "//submodules/FlowgramUI/Components/SubcodecAnimationCacheImpl:SubcodecAnimationCacheImpl",
         "//third-party/subcodec:SubcodecObjC",
     ],
     visibility = [

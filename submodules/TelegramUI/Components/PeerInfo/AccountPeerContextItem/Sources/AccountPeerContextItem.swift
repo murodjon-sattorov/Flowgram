@@ -4,8 +4,8 @@ import Display
 import AsyncDisplayKit
 import SwiftSignalKit
 import ComponentFlow
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import PresentationDataUtils
 import ContextUI
 import AvatarNode

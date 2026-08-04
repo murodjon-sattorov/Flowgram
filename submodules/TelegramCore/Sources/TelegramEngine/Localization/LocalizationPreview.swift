@@ -1,7 +1,7 @@
 import Postbox
 import SwiftSignalKit
 import MtProtoKit
-import TelegramApi
+import FlowgramApi
 
 
 public enum RequestLocalizationPreviewError {

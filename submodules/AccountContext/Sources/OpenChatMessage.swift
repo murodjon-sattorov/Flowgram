@@ -1,11 +1,11 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
 import AsyncDisplayKit
 import UniversalMediaPlayer
-import TelegramPresentationData
+import FlowgramPresentationData
 import TextFormat
 
 public enum ChatControllerInteractionOpenMessageMode {

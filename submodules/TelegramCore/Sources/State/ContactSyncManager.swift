@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 
 private func normalizedPhoneNumber(_ value: String) -> String {
@@ -43,7 +43,7 @@ private final class ContactSyncManagerImpl {
     private var operations: [ContactSyncOperation] = []
     
     private var lastContactPresencesRequestTimestamp: Double?
-    private var reimportAttempts: [TelegramDeviceContactImportIdentifier: Double] = [:]
+    private var reimportAttempts: [FlowgramDeviceContactImportIdentifier: Double] = [:]
     
     private let importableContactsDisposable = MetaDisposable()
     private let significantStateUpdateCompletedDisposable = MetaDisposable()
@@ -232,24 +232,24 @@ private final class ContactSyncManagerImpl {
 }
 
 private struct PushDeviceContactsResult {
-    let addedReimportAttempts: [TelegramDeviceContactImportIdentifier: Double]
+    let addedReimportAttempts: [FlowgramDeviceContactImportIdentifier: Double]
 }
 
-private func pushDeviceContacts(accountPeerId: PeerId, postbox: Postbox, network: Network, importableContacts: [DeviceContactNormalizedPhoneNumber: ImportableDeviceContactData], reimportAttempts: [TelegramDeviceContactImportIdentifier: Double]) -> Signal<PushDeviceContactsResult, NoError> {
+private func pushDeviceContacts(accountPeerId: PeerId, postbox: Postbox, network: Network, importableContacts: [DeviceContactNormalizedPhoneNumber: ImportableDeviceContactData], reimportAttempts: [FlowgramDeviceContactImportIdentifier: Double]) -> Signal<PushDeviceContactsResult, NoError> {
     return postbox.transaction { transaction -> Signal<PushDeviceContactsResult, NoError> in
-        var noLongerImportedIdentifiers = Set<TelegramDeviceContactImportIdentifier>()
-        var updatedDataIdentifiers = Set<TelegramDeviceContactImportIdentifier>()
-        var addedIdentifiers = Set<TelegramDeviceContactImportIdentifier>()
-        var retryLaterIdentifiers = Set<TelegramDeviceContactImportIdentifier>()
+        var noLongerImportedIdentifiers = Set<FlowgramDeviceContactImportIdentifier>()
+        var updatedDataIdentifiers = Set<FlowgramDeviceContactImportIdentifier>()
+        var addedIdentifiers = Set<FlowgramDeviceContactImportIdentifier>()
+        var retryLaterIdentifiers = Set<FlowgramDeviceContactImportIdentifier>()
         
-        addedIdentifiers.formUnion(importableContacts.keys.map(TelegramDeviceContactImportIdentifier.phoneNumber))
+        addedIdentifiers.formUnion(importableContacts.keys.map(FlowgramDeviceContactImportIdentifier.phoneNumber))
         transaction.enumerateDeviceContactImportInfoItems({ key, value in
-            if let identifier = TelegramDeviceContactImportIdentifier(key: key) {
+            if let identifier = FlowgramDeviceContactImportIdentifier(key: key) {
                 addedIdentifiers.remove(identifier)
                 switch identifier {
                     case let .phoneNumber(number):
                         if let updatedData = importableContacts[number] {
-                            if let value = value as? TelegramDeviceContactImportedData {
+                            if let value = value as? FlowgramDeviceContactImportedData {
                                 switch value {
                                     case let .imported(data, _, _):
                                         if data != updatedData {
@@ -275,14 +275,14 @@ private func pushDeviceContacts(accountPeerId: PeerId, postbox: Postbox, network
             transaction.setDeviceContactImportInfo(identifier.key, value: nil)
         }
         
-        var orderedPushIdentifiers: [TelegramDeviceContactImportIdentifier] = []
+        var orderedPushIdentifiers: [FlowgramDeviceContactImportIdentifier] = []
         orderedPushIdentifiers.append(contentsOf: addedIdentifiers.sorted())
         orderedPushIdentifiers.append(contentsOf: updatedDataIdentifiers.sorted())
         orderedPushIdentifiers.append(contentsOf: retryLaterIdentifiers.sorted())
         
-        var currentContactDetails: [TelegramDeviceContactImportIdentifier: TelegramUser] = [:]
+        var currentContactDetails: [FlowgramDeviceContactImportIdentifier: FlowgramUser] = [:]
         for peerId in transaction.getContactPeerIds() {
-            if let user = transaction.getPeer(peerId) as? TelegramUser, let phone = user.phone, !phone.isEmpty {
+            if let user = transaction.getPeer(peerId) as? FlowgramUser, let phone = user.phone, !phone.isEmpty {
                 currentContactDetails[.phoneNumber(DeviceContactNormalizedPhoneNumber(rawValue: normalizedPhoneNumber(phone)))] = user
             }
         }
@@ -294,7 +294,7 @@ private func pushDeviceContacts(accountPeerId: PeerId, postbox: Postbox, network
                     if data.localIdentifiers.contains("5DFF1D6F-8C0A-48C9-800D-F4BEC59C0E50") {
                         assert(true)
                     }
-                    transaction.setDeviceContactImportInfo(orderedPushIdentifiers[i].key, value: TelegramDeviceContactImportedData.imported(data: data, importedByCount: 0, peerId: user.id))
+                    transaction.setDeviceContactImportInfo(orderedPushIdentifiers[i].key, value: FlowgramDeviceContactImportedData.imported(data: data, importedByCount: 0, peerId: user.id))
                     orderedPushIdentifiers.remove(at: i)
                     continue outer
                 }
@@ -334,7 +334,7 @@ private func pushDeviceContactData(accountPeerId: PeerId, postbox: Postbox, netw
             }
             |> mapToSignal { result -> Signal<PushDeviceContactsResult, NoError> in
                 return postbox.transaction { transaction -> PushDeviceContactsResult in
-                    var addedReimportAttempts: [TelegramDeviceContactImportIdentifier: Double] = intermediateResult.addedReimportAttempts
+                    var addedReimportAttempts: [FlowgramDeviceContactImportIdentifier: Double] = intermediateResult.addedReimportAttempts
                     if let result = result {
                         var addedContactPeerIds = Set<PeerId>()
                         var retryIndices = Set<Int>()
@@ -367,7 +367,7 @@ private func pushDeviceContactData(accountPeerId: PeerId, postbox: Postbox, netw
                         }
                         let timestamp = CFAbsoluteTimeGetCurrent()
                         for i in 0 ..< batch.count {
-                            let importedData: TelegramDeviceContactImportedData
+                            let importedData: FlowgramDeviceContactImportedData
                             if retryIndices.contains(i) {
                                 importedData = .retryLater
                                 addedReimportAttempts[.phoneNumber(batch[i].0)] = timestamp
@@ -377,7 +377,7 @@ private func pushDeviceContactData(accountPeerId: PeerId, postbox: Postbox, netw
                                 }
                                 importedData = .imported(data: batch[i].1, importedByCount: importedCounts[i] ?? 0, peerId: peerIdByClientId[Int64(i)])
                             }
-                            transaction.setDeviceContactImportInfo(TelegramDeviceContactImportIdentifier.phoneNumber(batch[i].0).key, value: importedData)
+                            transaction.setDeviceContactImportInfo(FlowgramDeviceContactImportIdentifier.phoneNumber(batch[i].0).key, value: importedData)
                         }
                         var contactPeerIds = transaction.getContactPeerIds()
                         contactPeerIds.formUnion(addedContactPeerIds)
@@ -386,7 +386,7 @@ private func pushDeviceContactData(accountPeerId: PeerId, postbox: Postbox, netw
                         let timestamp = CFAbsoluteTimeGetCurrent()
                         for (number, _) in batch {
                             addedReimportAttempts[.phoneNumber(number)] = timestamp
-                            transaction.setDeviceContactImportInfo(TelegramDeviceContactImportIdentifier.phoneNumber(number).key, value: TelegramDeviceContactImportedData.retryLater)
+                            transaction.setDeviceContactImportInfo(FlowgramDeviceContactImportIdentifier.phoneNumber(number).key, value: FlowgramDeviceContactImportedData.retryLater)
                         }
                     }
                     

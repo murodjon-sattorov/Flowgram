@@ -2,14 +2,14 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import StickerResources
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import ContextUI
 import SolidRoundedButtonNode
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import AppBundle
 import ReactionSelectionNode
@@ -39,11 +39,11 @@ public enum StickerPreviewPeekItem: Equatable {
         }
     }
     
-    case pack(TelegramMediaFile)
+    case pack(FlowgramMediaFile)
     case found(FoundStickerItem)
     case portal(PortalView)
     
-    public var file: TelegramMediaFile? {
+    public var file: FlowgramMediaFile? {
         switch self {
         case let .pack(file):
             return file

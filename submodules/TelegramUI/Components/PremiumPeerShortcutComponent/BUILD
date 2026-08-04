@@ -12,12 +12,12 @@ swift_library(
     deps = [
         "//submodules/Display",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramCore",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramCore",
+        "//submodules/FlowgramPresentationData",
         "//submodules/AvatarNode",
         "//submodules/Components/MultilineTextComponent",
         "//submodules/AccountContext",
-        "//submodules/TelegramUI/Components/EmojiTextAttachmentView",
+        "//submodules/FlowgramUI/Components/EmojiTextAttachmentView",
         "//submodules/TextFormat",
     ],
     visibility = [

@@ -9,7 +9,7 @@ load("//build-system/bazel-utils:plist_fragment.bzl",
 )
 
 filegroup(
-    name = "TelegramCallsUIMetalResources",
+    name = "FlowgramCallsUIMetalResources",
     srcs = glob([
         "Resources/**/*.metal",
     ]),
@@ -17,7 +17,7 @@ filegroup(
 )
 
 plist_fragment(
-    name = "TelegramCallsUIBundleInfoPlist",
+    name = "FlowgramCallsUIBundleInfoPlist",
     extension = "plist",
     template =
     """
@@ -26,23 +26,23 @@ plist_fragment(
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleName</key>
-    <string>TelegramCallsUI</string>
+    <string>FlowgramCallsUI</string>
     """
 )
 
 apple_resource_bundle(
-    name = "TelegramCallsUIBundle",
+    name = "FlowgramCallsUIBundle",
     infoplists = [
-        ":TelegramCallsUIBundleInfoPlist",
+        ":FlowgramCallsUIBundleInfoPlist",
     ],
     resources = [
-        ":TelegramCallsUIMetalResources",
+        ":FlowgramCallsUIMetalResources",
     ],
 )
 
 swift_library(
-    name = "TelegramCallsUI",
-    module_name = "TelegramCallsUI",
+    name = "FlowgramCallsUI",
+    module_name = "FlowgramCallsUI",
     srcs = glob([
         "Sources/**/*.swift",
     ]),
@@ -50,25 +50,25 @@ swift_library(
         "-warnings-as-errors",
     ],
     data = [
-        ":TelegramCallsUIBundle",
+        ":FlowgramCallsUIBundle",
     ],
     deps = [
         "//submodules/SSignalKit/SSignalKit",
     	"//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/Display:Display",
-        "//submodules/TelegramPresentationData:TelegramPresentationData",
-        "//submodules/TelegramUIPreferences:TelegramUIPreferences",
+        "//submodules/FlowgramPresentationData:FlowgramPresentationData",
+        "//submodules/FlowgramUIPreferences:FlowgramUIPreferences",
         "//submodules/PhotoResources:PhotoResources",
-        "//submodules/TelegramNotices:TelegramNotices",
+        "//submodules/FlowgramNotices:FlowgramNotices",
         "//submodules/MediaPlayer:UniversalMediaPlayer",
         "//submodules/DeviceAccess:DeviceAccess",
-        "//submodules/TelegramAudio:TelegramAudio",
-        "//submodules/TelegramVoip:TelegramVoip",
+        "//submodules/FlowgramAudio:FlowgramAudio",
+        "//submodules/FlowgramVoip:FlowgramVoip",
         "//submodules/ItemListUI:ItemListUI",
         "//submodules/OverlayStatusController:OverlayStatusController",
         "//submodules/AppBundle:AppBundle",
         "//submodules/PresentationDataUtils:PresentationDataUtils",
-        "//submodules/TelegramCallsUI/CallsEmoji:CallsEmoji",
+        "//submodules/FlowgramCallsUI/CallsEmoji:CallsEmoji",
         "//submodules/SemanticStatusNode:SemanticStatusNode",
         "//submodules/TooltipUI:TooltipUI",
         "//submodules/ItemListPeerItem:ItemListPeerItem",
@@ -104,34 +104,34 @@ swift_library(
         "//submodules/Components/HierarchyTrackingLayer:HierarchyTrackingLayer",
         "//submodules/PeerInfoUI/CreateExternalMediaStreamScreen:CreateExternalMediaStreamScreen",
         "//submodules/PhoneNumberFormat:PhoneNumberFormat",
-        "//submodules/TelegramUI/Components/Calls/CallScreen",
+        "//submodules/FlowgramUI/Components/Calls/CallScreen",
         "//submodules/Components/ComponentDisplayAdapters",
         "//submodules/TinyThumbnail",
         "//submodules/ImageBlur",
         "//submodules/MetalEngine",
-        "//submodules/TelegramUI/Components/Calls/VoiceChatActionButton",
-        "//submodules/TelegramUI/Components/PlainButtonComponent",
-        "//submodules/TelegramUI/Components/LottieComponent",
-        "//submodules/TelegramUI/Components/Stories/PeerListItemComponent",
-        "//submodules/TelegramUI/Components/BackButtonComponent",
+        "//submodules/FlowgramUI/Components/Calls/VoiceChatActionButton",
+        "//submodules/FlowgramUI/Components/PlainButtonComponent",
+        "//submodules/FlowgramUI/Components/LottieComponent",
+        "//submodules/FlowgramUI/Components/Stories/PeerListItemComponent",
+        "//submodules/FlowgramUI/Components/BackButtonComponent",
         "//submodules/Components/BlurredBackgroundComponent",
         "//submodules/DirectMediaImageCache",
         "//submodules/FastBlur",
         "//submodules/InviteLinksUI",
         "//third-party/td:TdBinding",
-        "//submodules/TelegramUI/Components/AnimatedTextComponent",
-        "//submodules/TelegramUI/Components/GlassBackgroundComponent",
+        "//submodules/FlowgramUI/Components/AnimatedTextComponent",
+        "//submodules/FlowgramUI/Components/GlassBackgroundComponent",
         "//submodules/ChatPresentationInterfaceState",
-        "//submodules/TelegramUI/Components/MessageInputPanelComponent",
-        "//submodules/TelegramUI/Components/TextFieldComponent",
+        "//submodules/FlowgramUI/Components/MessageInputPanelComponent",
+        "//submodules/FlowgramUI/Components/TextFieldComponent",
         "//submodules/ReactionSelectionNode",
-        "//submodules/TelegramUI/Components/EntityKeyboard",
-        "//submodules/TelegramUI/Components/EdgeEffect",
+        "//submodules/FlowgramUI/Components/EntityKeyboard",
+        "//submodules/FlowgramUI/Components/EdgeEffect",
         "//submodules/PremiumUI",
-        "//submodules/TelegramUI/Components/Calls/VideoChatMicButtonComponent",
-        "//submodules/TelegramUI/Components/AlertComponent",
-        "//submodules/TelegramUI/Components/AlertComponent/AlertInputFieldComponent",
-        "//submodules/TelegramUI/Components/GlassControls",
+        "//submodules/FlowgramUI/Components/Calls/VideoChatMicButtonComponent",
+        "//submodules/FlowgramUI/Components/AlertComponent",
+        "//submodules/FlowgramUI/Components/AlertComponent/AlertInputFieldComponent",
+        "//submodules/FlowgramUI/Components/GlassControls",
     ],
     visibility = [
         "//visibility:public",

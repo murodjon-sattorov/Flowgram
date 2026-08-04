@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 
@@ -58,7 +58,7 @@ public enum UpdateNameColorAndEmojiError {
 
 func _internal_updateNameColorAndEmoji(account: Account, nameColor: UpdateNameColor, profileColor: PeerNameColor?, profileBackgroundEmojiId: Int64?) -> Signal<Void, UpdateNameColorAndEmojiError> {
     return account.postbox.transaction { transaction -> Signal<Peer, NoError> in
-        guard let peer = transaction.getPeer(account.peerId) as? TelegramUser else {
+        guard let peer = transaction.getPeer(account.peerId) as? FlowgramUser else {
             return .complete()
         }
         var nameColorValue: PeerColor

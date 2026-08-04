@@ -1,6 +1,6 @@
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 
 public final class MessageReadStats {
     public let reactionCount: Int

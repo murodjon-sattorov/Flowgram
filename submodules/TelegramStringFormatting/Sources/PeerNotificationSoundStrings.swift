@@ -1,6 +1,6 @@
 import Foundation
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 
 private let modernSoundsNamePaths: [KeyPath<PresentationStrings, String>] = [
     \.NotificationsSound_Note,

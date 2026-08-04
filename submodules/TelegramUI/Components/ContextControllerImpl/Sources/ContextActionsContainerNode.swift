@@ -2,8 +2,8 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import TextSelectionNode
 import Markdown
 import AppBundle
@@ -338,7 +338,7 @@ final class InnerTextSelectionTipContainerNode: ASDisplayNode {
     
     private let text: String
     private var arguments: TextNodeWithEntities.Arguments?
-    private var file: TelegramMediaFile?
+    private var file: FlowgramMediaFile?
     private let targetSelectionIndex: Int?
     
     private var hapticFeedback: HapticFeedback?

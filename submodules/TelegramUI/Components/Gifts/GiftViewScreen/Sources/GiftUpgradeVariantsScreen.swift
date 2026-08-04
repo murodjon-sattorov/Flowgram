@@ -1,11 +1,11 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import AccountContext
 import ViewControllerComponent
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
 import MultilineTextComponent
@@ -15,7 +15,7 @@ import PlainButtonComponent
 import Markdown
 import BundleIconComponent
 import TextFormat
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import GlassBarButtonComponent
 import GiftItemComponent
 import EdgeEffect
@@ -1000,7 +1000,7 @@ private final class GiftUpgradeVariantsScreenComponent: Component {
             let descriptionTextColor = theme.list.itemSecondaryTextColor
             let descriptionLinkColor = theme.list.itemAccentColor
             let descriptionMarkdownAttributes = MarkdownAttributes(body: MarkdownAttributeSet(font: descriptionFont, textColor: descriptionTextColor), bold: MarkdownAttributeSet(font: descriptionBoldFont, textColor: descriptionTextColor), link: MarkdownAttributeSet(font: descriptionFont, textColor: descriptionLinkColor), linkAttribute: { contents in
-                return (TelegramTextAttributes.URL, contents)
+                return (FlowgramTextAttributes.URL, contents)
             })
             
             if self.cachedSmallChevronImage == nil || self.cachedSmallChevronImage?.1 !== environment.theme {
@@ -1022,14 +1022,14 @@ private final class GiftUpgradeVariantsScreenComponent: Component {
                     highlightColor: descriptionLinkColor.withAlphaComponent(0.1),
                     highlightInset: UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: -8.0),
                     highlightAction: { attributes in
-                        if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                            return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                        if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                            return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                         } else {
                             return nil
                         }
                     },
                     tapAction: { [weak self] attributes, _ in
-                        if let self, let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] as? String {
+                        if let self, let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] as? String {
                             self.displayCraftableModels = !self.displayCraftableModels
                             self.isPlaying = false
                             

@@ -1,7 +1,7 @@
 import Foundation
 import Display
 import UIKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import ListSectionHeaderNode
 
 final class ContactListNameIndexHeader: Equatable, ListViewItemHeader {

@@ -13,7 +13,7 @@ swift_library(
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/CryptoUtils:CryptoUtils",
         "//submodules/ManagedFile:ManagedFile",
-        "//submodules/TelegramUI/Components/AnimationCache:AnimationCache",
+        "//submodules/FlowgramUI/Components/AnimationCache:AnimationCache",
         "//third-party/subcodec:SubcodecObjC",
     ],
     visibility = [

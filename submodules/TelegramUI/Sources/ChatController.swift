@@ -4,18 +4,18 @@ import Postbox
 import SwiftSignalKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SafariServices
 import MobileCoreServices
 import Intents
 import LegacyComponents
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import DeviceAccess
 import TextFormat
-import TelegramBaseController
+import FlowgramBaseController
 import AccountContext
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import OverlayStatusController
 import DeviceLocationManager
 import UrlEscaping
@@ -23,8 +23,8 @@ import ContextUI
 import AlertUI
 import PresentationDataUtils
 import UndoUI
-import TelegramCallsUI
-import TelegramNotices
+import FlowgramCallsUI
+import FlowgramNotices
 import GameUI
 import ScreenCaptureDetection
 import GalleryUI
@@ -47,7 +47,7 @@ import LocalizedPeerData
 import PhoneNumberFormat
 import SettingsUI
 import UrlWhitelist
-import TelegramIntents
+import FlowgramIntents
 import TooltipUI
 import StatisticsUI
 import MediaResources
@@ -55,7 +55,7 @@ import GalleryData
 import ChatInterfaceState
 import InviteLinksUI
 import Markdown
-import TelegramPermissionsUI
+import FlowgramPermissionsUI
 import Speak
 import TranslateUI
 import UniversalMediaPlayer
@@ -130,7 +130,7 @@ import NotificationPeerExceptionController
 import AdsReportScreen
 import AdUI
 import ChatMessagePaymentAlertController
-import TelegramCallsUI
+import FlowgramCallsUI
 import QuickShareScreen
 import PostSuggestionsSettingsScreen
 import PromptUI
@@ -237,7 +237,7 @@ struct ScrolledToMessageId: Equatable {
     var allowedReplacementDirection: AllowedReplacementDirections
 }
 
-public final class ChatControllerImpl: TelegramBaseController, ChatController, GalleryHiddenMediaTarget, UIDropInteractionDelegate {    
+public final class ChatControllerImpl: FlowgramBaseController, ChatController, GalleryHiddenMediaTarget, UIDropInteractionDelegate {    
     var validLayout: ContainerViewLayout?
     
     public weak var parentController: ViewController?
@@ -293,7 +293,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
     }
     
     let chatThemePromise = Promise<ChatTheme?>()
-    let chatWallpaperPromise = Promise<TelegramWallpaper?>()
+    let chatWallpaperPromise = Promise<FlowgramWallpaper?>()
     
     var chatTitleView: ChatNavigationBarTitleView?
     var leftNavigationButton: ChatNavigationButton?
@@ -427,7 +427,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
     var presentationDataDisposable: Disposable?
     var forcedTheme: PresentationTheme?
     var forcedNavigationBarTheme: PresentationTheme?
-    var forcedWallpaper: TelegramWallpaper?
+    var forcedWallpaper: FlowgramWallpaper?
     
     var automaticMediaDownloadSettings: MediaAutoDownloadSettings
     var automaticMediaDownloadSettingsDisposable: Disposable?
@@ -886,13 +886,13 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             var isLocation = false
                              
             for media in message.media {
-                if media is TelegramMediaMap {
+                if media is FlowgramMediaMap {
                     if !displayVoiceMessageDiscardAlert() {
                         return false
                     }
                     isLocation = true
                 }
-                if let file = media as? TelegramMediaFile {
+                if let file = media as? FlowgramMediaFile {
                     if file.isInstantVideo {
                         if self.chatDisplayNode.isInputViewFocused {
                             self.returnInputViewFocus = true
@@ -914,7 +914,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         }
                     }
                 }
-                if let paidContent = media as? TelegramMediaPaidContent, let extendedMedia = paidContent.extendedMedia.first {
+                if let paidContent = media as? FlowgramMediaPaidContent, let extendedMedia = paidContent.extendedMedia.first {
                     switch extendedMedia {
                         case .preview:
                             if displayVoiceMessageDiscardAlert() {
@@ -926,7 +926,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         case .full:
                             break
                     }
-                } else if let invoice = media as? TelegramMediaInvoice, let extendedMedia = invoice.extendedMedia {
+                } else if let invoice = media as? FlowgramMediaInvoice, let extendedMedia = invoice.extendedMedia {
                     switch extendedMedia {
                         case .preview:
                             if displayVoiceMessageDiscardAlert() {
@@ -938,7 +938,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         case .full:
                             break
                     }
-                } else if media is TelegramMediaGiveaway || media is TelegramMediaGiveawayResults {
+                } else if media is FlowgramMediaGiveaway || media is FlowgramMediaGiveawayResults {
                     let progress = params.progress
                     let presentationData = self.presentationData
                     
@@ -987,7 +987,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     }))
                     
                     return true
-                } else if let action = media as? TelegramMediaAction {
+                } else if let action = media as? FlowgramMediaAction {
                     if !displayVoiceMessageDiscardAlert() {
                         return false
                     }
@@ -1020,11 +1020,11 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                 self.joinGroupCall(peerId: message.id.peerId, invite: nil, activeCall: EngineGroupCallDescription(id: activeCall.id, accessHash: activeCall.accessHash, title: activeCall.title, scheduleTimestamp: activeCall.scheduleTimestamp, subscribedToScheduled: activeCall.subscribedToScheduled, isStream: activeCall.isStream))
                             } else {
                                 var canManageGroupCalls = false
-                                if let channel = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? TelegramChannel {
+                                if let channel = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? FlowgramChannel {
                                     if channel.flags.contains(.isCreator) || channel.hasPermission(.manageCalls) {
                                         canManageGroupCalls = true
                                     }
-                                } else if let group = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? TelegramGroup {
+                                } else if let group = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? FlowgramGroup {
                                     if case .creator = group.role {
                                         canManageGroupCalls = true
                                     } else if case let .admin(rights, _) = group.role {
@@ -1036,7 +1036,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                 
                                 if canManageGroupCalls {
                                     let text: String
-                                    if let channel = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? TelegramChannel, case .broadcast = channel.info {
+                                    if let channel = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? FlowgramChannel, case .broadcast = channel.info {
                                         text = self.presentationData.strings.LiveStream_CreateNewVoiceChatText
                                     } else {
                                         text = self.presentationData.strings.VoiceChat_CreateNewVoiceChatText
@@ -1070,7 +1070,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                                 case .generic, .scheduledTooLate:
                                                     text = self.presentationData.strings.Login_UnknownError
                                                 case .anonymousNotAllowed:
-                                                    if let channel = message.peers[message.id.peerId] as? TelegramChannel, case .broadcast = channel.info {
+                                                    if let channel = message.peers[message.id.peerId] as? FlowgramChannel, case .broadcast = channel.info {
                                                         text = self.presentationData.strings.LiveStream_AnonymousDisabledAlertText
                                                     } else {
                                                         text = self.presentationData.strings.VoiceChat_AnonymousDisabledAlertText
@@ -1092,17 +1092,17 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         case .messageAutoremoveTimeoutUpdated:
                             var canSetupAutoremoveTimeout = false
                             
-                            if let _ = self.presentationInterfaceState.renderedPeer?.peer as? TelegramSecretChat {
+                            if let _ = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramSecretChat {
                                 canSetupAutoremoveTimeout = false
-                            } else if let group = self.presentationInterfaceState.renderedPeer?.peer as? TelegramGroup {
+                            } else if let group = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramGroup {
                                 if !group.hasBannedPermission(.banChangeInfo) {
                                     canSetupAutoremoveTimeout = true
                                 }
-                            } else if let user = self.presentationInterfaceState.renderedPeer?.peer as? TelegramUser {
+                            } else if let user = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramUser {
                                 if user.id != self.context.account.peerId && user.botInfo == nil {
                                     canSetupAutoremoveTimeout = true
                                 }
-                            } else if let channel = self.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel {
+                            } else if let channel = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel {
                                 if channel.hasPermission(.changeInfo) {
                                     canSetupAutoremoveTimeout = true
                                 }
@@ -1152,7 +1152,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                             guard let peer = self.presentationInterfaceState.renderedPeer?.peer else {
                                 return true
                             }
-                            if let peer = peer as? TelegramChannel {
+                            if let peer = peer as? FlowgramChannel {
                                 if peer.flags.contains(.isCreator) || peer.adminRights?.rights.contains(.canChangeInfo) == true {
                                     let _ = (context.engine.peers.getChannelBoostStatus(peerId: peer.id)
                                     |> deliverOnMainQueue).start(next: { [weak self] boostStatus in
@@ -1236,7 +1236,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                 }
                                 let transactionData = await self.context.engine.payments.getStarsTransaction(reference: StarsTransactionReference(peerId: self.context.account.peerId, ton: true, id: transactionId, isRefund: false)).get()
                                 let peer = await self.context.engine.data.get(
-                                    TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                                    FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
                                 ).get()
                                 if let transactionData, let peer {
                                     self.push(self.context.sharedContext.makeStarsTransactionScreen(context: self.context, transaction: transactionData, peer: peer))
@@ -1255,7 +1255,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                 return true
                             }
                             let settingsPromise: Promise<AccountPrivacySettings?>
-                            if let rootController = self.context.sharedContext.mainWindow?.viewController as? TelegramRootControllerInterface, let current = rootController.getPrivacySettings() {
+                            if let rootController = self.context.sharedContext.mainWindow?.viewController as? FlowgramRootControllerInterface, let current = rootController.getPrivacySettings() {
                                 settingsPromise = current
                             } else {
                                 settingsPromise = Promise()
@@ -1289,7 +1289,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                         let controller = AvatarEditorScreen(context: self.context, inputData: AvatarEditorScreen.inputData(context: self.context, isGroup: false), peerType: .user, markup: emojiMarkup)
                                         controller.imageCompletion = { [weak self] image, commit in
                                             if let self {
-                                                if let rootController = self.effectiveNavigationController as? TelegramRootController, let settingsController = rootController.accountSettingsController as? PeerInfoScreenImpl {
+                                                if let rootController = self.effectiveNavigationController as? FlowgramRootController, let settingsController = rootController.accountSettingsController as? PeerInfoScreenImpl {
                                                     settingsController.updateProfilePhoto(image, mode: .accept, uploadStatus: nil)
                                                     commit()
                                                 }
@@ -1297,7 +1297,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                         }
                                         controller.videoCompletion = { [weak self] image, url, values, markup, commit in
                                             if let self {
-                                                if let rootController = self.effectiveNavigationController as? TelegramRootController, let settingsController = rootController.accountSettingsController as? PeerInfoScreenImpl {
+                                                if let rootController = self.effectiveNavigationController as? FlowgramRootController, let settingsController = rootController.accountSettingsController as? PeerInfoScreenImpl {
                                                     settingsController.updateProfileVideo(image, video: nil, values: nil, markup: markup, mode: .accept, uploadStatus: nil)
                                                     commit()
                                                 }
@@ -1326,13 +1326,13 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                             self?.present(c, in: .window(.root), with: a)
                                         }, imageCompletion: { [weak self] image in
                                             if let self {
-                                                if let rootController = self.effectiveNavigationController as? TelegramRootController, let settingsController = rootController.accountSettingsController as? PeerInfoScreenImpl {
+                                                if let rootController = self.effectiveNavigationController as? FlowgramRootController, let settingsController = rootController.accountSettingsController as? PeerInfoScreenImpl {
                                                     settingsController.updateProfilePhoto(image, mode: .accept, uploadStatus: nil)
                                                 }
                                             }
                                         }, videoCompletion: { [weak self] image, url, adjustments in
                                             if let self {
-                                                if let rootController = self.effectiveNavigationController as? TelegramRootController, let settingsController = rootController.accountSettingsController as? PeerInfoScreenImpl {
+                                                if let rootController = self.effectiveNavigationController as? FlowgramRootController, let settingsController = rootController.accountSettingsController as? PeerInfoScreenImpl {
                                                     settingsController.oldUpdateProfileVideo(image, asset: AVURLAsset(url: url), adjustments: adjustments, mode: .accept)
                                                 }
                                             }
@@ -1380,7 +1380,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             }
             
             if let adAttribute = message.attributes.first(where: { $0 is AdMessageAttribute }) as? AdMessageAttribute {
-                if let file = message.media.first(where: { $0 is TelegramMediaFile}) as? TelegramMediaFile, file.isVideo && !file.isAnimated {
+                if let file = message.media.first(where: { $0 is FlowgramMediaFile}) as? FlowgramMediaFile, file.isVideo && !file.isAnimated {
                     self.chatDisplayNode.adMessagesContext?.markAction(opaqueId: adAttribute.opaqueId, media: true, fullscreen: false)
                 } else {
                     self.controllerInteraction?.activateAdAction(message.id, nil, true, false)
@@ -1567,7 +1567,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                             return
                         }
                         
-                        let _ = (self.context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Message(id: messageId))
+                        let _ = (self.context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.Message(id: messageId))
                         |> deliverOnMainQueue).startStandalone(next: { [weak self] message in
                             guard let self, let message = message else {
                                 return
@@ -1575,11 +1575,11 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                             
                             var mediaReference: AnyMediaReference?
                             for media in message.media {
-                                if let image = media as? TelegramMediaImage {
+                                if let image = media as? FlowgramMediaImage {
                                     mediaReference = AnyMediaReference.standalone(media: image)
-                                } else if let file = media as? TelegramMediaFile {
+                                } else if let file = media as? FlowgramMediaFile {
                                     mediaReference = AnyMediaReference.standalone(media: file)
-                                } else if let webpage = media as? TelegramMediaWebpage, case let .Loaded(content) = webpage.content {
+                                } else if let webpage = media as? FlowgramMediaWebpage, case let .Loaded(content) = webpage.content {
                                     if let image = content.image {
                                         mediaReference = AnyMediaReference.standalone(media: image)
                                     } else if let file = content.file {
@@ -1853,8 +1853,8 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                         }
                                     }
                                 case let .custom(fileId):
-                                    if let itemFile = item.message.associatedMedia[MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)] as? TelegramMediaFile {
-                                        let itemFile = TelegramMediaFile.Accessor(itemFile)
+                                    if let itemFile = item.message.associatedMedia[MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)] as? FlowgramMediaFile {
+                                        let itemFile = FlowgramMediaFile.Accessor(itemFile)
                                         reactionItem = ReactionItem(
                                             reaction: ReactionItem.Reaction(rawValue: chosenReaction),
                                             appearAnimation: itemFile,
@@ -1916,7 +1916,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         }
                         let _ = (combineLatest(
                             starsContext.state,
-                            strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.ReactionSettings(id: peerId))
+                            strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.ReactionSettings(id: peerId))
                         )
                         |> take(1)
                         |> deliverOnMainQueue).start(next: { [weak strongSelf] state, reactionSettings in
@@ -2051,8 +2051,8 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                             }
                                         }
                                     case let .custom(fileId):
-                                        if let itemFile = item.message.associatedMedia[MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)] as? TelegramMediaFile {
-                                            let itemFile = TelegramMediaFile.Accessor(itemFile)
+                                        if let itemFile = item.message.associatedMedia[MediaId(namespace: Namespaces.Media.CloudFile, id: fileId)] as? FlowgramMediaFile {
+                                            let itemFile = FlowgramMediaFile.Accessor(itemFile)
                                             reactionItem = ReactionItem(
                                                 reaction: ReactionItem.Reaction(rawValue: chosenReaction),
                                                 appearAnimation: itemFile,
@@ -2271,7 +2271,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             
             let peerId = strongSelf.chatLocation.peerId
             if peerId?.namespace != Namespaces.Peer.SecretChat, let interactiveEmojis = strongSelf.chatDisplayNode.interactiveEmojis, interactiveEmojis.emojis.contains(text) {
-                strongSelf.sendMessages([.message(text: "", attributes: [], inlineStickers: [:], mediaReference: AnyMediaReference.standalone(media: TelegramMediaDice(emoji: text)), threadId: strongSelf.chatLocation.threadId, replyToMessageId: replyMessageSubject, replyToStoryId: nil, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])])
+                strongSelf.sendMessages([.message(text: "", attributes: [], inlineStickers: [:], mediaReference: AnyMediaReference.standalone(media: FlowgramMediaDice(emoji: text)), threadId: strongSelf.chatLocation.threadId, replyToMessageId: replyMessageSubject, replyToStoryId: nil, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])])
             } else {
                 strongSelf.sendMessages([.message(text: text, attributes: attributes, inlineStickers: [:], mediaReference: nil, threadId: strongSelf.chatLocation.threadId, replyToMessageId: replyMessageSubject, replyToStoryId: nil, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])])
             }
@@ -2287,7 +2287,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 return false
             }
             
-            if let peer = strongSelf.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, peer.hasBannedPermission(.banSendStickers) != nil {
+            if let peer = strongSelf.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, peer.hasBannedPermission(.banSendStickers) != nil {
                 if !canBypassRestrictions(chatPresentationInterfaceState: strongSelf.presentationInterfaceState) {
                     strongSelf.interfaceInteraction?.openBoostToUnrestrict()
                     return false
@@ -2432,7 +2432,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     
                     var targetThreadId: Int64?
                     var clearMainThreadForward = false
-                    if strongSelf.chatLocation.threadId == nil, let user = strongSelf.presentationInterfaceState.renderedPeer?.peer as? TelegramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum), botInfo.flags.contains(.forumManagedByUser) {
+                    if strongSelf.chatLocation.threadId == nil, let user = strongSelf.presentationInterfaceState.renderedPeer?.peer as? FlowgramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum), botInfo.flags.contains(.forumManagedByUser) {
                         if let message = messages.first {
                             switch message {
                             case let .message(_, _, _, _, _, replyToMessageId, _, _, _, _):
@@ -2560,7 +2560,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     return false
                 }
                 
-                if let peer = strongSelf.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, peer.hasBannedPermission(.banSendGifs) != nil {
+                if let peer = strongSelf.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, peer.hasBannedPermission(.banSendGifs) != nil {
                     if !canBypassRestrictions(chatPresentationInterfaceState: strongSelf.presentationInterfaceState) {
                         strongSelf.interfaceInteraction?.openBoostToUnrestrict()
                         return false
@@ -2616,7 +2616,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 return false
             }
             
-            if let peer = strongSelf.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, peer.hasBannedPermission(.banSendGifs) != nil {
+            if let peer = strongSelf.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, peer.hasBannedPermission(.banSendGifs) != nil {
                 if !canBypassRestrictions(chatPresentationInterfaceState: strongSelf.presentationInterfaceState) {
                     strongSelf.interfaceInteraction?.openBoostToUnrestrict()
                     return false
@@ -2643,7 +2643,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 return
             }
             
-            if let action = message.media.first(where: { $0 is TelegramMediaAction }) as? TelegramMediaAction, case let .starGiftPurchaseOffer(gift, amount, _, isAccepted, isDeclined) = action.action, !isAccepted && !isDeclined {
+            if let action = message.media.first(where: { $0 is FlowgramMediaAction }) as? FlowgramMediaAction, case let .starGiftPurchaseOffer(gift, amount, _, isAccepted, isDeclined) = action.action, !isAccepted && !isDeclined {
                 guard let data = data?.makeData(), message.effectivelyIncoming(strongSelf.context.account.peerId) else {
                     return
                 }
@@ -2656,7 +2656,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 
                 switch buttonType {
                 case 0:
-                    let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: message.id.peerId))
+                    let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: message.id.peerId))
                     |> deliverOnMainQueue).start(next: { [weak self] peer in
                         guard let self, let peer else {
                             return
@@ -2672,7 +2672,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         ], parseMarkdown: true), in: .window(.root))
                     })
                 case 1:
-                    let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: message.id.peerId))
+                    let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: message.id.peerId))
                     |> deliverOnMainQueue).start(next: { [weak self] peer in
                         guard let self, let peer, case let .unique(gift) = gift else {
                             return
@@ -2695,7 +2695,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     break
                 }
                 return
-            } else if let action = message.media.first(where: { $0 is TelegramMediaAction }) as? TelegramMediaAction, case let .copyProtectionRequest(hasExpired, _, _) = action.action, !hasExpired {
+            } else if let action = message.media.first(where: { $0 is FlowgramMediaAction }) as? FlowgramMediaAction, case let .copyProtectionRequest(hasExpired, _, _) = action.action, !hasExpired {
                 guard let data = data?.makeData(), message.effectivelyIncoming(strongSelf.context.account.peerId) else {
                     return
                 }
@@ -2771,7 +2771,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                             }
                                                         
                             var isAdmin = false
-                            if let channel = strongSelf.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, channel.isMonoForum, let linkedMonoforumId = channel.linkedMonoforumId, let mainChannel = strongSelf.presentationInterfaceState.renderedPeer?.peers[linkedMonoforumId] as? TelegramChannel, mainChannel.hasPermission(.manageDirect) {
+                            if let channel = strongSelf.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, channel.isMonoForum, let linkedMonoforumId = channel.linkedMonoforumId, let mainChannel = strongSelf.presentationInterfaceState.renderedPeer?.peers[linkedMonoforumId] as? FlowgramChannel, mainChannel.hasPermission(.manageDirect) {
                                 isAdmin = true
                             }
                             
@@ -2909,7 +2909,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 }
             }
             
-            let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Message(id: messageId))
+            let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.Message(id: messageId))
             |> deliverOnMainQueue).startStandalone(next: { message in
                 guard let strongSelf = self, let message = message else {
                     return
@@ -2959,18 +2959,18 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                     strongSelf.effectiveNavigationController?.pushViewController(GameController(context: strongSelf.context, url: url, message: message))
                                 }
 
-                                var botPeer: TelegramUser?
+                                var botPeer: FlowgramUser?
                                 for attribute in message.attributes {
                                     if let attribute = attribute as? InlineBotMessageAttribute {
                                         if let peerId = attribute.peerId {
-                                            botPeer = message.peers[peerId] as? TelegramUser
+                                            botPeer = message.peers[peerId] as? FlowgramUser
                                         }
                                     }
                                 }
                                 if botPeer == nil {
                                     if case let .user(peer) = message.author, peer.botInfo != nil {
                                         botPeer = peer
-                                    } else if let peer = message.peers[message.id.peerId] as? TelegramUser, peer.botInfo != nil {
+                                    } else if let peer = message.peers[message.id.peerId] as? FlowgramUser, peer.botInfo != nil {
                                         botPeer = peer
                                     }
                                 }
@@ -3083,7 +3083,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         return $0
                     }
                 })
-                let urlAuthAccountPeer = strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: strongSelf.context.account.peerId))
+                let urlAuthAccountPeer = strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: strongSelf.context.account.peerId))
                 |> mapToSignal { peer -> Signal<EnginePeer, NoError> in
                     if let peer {
                         return .single(peer)
@@ -3198,7 +3198,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 return
             }
             if let botStart = strongSelf.botStart, case let .automatic(returnToPeerId, scheduled) = botStart.behavior {
-                let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: returnToPeerId))
+                let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: returnToPeerId))
                 |> deliverOnMainQueue).startStandalone(next: { peer in
                     if let strongSelf = self, let peer = peer {
                         strongSelf.openPeer(peer: peer, navigation: .chat(textInputState: ChatTextInputState(inputText: NSAttributedString(string: inputString)), subject: scheduled ? .scheduledMessages : nil, peekData: nil), fromMessage: nil)
@@ -3206,7 +3206,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 })
             } else {
                 if let peerId = peerId {
-                    let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+                    let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
                     |> deliverOnMainQueue).startStandalone(next: { peer in
                         if let strongSelf = self, let peer = peer {
                             strongSelf.openPeer(peer: peer, navigation: .chat(textInputState: ChatTextInputState(inputText: NSAttributedString(string: inputString)), subject: nil, peekData: nil), fromMessage: nil)
@@ -3266,8 +3266,8 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                              
                             if let peerId = self.chatLocation.peerId {
                                 let (peer, isContact) = await self.context.engine.data.get(
-                                    TelegramEngine.EngineData.Item.Peer.Peer(id: peerId),
-                                    TelegramEngine.EngineData.Item.Peer.IsContact(id: peerId)
+                                    FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId),
+                                    FlowgramEngine.EngineData.Item.Peer.IsContact(id: peerId)
                                 ).get()
                                 
                                 if let peer {
@@ -3320,7 +3320,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                     let replyMessageSubject = sourceMessageId.flatMap {
                                         EngineMessageReplySubject(messageId: $0, quote: nil, innerSubject: nil)
                                     }
-                                    strongSelf.sendMessages([.message(text: "", attributes: [], inlineStickers: [:], mediaReference: .standalone(media: TelegramMediaMap(latitude: coordinate.latitude, longitude: coordinate.longitude, heading: nil, accuracyRadius: nil, venue: nil, liveBroadcastingTimeout: nil, liveProximityNotificationRadius: nil)), threadId: nil, replyToMessageId: replyMessageSubject, replyToStoryId: nil, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])])
+                                    strongSelf.sendMessages([.message(text: "", attributes: [], inlineStickers: [:], mediaReference: .standalone(media: FlowgramMediaMap(latitude: coordinate.latitude, longitude: coordinate.longitude, heading: nil, accuracyRadius: nil, venue: nil, liveBroadcastingTimeout: nil, liveProximityNotificationRadius: nil)), threadId: nil, replyToMessageId: replyMessageSubject, replyToStoryId: nil, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])])
                                 } else {
                                     strongSelf.present(textAlertController(context: strongSelf.context, updatedPresentationData: strongSelf.updatedPresentationData, title: nil, text: strongSelf.presentationData.strings.Login_UnknownError, actions: [TextAlertAction(type: .genericAction, title: strongSelf.presentationData.strings.Common_Cancel, action: {})]), in: .window(.root))
                                 }
@@ -3341,7 +3341,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 }
                 strongSelf.present(textAlertController(context: strongSelf.context, updatedPresentationData: strongSelf.updatedPresentationData, title: strongSelf.presentationData.strings.Conversation_ShareBotContactConfirmationTitle, text: strongSelf.presentationData.strings.Conversation_ShareBotContactConfirmation, actions: [TextAlertAction(type: .genericAction, title: strongSelf.presentationData.strings.Common_Cancel, action: {}), TextAlertAction(type: .defaultAction, title: strongSelf.presentationData.strings.Common_OK, action: {
                     if let strongSelf = self {
-                        let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: strongSelf.context.account.peerId))
+                        let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: strongSelf.context.account.peerId))
                         |> mapToSignal { peer -> Signal<EnginePeer, NoError> in
                             if let peer {
                                 return .single(peer)
@@ -3354,7 +3354,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                 let replyMessageSubject = sourceMessageId.flatMap {
                                     EngineMessageReplySubject(messageId: $0, quote: nil, innerSubject: nil)
                                 }
-                                strongSelf.sendMessages([.message(text: "", attributes: [], inlineStickers: [:], mediaReference: .standalone(media: TelegramMediaContact(firstName: user.firstName ?? "", lastName: user.lastName ?? "", phoneNumber: phone, peerId: user.id, vCardData: nil)), threadId: strongSelf.chatLocation.threadId, replyToMessageId: replyMessageSubject, replyToStoryId: nil, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])])
+                                strongSelf.sendMessages([.message(text: "", attributes: [], inlineStickers: [:], mediaReference: .standalone(media: FlowgramMediaContact(firstName: user.firstName ?? "", lastName: user.lastName ?? "", phoneNumber: phone, peerId: user.id, vCardData: nil)), threadId: strongSelf.chatLocation.threadId, replyToMessageId: replyMessageSubject, replyToStoryId: nil, localGroupingKey: nil, correlationId: nil, bubbleUpEmojiOrStickersets: [])])
                             }
                         })
                     }
@@ -3377,7 +3377,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     }
                     
                     if let messageId = messageId, let message = strongSelf.chatDisplayNode.historyNode.messageInCurrentHistoryView(messageId)?._asMessage() {
-                        if let author = message.author as? TelegramUser, author.botInfo != nil {
+                        if let author = message.author as? FlowgramUser, author.botInfo != nil {
                         } else {
                             postAsReply = false
                         }
@@ -3495,7 +3495,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         }
                         
                         if let cachedUserData = strongSelf.contentData?.state.peerView?.cachedData as? CachedUserData, cachedUserData.callsPrivate {
-                            strongSelf.push(strongSelf.context.sharedContext.makeSendInviteLinkScreen(context: strongSelf.context, subject: .groupCall(.create), peers: [TelegramForbiddenInvitePeer(
+                            strongSelf.push(strongSelf.context.sharedContext.makeSendInviteLinkScreen(context: strongSelf.context, subject: .groupCall(.create), peers: [FlowgramForbiddenInvitePeer(
                                 peer: EnginePeer(peer),
                                 canInviteWithPremium: false,
                                 premiumRequiredToContact: false
@@ -3543,14 +3543,14 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 return
             }
             
-            let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Message(id: messageId))
+            let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.Message(id: messageId))
             |> deliverOnMainQueue).startStandalone(next: { message in
                 guard let strongSelf = self, let message else {
                     return
                 }
                 
                 for media in message.media {
-                    if let paidContent = media as? TelegramMediaPaidContent {
+                    if let paidContent = media as? FlowgramMediaPaidContent {
                         let progressSignal = Signal<Never, NoError> { _ in
                             params?.progress?.set(.single(true))
                             return ActionDisposable {
@@ -3588,14 +3588,14 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                 if let sourceMessageId = message.forwardInfo?.sourceMessageId {
                                     messageId = sourceMessageId
                                 }
-                                let invoice = TelegramMediaInvoice(title: "", description: "", photo: nil, receiptMessageId: nil, currency: "XTR", totalAmount: paidContent.amount, startParam: "", extendedMedia: .preview(dimensions: dimensions, immediateThumbnailData: immediateThumbnailData, videoDuration: nil), subscriptionPeriod: nil, flags: [], version: 0)
+                                let invoice = FlowgramMediaInvoice(title: "", description: "", photo: nil, receiptMessageId: nil, currency: "XTR", totalAmount: paidContent.amount, startParam: "", extendedMedia: .preview(dimensions: dimensions, immediateThumbnailData: immediateThumbnailData, videoDuration: nil), subscriptionPeriod: nil, flags: [], version: 0)
                                 let controller = strongSelf.context.sharedContext.makeStarsTransferScreen(context: strongSelf.context, starsContext: starsContext, invoice: invoice, source: .message(messageId), extendedMedia: paidContent.extendedMedia, inputData: starsInputData, completion: { _ in })
                                 strongSelf.push(controller)
                                 
                                 progressDisposable.dispose()
                             })
                         }
-                    } else if let invoice = media as? TelegramMediaInvoice {
+                    } else if let invoice = media as? FlowgramMediaInvoice {
                         strongSelf.chatDisplayNode.dismissInput()
                         if let receiptMessageId = invoice.receiptMessageId {
                             if invoice.currency == "XTR" {
@@ -3678,7 +3678,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         return .none
                     }
                 }
-                if case .peer = strongSelf.chatLocation, let channel = strongSelf.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, channel.isForumOrMonoForum {
+                if case .peer = strongSelf.chatLocation, let channel = strongSelf.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, channel.isForumOrMonoForum {
                     if message.threadId == nil {
                         return .none
                     }
@@ -3689,7 +3689,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 
                 if canReplyInChat(strongSelf.presentationInterfaceState, accountPeerId: strongSelf.context.account.peerId) {
                     return .reply
-                } else if let channel = message.peers[message.id.peerId] as? TelegramChannel, case .broadcast = channel.info {
+                } else if let channel = message.peers[message.id.peerId] as? FlowgramChannel, case .broadcast = channel.info {
                 }
             }
             return .none
@@ -3720,7 +3720,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 return
             }
             if id.namespace == Namespaces.Message.ScheduledCloud {
-                let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Messages.MessageGroup(id: id))
+                let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.MessageGroup(id: id))
                 |> deliverOnMainQueue).startStandalone(next: { messages in
                     guard let strongSelf = self, let message = messages.filter({ $0.id == id }).first else {
                         return
@@ -3900,7 +3900,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 }
                 
                 var shouldDisplayHiddenResultsTooltip = false
-                if let poll = message.media.first(where: { $0 is TelegramMediaPoll }) as? TelegramMediaPoll, poll.hideResultsUntilClose {
+                if let poll = message.media.first(where: { $0 is FlowgramMediaPoll }) as? FlowgramMediaPoll, poll.hideResultsUntilClose {
                     shouldDisplayHiddenResultsTooltip = true
                     if let voters = poll.results.voters {
                         for voter in voters {
@@ -4061,13 +4061,13 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 return
             }
             let _ = strongSelf.presentVoiceMessageDiscardAlert(action: {
-                let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Message(id: messageId))
+                let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.Message(id: messageId))
                 |> deliverOnMainQueue).startStandalone(next: { message in
                     guard let message = message else {
                         return
                     }
                     for media in message.media {
-                        if let poll = media as? TelegramMediaPoll, poll.pollId == pollId {
+                        if let poll = media as? FlowgramMediaPoll, poll.pollId == pollId {
                             strongSelf.push(pollResultsController(context: strongSelf.context, messageId: messageId, message: message, poll: poll))
                             break
                         }
@@ -4197,7 +4197,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
         }, editScheduledMessagesTime: { [weak self] messageIds in
             if let strongSelf = self, let messageId = messageIds.first {
                 let _ = strongSelf.presentVoiceMessageDiscardAlert(action: {
-                    let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Message(id: messageId))
+                    let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.Message(id: messageId))
                     |> deliverOnMainQueue).startStandalone(next: { [weak self] message in
                         guard let strongSelf = self, let message = message else {
                             return
@@ -4283,7 +4283,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         }
                         
                         var showTranslateIfTopical = false
-                        if let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? TelegramChannel, !(peer.addressName ?? "").isEmpty {
+                        if let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? FlowgramChannel, !(peer.addressName ?? "").isEmpty {
                             showTranslateIfTopical = true
                         }
                         
@@ -4439,13 +4439,13 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 return
             }
             let _ = strongSelf.presentVoiceMessageDiscardAlert(action: {
-                let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Message(id: messageId))
+                let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.Message(id: messageId))
                 |> deliverOnMainQueue).startStandalone(next: { message in
                     guard let message = message else {
                         return
                     }
                     for media in message.media {
-                        if let poll = media as? TelegramMediaPoll, poll.pollId.namespace == Namespaces.Media.CloudPoll {
+                        if let poll = media as? FlowgramMediaPoll, poll.pollId.namespace == Namespaces.Media.CloudPoll {
                             strongSelf.push(pollResultsController(context: strongSelf.context, messageId: messageId, message: message, poll: poll, focusOnOptionWithOpaqueIdentifier: optionOpaqueIdentifier))
                             break
                         }
@@ -4514,12 +4514,12 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             let dataSignal: Signal<(EnginePeer?, EngineMessage?), NoError>
             if let messageId = messageId {
                 dataSignal = context.engine.data.get(
-                    TelegramEngine.EngineData.Item.Peer.Peer(id: peer.id),
-                    TelegramEngine.EngineData.Item.Messages.Message(id: messageId)
+                    FlowgramEngine.EngineData.Item.Peer.Peer(id: peer.id),
+                    FlowgramEngine.EngineData.Item.Messages.Message(id: messageId)
                 )
             } else {
                 dataSignal = context.engine.data.get(
-                    TelegramEngine.EngineData.Item.Peer.Peer(id: peer.id)
+                    FlowgramEngine.EngineData.Item.Peer.Peer(id: peer.id)
                 )
                 |> map { peer -> (EnginePeer?, EngineMessage?) in
                     return (peer, nil)
@@ -4639,7 +4639,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             }
             
             let _ = strongSelf.presentVoiceMessageDiscardAlert(action: {
-                let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Message(id: id))
+                let _ = (context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.Message(id: id))
                 |> mapToSignal { message -> Signal<EngineMessage.Id?, NoError> in
                     if let message {
                         return .single(message.id)
@@ -4662,7 +4662,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             strongSelf.chatDisplayNode.dismissInput()
             
             if draw {
-                let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Message(id: messageId))
+                let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.Message(id: messageId))
                 |> deliverOnMainQueue).startStandalone(next: { [weak self] message in
                     guard let strongSelf = self, let message = message else {
                         return
@@ -4670,7 +4670,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     
                     var mediaReference: AnyMediaReference?
                     for m in message.media {
-                        if let image = m as? TelegramMediaImage {
+                        if let image = m as? FlowgramMediaImage {
                             mediaReference = AnyMediaReference.standalone(media: image)
                         }
                     }
@@ -4850,7 +4850,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 return
             }
             var isBot = false
-            if let user = self.presentationInterfaceState.renderedPeer?.peer as? TelegramUser, user.botInfo != nil {
+            if let user = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramUser, user.botInfo != nil {
                 isBot = true
             }
             let controller = AdsInfoScreen(
@@ -4890,7 +4890,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 } else {
                     attributedTitle = NSAttributedString(string: strongSelf.presentationData.strings.RequestPeer_SelectionConfirmationTitle(peerName, botName).string, font: Font.semibold(17.0), textColor: theme.primaryColor, paragraphAlignment: .center)
                     
-                    var botAdminRights: TelegramChatAdminRights?
+                    var botAdminRights: FlowgramChatAdminRights?
                     switch peerType {
                     case let .group(group):
                         botAdminRights = group.botAdminRights
@@ -5040,14 +5040,14 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 self.push(controller)
             }
         }, saveMediaToFiles: { [weak self] messageId in
-            let _ = (context.engine.data.get(TelegramEngine.EngineData.Item.Messages.Message(id: messageId))
+            let _ = (context.engine.data.get(FlowgramEngine.EngineData.Item.Messages.Message(id: messageId))
             |> deliverOnMainQueue).startStandalone(next: { message in
                 guard let self, let message else {
                     return
                 }
-                var file: TelegramMediaFile?
+                var file: FlowgramMediaFile?
                 for media in message.media {
-                    if let mediaFile = media as? TelegramMediaFile, mediaFile.isMusic {
+                    if let mediaFile = media as? FlowgramMediaFile, mediaFile.isMusic {
                         file = mediaFile
                     }
                 }
@@ -5572,13 +5572,13 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 return
             }
             let text: String
-            if let peer = peer as? TelegramChannel {
+            if let peer = peer as? FlowgramChannel {
                 if case .broadcast = peer.info {
                     text = self.presentationData.strings.Chat_ToastQuoteChatUnavailbalePrivateChannel
                 } else {
                     text = self.presentationData.strings.Chat_ToastQuoteChatUnavailbalePrivateGroup
                 }
-            } else if peer is TelegramGroup {
+            } else if peer is FlowgramGroup {
                 text = self.presentationData.strings.Chat_ToastQuoteChatUnavailbalePrivateGroup
             } else {
                 text = self.presentationData.strings.Chat_ToastQuoteChatUnavailbalePrivateChat
@@ -5705,7 +5705,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             var canEdit =  false
             let chatParticipant = Promise<ChannelParticipant?>()
             
-            if let channel = chatPeer as? TelegramChannel {
+            if let channel = chatPeer as? FlowgramChannel {
                 canEdit = channel.hasPermission(.manageRanks) && role == .member
                                 
                 if let defaultBannedRights = channel.defaultBannedRights {
@@ -5715,7 +5715,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         chatParticipant.set(self.context.engine.peers.fetchChannelParticipant(peerId: chatPeer.id, participantId: self.context.account.peerId))
                     }
                 }
-            } else if let group = chatPeer as? TelegramGroup {
+            } else if let group = chatPeer as? FlowgramGroup {
                 switch group.role {
                 case .creator:
                     canEdit = true
@@ -5738,7 +5738,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             }
             
             if canEdit {
-                if chatPeer is TelegramChannel {
+                if chatPeer is FlowgramChannel {
                     let _ = (self.context.engine.peers.fetchChannelParticipant(peerId: chatPeer.id, participantId: peer.id)
                     |> deliverOnMainQueue).start(next: { participant in
                         guard let participant else {
@@ -5845,7 +5845,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 switch chatLocation {
                 case .peer:
                     items = context.engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.CanViewStats(id: peer.id)
+                        FlowgramEngine.EngineData.Item.Peer.CanViewStats(id: peer.id)
                     )
                     |> map { canViewStats -> [ContextMenuItem] in
                         var items: [ContextMenuItem] = []
@@ -5869,7 +5869,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                 strongSelf.view.endEditing(true)
                                 
                                 let statsController: ViewController
-                                if let channel = peer as? TelegramChannel, case .group = channel.info {
+                                if let channel = peer as? FlowgramChannel, case .group = channel.info {
                                     statsController = groupStatsController(context: context, updatedPresentationData: strongSelf.updatedPresentationData, peerId: peer.id)
                                 } else {
                                     statsController = channelStatsController(context: context, updatedPresentationData: strongSelf.updatedPresentationData, peerId: peer.id)
@@ -5891,12 +5891,12 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     let threadId = message.threadId
                     
                     items = context.engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.NotificationSettings(id: peerId),
-                        TelegramEngine.EngineData.Item.Peer.ThreadData(id: peer.id, threadId: threadId),
-                        TelegramEngine.EngineData.Item.NotificationSettings.Global()
+                        FlowgramEngine.EngineData.Item.Peer.NotificationSettings(id: peerId),
+                        FlowgramEngine.EngineData.Item.Peer.ThreadData(id: peer.id, threadId: threadId),
+                        FlowgramEngine.EngineData.Item.NotificationSettings.Global()
                     )
                     |> map { peerNotificationSettings, threadData, globalNotificationSettings -> [ContextMenuItem] in
-                        guard let channel = peer as? TelegramChannel else {
+                        guard let channel = peer as? FlowgramChannel else {
                             return []
                         }
                         guard let threadData = threadData else {
@@ -6025,7 +6025,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                         f(.dismissWithoutContent)
                                         
                                         let _ = (context.engine.data.get(
-                                            TelegramEngine.EngineData.Item.NotificationSettings.Global()
+                                            FlowgramEngine.EngineData.Item.NotificationSettings.Global()
                                         )
                                                  |> deliverOnMainQueue).startStandalone(next: { globalSettings in
                                             let updatePeerSound: (PeerId, PeerMessageSound) -> Signal<Void, NoError> = { peerId, sound in
@@ -6233,8 +6233,8 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
         
         if let chatPeerId = chatLocation.peerId {
             self.nameColorDisposable = (context.engine.data.subscribe(
-                TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId),
-                TelegramEngine.EngineData.Item.Peer.Peer(id: chatPeerId)
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId),
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: chatPeerId)
             )
             |> deliverOnMainQueue).start(next: { [weak self] accountPeer, chatPeer in
                 guard let self, let accountPeer, let chatPeer else {
@@ -6469,10 +6469,10 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
         let chatTheme: Signal<ChatTheme?, NoError> = self.chatThemePromise.get()
         |> distinctUntilChanged
     
-        let uploadingChatWallpaper: Signal<TelegramWallpaper?, NoError>
+        let uploadingChatWallpaper: Signal<FlowgramWallpaper?, NoError>
         if let peerId = self.chatLocation.peerId {
             uploadingChatWallpaper = self.context.account.pendingPeerMediaUploadManager.uploadingPeerMedia
-            |> map { uploadingPeerMedia -> TelegramWallpaper? in
+            |> map { uploadingPeerMedia -> FlowgramWallpaper? in
                 if let item = uploadingPeerMedia[peerId], case let .wallpaper(wallpaper, _) = item.content {
                     return wallpaper
                 } else {
@@ -6484,7 +6484,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             uploadingChatWallpaper = .single(nil)
         }
         
-        let chatWallpaper: Signal<TelegramWallpaper?, NoError> = combineLatest(self.chatWallpaperPromise.get(), uploadingChatWallpaper)
+        let chatWallpaper: Signal<FlowgramWallpaper?, NoError> = combineLatest(self.chatWallpaperPromise.get(), uploadingChatWallpaper)
         |> map { chatWallpaper, uploadingChatWallpaper in
             return uploadingChatWallpaper ?? chatWallpaper
         }
@@ -6543,7 +6543,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     presentationData = presentationData.withUpdated(theme: forcedTheme)
                 } else {
                     if let wallpaper = chatWallpaper, case let .emoticon(wallpaperEmoticon) = wallpaper, let theme = chatThemes.first(where: { $0.emoticon?.strippedEmoji == wallpaperEmoticon.strippedEmoji }) {
-                        let themeSettings: TelegramThemeSettings?
+                        let themeSettings: FlowgramThemeSettings?
                         if let matching = theme.settings?.first(where: { $0.baseTheme == presentationData.theme.referenceTheme.baseTheme }) {
                             themeSettings = matching
                         } else {
@@ -6585,10 +6585,10 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     } else if let darkAppearancePreview = darkAppearancePreview {
                         useDarkAppearance = darkAppearancePreview
                         let lightTheme: PresentationTheme
-                        let lightWallpaper: TelegramWallpaper
+                        let lightWallpaper: FlowgramWallpaper
                         
                         let darkTheme: PresentationTheme
-                        let darkWallpaper: TelegramWallpaper
+                        let darkWallpaper: FlowgramWallpaper
                         
                         if presentationData.autoNightModeTriggered {
                             darkTheme = presentationData.theme
@@ -6608,7 +6608,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                                 lightWallpaper = theme.chat.defaultWallpaper
                             }
                             
-                            var preferredBaseTheme: TelegramBaseTheme?
+                            var preferredBaseTheme: FlowgramBaseTheme?
                             if let baseTheme = themeSettings.themePreferredBaseTheme[themeSettings.theme.index], [.classic, .day].contains(baseTheme) {
                                 preferredBaseTheme = baseTheme
                             }
@@ -6622,7 +6622,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                             let effectiveColors = themeSettings.themeSpecificAccentColors[automaticTheme.index]
                             let themeSpecificWallpaper = (themeSettings.themeSpecificChatWallpapers[coloredThemeIndex(reference: automaticTheme, accentColor: effectiveColors)] ?? themeSettings.themeSpecificChatWallpapers[automaticTheme.index])
                             
-                            var preferredBaseTheme: TelegramBaseTheme?
+                            var preferredBaseTheme: FlowgramBaseTheme?
                             if let baseTheme = themeSettings.themePreferredBaseTheme[automaticTheme.index], [.night, .tinted].contains(baseTheme) {
                                 preferredBaseTheme = baseTheme
                             } else {
@@ -7605,7 +7605,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                             return false
                         }
                     })
-                } else if peerId.isTelegramNotifications {
+                } else if peerId.isFlowgramNotifications {
                     self.screenCaptureManager = ScreenCaptureDetectionManager(check: { [weak self] in
                         if let strongSelf = self, strongSelf.traceVisibility() {
                             let loginCodeRegex = try? NSRegularExpression(pattern: "\\b\\d{5,7}\\b", options: [])
@@ -7633,7 +7633,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         |> take(1)
                         |> deliverOnMainQueue).startStandalone(next: { [weak self] playlistStateAndType in
                             if let self, let (_, playbackState, _) = playlistStateAndType, case let .state(state) = playbackState {
-                                if let source = state.item.playbackData?.source, case let .telegramFile(_, _, isViewOnce) = source, isViewOnce {
+                                if let source = state.item.playbackData?.source, case let .flowgramFile(_, _, isViewOnce) = source, isViewOnce {
                                     self.context.sharedContext.mediaManager.setPlaylist(nil, type: .voice, control: .playback(.pause))
                                 }
                             }
@@ -7665,11 +7665,11 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     }
                 } else if self.presentationInterfaceState.interfaceState.mediaRecordingMode == .audio {
                     var canSendMedia = false
-                    if let channel = self.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel {
+                    if let channel = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel {
                         if channel.hasBannedPermission(.banSendMedia) == nil && channel.hasBannedPermission(.banSendVoice) == nil {
                             canSendMedia = true
                         }
-                    } else if let group = self.presentationInterfaceState.renderedPeer?.peer as? TelegramGroup {
+                    } else if let group = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramGroup {
                         if !group.hasBannedPermission(.banSendMedia) && !group.hasBannedPermission(.banSendVoice) {
                             canSendMedia = true
                         }
@@ -7759,7 +7759,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 guard let strongSelf = self, let peer = peerViewMainPeer(peerView) else {
                     return
                 }
-                if let peer = peer as? TelegramChannel {
+                if let peer = peer as? FlowgramChannel {
                     switch peer.participationStatus {
                     case .member:
                         return
@@ -8059,9 +8059,9 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
         }
         
         var canManagePin = false
-        if let channel = peer as? TelegramChannel {
+        if let channel = peer as? FlowgramChannel {
             canManagePin = channel.hasPermission(.pinMessages)
-        } else if let group = peer as? TelegramGroup {
+        } else if let group = peer as? FlowgramGroup {
             switch group.role {
                 case .creator, .admin:
                     canManagePin = true
@@ -8072,7 +8072,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         canManagePin = true
                     }
             }
-        } else if let _ = peer as? TelegramUser, self.presentationInterfaceState.explicitelyCanPinMessages {
+        } else if let _ = peer as? FlowgramUser, self.presentationInterfaceState.explicitelyCanPinMessages {
             canManagePin = true
         }
         
@@ -8340,7 +8340,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
         self.presentAttachmentMenu(subject: .bot(id: botId, payload: payload, justInstalled: justInstalled))
     }
     
-    func displayPollSolution(solution: TelegramMediaPollResults.Solution, sourceNode: ASDisplayNode, isAutomatic: Bool) {
+    func displayPollSolution(solution: FlowgramMediaPollResults.Solution, sourceNode: ASDisplayNode, isAutomatic: Bool) {
         var maybeFoundItemNode: ChatMessageItemView?
         self.chatDisplayNode.historyNode.forEachItemNode { itemNode in
             if let itemNode = itemNode as? ChatMessageItemView {
@@ -8394,7 +8394,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             case let .mention(peerId, mention):
                 switch action {
                 case .tap:
-                    let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+                    let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
                     |> deliverOnMainQueue).startStandalone(next: { peer in
                         if let strongSelf = self, let peer = peer {
                             strongSelf.controllerInteraction?.openPeer(peer, .default, nil, .default)
@@ -8508,7 +8508,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             case let .mention(peerId, mention):
                 switch action {
                 case .tap:
-                    let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+                    let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
                     |> deliverOnMainQueue).startStandalone(next: { peer in
                         if let strongSelf = self, let peer = peer {
                             strongSelf.controllerInteraction?.openPeer(peer, .default, nil, .default)
@@ -8587,7 +8587,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
         return currentOverlayController
     }
     
-    func displayPremiumStickerTooltip(file: TelegramMediaFile, message: Message) {
+    func displayPremiumStickerTooltip(file: FlowgramMediaFile, message: Message) {
         let premiumConfiguration = PremiumConfiguration.with(appConfiguration: self.context.currentAppConfiguration.with { $0 })
         guard !premiumConfiguration.isPremiumDisabled else {
             return
@@ -8625,7 +8625,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
         }
     }
     
-    func displayEmojiPackTooltip(file: TelegramMediaFile, message: Message) {
+    func displayEmojiPackTooltip(file: FlowgramMediaFile, message: Message) {
         let premiumConfiguration = PremiumConfiguration.with(appConfiguration: self.context.currentAppConfiguration.with { $0 })
         guard !premiumConfiguration.isPremiumDisabled else {
             return
@@ -8661,7 +8661,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
         }
         
         if let stickerPackReference = stickerPackReference {
-            var previewIconFile: TelegramMediaFile? = file
+            var previewIconFile: FlowgramMediaFile? = file
             if !file.isValidForDisplay(chatPeerId: message.id.peerId) {
                 previewIconFile = nil
             }
@@ -8675,7 +8675,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
         var defaultReplyMessageSubject: EngineMessageReplySubject?
         switch self.chatLocation {
         case .peer:
-            if let user = self.presentationInterfaceState.renderedPeer?.peer as? TelegramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum), botInfo.flags.contains(.forumManagedByUser) {
+            if let user = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum), botInfo.flags.contains(.forumManagedByUser) {
                 defaultThreadId = EngineMessage.newTopicThreadId
             }
         case let .replyThread(replyThreadMessage):
@@ -8758,9 +8758,9 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     }
                 }
                 
-                if let channel = self.presentationInterfaceState.renderedPeer?.peer as? TelegramChannel, channel.isMonoForum {
+                if let channel = self.presentationInterfaceState.renderedPeer?.peer as? FlowgramChannel, channel.isMonoForum {
                     attributes.removeAll(where: { $0 is SendAsMessageAttribute })
-                    if let linkedMonoforumId = channel.linkedMonoforumId, let mainChannel = self.presentationInterfaceState.renderedPeer?.peers[linkedMonoforumId] as? TelegramChannel, mainChannel.hasPermission(.manageDirect) {
+                    if let linkedMonoforumId = channel.linkedMonoforumId, let mainChannel = self.presentationInterfaceState.renderedPeer?.peers[linkedMonoforumId] as? FlowgramChannel, mainChannel.hasPermission(.manageDirect) {
                         if let sendAsPeerId = self.presentationInterfaceState.currentSendAsPeerId {
                             attributes.append(SendAsMessageAttribute(peerId: sendAsPeerId))
                         } else {
@@ -8998,7 +8998,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 
                 var targetThreadId: Int64?
                 var clearMainThreadForward = false
-                if strongSelf.chatLocation.threadId == nil, let user = strongSelf.presentationInterfaceState.renderedPeer?.peer as? TelegramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum), botInfo.flags.contains(.forumManagedByUser) {
+                if strongSelf.chatLocation.threadId == nil, let user = strongSelf.presentationInterfaceState.renderedPeer?.peer as? FlowgramUser, let botInfo = user.botInfo, botInfo.flags.contains(.hasForum), botInfo.flags.contains(.forumManagedByUser) {
                     if let message = messages.first {
                         switch message {
                         case let .message(_, _, _, _, _, replyToMessageId, _, _, _, _):
@@ -9376,7 +9376,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     }
                 }
             } else if let peerId = self.chatLocation.peerId {
-                resolveSignal = self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+                resolveSignal = self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
                 |> mapToSignal { peer -> Signal<EnginePeer, NoError> in
                     if let peer {
                         return .single(peer)
@@ -9422,7 +9422,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         return
                     }
                     var publicPosts = false
-                    if let peer = self.presentationInterfaceState.renderedPeer, let channel = peer.peer as? TelegramChannel, case .broadcast = channel.info, !(channel.addressName ?? "").isEmpty {
+                    if let peer = self.presentationInterfaceState.renderedPeer, let channel = peer.peer as? FlowgramChannel, case .broadcast = channel.info, !(channel.addressName ?? "").isEmpty {
                         publicPosts = true
                     } else if case let .customChatContents(contents) = self.subject, case let .hashTagSearch(publicPostsValue) = contents.kind {
                         publicPosts = publicPostsValue
@@ -9435,7 +9435,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
     }
     
     func shareAccountContact() {
-        let _ = (self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: self.context.account.peerId))
+        let _ = (self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: self.context.account.peerId))
         |> mapToSignal { peer -> Signal<EnginePeer, NoError> in
             if let peer {
                 return .single(peer)
@@ -9450,7 +9450,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             guard case let .user(user) = accountPeer, let phoneNumber = user.phone else {
                 return
             }
-            guard let peer = strongSelf.presentationInterfaceState.renderedPeer?.chatMainPeer as? TelegramUser else {
+            guard let peer = strongSelf.presentationInterfaceState.renderedPeer?.chatMainPeer as? FlowgramUser else {
                 return
             }
             let alertController = textAlertController(
@@ -9483,7 +9483,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
     }
     
     func addPeerContact() {
-        if let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? TelegramUser, let peerStatusSettings = self.presentationInterfaceState.contactStatus?.peerStatusSettings {
+        if let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? FlowgramUser, let peerStatusSettings = self.presentationInterfaceState.contactStatus?.peerStatusSettings {
             let controller = self.context.sharedContext.makeNewContactScreen(
                 context: self.context,
                 peer: EnginePeer(peer),
@@ -9507,7 +9507,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
             return
         }
         let dismissPeerId: PeerId
-        if let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? TelegramUser {
+        if let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? FlowgramUser {
             dismissPeerId = peer.id
         } else {
             dismissPeerId = peerId
@@ -9594,7 +9594,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     commit()
                 case .info:
                     dismissWebAppControllers()
-                    strongSelf.navigationActionDisposable.set((strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId.id))
+                    strongSelf.navigationActionDisposable.set((strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId.id))
                     |> mapToSignal { peer -> Signal<EnginePeer, NoError> in
                         if let peer {
                             return .single(peer)
@@ -9626,7 +9626,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     }
                     commit()
                 case let .withBotApp(botAppStart):
-                    let _ = (strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId.id))
+                    let _ = (strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId.id))
                     |> deliverOnMainQueue).startStandalone(next: { [weak self] peer in
                         guard let self, let peer else {
                             return
@@ -9697,7 +9697,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
     ) {
         self.commitPurposefulAction()
         
-        if allowInlineWebpageResolution, let message, let webpage = message.media.first(where: { $0 is TelegramMediaWebpage }) as? TelegramMediaWebpage, case let .Loaded(content) = webpage.content, content.url == url {
+        if allowInlineWebpageResolution, let message, let webpage = message.media.first(where: { $0 is FlowgramMediaWebpage }) as? FlowgramMediaWebpage, case let .Loaded(content) = webpage.content, content.url == url {
             if content.instantPage != nil {
                 if let navigationController = self.navigationController as? NavigationController {
                     switch instantPageType(of: content) {
@@ -9824,7 +9824,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
         let text: String
         
         var canSwitch = true
-        if let channel = peer as? TelegramChannel {
+        if let channel = peer as? FlowgramChannel {
             if channel.hasBannedPermission(.banSendVoice) != nil && channel.hasBannedPermission(.banSendInstantVideos) != nil {
                 canSwitch = false
             } else if channel.hasBannedPermission(.banSendVoice) != nil {
@@ -9836,7 +9836,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                     canSwitch = false
                 }
             }
-        } else if let group = peer as? TelegramGroup {
+        } else if let group = peer as? FlowgramGroup {
             if group.hasBannedPermission(.banSendVoice) && group.hasBannedPermission(.banSendInstantVideos) {
                 canSwitch = false
             } else if group.hasBannedPermission(.banSendVoice) {
@@ -9906,7 +9906,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                         return
                     }
                     var sendWhenOnlineAvailable = false
-                    if peer.id != strongSelf.context.account.peerId, let presence = peerView.peerPresences[peer.id] as? TelegramUserPresence, case let .present(until) = presence.status, until != .max {
+                    if peer.id != strongSelf.context.account.peerId, let presence = peerView.peerPresences[peer.id] as? FlowgramUserPresence, case let .present(until) = presence.status, until != .max {
                         let currentTime = Int32(CFAbsoluteTimeGetCurrent() + kCFAbsoluteTimeIntervalSince1970)
                         let (_, _, _, hours, _) = getDateTimeComponents(timestamp: currentTime)
                         if currentTime > until + 60 * 30 && hours >= 0 && hours <= 8 {
@@ -10482,7 +10482,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
                 return
             }
             var sendWhenOnlineAvailable = false
-            if let presence = peerView.peerPresences[peer.id] as? TelegramUserPresence, case .present = presence.status {
+            if let presence = peerView.peerPresences[peer.id] as? FlowgramUserPresence, case .present = presence.status {
                 sendWhenOnlineAvailable = true
             }
             if peer.id.namespace == Namespaces.Peer.CloudUser && peer.id.id._internalGetInt64Value() == 777000 {
@@ -10718,7 +10718,7 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
         
         var itemList: [String] = []
         
-        let order: [TelegramChatBannedRightsFlags] = [
+        let order: [FlowgramChatBannedRightsFlags] = [
             .banSendText,
             .banSendPhotos,
             .banSendVideos,
@@ -10730,11 +10730,11 @@ public final class ChatControllerImpl: TelegramBaseController, ChatController, G
         ]
         
         for right in order {
-            if let channel = peer as? TelegramChannel {
+            if let channel = peer as? FlowgramChannel {
                 if channel.hasBannedPermission(right) != nil {
                     continue
                 }
-            } else if let group = peer as? TelegramGroup {
+            } else if let group = peer as? FlowgramGroup {
                 if group.hasBannedPermission(right) {
                     continue
                 }

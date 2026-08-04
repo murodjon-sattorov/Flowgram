@@ -1,8 +1,8 @@
 import Foundation
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import ChatInterfaceState
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import TextFormat
 import UndoUI

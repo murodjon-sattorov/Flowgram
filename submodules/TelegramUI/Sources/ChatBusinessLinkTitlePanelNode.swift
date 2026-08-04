@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import ChatPresentationInterfaceState
 import ComponentFlow
 import AvatarNode
@@ -10,7 +10,7 @@ import MultilineTextComponent
 import PlainButtonComponent
 import ComponentDisplayAdapters
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import UndoUI
 import LegacyChatHeaderPanelComponent
@@ -151,7 +151,7 @@ final class ChatBusinessLinkTitlePanelNode: ChatTitleAccessoryPanelNode {
     private let content = ComponentView<Empty>()
     
     private var theme: PresentationTheme?
-    private var link: TelegramBusinessChatLinks.Link?
+    private var link: FlowgramBusinessChatLinks.Link?
     
     init(context: AccountContext) {
         self.context = context

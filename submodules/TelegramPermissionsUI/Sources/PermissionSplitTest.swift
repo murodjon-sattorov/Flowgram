@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import SwiftSignalKit
 import Postbox
-import TelegramCore
+import FlowgramCore
 import FlowgramPermissions
 
 extension PermissionKind {

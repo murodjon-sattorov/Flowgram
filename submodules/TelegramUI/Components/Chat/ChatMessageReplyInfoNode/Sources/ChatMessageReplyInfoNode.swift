@@ -2,13 +2,13 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import LocalizedPeerData
 import PhotoResources
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextFormat
 import InvisibleInkDustNode
 import TextNodeWithEntities
@@ -221,7 +221,7 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
                 if let peer = forwardInfo.author {
                     author = peer
                 } else if let authorSignature = forwardInfo.authorSignature {
-                    author = TelegramUser(id: EnginePeer.Id(namespace: Namespaces.Peer.Empty, id: EnginePeer.Id.Id._internalFromInt64Value(Int64(authorSignature.persistentHashValue % 32))), accessHash: nil, firstName: authorSignature, lastName: nil, username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: nil, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
+                    author = FlowgramUser(id: EnginePeer.Id(namespace: Namespaces.Peer.Empty, id: EnginePeer.Id.Id._internalFromInt64Value(Int64(authorSignature.persistentHashValue % 32))), accessHash: nil, firstName: authorSignature, lastName: nil, username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: nil, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
                 }
             }
             
@@ -298,7 +298,7 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
                     }
                 }
                 
-                if message.id.peerId != arguments.parentMessage.id.peerId, let peer = message.peers[message.id.peerId], (peer is TelegramChannel || peer is TelegramGroup) {
+                if message.id.peerId != arguments.parentMessage.id.peerId, let peer = message.peers[message.id.peerId], (peer is FlowgramChannel || peer is FlowgramGroup) {
                     final class RunDelegateData {
                         let ascent: CGFloat
                         let descent: CGFloat
@@ -336,7 +336,7 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
                     )
                     
                     if let runDelegate = CTRunDelegateCreate(&callbacks, Unmanaged.passRetained(runDelegateData).toOpaque()) {
-                        if let peer = peer as? TelegramChannel, case .broadcast = peer.info {
+                        if let peer = peer as? FlowgramChannel, case .broadcast = peer.info {
                             let rawTitleString = NSMutableAttributedString(attributedString: titleString)
                             rawTitleString.insert(NSAttributedString(string: ">", attributes: [
                                 .attachment: channelIcon,
@@ -399,7 +399,7 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
                 isText = false
                 
                 var hideStory = false
-                if let peer = arguments.parentMessage.peers[story.peerId] as? TelegramChannel, peer.username == nil, peer.usernames.isEmpty {
+                if let peer = arguments.parentMessage.peers[story.peerId] as? FlowgramChannel, peer.username == nil, peer.usernames.isEmpty {
                     switch peer.participationStatus {
                     case .member:
                         break
@@ -447,13 +447,13 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
             var todoItemCompleted: Bool?
             var checkIsRectangle = false
             
-            if case let .pollOption(optionId) = arguments.innerSubject, let poll = arguments.message?.media.first(where: { $0 is TelegramMediaPoll }) as? TelegramMediaPoll, let pollOption = poll.options.first(where: { $0.opaqueIdentifier == optionId }) {
+            if case let .pollOption(optionId) = arguments.innerSubject, let poll = arguments.message?.media.first(where: { $0 is FlowgramMediaPoll }) as? FlowgramMediaPoll, let pollOption = poll.options.first(where: { $0.opaqueIdentifier == optionId }) {
                 messageText = stringWithAppliedEntities(pollOption.text, entities: pollOption.entities, baseColor: textColor, linkColor: textColor, baseFont: textFont, linkFont: textFont, boldFont: textFont, italicFont: textFont, boldItalicFont: textFont, fixedFont: textFont, blockQuoteFont: textFont, underlineLinks: false, message: nil)
                 textLeftInset += 16.0
                 
                 todoItemCompleted = true
                 checkIsRectangle = poll.kind.multipleAnswers
-            } else if case let .todoItem(todoItemId) = arguments.innerSubject, let todo = arguments.message?.media.first(where: { $0 is TelegramMediaTodo }) as? TelegramMediaTodo, let todoItem = todo.items.first(where: { $0.id == todoItemId }) {
+            } else if case let .todoItem(todoItemId) = arguments.innerSubject, let todo = arguments.message?.media.first(where: { $0 is FlowgramMediaTodo }) as? FlowgramMediaTodo, let todoItem = todo.items.first(where: { $0.id == todoItemId }) {
                 messageText = stringWithAppliedEntities(todoItem.text, entities: todoItem.entities, baseColor: textColor, linkColor: textColor, baseFont: textFont, linkFont: textFont, boldFont: textFont, italicFont: textFont, boldItalicFont: textFont, fixedFont: textFont, blockQuoteFont: textFont, underlineLinks: false, message: nil)
                 textLeftInset += 16.0
                 
@@ -516,7 +516,7 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
             } else {
                 messageText = NSAttributedString(string: textString.string, font: textFont, textColor: textColor)
                 
-                if let _ = arguments.message?.media.first(where: { $0 is TelegramMediaPoll }) as? TelegramMediaPoll {
+                if let _ = arguments.message?.media.first(where: { $0 is FlowgramMediaPoll }) as? FlowgramMediaPoll {
                     isPoll = true
                 }
             }
@@ -527,13 +527,13 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
             var updatedMediaReference: AnyMediaReference?
             var imageDimensions: CGSize?
             var hasRoundImage = false
-            if case let .pollOption(optionId) = arguments.innerSubject, let poll = arguments.message?.media.first(where: { $0 is TelegramMediaPoll }) as? TelegramMediaPoll, let pollOption = poll.options.first(where: { $0.opaqueIdentifier == optionId }), let media = pollOption.media {
-                if let image = media as? TelegramMediaImage {
+            if case let .pollOption(optionId) = arguments.innerSubject, let poll = arguments.message?.media.first(where: { $0 is FlowgramMediaPoll }) as? FlowgramMediaPoll, let pollOption = poll.options.first(where: { $0.opaqueIdentifier == optionId }), let media = pollOption.media {
+                if let image = media as? FlowgramMediaImage {
                     updatedMediaReference = .message(message: MessageReference(arguments.parentMessage), media: image)
                     if let representation = largestRepresentationForPhoto(image) {
                         imageDimensions = representation.dimensions.cgSize
                     }
-                } else if let file = media as? TelegramMediaFile, file.isVideo && !file.isVideoSticker {
+                } else if let file = media as? FlowgramMediaFile, file.isVideo && !file.isVideoSticker {
                     updatedMediaReference = .message(message: MessageReference(arguments.parentMessage), media: file)
                     
                     if let dimensions = file.dimensions {
@@ -547,13 +547,13 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
                 }
             } else if let message = arguments.message, !message.containsSecretMedia {
                 for media in message.media {
-                    if let image = media as? TelegramMediaImage {
+                    if let image = media as? FlowgramMediaImage {
                         updatedMediaReference = .message(message: MessageReference(message), media: image)
                         if let representation = largestRepresentationForPhoto(image) {
                             imageDimensions = representation.dimensions.cgSize
                         }
                         break
-                    } else if let file = media as? TelegramMediaFile, !file.isVideoSticker {
+                    } else if let file = media as? FlowgramMediaFile, !file.isVideoSticker {
                         updatedMediaReference = .message(message: MessageReference(message), media: file)
                         
                         if let dimensions = file.dimensions {
@@ -565,14 +565,14 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
                             hasRoundImage = true
                         }
                         break
-                    } else if let poll = media as? TelegramMediaPoll, let media = poll.attachedMedia {
-                        if let image = media as? TelegramMediaImage {
+                    } else if let poll = media as? FlowgramMediaPoll, let media = poll.attachedMedia {
+                        if let image = media as? FlowgramMediaImage {
                             updatedMediaReference = .message(message: MessageReference(message), media: image)
                             if let representation = largestRepresentationForPhoto(image) {
                                 imageDimensions = representation.dimensions.cgSize
                             }
                             break
-                        } else if let file = media as? TelegramMediaFile, !file.isVideoSticker {
+                        } else if let file = media as? FlowgramMediaFile, !file.isVideoSticker {
                             updatedMediaReference = .message(message: MessageReference(message), media: file)
                             
                             if let dimensions = file.dimensions {
@@ -589,12 +589,12 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
                 }
             } else if let story = arguments.story, let storyPeer = arguments.parentMessage.peers[story.peerId], let storyItem = arguments.parentMessage.associatedStories[story] {
                 if let itemValue = storyItem.get(Stories.StoredItem.self), case let .item(item) = itemValue, let peerReference = PeerReference(storyPeer) {
-                    if let image = item.media as? TelegramMediaImage {
+                    if let image = item.media as? FlowgramMediaImage {
                         updatedMediaReference = .story(peer: peerReference, id: story.id, media: image)
                         if let representation = largestRepresentationForPhoto(image) {
                             imageDimensions = representation.dimensions.cgSize
                         }
-                    } else if let file = item.media as? TelegramMediaFile, file.isVideo && !file.isVideoSticker {
+                    } else if let file = item.media as? FlowgramMediaFile, file.isVideo && !file.isVideoSticker {
                         updatedMediaReference = .story(peer: peerReference, id: story.id, media: file)
                         
                         if let dimensions = file.dimensions {
@@ -605,12 +605,12 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
                     }
                 }
             } else if let replyForward = arguments.replyForward, let media = replyForward.quote?.media {
-                if let image = media as? TelegramMediaImage {
+                if let image = media as? FlowgramMediaImage {
                     updatedMediaReference = .message(message: MessageReference(arguments.parentMessage), media: image)
                     if let representation = largestRepresentationForPhoto(image) {
                         imageDimensions = representation.dimensions.cgSize
                     }
-                } else if let file = media as? TelegramMediaFile, file.isVideo && !file.isVideoSticker {
+                } else if let file = media as? FlowgramMediaFile, file.isVideo && !file.isVideoSticker {
                     updatedMediaReference = .message(message: MessageReference(arguments.parentMessage), media: file)
                     
                     if let dimensions = file.dimensions {
@@ -721,9 +721,9 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
             }
             
             if let updatedMediaReference = updatedMediaReference, mediaUpdated && imageDimensions != nil {
-                if let imageReference = updatedMediaReference.concrete(TelegramMediaImage.self) {
+                if let imageReference = updatedMediaReference.concrete(FlowgramMediaImage.self) {
                     updateImageSignal = chatMessagePhotoThumbnail(account: arguments.context.account, userLocation: mediaUserLocation, photoReference: imageReference, blurred: hasSpoiler)
-                } else if let fileReference = updatedMediaReference.concrete(TelegramMediaFile.self) {
+                } else if let fileReference = updatedMediaReference.concrete(FlowgramMediaFile.self) {
                     if fileReference.media.isVideo {
                         updateImageSignal = chatMessageVideoThumbnail(account: arguments.context.account, userLocation: mediaUserLocation, fileReference: fileReference, blurred: hasSpoiler)
                     } else if let iconImageRepresentation = smallestImageRepresentation(fileReference.media.previewRepresentations) {
@@ -905,7 +905,7 @@ public class ChatMessageReplyInfoNode: ASDisplayNode {
                         file: arguments.parentMessage.associatedMedia[EngineMedia.Id(
                             namespace: Namespaces.Media.CloudFile,
                             id: backgroundEmojiId
-                        )] as? TelegramMediaFile,
+                        )] as? FlowgramMediaFile,
                         emptyCorner: giftEmojiFileId != nil
                     )
                 }

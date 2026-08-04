@@ -3,8 +3,8 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import ComponentFlow
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import MultilineTextComponent
 import MultilineTextWithEntitiesComponent
 import Markdown
@@ -263,7 +263,7 @@ public final class AlertTextComponent: Component {
                     bold: MarkdownAttributeSet(font: boldTextFont, textColor: textColor),
                     link: MarkdownAttributeSet(font: textFont, textColor: linkColor),
                     linkAttribute: { contents in
-                        return (TelegramTextAttributes.URL, contents)
+                        return (FlowgramTextAttributes.URL, contents)
                     }
                 )
                 finalText = parseMarkdownIntoAttributedString(text, attributes: markdownAttributes)
@@ -302,8 +302,8 @@ public final class AlertTextComponent: Component {
                         manualVisibilityControl: true,
                         resetAnimationsOnVisibilityChange: true,
                         highlightAction: { attributes in
-                            if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                                return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                            if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                                return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                             } else {
                                 return nil
                             }

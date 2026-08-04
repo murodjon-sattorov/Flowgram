@@ -3,10 +3,10 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import MergeLists
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import ItemListUI
 import PresentationDataUtils
 import WallpaperResources
@@ -23,7 +23,7 @@ private struct ThemeSettingsThemeEntry: Comparable, Identifiable {
     let accentColor: PresentationThemeAccentColor?
     var selected: Bool
     let theme: PresentationTheme
-    let wallpaper: TelegramWallpaper?
+    let wallpaper: FlowgramWallpaper?
     
     var stableId: Int64 {
         return self.themeReference.generalThemeReference.index
@@ -71,11 +71,11 @@ private class ThemeSettingsThemeIconItem: ListViewItem {
     let selected: Bool
     let title: String
     let theme: PresentationTheme
-    let wallpaper: TelegramWallpaper?
+    let wallpaper: FlowgramWallpaper?
     let action: (PresentationThemeReference) -> Void
     let contextAction: ((PresentationThemeReference, ASDisplayNode, ContextGesture?) -> Void)?
     
-    public init(context: AccountContext, themeReference: PresentationThemeReference, accentColor: PresentationThemeAccentColor?, selected: Bool, title: String, theme: PresentationTheme, wallpaper: TelegramWallpaper?, action: @escaping (PresentationThemeReference) -> Void, contextAction: ((PresentationThemeReference, ASDisplayNode, ContextGesture?) -> Void)?) {
+    public init(context: AccountContext, themeReference: PresentationThemeReference, accentColor: PresentationThemeAccentColor?, selected: Bool, title: String, theme: PresentationTheme, wallpaper: FlowgramWallpaper?, action: @escaping (PresentationThemeReference) -> Void, contextAction: ((PresentationThemeReference, ASDisplayNode, ContextGesture?) -> Void)?) {
         self.context = context
         self.themeReference = themeReference
         self.accentColor = accentColor
@@ -380,14 +380,14 @@ public class ThemeSettingsThemeItem: ListViewItem, ItemListItem, ListItemCompone
     public let allThemes: [PresentationThemeReference]
     public let displayUnsupported: Bool
     public let themeSpecificAccentColors: [Int64: PresentationThemeAccentColor]
-    public let themeSpecificChatWallpapers: [Int64: TelegramWallpaper]
-    public let themePreferredBaseTheme: [Int64: TelegramBaseTheme]
+    public let themeSpecificChatWallpapers: [Int64: FlowgramWallpaper]
+    public let themePreferredBaseTheme: [Int64: FlowgramBaseTheme]
     public let currentTheme: PresentationThemeReference
     public let updatedTheme: (PresentationThemeReference) -> Void
     public let contextAction: ((PresentationThemeReference, ASDisplayNode, ContextGesture?) -> Void)?
     public let tag: ItemListItemTag?
 
-    public init(context: AccountContext, theme: PresentationTheme, strings: PresentationStrings, sectionId: ItemListSectionId, themes: [PresentationThemeReference], allThemes: [PresentationThemeReference], displayUnsupported: Bool, themeSpecificAccentColors: [Int64: PresentationThemeAccentColor], themeSpecificChatWallpapers: [Int64: TelegramWallpaper], themePreferredBaseTheme: [Int64: TelegramBaseTheme], currentTheme: PresentationThemeReference, updatedTheme: @escaping (PresentationThemeReference) -> Void, contextAction: ((PresentationThemeReference, ASDisplayNode, ContextGesture?) -> Void)?, tag: ItemListItemTag? = nil) {
+    public init(context: AccountContext, theme: PresentationTheme, strings: PresentationStrings, sectionId: ItemListSectionId, themes: [PresentationThemeReference], allThemes: [PresentationThemeReference], displayUnsupported: Bool, themeSpecificAccentColors: [Int64: PresentationThemeAccentColor], themeSpecificChatWallpapers: [Int64: FlowgramWallpaper], themePreferredBaseTheme: [Int64: FlowgramBaseTheme], currentTheme: PresentationThemeReference, updatedTheme: @escaping (PresentationThemeReference) -> Void, contextAction: ((PresentationThemeReference, ASDisplayNode, ContextGesture?) -> Void)?, tag: ItemListItemTag? = nil) {
         self.context = context
         self.theme = theme
         self.strings = strings
@@ -700,7 +700,7 @@ public class ThemeSettingsThemeItemNode: ListViewItemNode, ItemListItemNode {
                             accentColor = nil
                         }*/
 
-                        var themeWallpaper: TelegramWallpaper?
+                        var themeWallpaper: FlowgramWallpaper?
                         if case let .cloud(theme) = theme {
                             themeWallpaper = theme.resolvedWallpaper ?? theme.theme.settings?.first?.wallpaper
                         }

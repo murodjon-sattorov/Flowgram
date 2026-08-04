@@ -4,8 +4,8 @@ import AsyncDisplayKit
 import Display
 import SwiftSignalKit
 import Postbox
-import TelegramCore
-import TelegramAudio
+import FlowgramCore
+import FlowgramAudio
 import UniversalMediaPlayer
 import AccountContext
 import PhotoResources
@@ -71,7 +71,7 @@ public final class NativeVideoContent: UniversalVideoContent {
         return false
     }
     
-    public static func isHLSVideo(file: TelegramMediaFile) -> Bool {
+    public static func isHLSVideo(file: FlowgramMediaFile) -> Bool {
         for alternativeRepresentation in file.alternativeRepresentations {
             if alternativeRepresentation.mimeType == "application/x-mpegurl" {
                 return true

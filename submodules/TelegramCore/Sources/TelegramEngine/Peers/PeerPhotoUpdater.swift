@@ -2,11 +2,11 @@ import Foundation
 import Postbox
 import SwiftSignalKit
 import MtProtoKit
-import TelegramApi
+import FlowgramApi
 
 public enum UpdatePeerPhotoStatus {
     case progress(Float)
-    case complete([TelegramMediaImageRepresentation])
+    case complete([FlowgramMediaImageRepresentation])
 }
 
 public enum UploadPeerPhotoError {
@@ -18,7 +18,7 @@ public enum UploadPeerPhotoMarkup {
     case sticker(packReference: StickerPackReference, fileId: Int64, backgroundColors: [Int32])
 }
 
-func _internal_updateAccountPhoto(account: Account, resource: MediaResource?, videoResource: MediaResource?, videoStartTimestamp: Double?, markup: UploadPeerPhotoMarkup?, fallback: Bool, mapResourceToAvatarSizes: @escaping (MediaResource, [TelegramMediaImageRepresentation]) -> Signal<[Int: Data], NoError>) -> Signal<UpdatePeerPhotoStatus, UploadPeerPhotoError> {
+func _internal_updateAccountPhoto(account: Account, resource: MediaResource?, videoResource: MediaResource?, videoStartTimestamp: Double?, markup: UploadPeerPhotoMarkup?, fallback: Bool, mapResourceToAvatarSizes: @escaping (MediaResource, [FlowgramMediaImageRepresentation]) -> Signal<[Int: Data], NoError>) -> Signal<UpdatePeerPhotoStatus, UploadPeerPhotoError> {
     let photo: Signal<UploadedPeerPhotoData, NoError>?
     if videoResource == nil && markup != nil, let resource = resource {
         photo = .single(UploadedPeerPhotoData.withResource(resource))
@@ -34,7 +34,7 @@ public enum SetCustomPeerPhotoMode {
     case customAndSuggest
 }
 
-func _internal_updateContactPhoto(account: Account, peerId: PeerId, resource: MediaResource?, videoResource: MediaResource?, videoStartTimestamp: Double?, markup: UploadPeerPhotoMarkup?, mode: SetCustomPeerPhotoMode, mapResourceToAvatarSizes: @escaping (MediaResource, [TelegramMediaImageRepresentation]) -> Signal<[Int: Data], NoError>) -> Signal<UpdatePeerPhotoStatus, UploadPeerPhotoError> {
+func _internal_updateContactPhoto(account: Account, peerId: PeerId, resource: MediaResource?, videoResource: MediaResource?, videoStartTimestamp: Double?, markup: UploadPeerPhotoMarkup?, mode: SetCustomPeerPhotoMode, mapResourceToAvatarSizes: @escaping (MediaResource, [FlowgramMediaImageRepresentation]) -> Signal<[Int: Data], NoError>) -> Signal<UpdatePeerPhotoStatus, UploadPeerPhotoError> {
     let photo: Signal<UploadedPeerPhotoData, NoError>?
     if videoResource == nil && markup != nil, let resource = resource {
         photo = .single(UploadedPeerPhotoData.withResource(resource))
@@ -68,7 +68,7 @@ enum UploadedPeerPhotoDataContent {
 }
 
 func _internal_uploadedPeerPhoto(postbox: Postbox, network: Network, resource: MediaResource) -> Signal<UploadedPeerPhotoData, NoError> {
-    return multipartUpload(network: network, postbox: postbox, source: .resource(.standalone(resource: resource)), encrypt: false, tag: TelegramMediaResourceFetchTag(statsCategory: .image, userContentType: .image), hintFileSize: nil, hintFileIsLarge: false, forceNoBigParts: false)
+    return multipartUpload(network: network, postbox: postbox, source: .resource(.standalone(resource: resource)), encrypt: false, tag: FlowgramMediaResourceFetchTag(statsCategory: .image, userContentType: .image), hintFileSize: nil, hintFileIsLarge: false, forceNoBigParts: false)
     |> map { result -> UploadedPeerPhotoData in
         return UploadedPeerPhotoData(resource: resource, content: .result(result), local: false)
     }
@@ -79,7 +79,7 @@ func _internal_uploadedPeerPhoto(postbox: Postbox, network: Network, resource: M
 
 func _internal_uploadedPeerVideo(postbox: Postbox, network: Network, messageMediaPreuploadManager: MessageMediaPreuploadManager?, resource: MediaResource) -> Signal<UploadedPeerPhotoData, NoError> {
     if let messageMediaPreuploadManager = messageMediaPreuploadManager {
-        return messageMediaPreuploadManager.upload(network: network, postbox: postbox, source: .resource(.standalone(resource: resource)), encrypt: false, tag: TelegramMediaResourceFetchTag(statsCategory: .video, userContentType: .video), hintFileSize: nil, hintFileIsLarge: false, forceNoBigParts: false)
+        return messageMediaPreuploadManager.upload(network: network, postbox: postbox, source: .resource(.standalone(resource: resource)), encrypt: false, tag: FlowgramMediaResourceFetchTag(statsCategory: .video, userContentType: .video), hintFileSize: nil, hintFileIsLarge: false, forceNoBigParts: false)
         |> map { result -> UploadedPeerPhotoData in
             return UploadedPeerPhotoData(resource: resource, content: .result(result), local: false)
         }
@@ -87,7 +87,7 @@ func _internal_uploadedPeerVideo(postbox: Postbox, network: Network, messageMedi
             return .single(UploadedPeerPhotoData(resource: resource, content: .error, local: false))
         }
     } else {
-        return multipartUpload(network: network, postbox: postbox, source: .resource(.standalone(resource: resource)), encrypt: false, tag: TelegramMediaResourceFetchTag(statsCategory: .video, userContentType: .video), hintFileSize: nil, hintFileIsLarge: false, forceNoBigParts: false)
+        return multipartUpload(network: network, postbox: postbox, source: .resource(.standalone(resource: resource)), encrypt: false, tag: FlowgramMediaResourceFetchTag(statsCategory: .video, userContentType: .video), hintFileSize: nil, hintFileIsLarge: false, forceNoBigParts: false)
        |> map { result -> UploadedPeerPhotoData in
            return UploadedPeerPhotoData(resource: resource, content: .result(result), local: false)
        }
@@ -97,11 +97,11 @@ func _internal_uploadedPeerVideo(postbox: Postbox, network: Network, messageMedi
     }
 }
 
-func _internal_updatePeerPhoto(postbox: Postbox, network: Network, stateManager: AccountStateManager?, accountPeerId: PeerId, peerId: PeerId, photo: Signal<UploadedPeerPhotoData, NoError>?, video: Signal<UploadedPeerPhotoData?, NoError>? = nil, videoStartTimestamp: Double? = nil, markup: UploadPeerPhotoMarkup? = nil, fallback: Bool = false, customPeerPhotoMode: SetCustomPeerPhotoMode? = nil, mapResourceToAvatarSizes: @escaping (MediaResource, [TelegramMediaImageRepresentation]) -> Signal<[Int: Data], NoError>) -> Signal<UpdatePeerPhotoStatus, UploadPeerPhotoError> {
+func _internal_updatePeerPhoto(postbox: Postbox, network: Network, stateManager: AccountStateManager?, accountPeerId: PeerId, peerId: PeerId, photo: Signal<UploadedPeerPhotoData, NoError>?, video: Signal<UploadedPeerPhotoData?, NoError>? = nil, videoStartTimestamp: Double? = nil, markup: UploadPeerPhotoMarkup? = nil, fallback: Bool = false, customPeerPhotoMode: SetCustomPeerPhotoMode? = nil, mapResourceToAvatarSizes: @escaping (MediaResource, [FlowgramMediaImageRepresentation]) -> Signal<[Int: Data], NoError>) -> Signal<UpdatePeerPhotoStatus, UploadPeerPhotoError> {
     return _internal_updatePeerPhotoInternal(postbox: postbox, network: network, stateManager: stateManager, accountPeerId: accountPeerId, peer: postbox.loadedPeerWithId(peerId), photo: photo, video: video, videoStartTimestamp: videoStartTimestamp, markup: markup, fallback: fallback, customPeerPhotoMode: customPeerPhotoMode, mapResourceToAvatarSizes: mapResourceToAvatarSizes)
 }
     
-func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, stateManager: AccountStateManager?, accountPeerId: PeerId, peer: Signal<Peer, NoError>, photo: Signal<UploadedPeerPhotoData, NoError>?, video: Signal<UploadedPeerPhotoData?, NoError>?, videoStartTimestamp: Double?, markup: UploadPeerPhotoMarkup? = nil, fallback: Bool = false, customPeerPhotoMode: SetCustomPeerPhotoMode? = nil, mapResourceToAvatarSizes: @escaping (MediaResource, [TelegramMediaImageRepresentation]) -> Signal<[Int: Data], NoError>) -> Signal<UpdatePeerPhotoStatus, UploadPeerPhotoError> {
+func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, stateManager: AccountStateManager?, accountPeerId: PeerId, peer: Signal<Peer, NoError>, photo: Signal<UploadedPeerPhotoData, NoError>?, video: Signal<UploadedPeerPhotoData?, NoError>?, videoStartTimestamp: Double?, markup: UploadPeerPhotoMarkup? = nil, fallback: Bool = false, customPeerPhotoMode: SetCustomPeerPhotoMode? = nil, mapResourceToAvatarSizes: @escaping (MediaResource, [FlowgramMediaImageRepresentation]) -> Signal<[Int: Data], NoError>) -> Signal<UpdatePeerPhotoStatus, UploadPeerPhotoError> {
     return peer
     |> mapError { _ -> UploadPeerPhotoError in }
     |> mapToSignal { peer -> Signal<UpdatePeerPhotoStatus, UploadPeerPhotoError> in
@@ -178,7 +178,7 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                                     photoFile = file
                                 }
 
-                                if peer is TelegramUser {
+                                if peer is FlowgramUser {
                                     var flags: Int32 = 0
                                     if let _ = photoFile {
                                         flags = (1 << 0)
@@ -199,7 +199,7 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                                             flags |= (1 << 4)
                                         }
                                         request = network.request(Api.functions.photos.uploadProfilePhoto(flags: flags, bot: nil, file: photoFile, video: videoFile, videoStartTs: videoStartTimestamp, videoEmojiMarkup: videoEmojiMarkup))
-                                    } else if let user = peer as? TelegramUser, let botInfo = user.botInfo, botInfo.flags.contains(.canEdit), let inputUser = apiInputUser(peer) {
+                                    } else if let user = peer as? FlowgramUser, let botInfo = user.botInfo, botInfo.flags.contains(.canEdit), let inputUser = apiInputUser(peer) {
                                         if fallback {
                                             flags |= (1 << 3)
                                         }
@@ -231,13 +231,13 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                                     return request
                                     |> mapError { _ in return UploadPeerPhotoError.generic }
                                     |> mapToSignal { photo -> Signal<(UpdatePeerPhotoStatus, MediaResource?, MediaResource?), UploadPeerPhotoError> in
-                                        var representations: [TelegramMediaImageRepresentation] = []
-                                        var videoRepresentations: [TelegramMediaImage.VideoRepresentation] = []
-                                        var image: TelegramMediaImage?
+                                        var representations: [FlowgramMediaImageRepresentation] = []
+                                        var videoRepresentations: [FlowgramMediaImage.VideoRepresentation] = []
+                                        var image: FlowgramMediaImage?
                                         switch photo {
                                         case let .photo(photoData):
                                             let (apiPhoto, _) = (photoData.photo, photoData.users)
-                                            image = telegramMediaImageFromApiPhoto(apiPhoto)
+                                            image = flowgramMediaImageFromApiPhoto(apiPhoto)
                                             switch apiPhoto {
                                                 case .photoEmpty:
                                                     break
@@ -251,10 +251,10 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                                                         switch size {
                                                             case let .photoSize(photoSizeData):
                                                                 let (w, h) = (photoSizeData.w, photoSizeData.h)
-                                                                representations.append(TelegramMediaImageRepresentation(dimensions: PixelDimensions(width: w, height: h), resource: CloudPeerPhotoSizeMediaResource(datacenterId: dcId, photoId: id, sizeSpec: w <= 200 ? .small : .fullSize, volumeId: nil, localId: nil), progressiveSizes: [], immediateThumbnailData: nil, hasVideo: false, isPersonal: false))
+                                                                representations.append(FlowgramMediaImageRepresentation(dimensions: PixelDimensions(width: w, height: h), resource: CloudPeerPhotoSizeMediaResource(datacenterId: dcId, photoId: id, sizeSpec: w <= 200 ? .small : .fullSize, volumeId: nil, localId: nil), progressiveSizes: [], immediateThumbnailData: nil, hasVideo: false, isPersonal: false))
                                                             case let .photoSizeProgressive(photoSizeProgressiveData):
                                                                 let (w, h, progressiveSizes) = (photoSizeProgressiveData.w, photoSizeProgressiveData.h, photoSizeProgressiveData.sizes)
-                                                                representations.append(TelegramMediaImageRepresentation(dimensions: PixelDimensions(width: w, height: h), resource: CloudPeerPhotoSizeMediaResource(datacenterId: dcId, photoId: id, sizeSpec: w <= 200 ? .small : .fullSize, volumeId: nil, localId: nil), progressiveSizes: progressiveSizes, immediateThumbnailData: nil, hasVideo: false, isPersonal: false))
+                                                                representations.append(FlowgramMediaImageRepresentation(dimensions: PixelDimensions(width: w, height: h), resource: CloudPeerPhotoSizeMediaResource(datacenterId: dcId, photoId: id, sizeSpec: w <= 200 ? .small : .fullSize, volumeId: nil, localId: nil), progressiveSizes: progressiveSizes, immediateThumbnailData: nil, hasVideo: false, isPersonal: false))
                                                             default:
                                                                 break
                                                         }
@@ -265,10 +265,10 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                                                             switch size {
                                                             case let .videoSize(videoSizeData):
                                                                 let (_, type, w, h, size, videoStartTs) = (videoSizeData.flags, videoSizeData.type, videoSizeData.w, videoSizeData.h, videoSizeData.size, videoSizeData.videoStartTs)
-                                                                let resource: TelegramMediaResource
+                                                                let resource: FlowgramMediaResource
                                                                 resource = CloudPhotoSizeMediaResource(datacenterId: dcId, photoId: id, accessHash: accessHash, sizeSpec: type, size: Int64(size), fileReference: fileReference.makeData())
 
-                                                                videoRepresentations.append(TelegramMediaImage.VideoRepresentation(dimensions: PixelDimensions(width: w, height: h), resource: resource, startTimestamp: videoStartTs))
+                                                                videoRepresentations.append(FlowgramMediaImage.VideoRepresentation(dimensions: PixelDimensions(width: w, height: h), resource: resource, startTimestamp: videoStartTs))
                                                             case .videoSizeEmojiMarkup, .videoSizeStickerMarkup:
                                                                 break
                                                             }
@@ -289,7 +289,7 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                                         return postbox.transaction { transaction -> (UpdatePeerPhotoStatus, MediaResource?, MediaResource?) in
                                             if let peer = transaction.getPeer(peer.id) {
                                                 updatePeersCustom(transaction: transaction, peers: [peer], update: { (_, peer) -> Peer? in
-                                                    if let peer = peer as? TelegramUser {
+                                                    if let peer = peer as? FlowgramUser {
                                                         if customPeerPhotoMode == .suggest || fallback {
                                                             return peer
                                                         } else {
@@ -343,9 +343,9 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                                     }
                                                                         
                                     let request: Signal<Api.Updates, MTRpcError>
-                                    if let peer = peer as? TelegramGroup {
+                                    if let peer = peer as? FlowgramGroup {
                                         request = network.request(Api.functions.messages.editChatPhoto(chatId: peer.id.id._internalGetInt64Value(), photo: .inputChatUploadedPhoto(.init(flags: flags, file: file, video: videoFile, videoStartTs: videoStartTimestamp, videoEmojiMarkup: videoEmojiMarkup))))
-                                    } else if let peer = peer as? TelegramChannel, let inputChannel = apiInputChannel(peer) {
+                                    } else if let peer = peer as? FlowgramChannel, let inputChannel = apiInputChannel(peer) {
                                         request = network.request(Api.functions.channels.editPhoto(channel: inputChannel, photo: .inputChatUploadedPhoto(.init(flags: flags, file: file, video: videoFile, videoStartTs: videoStartTimestamp, videoEmojiMarkup: videoEmojiMarkup))))
                                     } else {
                                         assertionFailure()
@@ -355,7 +355,7 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                                     return request
                                     |> mapError {_ in return UploadPeerPhotoError.generic}
                                     |> mapToSignal { updates -> Signal<(UpdatePeerPhotoStatus, MediaResource?, MediaResource?), UploadPeerPhotoError> in
-                                        guard let chat = updates.chats.first, chat.peerId == peer.id, let groupOrChannel = parseTelegramGroupOrChannel(chat: chat) else {
+                                        guard let chat = updates.chats.first, chat.peerId == peer.id, let groupOrChannel = parseFlowgramGroupOrChannel(chat: chat) else {
                                             stateManager?.addUpdates(updates)
                                             return .fail(.generic)
                                         }
@@ -422,7 +422,7 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                 }
             }
         } else {
-            if let user = peer as? TelegramUser {
+            if let user = peer as? FlowgramUser {
                 let request: Signal<Api.photos.Photo, MTRpcError>
                 if peer.id == accountPeerId {
                     var flags: Int32 = 0
@@ -449,12 +449,12 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                 }
                 |> mapToSignal { photo -> Signal<UpdatePeerPhotoStatus, UploadPeerPhotoError> in
                     if peer.id == accountPeerId {
-                        var updatedImage: TelegramMediaImage?
-                        var representations: [TelegramMediaImageRepresentation] = []
+                        var updatedImage: FlowgramMediaImage?
+                        var representations: [FlowgramMediaImageRepresentation] = []
                         switch photo {
                         case let .photo(photoData):
                             let (apiPhoto, _) = (photoData.photo, photoData.users)
-                            updatedImage = telegramMediaImageFromApiPhoto(apiPhoto)
+                            updatedImage = flowgramMediaImageFromApiPhoto(apiPhoto)
                             switch apiPhoto {
                                 case .photoEmpty:
                                     break
@@ -468,10 +468,10 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                                         switch size {
                                             case let .photoSize(photoSizeData):
                                                 let (w, h) = (photoSizeData.w, photoSizeData.h)
-                                                representations.append(TelegramMediaImageRepresentation(dimensions: PixelDimensions(width: w, height: h), resource: CloudPeerPhotoSizeMediaResource(datacenterId: dcId, photoId: id, sizeSpec: w <= 200 ? .small : .fullSize, volumeId: nil, localId: nil), progressiveSizes: [], immediateThumbnailData: nil, hasVideo: false, isPersonal: false))
+                                                representations.append(FlowgramMediaImageRepresentation(dimensions: PixelDimensions(width: w, height: h), resource: CloudPeerPhotoSizeMediaResource(datacenterId: dcId, photoId: id, sizeSpec: w <= 200 ? .small : .fullSize, volumeId: nil, localId: nil), progressiveSizes: [], immediateThumbnailData: nil, hasVideo: false, isPersonal: false))
                                             case let .photoSizeProgressive(photoSizeProgressiveData):
                                                 let (w, h, progressiveSizes) = (photoSizeProgressiveData.w, photoSizeProgressiveData.h, photoSizeProgressiveData.sizes)
-                                                representations.append(TelegramMediaImageRepresentation(dimensions: PixelDimensions(width: w, height: h), resource: CloudPeerPhotoSizeMediaResource(datacenterId: dcId, photoId: id, sizeSpec: w <= 200 ? .small : .fullSize, volumeId: nil, localId: nil), progressiveSizes: progressiveSizes, immediateThumbnailData: nil, hasVideo: false, isPersonal: false))
+                                                representations.append(FlowgramMediaImageRepresentation(dimensions: PixelDimensions(width: w, height: h), resource: CloudPeerPhotoSizeMediaResource(datacenterId: dcId, photoId: id, sizeSpec: w <= 200 ? .small : .fullSize, volumeId: nil, localId: nil), progressiveSizes: progressiveSizes, immediateThumbnailData: nil, hasVideo: false, isPersonal: false))
                                             default:
                                                 break
                                         }
@@ -481,7 +481,7 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                         return postbox.transaction { transaction -> UpdatePeerPhotoStatus in
                             if let peer = transaction.getPeer(peer.id) {
                                 updatePeersCustom(transaction: transaction, peers: [peer], update: { (_, peer) -> Peer? in
-                                    if let peer = peer as? TelegramUser {
+                                    if let peer = peer as? FlowgramUser {
                                         if customPeerPhotoMode == .suggest || fallback {
                                             return peer
                                         } else {
@@ -502,11 +502,11 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                             return .complete([])
                         } |> mapError { _ -> UploadPeerPhotoError in }
                     } else {
-                        var updatedUsers: [TelegramUser] = []
+                        var updatedUsers: [FlowgramUser] = []
                         switch photo {
                         case let .photo(photoData):
                             let (_, apiUsers) = (photoData.photo, photoData.users)
-                            updatedUsers = apiUsers.map { TelegramUser(user: $0) }
+                            updatedUsers = apiUsers.map { FlowgramUser(user: $0) }
                         }
                         return postbox.transaction { transaction -> UpdatePeerPhotoStatus in
                             updatePeersCustom(transaction: transaction, peers: updatedUsers, update: { (_, updatedPeer) -> Peer? in
@@ -535,9 +535,9 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                 }
             } else {
                 let request: Signal<Api.Updates, MTRpcError>
-                if let peer = peer as? TelegramGroup {
+                if let peer = peer as? FlowgramGroup {
                     request = network.request(Api.functions.messages.editChatPhoto(chatId: peer.id.id._internalGetInt64Value(), photo: .inputChatPhotoEmpty))
-                } else if let peer = peer as? TelegramChannel, let inputChannel = apiInputChannel(peer) {
+                } else if let peer = peer as? FlowgramChannel, let inputChannel = apiInputChannel(peer) {
                     request = network.request(Api.functions.channels.editPhoto(channel: inputChannel, photo: .inputChatPhotoEmpty))
                 } else {
                     assertionFailure()
@@ -550,7 +550,7 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
                     stateManager?.addUpdates(updates)
                     for chat in updates.chats {
                         if chat.peerId == peer.id {
-                            if let groupOrChannel = parseTelegramGroupOrChannel(chat: chat) {
+                            if let groupOrChannel = parseFlowgramGroupOrChannel(chat: chat) {
                                 return postbox.transaction { transaction -> UpdatePeerPhotoStatus in
                                     updatePeersCustom(transaction: transaction, peers: [groupOrChannel], update: { _, updated in
                                         return updated
@@ -580,17 +580,17 @@ func _internal_updatePeerPhotoInternal(postbox: Postbox, network: Network, state
     }
 }
 
-func _internal_updatePeerPhotoExisting(network: Network, reference: TelegramMediaImageReference) -> Signal<TelegramMediaImage?, NoError> {
+func _internal_updatePeerPhotoExisting(network: Network, reference: FlowgramMediaImageReference) -> Signal<FlowgramMediaImage?, NoError> {
     switch reference {
     case let .cloud(imageId, accessHash, fileReference):
         return network.request(Api.functions.photos.updateProfilePhoto(flags: 0, bot: nil, id: .inputPhoto(.init(id: imageId, accessHash: accessHash, fileReference: Buffer(data: fileReference)))))
         |> `catch` { _ -> Signal<Api.photos.Photo, NoError> in
             return .complete()
         }
-        |> mapToSignal { photo -> Signal<TelegramMediaImage?, NoError> in
+        |> mapToSignal { photo -> Signal<FlowgramMediaImage?, NoError> in
             if case let .photo(photoData) = photo {
                 let (photo, _) = (photoData.photo, photoData.users)
-                return .single(telegramMediaImageFromApiPhoto(photo))
+                return .single(flowgramMediaImageFromApiPhoto(photo))
             } else {
                 return .complete()
             }
@@ -598,7 +598,7 @@ func _internal_updatePeerPhotoExisting(network: Network, reference: TelegramMedi
     }
 }
 
-func _internal_removeAccountPhoto(account: Account, reference: TelegramMediaImageReference?, fallback: Bool) -> Signal<Void, NoError> {
+func _internal_removeAccountPhoto(account: Account, reference: FlowgramMediaImageReference?, fallback: Bool) -> Signal<Void, NoError> {
     if let reference = reference {
         switch reference {
         case let .cloud(imageId, accessHash, fileReference):

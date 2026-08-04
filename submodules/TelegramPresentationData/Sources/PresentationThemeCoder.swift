@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
-import TelegramCore
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramUIPreferences
 
 public func encodePresentationTheme(_ theme: PresentationTheme) -> String? {
     let encoding = PresentationThemeEncoding()
@@ -341,7 +341,7 @@ private class PresentationThemeDecodingLevel {
     }
 }
 
-public func makePresentationTheme(data: Data, themeReference: PresentationThemeReference? = nil, resolvedWallpaper: TelegramWallpaper? = nil) -> PresentationTheme? {
+public func makePresentationTheme(data: Data, themeReference: PresentationThemeReference? = nil, resolvedWallpaper: FlowgramWallpaper? = nil) -> PresentationTheme? {
     guard let string = String(data: data, encoding: .utf8) else {
         return nil
     }
@@ -422,7 +422,7 @@ class PresentationThemeDecoding: Decoder {
     var reference: PresentationThemeReference?
     var referenceTheme: PresentationTheme?
     var serviceBackgroundColor: UIColor?
-    var resolvedWallpaper: TelegramWallpaper?
+    var resolvedWallpaper: FlowgramWallpaper?
     var fallbackKeys: [String: String] = [:]
 
     private var _referenceCoding: PresentationThemeEncoding?

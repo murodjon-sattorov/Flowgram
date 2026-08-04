@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import CheckNode
 
 public final class GalleryNavigationCheckNode: ASDisplayNode, NavigationButtonCustomDisplayNode {

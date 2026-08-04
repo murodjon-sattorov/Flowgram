@@ -52,11 +52,11 @@
       </BuildableProductRunnable>
       <CommandLineArguments>
          <CommandLineArgument
-            argument = "-p /Users/ali/build/telegram/telegram-ios/Telegram/Telegram.xcodeproj"
+            argument = "-p /Users/ali/build/flowgram/flowgram-ios/Flowgram/Flowgram.xcodeproj"
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "-o /Users/ali/build/telegram/telegram-ios/Telegram/Telegram.LSP.json"
+            argument = "-o /Users/ali/build/flowgram/flowgram-ios/Flowgram/Flowgram.LSP.json"
             isEnabled = "YES">
          </CommandLineArgument>
       </CommandLineArguments>

@@ -2,18 +2,18 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 
-public struct TelegramPeerPhoto {
-    public let image: TelegramMediaImage
-    public let reference: TelegramMediaImageReference?
+public struct FlowgramPeerPhoto {
+    public let image: FlowgramMediaImage
+    public let reference: FlowgramMediaImageReference?
     public let date: Int32
     public let index: Int
     public let totalCount: Int
     public let messageId: MessageId?
-    public init(image: TelegramMediaImage, reference: TelegramMediaImageReference?, date: Int32, index: Int, totalCount: Int, messageId: MessageId?) {
+    public init(image: FlowgramMediaImage, reference: FlowgramMediaImageReference?, date: Int32, index: Int, totalCount: Int, messageId: MessageId?) {
         self.image = image
         self.reference = reference
         self.date = date
@@ -23,19 +23,19 @@ public struct TelegramPeerPhoto {
     }
 }
 
-func _internal_requestPeerPhotos(accountPeerId: PeerId, postbox: Postbox, network: Network, peerId: PeerId) -> Signal<[TelegramPeerPhoto], NoError> {
+func _internal_requestPeerPhotos(accountPeerId: PeerId, postbox: Postbox, network: Network, peerId: PeerId) -> Signal<[FlowgramPeerPhoto], NoError> {
     return postbox.transaction{ transaction -> Peer? in
         return transaction.getPeer(peerId)
     }
-    |> mapToSignal { peer -> Signal<[TelegramPeerPhoto], NoError> in
-        if let peer = peer as? TelegramUser, let inputUser = apiInputUser(peer) {
+    |> mapToSignal { peer -> Signal<[FlowgramPeerPhoto], NoError> in
+        if let peer = peer as? FlowgramUser, let inputUser = apiInputUser(peer) {
             return network.request(Api.functions.photos.getUserPhotos(userId: inputUser, offset: 0, maxId: 0, limit: 100))
             |> map {Optional($0)}
             |> mapError {_ in}
             |> `catch` { _ -> Signal<Api.photos.Photos?, NoError> in
                 return .single(nil)
             }
-            |> map { result -> [TelegramPeerPhoto] in
+            |> map { result -> [FlowgramPeerPhoto] in
                 if let result = result {
                     let totalCount:Int
                     let photos: [Api.Photo]
@@ -50,9 +50,9 @@ func _internal_requestPeerPhotos(accountPeerId: PeerId, postbox: Postbox, networ
                             totalCount = Int(count)
                     }
                     
-                    var images: [TelegramPeerPhoto] = []
+                    var images: [FlowgramPeerPhoto] = []
                     for i in 0 ..< photos.count {
-                        if let image = telegramMediaImageFromApiPhoto(photos[i]), let reference = image.reference {
+                        if let image = flowgramMediaImageFromApiPhoto(photos[i]), let reference = image.reference {
                             var date: Int32 = 0
                             switch photos[i] {
                                 case let .photo(photoData):
@@ -61,7 +61,7 @@ func _internal_requestPeerPhotos(accountPeerId: PeerId, postbox: Postbox, networ
                                 case .photoEmpty:
                                     break
                             }
-                            images.append(TelegramPeerPhoto(image: image, reference: reference, date: date, index: i, totalCount: totalCount, messageId: nil))
+                            images.append(FlowgramPeerPhoto(image: image, reference: reference, date: date, index: i, totalCount: totalCount, messageId: nil))
                         }
                     }
                     
@@ -76,7 +76,7 @@ func _internal_requestPeerPhotos(accountPeerId: PeerId, postbox: Postbox, networ
             |> `catch` { _ -> Signal<Api.messages.Messages?, NoError> in
                 return .single(nil)
             }
-            |> mapToSignal { result -> Signal<[TelegramPeerPhoto], NoError> in
+            |> mapToSignal { result -> Signal<[FlowgramPeerPhoto], NoError> in
                 if let result = result {
                     let messages: [Api.Message]
                     let chats: [Api.Chat]
@@ -107,13 +107,13 @@ func _internal_requestPeerPhotos(accountPeerId: PeerId, postbox: Postbox, networ
                         var peers: [PeerId: Peer] = [:]
                         
                         for user in users {
-                            if let user = TelegramUser.merge(transaction.getPeer(user.peerId) as? TelegramUser, rhs: user) {
+                            if let user = FlowgramUser.merge(transaction.getPeer(user.peerId) as? FlowgramUser, rhs: user) {
                                 peers[user.id] = user
                             }
                         }
                         
                         for chat in chats {
-                            if let groupOrChannel = parseTelegramGroupOrChannel(chat: chat) {
+                            if let groupOrChannel = parseFlowgramGroupOrChannel(chat: chat) {
                                 peers[groupOrChannel.id] = groupOrChannel
                             }
                         }
@@ -126,15 +126,15 @@ func _internal_requestPeerPhotos(accountPeerId: PeerId, postbox: Postbox, networ
                         }
                         
                         return renderedMessages
-                    } |> map { messages -> [TelegramPeerPhoto] in
-                        var photos: [TelegramPeerPhoto] = []
+                    } |> map { messages -> [FlowgramPeerPhoto] in
+                        var photos: [FlowgramPeerPhoto] = []
                         var index:Int = 0
                         for message in messages {
-                            if let media = message.media.first as? TelegramMediaAction {
+                            if let media = message.media.first as? FlowgramMediaAction {
                                 switch media.action {
                                     case let .photoUpdated(image):
                                         if let image = image {
-                                            photos.append(TelegramPeerPhoto(image: image, reference: image.reference, date: message.timestamp, index: index, totalCount: messages.count, messageId: message.id))
+                                            photos.append(FlowgramPeerPhoto(image: image, reference: image.reference, date: message.timestamp, index: index, totalCount: messages.count, messageId: message.id))
                                         }
                                     default:
                                         break

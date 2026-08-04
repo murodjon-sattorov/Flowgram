@@ -60,7 +60,7 @@ typedef NS_OPTIONS(NSUInteger, UIResponderDisableAutomaticKeyboardHandling) {
 
 @end
 
-@interface CALayer (TelegramAddAnimation)
+@interface CALayer (FlowgramAddAnimation)
 
 + (void)pushSpringParametersOverride:(CALayerSpringParametersOverride * _Nonnull)springParametersOverride;
 + (void)popSpringParametersOverride;

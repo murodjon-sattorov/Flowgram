@@ -1,8 +1,8 @@
 import Foundation
 import Postbox
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import AccountContext
 import UniversalMediaPlayer
 import RangeSet
@@ -662,7 +662,7 @@ private func filterDownloadStatsEntry(entry: FetchManagerLocationEntry) -> Bool 
     switch mediaReference {
     case let .message(_, media):
         switch media {
-        case let file as TelegramMediaFile:
+        case let file as FlowgramMediaFile:
             if file.isVideo {
                 if file.isAnimated {
                     return false

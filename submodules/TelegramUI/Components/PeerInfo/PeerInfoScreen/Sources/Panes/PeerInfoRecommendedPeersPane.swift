@@ -3,13 +3,13 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import ContextUI
 import PhotoResources
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import ItemListPeerItem
 import ItemListPeerActionItem
 import MergeLists
@@ -183,7 +183,7 @@ final class PeerInfoRecommendedPeersPaneNode: ASDisplayNode, PeerInfoPaneNode {
         self.disposable = (combineLatest(queue: .mainQueue(),
             self.presentationDataPromise.get(),
             signal,
-            context.engine.data.subscribe(TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
+            context.engine.data.subscribe(FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId))
             |> map { peer -> Bool in
                 return peer?.isPremium ?? false
             }

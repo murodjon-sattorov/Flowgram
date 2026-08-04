@@ -11,9 +11,9 @@ public final class EngineContactList {
     }
 }
 
-public extension TelegramEngine.EngineData.Item {
+public extension FlowgramEngine.EngineData.Item {
     enum Contacts {
-        public struct List: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct List: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = EngineContactList
 
             private let includePresences: Bool
@@ -34,7 +34,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct Top: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct Top: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = Array<EnginePeer.Id>
             
             public init() {
@@ -57,7 +57,7 @@ public extension TelegramEngine.EngineData.Item {
             }
         }
         
-        public struct CloseFriends: TelegramEngineDataItem, PostboxViewDataItem {
+        public struct CloseFriends: FlowgramEngineDataItem, PostboxViewDataItem {
             public typealias Result = Array<EnginePeer>
 
             public init() {

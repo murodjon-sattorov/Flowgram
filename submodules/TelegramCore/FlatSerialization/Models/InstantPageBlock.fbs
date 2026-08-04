@@ -1,10 +1,10 @@
 include "RichText.fbs";
 include "MediaId.fbs";
-include "TelegramChannel.fbs";
+include "FlowgramChannel.fbs";
 include "PixelDimensions.fbs";
 include "RichText.fbs";
 
-namespace TelegramCore;
+namespace FlowgramCore;
 
 union InstantPageBlock_Value {
     InstantPageBlock_Unsupported,
@@ -156,7 +156,7 @@ table InstantPageBlock_Slideshow {
 }
 
 table InstantPageBlock_ChannelBanner {
-    channel:TelegramChannel (id: 0);
+    channel:FlowgramChannel (id: 0);
 }
 
 table InstantPageBlock_Kicker {

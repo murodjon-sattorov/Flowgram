@@ -3,51 +3,51 @@ import FlatBuffers
 import FlatSerialization
 import Postbox
 
-public func TelegramMedia_parse(flatBuffersObject: TelegramCore_Media) throws -> Media {
+public func FlowgramMedia_parse(flatBuffersObject: FlowgramCore_Media) throws -> Media {
     //TODO:release support other media types
     switch flatBuffersObject.valueType {
-    case .mediaTelegrammediafile:
-        guard let value = flatBuffersObject.value(type: TelegramCore_Media_TelegramMediaFile.self) else {
+    case .mediaFlowgrammediafile:
+        guard let value = flatBuffersObject.value(type: FlowgramCore_Media_FlowgramMediaFile.self) else {
             throw FlatBuffersError.missingRequiredField()
         }
-        return try TelegramMediaFile(flatBuffersObject: value.file)
-    case .mediaTelegrammediaimage:
-        guard let value = flatBuffersObject.value(type: TelegramCore_Media_TelegramMediaImage.self) else {
+        return try FlowgramMediaFile(flatBuffersObject: value.file)
+    case .mediaFlowgrammediaimage:
+        guard let value = flatBuffersObject.value(type: FlowgramCore_Media_FlowgramMediaImage.self) else {
             throw FlatBuffersError.missingRequiredField()
         }
-        return try TelegramMediaImage(flatBuffersObject: value.image)
+        return try FlowgramMediaImage(flatBuffersObject: value.image)
     case .none_:
         throw FlatBuffersError.missingRequiredField()
     }
 }
 
-public func TelegramMedia_serialize(media: Media, flatBuffersBuilder builder: inout FlatBufferBuilder) -> Offset? {
+public func FlowgramMedia_serialize(media: Media, flatBuffersBuilder builder: inout FlatBufferBuilder) -> Offset? {
     //TODO:release support other media types
     switch media {
-    case let file as TelegramMediaFile:
+    case let file as FlowgramMediaFile:
         let fileOffset = file.encodeToFlatBuffers(builder: &builder)
-        let start = TelegramCore_Media_TelegramMediaFile.startMedia_TelegramMediaFile(&builder)
-        TelegramCore_Media_TelegramMediaFile.add(file: fileOffset, &builder)
-        let offset = TelegramCore_Media_TelegramMediaFile.endMedia_TelegramMediaFile(&builder, start: start)
-        return TelegramCore_Media.createMedia(&builder, valueType: .mediaTelegrammediafile, valueOffset: offset)
-    case let image as TelegramMediaImage:
+        let start = FlowgramCore_Media_FlowgramMediaFile.startMedia_FlowgramMediaFile(&builder)
+        FlowgramCore_Media_FlowgramMediaFile.add(file: fileOffset, &builder)
+        let offset = FlowgramCore_Media_FlowgramMediaFile.endMedia_FlowgramMediaFile(&builder, start: start)
+        return FlowgramCore_Media.createMedia(&builder, valueType: .mediaFlowgrammediafile, valueOffset: offset)
+    case let image as FlowgramMediaImage:
         let imageOffset = image.encodeToFlatBuffers(builder: &builder)
-        let start = TelegramCore_Media_TelegramMediaImage.startMedia_TelegramMediaImage(&builder)
-        TelegramCore_Media_TelegramMediaImage.add(image: imageOffset, &builder)
-        let offset = TelegramCore_Media_TelegramMediaImage.endMedia_TelegramMediaImage(&builder, start: start)
-        return TelegramCore_Media.createMedia(&builder, valueType: .mediaTelegrammediaimage, valueOffset: offset)
+        let start = FlowgramCore_Media_FlowgramMediaImage.startMedia_FlowgramMediaImage(&builder)
+        FlowgramCore_Media_FlowgramMediaImage.add(image: imageOffset, &builder)
+        let offset = FlowgramCore_Media_FlowgramMediaImage.endMedia_FlowgramMediaImage(&builder, start: start)
+        return FlowgramCore_Media.createMedia(&builder, valueType: .mediaFlowgrammediaimage, valueOffset: offset)
     default:
         assert(false)
         return nil
     }
 }
 
-public enum TelegramMedia {
+public enum FlowgramMedia {
     public struct Accessor {
         let _wrappedMedia: Media?
-        let _wrapped: TelegramCore_Media?
+        let _wrapped: FlowgramCore_Media?
         
-        public init(_ wrapped: TelegramCore_Media) {
+        public init(_ wrapped: FlowgramCore_Media) {
             self._wrapped = wrapped
             self._wrappedMedia = nil
         }
@@ -61,13 +61,13 @@ public enum TelegramMedia {
             if let _wrappedMedia = self._wrappedMedia {
                 return _wrappedMedia
             } else {
-                return try! TelegramMedia_parse(flatBuffersObject: self._wrapped!)
+                return try! FlowgramMedia_parse(flatBuffersObject: self._wrapped!)
             }
         }
     }
 }
 
-public extension TelegramMedia.Accessor {
+public extension FlowgramMedia.Accessor {
     var id: MediaId? {
         //TODO:release support other media types
         if let _wrappedMedia = self._wrappedMedia {
@@ -75,13 +75,13 @@ public extension TelegramMedia.Accessor {
         }
         
         switch self._wrapped!.valueType {
-        case .mediaTelegrammediafile:
-            guard let value = self._wrapped!.value(type: TelegramCore_Media_TelegramMediaFile.self) else {
+        case .mediaFlowgrammediafile:
+            guard let value = self._wrapped!.value(type: FlowgramCore_Media_FlowgramMediaFile.self) else {
                 return nil
             }
             return MediaId(value.file.fileId)
-        case .mediaTelegrammediaimage:
-            guard let value = self._wrapped!.value(type: TelegramCore_Media_TelegramMediaImage.self) else {
+        case .mediaFlowgrammediaimage:
+            guard let value = self._wrapped!.value(type: FlowgramCore_Media_FlowgramMediaImage.self) else {
                 return nil
             }
             return MediaId(value.image.imageId)

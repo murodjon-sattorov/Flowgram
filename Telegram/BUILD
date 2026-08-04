@@ -35,7 +35,7 @@ load(
 
 load("@build_bazel_rules_apple//apple:apple.bzl", "local_provisioning_profile")
 
-load("//Telegram:prebuilt_watchos.bzl",
+load("//Flowgram:prebuilt_watchos.bzl",
     "apple_prebuilt_watchos_application",
 )
 
@@ -45,13 +45,13 @@ load("//build-system/bazel-utils:plist_fragment.bzl",
 
 load(
     "@build_configuration//:variables.bzl",
-    "telegram_bazel_path",
-    "telegram_use_xcode_managed_codesigning",
-    "telegram_bundle_id",
-    "telegram_aps_environment",
-    "telegram_team_id",
-    "telegram_enable_icloud",
-    "telegram_enable_siri",
+    "flowgram_bazel_path",
+    "flowgram_use_xcode_managed_codesigning",
+    "flowgram_bundle_id",
+    "flowgram_aps_environment",
+    "flowgram_team_id",
+    "flowgram_enable_icloud",
+    "flowgram_enable_siri",
 )
 
 load("@build_bazel_rules_apple//apple:resources.bzl",
@@ -144,11 +144,11 @@ genrule(
     name = "GeneratedPresentationStrings",
     srcs = [
         "//build-system:GenerateStrings/GenerateStrings.py",
-        "Telegram-iOS/en.lproj/Localizable.strings",
+        "Flowgram-iOS/en.lproj/Localizable.strings",
     ],
     cmd = '''
         python3 $(location //build-system:GenerateStrings/GenerateStrings.py) \\
-            --source=$(location Telegram-iOS/en.lproj/Localizable.strings) \\
+            --source=$(location Flowgram-iOS/en.lproj/Localizable.strings) \\
             --outImplementation=$(location GeneratedPresentationStrings/Sources/PresentationStrings.m) \\
             --outHeader=$(location GeneratedPresentationStrings/PublicHeaders/PresentationStrings/PresentationStrings.h) \\
             --outData=$(location GeneratedPresentationStrings/Resources/PresentationStrings.data) \\
@@ -261,14 +261,14 @@ strip_framework = select({
 filegroup(
     name = "AppResources",
     srcs = glob([
-        "Telegram-iOS/Resources/**/*",
-    ], exclude = ["Telegram-iOS/Resources/**/.*"]),
+        "Flowgram-iOS/Resources/**/*",
+    ], exclude = ["Flowgram-iOS/Resources/**/.*"]),
 )
 
 filegroup(
     name = "AppStringResources",
     srcs = [
-        "Telegram-iOS/en.lproj/Localizable.strings",
+        "Flowgram-iOS/en.lproj/Localizable.strings",
     ] + [
         "{}.lproj/Localizable.strings".format(language) for language in empty_languages
     ],
@@ -277,42 +277,42 @@ filegroup(
 filegroup(
     name = "AppIntentVocabularyResources",
     srcs = glob([
-        "Telegram-iOS/*.lproj/AppIntentVocabulary.plist",
-    ], exclude = ["Telegram-iOS/*.lproj/**/.*"]),
+        "Flowgram-iOS/*.lproj/AppIntentVocabulary.plist",
+    ], exclude = ["Flowgram-iOS/*.lproj/**/.*"]),
 )
 
 filegroup(
     name = "InfoPlistStringResources",
     srcs = glob([
-        "Telegram-iOS/*.lproj/InfoPlist.strings",
-    ], exclude = ["Telegram-iOS/*.lproj/**/.*"]),
+        "Flowgram-iOS/*.lproj/InfoPlist.strings",
+    ], exclude = ["Flowgram-iOS/*.lproj/**/.*"]),
 )
 
 filegroup(
     name = "Icons",
     srcs = glob([
-        "Telegram-iOS/Icons.xcassets/**/*",
-    ], exclude = ["Telegram-iOS/Icons.xcassets/**/.*"]),
+        "Flowgram-iOS/Icons.xcassets/**/*",
+    ], exclude = ["Flowgram-iOS/Icons.xcassets/**/.*"]),
 )
 
 filegroup(
     name = "AppIcons",
     srcs = glob([
-        "Telegram-iOS/AppIcons.xcassets/**/*",
-    ], exclude = ["Telegram-iOS/AppIcons.xcassets/**/.*"]),
+        "Flowgram-iOS/AppIcons.xcassets/**/*",
+    ], exclude = ["Flowgram-iOS/AppIcons.xcassets/**/.*"]),
 )
 
 filegroup(
     name = "DefaultAppIcon",
     srcs = glob([
-        "Telegram-iOS/DefaultAppIcon.xcassets/**/*",
-    ], exclude = ["Telegram-iOS/DefaultAppIcon.xcassets/**/.*"]),
+        "Flowgram-iOS/DefaultAppIcon.xcassets/**/*",
+    ], exclude = ["Flowgram-iOS/DefaultAppIcon.xcassets/**/.*"]),
 )
 
 filegroup(
     name = "DefaultIcon",
     srcs = glob([
-        "Telegram-iOS/AppIcons.xcassets/BlueIcon.appiconset/*.png",
+        "Flowgram-iOS/AppIcons.xcassets/BlueIcon.appiconset/*.png",
     ]),
 )
 
@@ -331,13 +331,13 @@ alternate_icon_folders = [
     "PremiumTurbo",
 ]
 
-composer_icon_folders = ["Telegram"]
+composer_icon_folders = ["Flowgram"]
 
 [
     filegroup(
         name = "{}".format(name),
         srcs = glob([
-            "Telegram-iOS/{}.alticon/*.png".format(name),
+            "Flowgram-iOS/{}.alticon/*.png".format(name),
         ]),
     ) for name in alternate_icon_folders
 ]
@@ -346,7 +346,7 @@ composer_icon_folders = ["Telegram"]
     filegroup(
         name = "{}_icon".format(name),
         srcs = glob([
-            "Telegram-iOS/{}.icon/**/*".format(name),
+            "Flowgram-iOS/{}.icon/**/*".format(name),
         ]),
     ) for name in composer_icon_folders
 ]
@@ -354,7 +354,7 @@ composer_icon_folders = ["Telegram"]
 filegroup(
     name = "LaunchScreen",
     srcs = glob([
-        "Telegram-iOS/Base.lproj/LaunchScreen.xib",
+        "Flowgram-iOS/Base.lproj/LaunchScreen.xib",
     ]),
 )
 
@@ -362,7 +362,7 @@ objc_library(
     name = "Main",
     module_name = "Main",
     srcs = [
-        "Telegram-iOS/main.m"
+        "Flowgram-iOS/main.m"
     ],
 )
 
@@ -370,7 +370,7 @@ swift_library(
     name = "Lib",
     module_name = "Lib",
     srcs = glob([
-        "Telegram-iOS/Application.swift",
+        "Flowgram-iOS/Application.swift",
     ]),
     data = [
         ":Icons",
@@ -384,13 +384,13 @@ swift_library(
         "//submodules/PasswordSetupUI:PasswordSetupUIAssets",
         "//submodules/PremiumUI:PremiumUIResources",
         "//submodules/DrawingUI:DrawingUIResources",
-        "//submodules/TelegramUI:TelegramUIResources",
-        "//submodules/TelegramUI:TelegramUIAssets",
-        "//submodules/TelegramUI/Components/Calls/CallScreen:Assets",
+        "//submodules/FlowgramUI:FlowgramUIResources",
+        "//submodules/FlowgramUI:FlowgramUIAssets",
+        "//submodules/FlowgramUI/Components/Calls/CallScreen:Assets",
         ":GeneratedPresentationStrings/Resources/PresentationStrings.data",
     ],
     deps = [
-        "//submodules/TelegramUI:TelegramUI",
+        "//submodules/FlowgramUI:FlowgramUI",
         "//third-party/boringssl:crypto",
     ],
 )
@@ -417,7 +417,7 @@ plist_fragment(
             <key>CFBundleTypeRole</key>
             <string>Viewer</string>
             <key>CFBundleURLName</key>
-            <string>{telegram_bundle_id}</string>
+            <string>{flowgram_bundle_id}</string>
             <key>CFBundleURLSchemes</key>
             <array>
                 <string>flowgram</string>
@@ -427,7 +427,7 @@ plist_fragment(
             <key>CFBundleTypeRole</key>
             <string>Viewer</string>
             <key>CFBundleURLName</key>
-            <string>{telegram_bundle_id}.compatibility</string>
+            <string>{flowgram_bundle_id}.compatibility</string>
             <key>CFBundleURLSchemes</key>
             <array>
                 <string>tg</string>
@@ -436,7 +436,7 @@ plist_fragment(
         </dict>
     </array>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
@@ -446,15 +446,15 @@ official_apple_pay_merchants = [
     "merchant.sberbank.test.ph.telegra.Telegraph",
     "merchant.privatbank.test.telergramios",
     "merchant.privatbank.prod.telergram",
-    "merchant.paymaster.test.telegramios",
-    "merchant.paymaster.prod.telegramios",
-    "merchant.smartglocal.prod.telegramios",
-    "merchant.smartglocal.test.telegramios",
-    "merchant.yoomoney.test.telegramios",
-    "merchant.yoomoney.prod.telegramios",
+    "merchant.paymaster.test.flowgramios",
+    "merchant.paymaster.prod.flowgramios",
+    "merchant.smartglocal.prod.flowgramios",
+    "merchant.smartglocal.test.flowgramios",
+    "merchant.yoomoney.test.flowgramios",
+    "merchant.yoomoney.prod.flowgramios",
     "merchant.org.telegram.Best2pay.test",
-    "merchant.psbank.test.telegramios",
-    "merchant.psbank.prod.telegramios",
+    "merchant.psbank.test.flowgramios",
+    "merchant.psbank.prod.flowgramios",
     "merchant.org.telegram.billinenet.test",
     "merchant.org.telegram.billinenet.prod",
     "merchant.org.telegram.portmone.test",
@@ -471,7 +471,7 @@ store_bundle_ids = [
     "ph.telegra.Telegraph",
 ]
 
-apple_pay_merchants = official_apple_pay_merchants if telegram_bundle_id == "ph.telegra.Telegraph" else []
+apple_pay_merchants = official_apple_pay_merchants if flowgram_bundle_id == "ph.telegra.Telegraph" else []
 
 apple_pay_merchants_fragment = "" if apple_pay_merchants == [] else """
 <key>com.apple.developer.in-app-payments</key>
@@ -486,15 +486,15 @@ official_unrestricted_voip_fragment = """
 <key>com.apple.developer.pushkit.unrestricted-voip</key>
 <true/>
 """
-unrestricted_voip_fragment = official_unrestricted_voip_fragment if telegram_bundle_id in official_bundle_ids else ""
+unrestricted_voip_fragment = official_unrestricted_voip_fragment if flowgram_bundle_id in official_bundle_ids else ""
 
 official_carplay_fragment = """
 <key>com.apple.developer.carplay-messaging</key>
 <true/>
 """
-carplay_fragment = official_carplay_fragment if telegram_bundle_id in official_bundle_ids else ""
+carplay_fragment = official_carplay_fragment if flowgram_bundle_id in official_bundle_ids else ""
 
-icloud_fragment = "" if not telegram_enable_icloud else """
+icloud_fragment = "" if not flowgram_enable_icloud else """
 <key>com.apple.developer.icloud-services</key>
 <array>
     <string>CloudKit</string>
@@ -502,19 +502,19 @@ icloud_fragment = "" if not telegram_enable_icloud else """
 </array>
 <key>com.apple.developer.icloud-container-identifiers</key>
 <array>
-    <string>iCloud.{telegram_bundle_id}</string>
+    <string>iCloud.{flowgram_bundle_id}</string>
 </array>
 <key>com.apple.developer.ubiquity-kvstore-identifier</key>
-<string>{telegram_team_id}.{telegram_bundle_id}</string>
+<string>{flowgram_team_id}.{flowgram_bundle_id}</string>
 <key>com.apple.developer.icloud-container-environment</key>
-<string>{telegram_icloud_environment}</string>
+<string>{flowgram_icloud_environment}</string>
 """.format(
-    telegram_team_id=telegram_team_id,
-    telegram_bundle_id=telegram_bundle_id,
-    telegram_icloud_environment="Production" if telegram_aps_environment == "production" else "Development"
+    flowgram_team_id=flowgram_team_id,
+    flowgram_bundle_id=flowgram_bundle_id,
+    flowgram_icloud_environment="Production" if flowgram_aps_environment == "production" else "Development"
 )
 
-associated_domains_fragment = "" if telegram_bundle_id not in official_bundle_ids else """
+associated_domains_fragment = "" if flowgram_bundle_id not in official_bundle_ids else """
 <key>com.apple.developer.associated-domains</key>
 <array>
     <string>applinks:telegram.me</string>
@@ -525,39 +525,39 @@ associated_domains_fragment = "" if telegram_bundle_id not in official_bundle_id
 </array>
 """
 
-siri_fragment = "" if not telegram_enable_siri else """
+siri_fragment = "" if not flowgram_enable_siri else """
 <key>com.apple.developer.siri</key>
 <true/>
 """
 
-aps_fragment = "" if telegram_aps_environment == "" else """
+aps_fragment = "" if flowgram_aps_environment == "" else """
 <key>aps-environment</key>
-<string>{telegram_aps_environment}</string>
-""".format(telegram_aps_environment=telegram_aps_environment)
+<string>{flowgram_aps_environment}</string>
+""".format(flowgram_aps_environment=flowgram_aps_environment)
 
 app_groups_fragment = """
     <key>com.apple.security.application-groups</key>
     <array>
-        <string>group.{telegram_bundle_id}</string>
+        <string>group.{flowgram_bundle_id}</string>
     </array>
     <key>application-identifier</key>
-    <string>{telegram_team_id}.{telegram_bundle_id}</string>
+    <string>{flowgram_team_id}.{flowgram_bundle_id}</string>
 """.format(
-    telegram_team_id=telegram_team_id,
-    telegram_bundle_id=telegram_bundle_id
+    flowgram_team_id=flowgram_team_id,
+    flowgram_bundle_id=flowgram_bundle_id
 )
 
 official_communication_notifications_fragment = """
 <key>com.apple.developer.usernotifications.communication</key>
 <true/>
 """
-communication_notifications_fragment = official_communication_notifications_fragment if telegram_bundle_id in official_bundle_ids else ""
+communication_notifications_fragment = official_communication_notifications_fragment if flowgram_bundle_id in official_bundle_ids else ""
 
 official_notification_filtering_fragment = """
 <key>com.apple.developer.usernotifications.filtering</key>
 <true/>
 """
-notification_filtering_fragment = official_notification_filtering_fragment if telegram_bundle_id == "ph.telegra.Telegraph" else ""
+notification_filtering_fragment = official_notification_filtering_fragment if flowgram_bundle_id == "ph.telegra.Telegraph" else ""
 
 store_signin_fragment = """
 <key>com.apple.developer.applesignin</key>
@@ -565,16 +565,16 @@ store_signin_fragment = """
     <string>Default</string>
 </array>
 """
-signin_fragment = store_signin_fragment if telegram_bundle_id in store_bundle_ids else ""
+signin_fragment = store_signin_fragment if flowgram_bundle_id in store_bundle_ids else ""
 
 official_background_gpu_fragment = """
 <key>com.apple.developer.background-tasks.continued-processing.gpu</key>
 <true/>
 """
-background_gpu_fragment = official_background_gpu_fragment if telegram_bundle_id == "ph.telegra.Telegraph" else ""
+background_gpu_fragment = official_background_gpu_fragment if flowgram_bundle_id == "ph.telegra.Telegraph" else ""
 
 plist_fragment(
-    name = "TelegramEntitlements",
+    name = "FlowgramEntitlements",
     extension = "entitlements",
     template = "".join([
         aps_fragment,
@@ -639,7 +639,7 @@ plist_fragment(
     template =
     """
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.MtProtoKit</string>
+    <string>{flowgram_bundle_id}.MtProtoKit</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleName</key>
@@ -647,14 +647,14 @@ plist_fragment(
     <key>CFBundlePackageType</key>
     <string>FMWK</string>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
 ios_framework(
     name = "MtProtoKitFramework",
-    bundle_id = "{telegram_bundle_id}.MtProtoKit".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}.MtProtoKit".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = [
         "iphone",
@@ -680,7 +680,7 @@ plist_fragment(
     template =
     """
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.SwiftSignalKit</string>
+    <string>{flowgram_bundle_id}.SwiftSignalKit</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleName</key>
@@ -688,14 +688,14 @@ plist_fragment(
     <key>CFBundlePackageType</key>
     <string>FMWK</string>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
 ios_framework(
     name = "SwiftSignalKitFramework",
-    bundle_id = "{telegram_bundle_id}.SwiftSignalKit".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}.SwiftSignalKit".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = [
         "iphone",
@@ -721,7 +721,7 @@ plist_fragment(
     template =
     """
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.Postbox</string>
+    <string>{flowgram_bundle_id}.Postbox</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleName</key>
@@ -729,14 +729,14 @@ plist_fragment(
     <key>CFBundlePackageType</key>
     <string>FMWK</string>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
 ios_framework(
     name = "PostboxFramework",
-    bundle_id = "{telegram_bundle_id}.Postbox".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}.Postbox".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = [
         "iphone",
@@ -760,52 +760,52 @@ ios_framework(
 )
 
 plist_fragment(
-    name = "TelegramApiInfoPlist",
+    name = "FlowgramApiInfoPlist",
     extension = "plist",
     template =
     """
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.TelegramApi</string>
+    <string>{flowgram_bundle_id}.FlowgramApi</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleName</key>
-    <string>TelegramApi</string>
+    <string>FlowgramApi</string>
     <key>CFBundlePackageType</key>
     <string>FMWK</string>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
 plist_fragment(
-    name = "TelegramCoreInfoPlist",
+    name = "FlowgramCoreInfoPlist",
     extension = "plist",
     template =
     """
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.TelegramCore</string>
+    <string>{flowgram_bundle_id}.FlowgramCore</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleName</key>
-    <string>TelegramCore</string>
+    <string>FlowgramCore</string>
     <key>CFBundlePackageType</key>
     <string>FMWK</string>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
 ios_framework(
-    name = "TelegramCoreFramework",
-    bundle_id = "{telegram_bundle_id}.TelegramCore".format(
-        telegram_bundle_id = telegram_bundle_id,
+    name = "FlowgramCoreFramework",
+    bundle_id = "{flowgram_bundle_id}.FlowgramCore".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = [
         "iphone",
         "ipad",
     ],
     infoplists = [
-        ":TelegramCoreInfoPlist",
+        ":FlowgramCoreInfoPlist",
         ":BuildNumberInfoPlist",
         ":VersionInfoPlist",
         ":RequiredDeviceCapabilitiesPlist",
@@ -819,7 +819,7 @@ ios_framework(
     extension_safe = True,
     ipa_post_processor = strip_framework,
     deps = [
-        "//submodules/TelegramCore:TelegramCore",
+        "//submodules/FlowgramCore:FlowgramCore",
     ],
     visibility = [
         "//visibility:public",
@@ -832,7 +832,7 @@ plist_fragment(
     template =
     """
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.AsyncDisplayKit</string>
+    <string>{flowgram_bundle_id}.AsyncDisplayKit</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleName</key>
@@ -840,7 +840,7 @@ plist_fragment(
     <key>CFBundlePackageType</key>
     <string>FMWK</string>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
@@ -850,7 +850,7 @@ plist_fragment(
     template =
     """
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.Display</string>
+    <string>{flowgram_bundle_id}.Display</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleName</key>
@@ -858,7 +858,7 @@ plist_fragment(
     <key>CFBundlePackageType</key>
     <string>FMWK</string>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
@@ -881,11 +881,11 @@ genrule(
 genrule(
     name = "GenerateAddAlternateIcons",
     srcs = [
-        "Telegram-iOS/AddAlternateIcons.sh",
+        "Flowgram-iOS/AddAlternateIcons.sh",
     ],
     cmd_bash =
 """
-    cat $(location Telegram-iOS/AddAlternateIcons.sh) >> $(location AddAlternateIcons.sh)
+    cat $(location Flowgram-iOS/AddAlternateIcons.sh) >> $(location AddAlternateIcons.sh)
 """,
     outs = [
         "AddAlternateIcons.sh",
@@ -899,41 +899,41 @@ genrule(
 sh_binary(
     name = "AddAlternateIcons",
     data = [
-        "Telegram-iOS/AlternateIcons.plist",
-        "Telegram-iOS/AlternateIcons-iPad.plist",
+        "Flowgram-iOS/AlternateIcons.plist",
+        "Flowgram-iOS/AlternateIcons-iPad.plist",
     ],
     srcs = [":GenerateAddAlternateIcons"],
 )
 
 plist_fragment(
-    name = "TelegramUIInfoPlist",
+    name = "FlowgramUIInfoPlist",
     extension = "plist",
     template =
     """
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.TelegramUI</string>
+    <string>{flowgram_bundle_id}.FlowgramUI</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleName</key>
-    <string>TelegramUI</string>
+    <string>FlowgramUI</string>
     <key>CFBundlePackageType</key>
     <string>FMWK</string>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
 ios_framework(
-    name = "TelegramUIFramework",
-    bundle_id = "{telegram_bundle_id}.TelegramUI".format(
-        telegram_bundle_id = telegram_bundle_id,
+    name = "FlowgramUIFramework",
+    bundle_id = "{flowgram_bundle_id}.FlowgramUI".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = [
         "iphone",
         "ipad",
     ],
     infoplists = [
-        ":TelegramUIInfoPlist",
+        ":FlowgramUIInfoPlist",
         ":BuildNumberInfoPlist",
         ":VersionInfoPlist",
         ":RequiredDeviceCapabilitiesPlist",
@@ -942,13 +942,13 @@ ios_framework(
         ":MtProtoKitFramework",
         ":SwiftSignalKitFramework",
         ":PostboxFramework",
-        ":TelegramCoreFramework",
+        ":FlowgramCoreFramework",
     ],
     minimum_os_version = minimum_os_version,
     extension_safe = True,
     ipa_post_processor = strip_framework,
     deps = [
-        "//submodules/TelegramUI:TelegramUI",
+        "//submodules/FlowgramUI:FlowgramUI",
     ] + debug_deps,
 )
 
@@ -960,7 +960,7 @@ plist_fragment(
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.Share</string>
+    <string>{flowgram_bundle_id}.Share</string>
     <key>CFBundleName</key>
     <string>Flowgram</string>
     <key>CFBundlePackageType</key>
@@ -998,7 +998,7 @@ plist_fragment(
         <string>ShareRootController</string>
     </dict>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
@@ -1012,15 +1012,15 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramUI",
-        "//submodules/TelegramUI/Components/ShareExtensionContext"
+        "//submodules/FlowgramUI",
+        "//submodules/FlowgramUI/Components/ShareExtensionContext"
     ],
 )
 
 ios_extension(
     name = "ShareExtension",
-    bundle_id = "{telegram_bundle_id}.Share".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}.Share".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = [
         "iphone",
@@ -1040,7 +1040,7 @@ ios_extension(
     }),
     deps = [":ShareExtensionLib"],
     frameworks = [
-        ":TelegramUIFramework"
+        ":FlowgramUIFramework"
     ],
 )
 
@@ -1052,7 +1052,7 @@ plist_fragment(
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.NotificationContent</string>
+    <string>{flowgram_bundle_id}.NotificationContent</string>
     <key>CFBundleName</key>
     <string>Flowgram</string>
     <key>CFBundlePackageType</key>
@@ -1075,7 +1075,7 @@ plist_fragment(
         <string>NotificationViewController</string>
     </dict>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
@@ -1099,7 +1099,7 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramUI:TelegramUI",
+        "//submodules/FlowgramUI:FlowgramUI",
         ":NotificationContentExtensionLink",
     ],
 )
@@ -1125,8 +1125,8 @@ swift_library(
 
 ios_extension(
     name = "NotificationContentExtension",
-    bundle_id = "{telegram_bundle_id}.NotificationContent".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}.NotificationContent".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = [
         "iphone",
@@ -1147,7 +1147,7 @@ ios_extension(
     }),
     deps = [":NotificationContentExtensionLib"],
     frameworks = [
-        ":TelegramUIFramework"
+        ":FlowgramUIFramework"
     ],
 )
 
@@ -1159,7 +1159,7 @@ plist_fragment(
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.Widget</string>
+    <string>{flowgram_bundle_id}.Widget</string>
     <key>CFBundleName</key>
     <string>Flowgram</string>
     <key>CFBundlePackageType</key>
@@ -1174,7 +1174,7 @@ plist_fragment(
         <string>arm64</string>
     </array>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
@@ -1203,9 +1203,9 @@ swift_library(
         "//submodules/AppLockState:AppLockState",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/Postbox:Postbox",
-        "//submodules/TelegramCore:TelegramCore",
+        "//submodules/FlowgramCore:FlowgramCore",
         "//submodules/OpenSSLEncryptionProvider:OpenSSLEncryptionProvider",
-        "//Telegram:GeneratedSources",
+        "//Flowgram:GeneratedSources",
     ],
 )
 
@@ -1230,8 +1230,8 @@ genrule(
 
 ios_extension(
     name = "WidgetExtension",
-    bundle_id = "{telegram_bundle_id}.Widget".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}.Widget".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = [
         "iphone",
@@ -1257,7 +1257,7 @@ ios_extension(
     frameworks = [
         ":SwiftSignalKitFramework",
         ":PostboxFramework",
-        ":TelegramCoreFramework",
+        ":FlowgramCoreFramework",
     ],
     visibility = [
         "//visibility:public",
@@ -1272,7 +1272,7 @@ plist_fragment(
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.SiriIntents</string>
+    <string>{flowgram_bundle_id}.SiriIntents</string>
     <key>CFBundleName</key>
     <string>Flowgram</string>
     <key>CFBundlePackageType</key>
@@ -1302,7 +1302,7 @@ plist_fragment(
         <string>IntentHandler</string>
     </dict>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
@@ -1336,12 +1336,12 @@ swift_library(
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/Postbox:Postbox",
-        "//submodules/TelegramApi:TelegramApi",
-        "//submodules/TelegramCore:TelegramCore",
+        "//submodules/FlowgramApi:FlowgramApi",
+        "//submodules/FlowgramCore:FlowgramCore",
         "//submodules/BuildConfig:BuildConfig",
         "//submodules/OpenSSLEncryptionProvider:OpenSSLEncryptionProvider",
         "//submodules/AppLockState:AppLockState",
-        "//Telegram:GeneratedSources",
+        "//Flowgram:GeneratedSources",
         "//submodules/WidgetItems:WidgetItems",
     ],
 )
@@ -1367,8 +1367,8 @@ swift_library(
 
 ios_extension(
     name = "IntentsExtension",
-    bundle_id = "{telegram_bundle_id}.SiriIntents".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}.SiriIntents".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = [
         "iphone",
@@ -1391,7 +1391,7 @@ ios_extension(
     frameworks = [
         ":SwiftSignalKitFramework",
         ":PostboxFramework",
-        ":TelegramCoreFramework",
+        ":FlowgramCoreFramework",
     ],
 )
 
@@ -1403,7 +1403,7 @@ plist_fragment(
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.BroadcastUpload</string>
+    <string>{flowgram_bundle_id}.BroadcastUpload</string>
     <key>CFBundleName</key>
     <string>Flowgram</string>
     <key>CFBundlePackageType</key>
@@ -1418,7 +1418,7 @@ plist_fragment(
         <string>RPBroadcastProcessModeSampleBuffer</string>
     </dict>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
@@ -1432,8 +1432,8 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
-        "//submodules/TelegramUI:TelegramUI",
-        "//submodules/TelegramVoip:TelegramVoip",
+        "//submodules/FlowgramUI:FlowgramUI",
+        "//submodules/FlowgramVoip:FlowgramVoip",
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
         "//submodules/BuildConfig:BuildConfig",
         "//submodules/WidgetItems:WidgetItems",
@@ -1462,8 +1462,8 @@ swift_library(
 
 ios_extension(
     name = "BroadcastUploadExtension",
-    bundle_id = "{telegram_bundle_id}.BroadcastUpload".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}.BroadcastUpload".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = [
         "iphone",
@@ -1484,7 +1484,7 @@ ios_extension(
     }),
     deps = [":BroadcastUploadExtensionLib"],
     frameworks = [
-        ":TelegramUIFramework",
+        ":FlowgramUIFramework",
         ":SwiftSignalKitFramework",
     ],
 )
@@ -1497,7 +1497,7 @@ plist_fragment(
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}.NotificationService</string>
+    <string>{flowgram_bundle_id}.NotificationService</string>
     <key>CFBundleName</key>
     <string>Flowgram</string>
     <key>CFBundlePackageType</key>
@@ -1517,14 +1517,14 @@ plist_fragment(
         </dict>
     </dict>
     """.format(
-        telegram_bundle_id = telegram_bundle_id
+        flowgram_bundle_id = flowgram_bundle_id
     )
 )
 
 ios_extension(
     name = "NotificationServiceExtension" + notificationServiceExtensionVersion,
-    bundle_id = "{telegram_bundle_id}.NotificationService".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}.NotificationService".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = [
         "iphone",
@@ -1542,26 +1542,26 @@ ios_extension(
         ":disableProvisioningProfilesSetting": None,
         "//conditions:default": "@build_configuration//provisioning:NotificationService.mobileprovision",
     }),
-    deps = ["//Telegram/NotificationService:NotificationServiceExtensionLib"],
+    deps = ["//Flowgram/NotificationService:NotificationServiceExtensionLib"],
     frameworks = [
         ":MtProtoKitFramework",
         ":SwiftSignalKitFramework",
         ":PostboxFramework",
-        ":TelegramCoreFramework",
-        ":TelegramUIFramework",
+        ":FlowgramCoreFramework",
+        ":FlowgramUIFramework",
     ],
 )
 
 plist_fragment(
-    name = "TelegramInfoPlist",
+    name = "FlowgramInfoPlist",
     extension = "plist",
     template = 
     """
     <key>BGTaskSchedulerPermittedIdentifiers</key>
     <array>
-        <string>{telegram_bundle_id}.refresh</string>
-        <string>{telegram_bundle_id}.cleanup</string>
-        <string>{telegram_bundle_id}.upload.*</string>
+        <string>{flowgram_bundle_id}.refresh</string>
+        <string>{flowgram_bundle_id}.cleanup</string>
+        <string>{flowgram_bundle_id}.upload.*</string>
     </array>
     <key>CFBundleAllowMixedLocalizations</key>
     <true/>
@@ -1570,7 +1570,7 @@ plist_fragment(
     <key>CFBundleDisplayName</key>
     <string>Flowgram</string>
     <key>CFBundleIdentifier</key>
-    <string>{telegram_bundle_id}</string>
+    <string>{flowgram_bundle_id}</string>
     <key>CFBundleName</key>
     <string>Flowgram</string>
     <key>CFBundlePackageType</key>
@@ -1728,49 +1728,49 @@ plist_fragment(
     <key>UIApplicationSupportsIndirectInputEvents</key>
     <true/>
     """.format(
-        telegram_bundle_id = telegram_bundle_id,
+        flowgram_bundle_id = flowgram_bundle_id,
     )
 )
 
 local_provisioning_profile(
-    name = "Telegram_local_profile",
-    profile_name = "iOS Team Provisioning Profile: {}".format(telegram_bundle_id),
-    team_id = telegram_team_id,
+    name = "Flowgram_local_profile",
+    profile_name = "iOS Team Provisioning Profile: {}".format(flowgram_bundle_id),
+    team_id = flowgram_team_id,
 )
 
 xcode_provisioning_profile(
-   name = "Telegram_xcode_profile",
+   name = "Flowgram_xcode_profile",
    managed_by_xcode = True,
-   provisioning_profile = ":Telegram_local_profile",
+   provisioning_profile = ":Flowgram_local_profile",
 )
 
 apple_prebuilt_watchos_application(
-    name = "TelegramWatchApp",
+    name = "FlowgramWatchApp",
     # Watch bundle id tracks the host config ("<host>.watchkitapp"). The rule passes it
     # to xcodebuild as PRODUCT_BUNDLE_IDENTIFIER (baked + signed); the watch Info.plist
     # derives WKCompanionAppBundleIdentifier from it via $(PRODUCT_BUNDLE_IDENTIFIER:base),
     # so the embedded watch app is correct for any host (ph.telegra.Telegraph,
     # org.telegram.TelegramInternal, ...) with no post-build plist patching.
-    bundle_id = "{telegram_bundle_id}.watchkitapp".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}.watchkitapp".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     tags = ["manual"],
 )
 
 ios_application(
     name = "Flowgram",
-    bundle_id = "{telegram_bundle_id}".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = ["iphone", "ipad"],
     minimum_os_version = minimum_os_version,
     provisioning_profile = select({
         ":disableProvisioningProfilesSetting": None,
-        "//conditions:default": ":Telegram_xcode_profile" if telegram_use_xcode_managed_codesigning else "@build_configuration//provisioning:Telegram.mobileprovision",
+        "//conditions:default": ":Flowgram_xcode_profile" if flowgram_use_xcode_managed_codesigning else "@build_configuration//provisioning:Flowgram.mobileprovision",
     }),
-    entitlements = ":TelegramEntitlements.entitlements",
+    entitlements = ":FlowgramEntitlements.entitlements",
     infoplists = [
-        ":TelegramInfoPlist",
+        ":FlowgramInfoPlist",
         ":BuildNumberInfoPlist",
         ":VersionInfoPlist",
         ":RequiredDeviceCapabilitiesPlist",
@@ -1788,8 +1788,8 @@ ios_application(
         ":MtProtoKitFramework",
         ":SwiftSignalKitFramework",
         ":PostboxFramework",
-        ":TelegramCoreFramework",
-        ":TelegramUIFramework",
+        ":FlowgramCoreFramework",
+        ":FlowgramUIFramework",
     ],
     strings = [
         ":AppStringResources",
@@ -1805,11 +1805,11 @@ ios_application(
             ":BroadcastUploadExtension",
         ],
     }),
-    # Embed the in-repo tgwatch watch app (Telegram/WatchApp) under Watch/ only when
-    # --//Telegram:embedWatchApp is set (Make.py sets it for device configs when
+    # Embed the in-repo tgwatch watch app (Flowgram/WatchApp) under Watch/ only when
+    # --//Flowgram:embedWatchApp is set (Make.py sets it for device configs when
     # --embedWatchApp is passed). Off by default, so simulator/dev builds are unaffected.
     watch_application = select({
-        ":embedWatchAppSetting": ":TelegramWatchApp",
+        ":embedWatchAppSetting": ":FlowgramWatchApp",
         "//conditions:default": None,
     }),
     deps = [
@@ -1821,7 +1821,7 @@ ios_application(
 
 xcodeproj(
     name = "Flowgram_xcodeproj",
-    bazel_path = telegram_bazel_path,
+    bazel_path = flowgram_bazel_path,
     project_name = "Flowgram",
     tags = ["manual"],
     top_level_targets = [
@@ -1867,7 +1867,7 @@ ios_ui_test_suite(
         ":iPhone-17__26.2",
     ],
     tags = ["manual"],
-    test_host = "//Telegram:Flowgram",
+    test_host = "//Flowgram:Flowgram",
     visibility = ["@rules_xcodeproj//xcodeproj:generated"],
     deps = [":iOSAppUITestSuite.library"],
 )
@@ -1876,18 +1876,18 @@ ios_ui_test_suite(
 
 ios_application(
     name = "spm_build_app",
-    bundle_id = "{telegram_bundle_id}".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = ["iphone", "ipad"],
     minimum_os_version = minimum_os_version,
     provisioning_profile = select({
         ":disableProvisioningProfilesSetting": None,
-        "//conditions:default": "@build_configuration//provisioning:Telegram.mobileprovision",
+        "//conditions:default": "@build_configuration//provisioning:Flowgram.mobileprovision",
     }),
-    entitlements = ":TelegramEntitlements.entitlements",
+    entitlements = ":FlowgramEntitlements.entitlements",
     infoplists = [
-        ":TelegramInfoPlist",
+        ":FlowgramInfoPlist",
         ":BuildNumberInfoPlist",
         ":VersionInfoPlist",
         ":RequiredDeviceCapabilitiesPlist",
@@ -1895,7 +1895,7 @@ ios_application(
     ],
     deps = [
         #"//submodules/Display",
-        #"//submodules/TelegramCore",
+        #"//submodules/FlowgramCore",
         #"//submodules/FFMpegBinding",
         #"//third-party/webrtc",
         #"//third-party/webrtc:webrtc_objc",
@@ -1904,9 +1904,9 @@ ios_application(
         #"//submodules/OpusBinding",
         #"//third-party/boringssl:ssl",
         #"//third-party/boringssl:crypto",
-        #"//submodules/TelegramVoip",
+        #"//submodules/FlowgramVoip",
         #"//third-party/recaptcha:RecaptchaEnterprise",
-        "//submodules/TelegramUI",
+        "//submodules/FlowgramUI",
     ],
 )
 
@@ -1919,18 +1919,18 @@ generate_spm(
 
 ios_application(
     name = "webrtc_build_test",
-    bundle_id = "{telegram_bundle_id}".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = ["iphone", "ipad"],
     minimum_os_version = minimum_os_version,
     provisioning_profile = select({
         ":disableProvisioningProfilesSetting": None,
-        "//conditions:default": "@build_configuration//provisioning:Telegram.mobileprovision",
+        "//conditions:default": "@build_configuration//provisioning:Flowgram.mobileprovision",
     }),
-    entitlements = ":TelegramEntitlements.entitlements",
+    entitlements = ":FlowgramEntitlements.entitlements",
     infoplists = [
-        ":TelegramInfoPlist",
+        ":FlowgramInfoPlist",
         ":BuildNumberInfoPlist",
         ":VersionInfoPlist",
         ":RequiredDeviceCapabilitiesPlist",
@@ -1944,18 +1944,18 @@ ios_application(
 
 ios_application(
     name = "libvpx_build_test",
-    bundle_id = "{telegram_bundle_id}".format(
-        telegram_bundle_id = telegram_bundle_id,
+    bundle_id = "{flowgram_bundle_id}".format(
+        flowgram_bundle_id = flowgram_bundle_id,
     ),
     families = ["iphone", "ipad"],
     minimum_os_version = minimum_os_version,
     provisioning_profile = select({
         ":disableProvisioningProfilesSetting": None,
-        "//conditions:default": "@build_configuration//provisioning:Telegram.mobileprovision",
+        "//conditions:default": "@build_configuration//provisioning:Flowgram.mobileprovision",
     }),
-    entitlements = ":TelegramEntitlements.entitlements",
+    entitlements = ":FlowgramEntitlements.entitlements",
     infoplists = [
-        ":TelegramInfoPlist",
+        ":FlowgramInfoPlist",
         ":BuildNumberInfoPlist",
         ":VersionInfoPlist",
         ":RequiredDeviceCapabilitiesPlist",

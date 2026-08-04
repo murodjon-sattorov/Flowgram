@@ -2,13 +2,13 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import LocalizedPeerData
 import PhotoResources
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextFormat
 import TextNodeWithEntities
 import AnimationCache
@@ -24,7 +24,7 @@ public class ChatMessageUnlockMediaNode: ASDisplayNode {
         public let context: AccountContext
         public let controllerInteraction: ChatControllerInteraction
         public let message: EngineMessage
-        public let media: TelegramMediaPaidContent
+        public let media: FlowgramMediaPaidContent
         public let constrainedSize: CGSize
         public let animationCache: AnimationCache?
         public let animationRenderer: MultiAnimationRenderer?
@@ -35,7 +35,7 @@ public class ChatMessageUnlockMediaNode: ASDisplayNode {
             context: AccountContext,
             controllerInteraction: ChatControllerInteraction,
             message: EngineMessage,
-            media: TelegramMediaPaidContent,
+            media: FlowgramMediaPaidContent,
             constrainedSize: CGSize,
             animationCache: AnimationCache?,
             animationRenderer: MultiAnimationRenderer?

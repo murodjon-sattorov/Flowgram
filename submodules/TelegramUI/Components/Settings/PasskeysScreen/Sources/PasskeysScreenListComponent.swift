@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import LottieComponent
 import MultilineTextComponent
@@ -11,7 +11,7 @@ import ButtonComponent
 import BundleIconComponent
 import ListSectionComponent
 import ListActionItemComponent
-import TelegramCore
+import FlowgramCore
 import EmojiStatusComponent
 
 final class PasskeysScreenListComponent: Component {
@@ -19,7 +19,7 @@ final class PasskeysScreenListComponent: Component {
     let theme: PresentationTheme
     let strings: PresentationStrings
     let insets: UIEdgeInsets
-    let passkeys: [TelegramPasskey]
+    let passkeys: [FlowgramPasskey]
     let addPasskeyAction: () -> Void
     let deletePasskeyAction: (String) -> Void
     
@@ -28,7 +28,7 @@ final class PasskeysScreenListComponent: Component {
         theme: PresentationTheme,
         strings: PresentationStrings,
         insets: UIEdgeInsets,
-        passkeys: [TelegramPasskey],
+        passkeys: [FlowgramPasskey],
         addPasskeyAction: @escaping () -> Void,
         deletePasskeyAction: @escaping (String) -> Void
     ) {

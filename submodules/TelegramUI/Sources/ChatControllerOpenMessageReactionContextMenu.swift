@@ -1,7 +1,7 @@
 import Foundation
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import ContextUI
 import Display
@@ -42,17 +42,17 @@ extension ChatControllerImpl {
                 return
             }
             
-            let reactionFile: Signal<TelegramMediaFile?, NoError>
+            let reactionFile: Signal<FlowgramMediaFile?, NoError>
             switch value {
             case .builtin, .stars:
                 reactionFile = self.context.engine.stickers.availableReactions()
                 |> take(1)
-                |> map { availableReactions -> TelegramMediaFile? in
+                |> map { availableReactions -> FlowgramMediaFile? in
                     return availableReactions?.reactions.first(where: { $0.value == value })?.selectAnimation._parse()
                 }
             case let .custom(fileId):
                 reactionFile = self.context.engine.stickers.resolveInlineStickers(fileIds: [fileId])
-                |> map { files -> TelegramMediaFile? in
+                |> map { files -> FlowgramMediaFile? in
                     return files.values.first
                 }
             }
@@ -359,7 +359,7 @@ extension ChatControllerImpl {
                     }
                 }
                 
-                let reactionFile: TelegramMediaFile?
+                let reactionFile: FlowgramMediaFile?
                 switch value {
                 case .builtin, .stars:
                     reactionFile = availableReactions?.reactions.first(where: { $0.value == value })?.selectAnimation._parse()
@@ -406,7 +406,7 @@ extension ChatControllerImpl {
         guard let peerId = self.chatLocation.peerId else {
             return
         }
-        let _ = (self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.ReactionSettings(id: peerId))
+        let _ = (self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.ReactionSettings(id: peerId))
         |> deliverOnMainQueue).startStandalone(next: { [weak self] reactionSettings in
             guard let self else {
                 return
@@ -520,11 +520,11 @@ extension ChatControllerImpl {
         })
     }
     
-    func displayOrUpdateSendStarsUndo(messageId: EngineMessage.Id, count: Int, privacy: TelegramPaidReactionPrivacy) {
+    func displayOrUpdateSendStarsUndo(messageId: EngineMessage.Id, count: Int, privacy: FlowgramPaidReactionPrivacy) {
         var privacyPeer: Signal<EnginePeer?, NoError> = .single(nil)
         if case let .peer(id) = privacy {
             privacyPeer = self.context.engine.data.get(
-                TelegramEngine.EngineData.Item.Peer.Peer(id: id)
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: id)
             )
         }
         let _ = (privacyPeer

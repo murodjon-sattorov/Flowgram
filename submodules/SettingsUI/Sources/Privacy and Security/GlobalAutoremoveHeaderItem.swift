@@ -3,11 +3,11 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import ItemListUI
 import PresentationDataUtils
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import AccountContext
 
 class GlobalAutoremoveHeaderItem: ListViewItem, ItemListItem {

@@ -1,8 +1,8 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
-extension TelegramExtendedMedia {
+extension FlowgramExtendedMedia {
     init?(apiExtendedMedia: Api.MessageExtendedMedia, peerId: PeerId) {
         switch apiExtendedMedia {
         case let .messageExtendedMediaPreview(messageExtendedMediaPreviewData):

@@ -1,6 +1,6 @@
 import Foundation
 import Display
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import WebKit
 import SwiftSignalKit
@@ -401,7 +401,7 @@ public struct YoutubeEmbedStoryboardMediaResourceId {
     }
 }
 
-public class YoutubeEmbedStoryboardMediaResource: TelegramMediaResource {
+public class YoutubeEmbedStoryboardMediaResource: FlowgramMediaResource {
     public let videoId: String
     public let storyboardId: Int32
     public let url: String

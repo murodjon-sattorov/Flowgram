@@ -3,8 +3,8 @@ import UIKit
 import Display
 import ComponentFlow
 import PagerComponent
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import BundleIconComponent
 import AudioToolbox
 import SwiftSignalKit
@@ -68,10 +68,10 @@ public final class EntityKeyboardComponent: Component {
     
     public struct GifSearchEmoji: Equatable {
         public var emoji: String
-        public var file: TelegramMediaFile
+        public var file: FlowgramMediaFile
         public var title: String
         
-        public init(emoji: String, file: TelegramMediaFile, title: String) {
+        public init(emoji: String, file: FlowgramMediaFile, title: String) {
             self.emoji = emoji
             self.file = file
             self.title = title

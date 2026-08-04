@@ -5,9 +5,9 @@ import Display
 import ComponentFlow
 import SwiftSignalKit
 import Postbox
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import AttachmentTextInputPanelNode
 import ChatPresentationInterfaceState
@@ -26,7 +26,7 @@ import TopMessageReactions
 import GlassBackgroundComponent
 import LiquidLens
 import UniversalMediaPlayer
-import TelegramBaseController
+import FlowgramBaseController
 import OverlayStatusController
 import UndoUI
 import TabSelectionRecognizer
@@ -205,8 +205,8 @@ private final class AttachButtonComponent: CombinedComponent {
         return { context in
             let name: String
             let imageName: String
-            var imageFile: TelegramMediaFile?
-            var animationFile: TelegramMediaFile?
+            var imageFile: FlowgramMediaFile?
+            var animationFile: FlowgramMediaFile?
             var botPeer: EnginePeer?
 
             let component = context.component
@@ -1297,7 +1297,7 @@ final class AttachmentPanel: ASDisplayNode, ASScrollViewDelegate, ASGestureRecog
             }
 
             let availableMessageEffects = strongSelf.context.availableMessageEffects |> take(1)
-            let hasPremium = strongSelf.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: strongSelf.context.account.peerId))
+            let hasPremium = strongSelf.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: strongSelf.context.account.peerId))
             |> map { peer -> Bool in
                 guard case let .user(user) = peer else {
                     return false
@@ -1316,13 +1316,13 @@ final class AttachmentPanel: ASDisplayNode, ASScrollViewDelegate, ASGestureRecog
                     return
                 }
                 var sendWhenOnlineAvailable = false
-                if let presence = peerView.peerPresences[peer.id] as? TelegramUserPresence, case let .present(until) = presence.status {
+                if let presence = peerView.peerPresences[peer.id] as? FlowgramUserPresence, case let .present(until) = presence.status {
                     let currentTime = Int32(CFAbsoluteTimeGetCurrent() + kCFAbsoluteTimeIntervalSince1970)
                     if currentTime > until {
                         sendWhenOnlineAvailable = true
                     }
                 }
-                if peer.id.isTelegramNotifications {
+                if peer.id.isFlowgramNotifications {
                     sendWhenOnlineAvailable = false
                 }
 
@@ -1561,9 +1561,9 @@ final class AttachmentPanel: ASDisplayNode, ASScrollViewDelegate, ASGestureRecog
             |> map { view -> StarsAmount? in
                 if let data = view.cachedData as? CachedUserData {
                     return data.sendPaidMessageStars
-                } else if let channel = peerViewMainPeer(view) as? TelegramChannel {
+                } else if let channel = peerViewMainPeer(view) as? FlowgramChannel {
                     if channel.isMonoForum {
-                        if let linkedMonoforumId = channel.linkedMonoforumId, let mainChannel = view.peers[linkedMonoforumId] as? TelegramChannel, mainChannel.hasPermission(.manageDirect) {
+                        if let linkedMonoforumId = channel.linkedMonoforumId, let mainChannel = view.peers[linkedMonoforumId] as? FlowgramChannel, mainChannel.hasPermission(.manageDirect) {
                             return nil
                         } else if let cachedData = view.cachedData as? CachedChannelData, let value = cachedData.sendPaidMessageStars, value == .zero {
                             return nil

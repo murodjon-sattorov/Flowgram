@@ -3,7 +3,7 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import ChatMessageNotificationItem
 
 private final class NotificationContainerControllerNodeView: UITracingLayerView {

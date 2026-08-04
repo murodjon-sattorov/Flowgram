@@ -1,6 +1,6 @@
 import Foundation
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import ChatInterfaceState
 
 enum PeerMediaCollectionMode: Int32 {

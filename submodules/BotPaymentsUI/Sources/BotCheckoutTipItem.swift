@@ -3,10 +3,10 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import ItemListUI
 import PresentationDataUtils
-import TelegramStringFormatting
+import FlowgramStringFormatting
 
 class BotCheckoutTipItem: ListViewItem, ItemListItem {
     let theme: PresentationTheme

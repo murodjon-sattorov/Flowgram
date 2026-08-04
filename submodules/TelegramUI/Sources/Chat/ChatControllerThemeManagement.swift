@@ -3,18 +3,18 @@ import UIKit
 import SwiftSignalKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SafariServices
 import MobileCoreServices
 import Intents
 import LegacyComponents
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import DeviceAccess
 import TextFormat
-import TelegramBaseController
+import FlowgramBaseController
 import AccountContext
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import OverlayStatusController
 import DeviceLocationManager
 import UrlEscaping
@@ -22,8 +22,8 @@ import ContextUI
 import AlertUI
 import PresentationDataUtils
 import UndoUI
-import TelegramCallsUI
-import TelegramNotices
+import FlowgramCallsUI
+import FlowgramNotices
 import GameUI
 import ScreenCaptureDetection
 import GalleryUI
@@ -46,7 +46,7 @@ import LocalizedPeerData
 import PhoneNumberFormat
 import SettingsUI
 import UrlWhitelist
-import TelegramIntents
+import FlowgramIntents
 import TooltipUI
 import StatisticsUI
 import MediaResources
@@ -54,7 +54,7 @@ import GalleryData
 import ChatInterfaceState
 import InviteLinksUI
 import Markdown
-import TelegramPermissionsUI
+import FlowgramPermissionsUI
 import Speak
 import TranslateUI
 import UniversalMediaPlayer
@@ -289,13 +289,13 @@ extension ChatControllerImpl {
         })
     }
     
-    func presentEmojiList(references: [StickerPackReference], previewIconFile: TelegramMediaFile? = nil) {
+    func presentEmojiList(references: [StickerPackReference], previewIconFile: FlowgramMediaFile? = nil) {
         guard let packReference = references.first else {
             return
         }
         self.chatDisplayNode.dismissTextInput()
         
-        var previewIconFile: TelegramMediaFile? = previewIconFile
+        var previewIconFile: FlowgramMediaFile? = previewIconFile
         if let file = previewIconFile, let peerId = self.chatLocation.peerId, !file.isValidForDisplay(chatPeerId: peerId) {
             previewIconFile = nil
         }

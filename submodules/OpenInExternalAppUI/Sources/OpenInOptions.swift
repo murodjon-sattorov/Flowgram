@@ -1,6 +1,6 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import CoreLocation
 import MapKit
 import AccountContext
@@ -8,7 +8,7 @@ import UrlEscaping
 
 public enum OpenInItem {
     case url(url: String)
-    case location(location: TelegramMediaMap, directions: OpenInLocationDirections?)
+    case location(location: FlowgramMediaMap, directions: OpenInLocationDirections?)
 }
 
 public enum OpenInLocationDirections: Equatable {
@@ -314,9 +314,9 @@ private func allOpenInOptions(context: AccountContext, item: OpenInItem) -> [Ope
                     } else {
                         destName = ""
                     }
-                    return .openUrl(url: "moovit://directions?dest_lat=\(lat)&dest_lon=\(lon)&dest_name=\(destName)&partner_id=Telegram")
+                    return .openUrl(url: "moovit://directions?dest_lat=\(lat)&dest_lon=\(lon)&dest_name=\(destName)&partner_id=Flowgram")
                 } else {
-                    return .openUrl(url: "moovit://nearby?lat=\(lat)&lon=\(lon)&partner_id=Telegram")
+                    return .openUrl(url: "moovit://nearby?lat=\(lat)&lon=\(lon)&partner_id=Flowgram")
                 }
             }))
         

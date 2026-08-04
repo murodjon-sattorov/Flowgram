@@ -1,7 +1,7 @@
-namespace TelegramCore;
+namespace FlowgramCore;
 
-table TelegramChatAdminRights {
+table FlowgramChatAdminRights {
     rights:int32 (id: 0);
 }
 
-root_type TelegramChatAdminRights;
+root_type FlowgramChatAdminRights;

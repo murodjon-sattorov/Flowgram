@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
 import MultilineTextWithEntitiesComponent
 import MessageInlineBlockBackgroundView
@@ -209,11 +209,11 @@ public final class ForwardInfoPanelComponent: Component {
 
 public final class MusicPanelComponent: Component {
     public let context: AccountContext
-    public let file: TelegramMediaFile
+    public let file: FlowgramMediaFile
     
     public init(
         context: AccountContext,
-        file: TelegramMediaFile
+        file: FlowgramMediaFile
     ) {
         self.context = context
         self.file = file

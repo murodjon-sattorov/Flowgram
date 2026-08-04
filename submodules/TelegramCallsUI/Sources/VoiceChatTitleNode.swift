@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ChatTitleActivityNode
 
 private let constructiveColor: UIColor = UIColor(rgb: 0x34c759)

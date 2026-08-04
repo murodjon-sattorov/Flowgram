@@ -1,14 +1,14 @@
 import Foundation
 import UIKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AsyncDisplayKit
 import StickerResources
 import AccountContext
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
-import TelegramPresentationData
+import FlowgramAnimatedStickerNode
+import FlowgramPresentationData
 import ShimmerEffect
 import EntityKeyboard
 import AnimationCache
@@ -192,7 +192,7 @@ final class StickerPackEmojisItemNode: GridItemNode {
         self.boundsChangeTrackerLayer =  boundsChangeTrackerLayer
     }
     
-    func targetItem(at point: CGPoint) -> (TelegramMediaFile, CALayer)? {
+    func targetItem(at point: CGPoint) -> (FlowgramMediaFile, CALayer)? {
         if let (item, _) = self.item(atPoint: point), let file = item.itemFile {
             let itemId = EmojiKeyboardItemLayer.Key(
                 groupId: 0,

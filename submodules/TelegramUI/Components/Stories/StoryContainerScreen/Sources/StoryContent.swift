@@ -3,8 +3,8 @@ import UIKit
 import Display
 import ComponentFlow
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 
 public final class StoryContentItem: Equatable {
     public final class ExternalState {
@@ -112,7 +112,7 @@ public final class StoryContentItem: Equatable {
     public let dayCounters: DayCounters?
     public let peerId: EnginePeer.Id?
     public let storyItem: EngineStoryItem
-    public let entityFiles: [EngineMedia.Id: TelegramMediaFile]
+    public let entityFiles: [EngineMedia.Id: FlowgramMediaFile]
     public let itemPeer: EnginePeer?
 
     public init(
@@ -121,7 +121,7 @@ public final class StoryContentItem: Equatable {
         dayCounters: DayCounters?,
         peerId: EnginePeer.Id?,
         storyItem: EngineStoryItem,
-        entityFiles: [EngineMedia.Id: TelegramMediaFile],
+        entityFiles: [EngineMedia.Id: FlowgramMediaFile],
         itemPeer: EnginePeer?
     ) {
         self.id = id

@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import ReactionSelectionNode
 import ComponentFlow
 import TabSelectorComponent

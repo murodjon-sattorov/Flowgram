@@ -8,9 +8,9 @@ import GZip
 import AppBundle
 import LegacyComponents
 import AvatarNode
-import TelegramCore
+import FlowgramCore
 import MultilineTextComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import PremiumStarComponent
 
 private let sceneVersion: Int = 1

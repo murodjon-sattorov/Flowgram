@@ -1,9 +1,9 @@
 import Foundation
 import SwiftSignalKit
 import Postbox
-import TelegramApi
+import FlowgramApi
 
-public extension TelegramEngine {
+public extension FlowgramEngine {
     final class HistoryImport {
         private let postbox: Postbox
         private let network: Network

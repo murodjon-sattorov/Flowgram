@@ -1,6 +1,6 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import Emoji
 
 private let whitelistedHosts: Set<String> = Set([

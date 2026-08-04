@@ -12,8 +12,8 @@ swift_library(
     deps = [
         "//submodules/Display",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramPresentationData",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramPresentationData",
+        "//submodules/FlowgramCore",
     ],
     visibility = [
         "//visibility:public",

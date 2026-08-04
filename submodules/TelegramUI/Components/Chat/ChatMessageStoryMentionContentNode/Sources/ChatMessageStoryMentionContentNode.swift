@@ -3,18 +3,18 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import TextFormat
 import LocalizedPeerData
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import WallpaperBackgroundNode
 import ReactionSelectionNode
 import PhotoResources
 import UniversalMediaPlayer
-import TelegramUniversalVideoContent
+import FlowgramUniversalVideoContent
 import GalleryUI
 import Markdown
 import ComponentFlow
@@ -114,7 +114,7 @@ public class ChatMessageStoryMentionContentNode: ChatMessageBubbleContentNode {
         var currentMedia: EngineRawMedia?
         if let item = item {
             mediaLoop: for media in item.message.media {
-                if let media = media as? TelegramMediaStory {
+                if let media = media as? FlowgramMediaStory {
                     currentMedia = media
                 }
             }
@@ -157,7 +157,7 @@ public class ChatMessageStoryMentionContentNode: ChatMessageBubbleContentNode {
                                 
                 var story: Stories.Item?
                 
-                let storyMedia: TelegramMediaStory? = item.message.media.first(where: { $0 is TelegramMediaStory }) as? TelegramMediaStory
+                let storyMedia: FlowgramMediaStory? = item.message.media.first(where: { $0 is FlowgramMediaStory }) as? FlowgramMediaStory
                 var selectedMedia: EngineRawMedia?
                 
                 if let storyMedia, let storyItem = item.message.associatedStories[storyMedia.storyId], !storyItem.data.isEmpty, case let .item(storyValue) = storyItem.get(Stories.StoredItem.self) {
@@ -166,7 +166,7 @@ public class ChatMessageStoryMentionContentNode: ChatMessageBubbleContentNode {
                 }
                 
                 var mediaUpdated = false
-                if let selectedMedia, let currentItem, let storyMedia = currentItem.message.media.first(where: { $0 is TelegramMediaStory }) as? TelegramMediaStory, let storyItem = currentItem.message.associatedStories[storyMedia.storyId], !storyItem.data.isEmpty, case let .item(storyValue) = storyItem.get(Stories.StoredItem.self) {
+                if let selectedMedia, let currentItem, let storyMedia = currentItem.message.media.first(where: { $0 is FlowgramMediaStory }) as? FlowgramMediaStory, let storyItem = currentItem.message.associatedStories[storyMedia.storyId], !storyItem.data.isEmpty, case let .item(storyValue) = storyItem.get(Stories.StoredItem.self) {
                     if let currentMedia = storyValue.media {
                         mediaUpdated = !selectedMedia.isSemanticallyEqual(to: currentMedia)
                     } else {
@@ -240,7 +240,7 @@ public class ChatMessageStoryMentionContentNode: ChatMessageBubbleContentNode {
                                         apply()
                                         
                                         strongSelf.imageNode.frame = imageFrame
-                                    } else if let photo = selectedMedia as? TelegramMediaImage {
+                                    } else if let photo = selectedMedia as? FlowgramMediaImage {
                                         let maxImageSize = photo.representations.last?.dimensions.cgSize ?? imageFrame.size
                                         let boundingImageSize = maxImageSize.aspectFilled(imageFrame.size)
                                         
@@ -254,7 +254,7 @@ public class ChatMessageStoryMentionContentNode: ChatMessageBubbleContentNode {
                                         apply()
                                         
                                         strongSelf.imageNode.frame = imageFrame
-                                    } else if let file = selectedMedia as? TelegramMediaFile {
+                                    } else if let file = selectedMedia as? FlowgramMediaFile {
                                         let maxImageSize = file.dimensions?.cgSize ?? imageFrame.size
                                         let boundingImageSize = maxImageSize.aspectFilled(imageFrame.size)
                                         

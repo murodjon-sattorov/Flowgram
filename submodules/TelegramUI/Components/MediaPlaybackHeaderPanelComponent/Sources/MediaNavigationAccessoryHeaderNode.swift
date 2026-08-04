@@ -3,15 +3,15 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import UniversalMediaPlayer
 import AccountContext
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ManagedAnimationNode
 import ContextUI
-import TelegramNotices
+import FlowgramNotices
 import TooltipUI
 import SliderContextItem
 

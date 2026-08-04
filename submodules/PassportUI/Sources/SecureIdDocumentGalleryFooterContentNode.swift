@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Photos
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import GalleryUI
 import AppBundle

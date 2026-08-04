@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import Postbox
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Display
 
@@ -17,22 +17,22 @@ public struct SecureIdLocalImageResourceId {
     }
 }
 
-public class SecureIdLocalImageResource: TelegramMediaResource {
+public class SecureIdLocalImageResource: FlowgramMediaResource {
     public let localId: Int64
-    public let source: TelegramMediaResource
+    public let source: FlowgramMediaResource
     
     public var size: Int64? {
         return nil
     }
     
-    public init(localId: Int64, source: TelegramMediaResource) {
+    public init(localId: Int64, source: FlowgramMediaResource) {
         self.localId = localId
         self.source = source
     }
     
     public required init(decoder: PostboxDecoder) {
         self.localId = decoder.decodeInt64ForKey("i", orElse: 0)
-        self.source = decoder.decodeObjectForKey("s") as! TelegramMediaResource
+        self.source = decoder.decodeObjectForKey("s") as! FlowgramMediaResource
     }
     
     public func encode(_ encoder: PostboxEncoder) {

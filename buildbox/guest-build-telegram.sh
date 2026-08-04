@@ -33,7 +33,7 @@ security list-keychains -d user -s "$MY_KEYCHAIN" $(security list-keychains -d u
 security set-keychain-settings "$MY_KEYCHAIN"
 security unlock-keychain -p "$MY_KEYCHAIN_PASSWORD" "$MY_KEYCHAIN"
 
-SOURCE_PATH="telegram-ios"
+SOURCE_PATH="flowgram-ios"
 
 if [ -d "$SOURCE_PATH" ]; then
 	echo "Directory $SOURCE_PATH should not exist"
@@ -98,7 +98,7 @@ python3 build-system/Make/Make.py \
     --bazel="$(pwd)/tools/bazel" \
     --cacheHost="$BAZEL_HTTP_CACHE_URL" \
     build \
-    --configurationPath="$HOME/telegram-configuration" \
+    --configurationPath="$HOME/flowgram-configuration" \
     --buildNumber="$BUILD_NUMBER" \
     --disableParallelSwiftmoduleGeneration \
     --configuration="$APP_CONFIGURATION" \
@@ -108,15 +108,15 @@ OUTPUT_PATH="build/artifacts"
 rm -rf "$OUTPUT_PATH"
 mkdir -p "$OUTPUT_PATH"
 
-for f in bazel-out/applebin_ios-ios_arm*-opt-ST-*/bin/Telegram/Telegram.ipa; do
+for f in bazel-out/applebin_ios-ios_arm*-opt-ST-*/bin/Flowgram/Flowgram.ipa; do
 	cp "$f" $OUTPUT_PATH/
 done
 
 mkdir -p build/DSYMs
-for f in bazel-out/applebin_ios-ios_arm*-opt-ST-*/bin/Telegram/*.dSYM; do
+for f in bazel-out/applebin_ios-ios_arm*-opt-ST-*/bin/Flowgram/*.dSYM; do
 	cp -R "$f" build/DSYMs/
 done
 
-zip -r "./$OUTPUT_PATH/Telegram.DSYMs.zip" build/DSYMs 1>/dev/null
+zip -r "./$OUTPUT_PATH/Flowgram.DSYMs.zip" build/DSYMs 1>/dev/null
 
 cd "$BASE_DIR"

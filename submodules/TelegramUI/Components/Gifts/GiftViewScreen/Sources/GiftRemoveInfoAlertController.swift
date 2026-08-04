@@ -3,13 +3,13 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import ComponentFlow
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import AppBundle
 import ChatMessagePaymentAlertController
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextFormat
 import AlertComponent
 

@@ -12,11 +12,11 @@ swift_library(
     deps = [
         "//submodules/AsyncDisplayKit",
         "//submodules/Display",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/SSignalKit/SwiftSignalKit",
         "//submodules/AccountContext",
         "//submodules/AttachmentUI",
-        "//submodules/TelegramUI/Components/Gifts/GiftOptionsScreen",
+        "//submodules/FlowgramUI/Components/Gifts/GiftOptionsScreen",
     ],
     visibility = [
         "//visibility:public",

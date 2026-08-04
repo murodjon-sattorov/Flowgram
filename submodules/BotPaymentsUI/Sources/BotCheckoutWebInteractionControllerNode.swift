@@ -3,7 +3,7 @@ import UIKit
 import Display
 import AsyncDisplayKit
 @preconcurrency import WebKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 
 private class WeakPaymentScriptMessageHandler: NSObject, WKScriptMessageHandler {
@@ -39,11 +39,11 @@ final class BotCheckoutWebInteractionControllerNode: ViewControllerTracingNode, 
         let webView: WKWebView
         switch intent {
             case .addPaymentMethod:
-                let js = "var TelegramWebviewProxyProto = function() {}; " +
-                    "TelegramWebviewProxyProto.prototype.postEvent = function(eventName, eventData) { " +
+                let js = "var FlowgramWebviewProxyProto = function() {}; " +
+                    "FlowgramWebviewProxyProto.prototype.postEvent = function(eventName, eventData) { " +
                     "window.webkit.messageHandlers.performAction.postMessage({'eventName': eventName, 'eventData': eventData}); " +
                     "}; " +
-                "var TelegramWebviewProxy = new TelegramWebviewProxyProto();"
+                "var FlowgramWebviewProxy = new FlowgramWebviewProxyProto();"
                 
                 let configuration = WKWebViewConfiguration()
                 let userController = WKUserContentController()

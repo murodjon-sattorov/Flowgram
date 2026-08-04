@@ -1,7 +1,7 @@
 import Foundation
 import SwiftSignalKit
 import Postbox
-import TelegramApi
+import FlowgramApi
 import RangeSet
 
 public enum MediaResourceUserContentType: UInt8, Equatable {
@@ -17,7 +17,7 @@ public enum MediaResourceUserContentType: UInt8, Equatable {
 }
 
 public extension MediaResourceUserContentType {
-    init(file: TelegramMediaFile) {
+    init(file: FlowgramMediaFile) {
         if file.isInstantVideo || file.isVoice {
             self = .audioVideoMessage
         } else if file.isMusic {
@@ -234,7 +234,7 @@ public extension EngineMediaResource.FetchStatus {
     }
 }
 
-public extension TelegramEngine {
+public extension FlowgramEngine {
     final class Resources {
         private let account: Account
 
@@ -369,7 +369,7 @@ public extension TelegramEngine {
                 let resource = AlbumCoverResource(datacenterId: Int(datacenterId), file: file, title: title, performer: performer, isThumbnail: isThumbnail)
                 return multipartFetch(accountPeerId: self.account.peerId, postbox: self.account.postbox, network: self.account.network, mediaReferenceRevalidationContext: self.account.mediaReferenceRevalidationContext, networkStatsContext: self.account.networkStatsContext, resource: resource, datacenterId: Int(datacenterId), size: nil, intervals: .single([(0 ..< Int64.max, .default)]), parameters: MediaResourceFetchParameters(
                     tag: nil,
-                    info: TelegramCloudMediaResourceFetchInfo(
+                    info: FlowgramCloudMediaResourceFetchInfo(
                         reference: file?.resourceReference(resource) ?? MediaResourceReference.standalone(resource: resource),
                         preferBackgroundReferenceRevalidation: false,
                         continueInBackground: false
@@ -417,7 +417,7 @@ public extension TelegramEngine {
             return self.account.network.multiplexedRequestManager.pushPriority(resourceId: resourceId, priority: priority)
         }
         
-        public func applicationIcons() -> Signal<TelegramApplicationIcons, NoError> {
+        public func applicationIcons() -> Signal<FlowgramApplicationIcons, NoError> {
             return _internal_applicationIcons(account: account)
         }
 

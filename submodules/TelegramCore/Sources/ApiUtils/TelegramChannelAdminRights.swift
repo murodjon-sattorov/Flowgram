@@ -1,9 +1,9 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 
-extension TelegramChatAdminRights {
+extension FlowgramChatAdminRights {
     init?(apiAdminRights: Api.ChatAdminRights) {
         switch apiAdminRights {
             case let .chatAdminRights(chatAdminRightsData):
@@ -12,7 +12,7 @@ extension TelegramChatAdminRights {
                     return nil
                 }
                 let filteredFlags = flags & (~(1 << 12))
-                self.init(rights: TelegramChatAdminRightsFlags(rawValue: filteredFlags))
+                self.init(rights: FlowgramChatAdminRightsFlags(rawValue: filteredFlags))
         }
     }
     

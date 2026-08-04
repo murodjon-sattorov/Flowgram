@@ -16,7 +16,7 @@ class SchemeGenerator {
         try schemesDir.mkpath()
 
         let buildableReference = XCScheme.BuildableReference(
-            referencedContainer: "container:Telegram.xcodeproj",
+            referencedContainer: "container:Flowgram.xcodeproj",
             blueprint: target,
             buildableName: "\(target.name).framework",
             blueprintName: target.name

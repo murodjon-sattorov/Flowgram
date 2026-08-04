@@ -1,14 +1,14 @@
 import Foundation
 import UIKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import AsyncDisplayKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import StickerResources
 import AccountContext
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import ChatPresentationInterfaceState
 import EmojiTextAttachmentView
 import TextFormat

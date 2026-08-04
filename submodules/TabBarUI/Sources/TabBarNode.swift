@@ -5,8 +5,8 @@ import SwiftSignalKit
 import Display
 import UIKitRuntimeUtils
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
-import TelegramPresentationData
+import FlowgramAnimatedStickerNode
+import FlowgramPresentationData
 
 private extension CGRect {
     var center: CGPoint {

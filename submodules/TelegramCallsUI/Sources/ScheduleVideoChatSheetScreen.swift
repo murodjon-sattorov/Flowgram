@@ -6,12 +6,12 @@ import ViewControllerComponent
 import AccountContext
 import SheetComponent
 import ButtonComponent
-import TelegramCore
+import FlowgramCore
 import AnimatedTextComponent
 import MultilineTextComponent
 import BalancedTextComponent
-import TelegramPresentationData
-import TelegramStringFormatting
+import FlowgramPresentationData
+import FlowgramStringFormatting
 import TextFormat
 import Markdown
 import GlassControls

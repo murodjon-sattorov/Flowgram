@@ -5,9 +5,9 @@ import ComponentFlow
 import MultiAnimationRenderer
 import AnimationCache
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import EmojiTextAttachmentView
 import EmojiStatusComponent
 import CoreVideo
@@ -34,7 +34,7 @@ public final class EmojiKeyboardItemLayer: MultiAnimationRenderTarget {
         case locked
         case featured
         case text(String)
-        case customFile(TelegramMediaFile.Accessor)
+        case customFile(FlowgramMediaFile.Accessor)
     }
     
     public let item: EmojiPagerContentComponent.Item

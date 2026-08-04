@@ -2,15 +2,15 @@ import AsyncDisplayKit
 import AVFoundation
 import UIKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import Postbox
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import ContextUI
 import PhotoResources
 import RadialStatusNode
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import GridMessageSelectionNode
 import UniversalMediaPlayer
 import ListMessageItem
@@ -20,8 +20,8 @@ import ShimmerEffect
 import QuartzCore
 import DirectMediaImageCache
 import ComponentFlow
-import TelegramNotices
-import TelegramUIPreferences
+import FlowgramNotices
+import FlowgramUIPreferences
 import CheckNode
 import AppBundle
 import ChatControllerInteraction
@@ -721,7 +721,7 @@ private final class SparseItemGridBindingImpl: SparseItemGridBinding, ListShimme
         if let image = self.shimmerImages[height] {
             return image
         } else {
-            let fakeFile = TelegramMediaFile(
+            let fakeFile = FlowgramMediaFile(
                 fileId: MediaId(namespace: 0, id: 1),
                 partialReference: nil,
                 resource: EmptyMediaResource(),
@@ -900,10 +900,10 @@ private final class SparseItemGridBindingImpl: SparseItemGridBinding, ListShimme
                 
                 var selectedMedia: Media?
                 for media in message.effectiveMedia {
-                    if let image = media as? TelegramMediaImage {
+                    if let image = media as? FlowgramMediaImage {
                         selectedMedia = image
                         break
-                    } else if let file = media as? TelegramMediaFile {
+                    } else if let file = media as? FlowgramMediaFile {
                         if let cover = file.videoCover {
                             selectedMedia = cover
                         } else {
@@ -992,9 +992,9 @@ private final class SparseItemGridBindingImpl: SparseItemGridBinding, ListShimme
                     var duration: Int32?
                     var isLivePhoto = false
                     var isMin: Bool = false
-                    if let image = selectedMedia as? TelegramMediaImage, let _ = image.video {
+                    if let image = selectedMedia as? FlowgramMediaImage, let _ = image.video {
                         isLivePhoto = true
-                    } else if let file = selectedMedia as? TelegramMediaFile, !file.isAnimated {
+                    } else if let file = selectedMedia as? FlowgramMediaFile, !file.isAnimated {
                         duration = file.duration.flatMap { Int32(floor($0)) }
                         isMin = layer.bounds.width < 80.0
                     }
@@ -1598,7 +1598,7 @@ public final class PeerInfoVisualMediaPaneNode: ASDisplayNode, PeerInfoPaneNode,
             }
             
             return context.engine.data.subscribe(EngineDataMap(
-                summaries.map { TelegramEngine.EngineData.Item.Messages.MessageCount(peerId: peerId, threadId: chatLocation.threadId, tag: $0) }
+                summaries.map { FlowgramEngine.EngineData.Item.Messages.MessageCount(peerId: peerId, threadId: chatLocation.threadId, tag: $0) }
             ))
             |> map { summaries -> (ContentType, [MessageTags: Int32]) in
                 var result: [MessageTags: Int32] = [:]
@@ -2220,7 +2220,7 @@ public final class PeerInfoVisualMediaPaneNode: ASDisplayNode, PeerInfoPaneNode,
             var isList = false
             switch self.contentType {
             case .files, .music, .voiceAndVideoMessages:
-                let fakeFile = TelegramMediaFile(
+                let fakeFile = FlowgramMediaFile(
                     fileId: MediaId(namespace: 0, id: 1),
                     partialReference: nil,
                     resource: EmptyMediaResource(),
@@ -2430,18 +2430,18 @@ public final class VisualMediaStoredState: Codable {
     }
 }
 
-public func visualMediaStoredState(engine: TelegramEngine, peerId: PeerId, messageTag: MessageTags) -> Signal<VisualMediaStoredState?, NoError> {
+public func visualMediaStoredState(engine: FlowgramEngine, peerId: PeerId, messageTag: MessageTags) -> Signal<VisualMediaStoredState?, NoError> {
     let key = ValueBoxKey(length: 8 + 4)
     key.setInt64(0, value: peerId.toInt64())
     key.setUInt32(8, value: messageTag.rawValue)
     
-    return engine.data.get(TelegramEngine.EngineData.Item.ItemCache.Item(collectionId: ApplicationSpecificItemCacheCollectionId.visualMediaStoredState, id: key))
+    return engine.data.get(FlowgramEngine.EngineData.Item.ItemCache.Item(collectionId: ApplicationSpecificItemCacheCollectionId.visualMediaStoredState, id: key))
     |> map { entry -> VisualMediaStoredState? in
         return entry?.get(VisualMediaStoredState.self)
     }
 }
 
-public func updateVisualMediaStoredState(engine: TelegramEngine, peerId: PeerId, messageTag: MessageTags, state: VisualMediaStoredState?) -> Signal<Never, NoError> {
+public func updateVisualMediaStoredState(engine: FlowgramEngine, peerId: PeerId, messageTag: MessageTags, state: VisualMediaStoredState?) -> Signal<Never, NoError> {
     let key = ValueBoxKey(length: 8 + 4)
     key.setInt64(0, value: peerId.toInt64())
     key.setUInt32(8, value: messageTag.rawValue)

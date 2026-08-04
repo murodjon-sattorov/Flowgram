@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import Display
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import PresentationStrings
 
 public extension PresentationFontSize {

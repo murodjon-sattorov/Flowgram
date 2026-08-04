@@ -1,9 +1,9 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import AsyncDisplayKit
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import AccountContext
 import ContextUI
 
@@ -13,9 +13,9 @@ public final class InstantPageFeedbackItem: InstantPageItem {
     public let separatesTiles: Bool = false
     public let medias: [InstantPageMedia] = []
     
-    let webPage: TelegramMediaWebpage
+    let webPage: FlowgramMediaWebpage
     
-    init(frame: CGRect, webPage: TelegramMediaWebpage) {
+    init(frame: CGRect, webPage: FlowgramMediaWebpage) {
         self.frame = frame
         self.webPage = webPage
     }

@@ -1,6 +1,6 @@
 import Postbox
 
-public final class TelegramMediaGiveaway: Media, Equatable {
+public final class FlowgramMediaGiveaway: Media, Equatable {
     public struct Flags: OptionSet {
         public var rawValue: Int32
         
@@ -82,7 +82,7 @@ public final class TelegramMediaGiveaway: Media, Equatable {
     }
     
     public func isEqual(to other: Media) -> Bool {
-        guard let other = other as? TelegramMediaGiveaway else {
+        guard let other = other as? FlowgramMediaGiveaway else {
             return false
         }
         if self.flags != other.flags {
@@ -113,7 +113,7 @@ public final class TelegramMediaGiveaway: Media, Equatable {
         return self.isEqual(to: other)
     }
     
-    public static func ==(lhs: TelegramMediaGiveaway, rhs: TelegramMediaGiveaway) -> Bool {
+    public static func ==(lhs: FlowgramMediaGiveaway, rhs: FlowgramMediaGiveaway) -> Bool {
         return lhs.isEqual(to: rhs)
     }
 }

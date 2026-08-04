@@ -378,7 +378,7 @@ class TargetBuilder {
                     for libPath in getStaticLibraries(for: depName) {
                         let libName = Path(libPath).lastComponent
                         // Create an absolute path to the project root then to the static library
-                        // SRCROOT is xcode-files, so we need to go up one level to get to telegram-ios
+                        // SRCROOT is xcode-files, so we need to go up one level to get to flowgram-ios
                         let projectRoot = outputDir.parent()
                         let absoluteLibPath = (projectRoot + libPath).string
                         let libRef = PBXFileReference(

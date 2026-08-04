@@ -11,7 +11,7 @@
 #
 # Args:
 #   $1 source_path  Execroot-relative path to the committed in-repo snapshot
-#                   (Telegram/WatchApp), which contains tgwatch.xcodeproj.
+#                   (Flowgram/WatchApp), which contains tgwatch.xcodeproj.
 #   $2 output_zip   Path (declared by Bazel) to write the .app archive to
 #   $3 api_id       TG_API_ID build setting
 #   $4 api_hash     TG_API_HASH build setting
@@ -30,7 +30,7 @@ set -euo pipefail
 SRC="$1"; OUT_ZIP="$2"; API_ID="$3"; API_HASH="$4"; IDENTITY="${5:-}"; PROFILE="${6:-}"; INFOPLIST_OUT="${7:-}"; VERSIONS_JSON="${8:-}"; BUILD_NUMBER="${9:-1}"; WATCH_BUNDLE_ID="${10:-}"
 
 if [ ! -e "$SRC/tgwatch.xcodeproj" ]; then
-  echo "error: no tgwatch.xcodeproj at $SRC (re-sync the Telegram/WatchApp snapshot via tgwatch/tools/export-sources.sh)" >&2
+  echo "error: no tgwatch.xcodeproj at $SRC (re-sync the Flowgram/WatchApp snapshot via tgwatch/tools/export-sources.sh)" >&2
   exit 1
 fi
 

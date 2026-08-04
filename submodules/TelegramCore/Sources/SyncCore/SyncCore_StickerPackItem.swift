@@ -5,12 +5,12 @@ import FlatSerialization
 
 public final class StickerPackItem: ItemCollectionItem, Equatable {
     public let index: ItemCollectionItemIndex
-    public let file: TelegramMediaFile.Accessor
+    public let file: FlowgramMediaFile.Accessor
     public let indexKeys: [MemoryBuffer]
     
-    public init(index: ItemCollectionItemIndex, file: TelegramMediaFile, indexKeys: [MemoryBuffer]) {
+    public init(index: ItemCollectionItemIndex, file: FlowgramMediaFile, indexKeys: [MemoryBuffer]) {
         self.index = index
-        self.file = TelegramMediaFile.Accessor(file)
+        self.file = FlowgramMediaFile.Accessor(file)
         self.indexKeys = indexKeys
     }
     
@@ -18,8 +18,8 @@ public final class StickerPackItem: ItemCollectionItem, Equatable {
         self.index = index
         
         var byteBuffer = ByteBuffer(data: serializedFile)
-        let accessor = FlatBuffers_getRoot(byteBuffer: &byteBuffer) as TelegramCore_TelegramMediaFile
-        self.file = TelegramMediaFile.Accessor(accessor, serializedFile)
+        let accessor = FlatBuffers_getRoot(byteBuffer: &byteBuffer) as FlowgramCore_FlowgramMediaFile
+        self.file = FlowgramMediaFile.Accessor(accessor, serializedFile)
         
         self.indexKeys = indexKeys
     }
@@ -29,10 +29,10 @@ public final class StickerPackItem: ItemCollectionItem, Equatable {
         
         if let serializedFileData = decoder.decodeDataForKey("fd") {
             var byteBuffer = ByteBuffer(data: serializedFileData)
-            self.file = TelegramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as TelegramCore_TelegramMediaFile, serializedFileData)
+            self.file = FlowgramMediaFile.Accessor(FlatBuffers_getRoot(byteBuffer: &byteBuffer) as FlowgramCore_FlowgramMediaFile, serializedFileData)
         } else {
-            let file = decoder.decodeObjectForKey("f") as! TelegramMediaFile
-            self.file = TelegramMediaFile.Accessor(file)
+            let file = decoder.decodeObjectForKey("f") as! FlowgramMediaFile
+            self.file = FlowgramMediaFile.Accessor(file)
         }
         
         self.indexKeys = decoder.decodeBytesArrayForKey("s")

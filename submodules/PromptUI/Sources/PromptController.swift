@@ -3,10 +3,10 @@ import UIKit
 import SwiftSignalKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AccountContext
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ComponentFlow
 import AlertComponent
 import AlertMultilineInputFieldComponent

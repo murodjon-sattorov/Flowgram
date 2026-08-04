@@ -3,18 +3,18 @@ import UIKit
 import SwiftSignalKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SafariServices
 import MobileCoreServices
 import Intents
 import LegacyComponents
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import DeviceAccess
 import TextFormat
-import TelegramBaseController
+import FlowgramBaseController
 import AccountContext
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import OverlayStatusController
 import DeviceLocationManager
 import UrlEscaping
@@ -22,8 +22,8 @@ import ContextUI
 import AlertUI
 import PresentationDataUtils
 import UndoUI
-import TelegramCallsUI
-import TelegramNotices
+import FlowgramCallsUI
+import FlowgramNotices
 import GameUI
 import ScreenCaptureDetection
 import GalleryUI
@@ -46,7 +46,7 @@ import LocalizedPeerData
 import PhoneNumberFormat
 import SettingsUI
 import UrlWhitelist
-import TelegramIntents
+import FlowgramIntents
 import TooltipUI
 import StatisticsUI
 import MediaResources
@@ -54,7 +54,7 @@ import GalleryData
 import ChatInterfaceState
 import InviteLinksUI
 import Markdown
-import TelegramPermissionsUI
+import FlowgramPermissionsUI
 import Speak
 import TranslateUI
 import UniversalMediaPlayer
@@ -165,9 +165,9 @@ extension ChatControllerImpl {
                 if let peer = peer {
                     do {
                         var chatPeerId: EnginePeer.Id?
-                        if let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? TelegramGroup {
+                        if let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? FlowgramGroup {
                             chatPeerId = peer.id
-                        } else if let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? TelegramChannel, case .group = peer.info, case .member = peer.participationStatus {
+                        } else if let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? FlowgramChannel, case .group = peer.info, case .member = peer.participationStatus {
                             chatPeerId = peer.id
                         }
                         
@@ -178,7 +178,7 @@ extension ChatControllerImpl {
                                     peerSignal = loadedPeerFromMessage(account: self.context.account, peerId: peer.id, messageId: messageId)
                                     |> map { peer in peer.flatMap(EnginePeer.init) }
                                 } else {
-                                    peerSignal = self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peer.id))
+                                    peerSignal = self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peer.id))
                                 }
                                 self.navigationActionDisposable.set((peerSignal |> take(1) |> deliverOnMainQueue).startStrict(next: { [weak self] peer in
                                     if let strongSelf = self, let peer = peer {
@@ -365,7 +365,7 @@ extension ChatControllerImpl {
             self?.beginMessageSearch("")
         })))
         
-        if let threadId = self.chatLocation.threadId, let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer, (peer is TelegramChannel || peer is TelegramGroup) {
+        if let threadId = self.chatLocation.threadId, let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer, (peer is FlowgramChannel || peer is FlowgramGroup) {
             items.append(.action(ContextMenuActionItem(text: strings.CreateTopic_EditTitle, icon: { theme in
                 return generateTintedImage(image: UIImage(bundleImageName: "Chat/Context Menu/Edit"), color: theme.contextMenu.primaryColor)
             }, action: { [weak self] action in
@@ -379,7 +379,7 @@ extension ChatControllerImpl {
                     }
                     
                     guard let threadData = await self.context.engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.ThreadData(id: peerId, threadId: threadId)
+                        FlowgramEngine.EngineData.Item.Peer.ThreadData(id: peerId, threadId: threadId)
                     ).get() else {
                         return
                     }
@@ -409,7 +409,7 @@ extension ChatControllerImpl {
             })))
         } else {
             var canCreateTopics = false
-            if let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? TelegramUser, let botInfo = peer.botInfo, botInfo.flags.contains(.forumManagedByUser) {
+            if let peer = self.presentationInterfaceState.renderedPeer?.chatMainPeer as? FlowgramUser, let botInfo = peer.botInfo, botInfo.flags.contains(.forumManagedByUser) {
                 canCreateTopics = true
             }
             if canCreateTopics {

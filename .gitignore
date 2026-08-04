@@ -58,8 +58,8 @@ bazel-genfiles
 bazel-genfiles/*
 bazel-out
 bazel-out/*
-bazel-telegram-ios
-bazel-telegram-ios/*
+bazel-flowgram-ios
+bazel-flowgram-ios/*
 bazel-testlogs
 bazel-testlogs/*
 xcodeproj.bazelrc
@@ -71,10 +71,10 @@ build-input/*
 submodules/OpusBinding/SharedHeaders/*
 submodules/FFMpegBinding/SharedHeaders/*
 submodules/OpenSSLEncryptionProvider/SharedHeaders/*
-submodules/TelegramCore/FlatSerialization/Sources/*
+submodules/FlowgramCore/FlatSerialization/Sources/*
 buildServer.json
 .build/**
-Telegram.LSP.json
+Flowgram.LSP.json
 **/.build/**
 spm-files
 xcode-files

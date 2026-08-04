@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 
 extension RichText {
     public func previewText(strings: PresentationStrings) -> String {
@@ -133,7 +133,7 @@ extension InstantPageBlock {
         case .video(_, _, _, _):
             return strings.Message_Video
         case let .audio(id, _):
-            if let file = media[id] as? TelegramMediaFile, file.isVoice {
+            if let file = media[id] as? FlowgramMediaFile, file.isVoice {
                 return strings.Message_Audio
             } else {
                 return strings.RichTextPreview_Music

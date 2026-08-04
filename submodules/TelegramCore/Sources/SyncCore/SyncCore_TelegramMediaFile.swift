@@ -129,22 +129,22 @@ public enum StickerPackReference: PostboxCoding, Hashable, Equatable, Codable {
         }
     }
     
-    init(flatBuffersObject: TelegramCore_StickerPackReference) throws {
+    init(flatBuffersObject: FlowgramCore_StickerPackReference) throws {
         switch flatBuffersObject.valueType {
         case .stickerpackreferenceId:
-            guard let value = flatBuffersObject.value(type: TelegramCore_StickerPackReference_Id.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_StickerPackReference_Id.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .id(id: value.id, accessHash: value.accessHash)
         case .stickerpackreferenceName:
-            guard let value = flatBuffersObject.value(type: TelegramCore_StickerPackReference_Name.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_StickerPackReference_Name.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .name(value.name)
         case .stickerpackreferenceAnimatedemoji:
             self = .animatedEmoji
         case .stickerpackreferenceDice:
-            guard let value = flatBuffersObject.value(type: TelegramCore_StickerPackReference_Dice.self) else {
+            guard let value = flatBuffersObject.value(type: FlowgramCore_StickerPackReference_Dice.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .dice(value.emoji)
@@ -168,61 +168,61 @@ public enum StickerPackReference: PostboxCoding, Hashable, Equatable, Codable {
     }
     
     func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
-        let valueType: TelegramCore_StickerPackReference_Value
+        let valueType: FlowgramCore_StickerPackReference_Value
         let offset: Offset
         switch self {
         case let .id(id, accessHash):
             valueType = .stickerpackreferenceId
-            let start = TelegramCore_StickerPackReference_Id.startStickerPackReference_Id(&builder)
-            TelegramCore_StickerPackReference_Id.add(id: id, &builder)
-            TelegramCore_StickerPackReference_Id.add(accessHash: accessHash, &builder)
-            offset = TelegramCore_StickerPackReference_Id.endStickerPackReference_Id(&builder, start: start)
+            let start = FlowgramCore_StickerPackReference_Id.startStickerPackReference_Id(&builder)
+            FlowgramCore_StickerPackReference_Id.add(id: id, &builder)
+            FlowgramCore_StickerPackReference_Id.add(accessHash: accessHash, &builder)
+            offset = FlowgramCore_StickerPackReference_Id.endStickerPackReference_Id(&builder, start: start)
         case let .name(name):
             valueType = .stickerpackreferenceName
             let nameOffset = builder.create(string: name)
-            let start = TelegramCore_StickerPackReference_Name.startStickerPackReference_Name(&builder)
-            TelegramCore_StickerPackReference_Name.add(name: nameOffset, &builder)
-            offset = TelegramCore_StickerPackReference_Name.endStickerPackReference_Name(&builder, start: start)
+            let start = FlowgramCore_StickerPackReference_Name.startStickerPackReference_Name(&builder)
+            FlowgramCore_StickerPackReference_Name.add(name: nameOffset, &builder)
+            offset = FlowgramCore_StickerPackReference_Name.endStickerPackReference_Name(&builder, start: start)
         case .animatedEmoji:
             valueType = .stickerpackreferenceAnimatedemoji
-            let start = TelegramCore_StickerPackReference_AnimatedEmoji.startStickerPackReference_AnimatedEmoji(&builder)
-            offset = TelegramCore_StickerPackReference_AnimatedEmoji.endStickerPackReference_AnimatedEmoji(&builder, start: start)
+            let start = FlowgramCore_StickerPackReference_AnimatedEmoji.startStickerPackReference_AnimatedEmoji(&builder)
+            offset = FlowgramCore_StickerPackReference_AnimatedEmoji.endStickerPackReference_AnimatedEmoji(&builder, start: start)
         case let .dice(emoji):
             valueType = .stickerpackreferenceDice
             let emojiOffset = builder.create(string: emoji)
-            let start = TelegramCore_StickerPackReference_Dice.startStickerPackReference_Dice(&builder)
-            TelegramCore_StickerPackReference_Dice.add(emoji: emojiOffset, &builder)
-            offset = TelegramCore_StickerPackReference_Dice.endStickerPackReference_Dice(&builder, start: start)
+            let start = FlowgramCore_StickerPackReference_Dice.startStickerPackReference_Dice(&builder)
+            FlowgramCore_StickerPackReference_Dice.add(emoji: emojiOffset, &builder)
+            offset = FlowgramCore_StickerPackReference_Dice.endStickerPackReference_Dice(&builder, start: start)
         case .animatedEmojiAnimations:
             valueType = .stickerpackreferenceAnimatedemojianimations
-            let start = TelegramCore_StickerPackReference_AnimatedEmojiAnimations.startStickerPackReference_AnimatedEmojiAnimations(&builder)
-            offset = TelegramCore_StickerPackReference_AnimatedEmojiAnimations.endStickerPackReference_AnimatedEmojiAnimations(&builder, start: start)
+            let start = FlowgramCore_StickerPackReference_AnimatedEmojiAnimations.startStickerPackReference_AnimatedEmojiAnimations(&builder)
+            offset = FlowgramCore_StickerPackReference_AnimatedEmojiAnimations.endStickerPackReference_AnimatedEmojiAnimations(&builder, start: start)
         case .premiumGifts:
             valueType = .stickerpackreferencePremiumgifts
-            let start = TelegramCore_StickerPackReference_PremiumGifts.startStickerPackReference_PremiumGifts(&builder)
-            offset = TelegramCore_StickerPackReference_PremiumGifts.endStickerPackReference_PremiumGifts(&builder, start: start)
+            let start = FlowgramCore_StickerPackReference_PremiumGifts.startStickerPackReference_PremiumGifts(&builder)
+            offset = FlowgramCore_StickerPackReference_PremiumGifts.endStickerPackReference_PremiumGifts(&builder, start: start)
         case .emojiGenericAnimations:
             valueType = .stickerpackreferenceEmojigenericanimations
-            let start = TelegramCore_StickerPackReference_EmojiGenericAnimations.startStickerPackReference_EmojiGenericAnimations(&builder)
-            offset = TelegramCore_StickerPackReference_EmojiGenericAnimations.endStickerPackReference_EmojiGenericAnimations(&builder, start: start)
+            let start = FlowgramCore_StickerPackReference_EmojiGenericAnimations.startStickerPackReference_EmojiGenericAnimations(&builder)
+            offset = FlowgramCore_StickerPackReference_EmojiGenericAnimations.endStickerPackReference_EmojiGenericAnimations(&builder, start: start)
         case .iconStatusEmoji:
             valueType = .stickerpackreferenceIconstatusemoji
-            let start = TelegramCore_StickerPackReference_IconStatusEmoji.startStickerPackReference_IconStatusEmoji(&builder)
-            offset = TelegramCore_StickerPackReference_IconStatusEmoji.endStickerPackReference_IconStatusEmoji(&builder, start: start)
+            let start = FlowgramCore_StickerPackReference_IconStatusEmoji.startStickerPackReference_IconStatusEmoji(&builder)
+            offset = FlowgramCore_StickerPackReference_IconStatusEmoji.endStickerPackReference_IconStatusEmoji(&builder, start: start)
         case .iconTopicEmoji:
             valueType = .stickerpackreferenceIcontopicemoji
-            let start = TelegramCore_StickerPackReference_IconTopicEmoji.startStickerPackReference_IconTopicEmoji(&builder)
-            offset = TelegramCore_StickerPackReference_IconTopicEmoji.endStickerPackReference_IconTopicEmoji(&builder, start: start)
+            let start = FlowgramCore_StickerPackReference_IconTopicEmoji.startStickerPackReference_IconTopicEmoji(&builder)
+            offset = FlowgramCore_StickerPackReference_IconTopicEmoji.endStickerPackReference_IconTopicEmoji(&builder, start: start)
         case .iconChannelStatusEmoji:
             valueType = .stickerpackreferenceIconchannelstatusemoji
-            let start = TelegramCore_StickerPackReference_IconChannelStatusEmoji.startStickerPackReference_IconChannelStatusEmoji(&builder)
-            offset = TelegramCore_StickerPackReference_IconChannelStatusEmoji.endStickerPackReference_IconChannelStatusEmoji(&builder, start: start)
+            let start = FlowgramCore_StickerPackReference_IconChannelStatusEmoji.startStickerPackReference_IconChannelStatusEmoji(&builder)
+            offset = FlowgramCore_StickerPackReference_IconChannelStatusEmoji.endStickerPackReference_IconChannelStatusEmoji(&builder, start: start)
         case .tonGifts:
             valueType = .stickerpackreferenceTongifts
-            let start = TelegramCore_StickerPackReference_TonGifts.startStickerPackReference_TonGifts(&builder)
-            offset = TelegramCore_StickerPackReference_TonGifts.endStickerPackReference_TonGifts(&builder, start: start)
+            let start = FlowgramCore_StickerPackReference_TonGifts.startStickerPackReference_TonGifts(&builder)
+            offset = FlowgramCore_StickerPackReference_TonGifts.endStickerPackReference_TonGifts(&builder, start: start)
         }
-        return TelegramCore_StickerPackReference.createStickerPackReference(&builder, valueType: valueType, valueOffset: offset)
+        return FlowgramCore_StickerPackReference.createStickerPackReference(&builder, valueType: valueType, valueOffset: offset)
     }
     
     public static func ==(lhs: StickerPackReference, rhs: StickerPackReference) -> Bool {
@@ -297,7 +297,7 @@ public enum StickerPackReference: PostboxCoding, Hashable, Equatable, Codable {
     }
 }
 
-public struct TelegramMediaVideoFlags: OptionSet {
+public struct FlowgramMediaVideoFlags: OptionSet {
     public var rawValue: Int32
     
     public init() {
@@ -308,9 +308,9 @@ public struct TelegramMediaVideoFlags: OptionSet {
         self.rawValue = rawValue
     }
     
-    public static let instantRoundVideo = TelegramMediaVideoFlags(rawValue: 1 << 0)
-    public static let supportsStreaming = TelegramMediaVideoFlags(rawValue: 1 << 1)
-    public static let isSilent = TelegramMediaVideoFlags(rawValue: 1 << 3)
+    public static let instantRoundVideo = FlowgramMediaVideoFlags(rawValue: 1 << 0)
+    public static let supportsStreaming = FlowgramMediaVideoFlags(rawValue: 1 << 1)
+    public static let isSilent = FlowgramMediaVideoFlags(rawValue: 1 << 3)
 }
 
 public struct StickerMaskCoords: PostboxCoding, Equatable {
@@ -340,7 +340,7 @@ public struct StickerMaskCoords: PostboxCoding, Equatable {
         encoder.encodeDouble(self.zoom, forKey: "z")
     }
     
-    init(flatBuffersObject: TelegramCore_StickerMaskCoords) {
+    init(flatBuffersObject: FlowgramCore_StickerMaskCoords) {
         self.n = flatBuffersObject.n
         self.x = Double(flatBuffersObject.x)
         self.y = Double(flatBuffersObject.y)
@@ -348,12 +348,12 @@ public struct StickerMaskCoords: PostboxCoding, Equatable {
     }
 }
 
-public enum TelegramMediaFileAttribute: PostboxCoding, Equatable {
+public enum FlowgramMediaFileAttribute: PostboxCoding, Equatable {
     case FileName(fileName: String)
     case Sticker(displayText: String, packReference: StickerPackReference?, maskData: StickerMaskCoords?)
     case ImageSize(size: PixelDimensions)
     case Animated
-    case Video(duration: Double, size: PixelDimensions, flags: TelegramMediaVideoFlags, preloadSize: Int32?, coverTime: Double?, videoCodec: String?)
+    case Video(duration: Double, size: PixelDimensions, flags: FlowgramMediaVideoFlags, preloadSize: Int32?, coverTime: Double?, videoCodec: String?)
     case Audio(isVoice: Bool, duration: Int, title: String?, performer: String?, waveform: Data?)
     case HasLinkedStickers
     case hintFileIsLarge
@@ -385,7 +385,7 @@ public enum TelegramMediaFileAttribute: PostboxCoding, Equatable {
                     coverTime = Double(Float32(coverTimeValue))
                 }
             
-                self = .Video(duration: Double(Float32(duration)), size: PixelDimensions(width: decoder.decodeInt32ForKey("w", orElse: 0), height: decoder.decodeInt32ForKey("h", orElse: 0)), flags: TelegramMediaVideoFlags(rawValue: decoder.decodeInt32ForKey("f", orElse: 0)), preloadSize: decoder.decodeOptionalInt32ForKey("prs"), coverTime: coverTime, videoCodec: decoder.decodeOptionalStringForKey("vc"))
+                self = .Video(duration: Double(Float32(duration)), size: PixelDimensions(width: decoder.decodeInt32ForKey("w", orElse: 0), height: decoder.decodeInt32ForKey("h", orElse: 0)), flags: FlowgramMediaVideoFlags(rawValue: decoder.decodeInt32ForKey("f", orElse: 0)), preloadSize: decoder.decodeOptionalInt32ForKey("prs"), coverTime: coverTime, videoCodec: decoder.decodeOptionalStringForKey("vc"))
             case typeAudio:
                 let waveformBuffer = decoder.decodeBytesForKeyNoCopy("wf")
                 var waveform: Data?
@@ -489,51 +489,51 @@ public enum TelegramMediaFileAttribute: PostboxCoding, Equatable {
     
     init(flatBuffersData data: Data) throws {
         var byteBuffer = ByteBuffer(data: data)
-        let flatBuffersObject: TelegramCore_TelegramMediaFileAttribute = FlatBuffers_getRoot(byteBuffer: &byteBuffer)
+        let flatBuffersObject: FlowgramCore_FlowgramMediaFileAttribute = FlatBuffers_getRoot(byteBuffer: &byteBuffer)
         try self.init(flatBuffersObject: flatBuffersObject)
     }
     
-    init(flatBuffersObject: TelegramCore_TelegramMediaFileAttribute) throws {
+    init(flatBuffersObject: FlowgramCore_FlowgramMediaFileAttribute) throws {
         switch flatBuffersObject.valueType {
-        case .telegrammediafileattributeFilename:
-            guard let value = flatBuffersObject.value(type: TelegramCore_TelegramMediaFileAttribute_FileName.self) else {
+        case .flowgrammediafileattributeFilename:
+            guard let value = flatBuffersObject.value(type: FlowgramCore_FlowgramMediaFileAttribute_FileName.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .FileName(fileName: value.fileName)
-        case .telegrammediafileattributeSticker:
-            guard let value = flatBuffersObject.value(type: TelegramCore_TelegramMediaFileAttribute_Sticker.self) else {
+        case .flowgrammediafileattributeSticker:
+            guard let value = flatBuffersObject.value(type: FlowgramCore_FlowgramMediaFileAttribute_Sticker.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .Sticker(displayText: value.displayText, packReference: try value.packReference.flatMap({ try StickerPackReference(flatBuffersObject: $0) }), maskData: value.maskData.flatMap({ StickerMaskCoords(flatBuffersObject: $0) }))
-        case .telegrammediafileattributeImagesize:
-            guard let value = flatBuffersObject.value(type: TelegramCore_TelegramMediaFileAttribute_ImageSize.self) else {
+        case .flowgrammediafileattributeImagesize:
+            guard let value = flatBuffersObject.value(type: FlowgramCore_FlowgramMediaFileAttribute_ImageSize.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .ImageSize(size: PixelDimensions(width: value.width, height: value.height))
-        case .telegrammediafileattributeAnimated:
+        case .flowgrammediafileattributeAnimated:
             self = .Animated
-        case .telegrammediafileattributeVideo:
-            guard let value = flatBuffersObject.value(type: TelegramCore_TelegramMediaFileAttribute_Video.self) else {
+        case .flowgrammediafileattributeVideo:
+            guard let value = flatBuffersObject.value(type: FlowgramCore_FlowgramMediaFileAttribute_Video.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
-            self = .Video(duration: Double(value.duration), size: PixelDimensions(width: value.width, height: value.height), flags: TelegramMediaVideoFlags(rawValue: value.flags), preloadSize: value.preloadSize == 0 ? nil : value.preloadSize, coverTime: value.coverTime == 0.0 ? nil : Double(value.coverTime), videoCodec: value.videoCodec)
-        case .telegrammediafileattributeAudio:
-            guard let value = flatBuffersObject.value(type: TelegramCore_TelegramMediaFileAttribute_Audio.self) else {
+            self = .Video(duration: Double(value.duration), size: PixelDimensions(width: value.width, height: value.height), flags: FlowgramMediaVideoFlags(rawValue: value.flags), preloadSize: value.preloadSize == 0 ? nil : value.preloadSize, coverTime: value.coverTime == 0.0 ? nil : Double(value.coverTime), videoCodec: value.videoCodec)
+        case .flowgrammediafileattributeAudio:
+            guard let value = flatBuffersObject.value(type: FlowgramCore_FlowgramMediaFileAttribute_Audio.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .Audio(isVoice: value.isVoice, duration: Int(value.duration), title: value.title, performer: value.performer, waveform: value.waveform.isEmpty ? nil : Data(value.waveform))
-        case .telegrammediafileattributeHaslinkedstickers:
+        case .flowgrammediafileattributeHaslinkedstickers:
             self = .HasLinkedStickers
-        case .telegrammediafileattributeHintfileislarge:
+        case .flowgrammediafileattributeHintfileislarge:
             self = .hintFileIsLarge
-        case .telegrammediafileattributeHintisvalidated:
+        case .flowgrammediafileattributeHintisvalidated:
             self = .hintIsValidated
-        case .telegrammediafileattributeNopremium:
+        case .flowgrammediafileattributeNopremium:
             self = .NoPremium
         case .none_:
             throw FlatBuffersError.missingRequiredField()
-        case .telegrammediafileattributeCustomemoji:
-            guard let value = flatBuffersObject.value(type: TelegramCore_TelegramMediaFileAttribute_CustomEmoji.self) else {
+        case .flowgrammediafileattributeCustomemoji:
+            guard let value = flatBuffersObject.value(type: FlowgramCore_FlowgramMediaFileAttribute_CustomEmoji.self) else {
                 throw FlatBuffersError.missingRequiredField()
             }
             self = .CustomEmoji(isPremium: value.isPremium, isSingleColor: value.isSingleColor, alt: value.alt, packReference: try value.packReference.flatMap({ try StickerPackReference(flatBuffersObject: $0) }))
@@ -541,149 +541,149 @@ public enum TelegramMediaFileAttribute: PostboxCoding, Equatable {
     }
 
     func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
-        let valueType: TelegramCore_TelegramMediaFileAttribute_Value
+        let valueType: FlowgramCore_FlowgramMediaFileAttribute_Value
         let offset: Offset
 
         switch self {
         case let .FileName(fileName):
-            valueType = .telegrammediafileattributeFilename
+            valueType = .flowgrammediafileattributeFilename
             let fileNameOffset = builder.create(string: fileName)
-            let start = TelegramCore_TelegramMediaFileAttribute_FileName.startTelegramMediaFileAttribute_FileName(&builder)
-            TelegramCore_TelegramMediaFileAttribute_FileName.add(fileName: fileNameOffset, &builder)
-            offset = TelegramCore_TelegramMediaFileAttribute_FileName.endTelegramMediaFileAttribute_FileName(&builder, start: start)
+            let start = FlowgramCore_FlowgramMediaFileAttribute_FileName.startFlowgramMediaFileAttribute_FileName(&builder)
+            FlowgramCore_FlowgramMediaFileAttribute_FileName.add(fileName: fileNameOffset, &builder)
+            offset = FlowgramCore_FlowgramMediaFileAttribute_FileName.endFlowgramMediaFileAttribute_FileName(&builder, start: start)
         case let .Sticker(displayText, packReference, maskData):
-            valueType = .telegrammediafileattributeSticker
+            valueType = .flowgrammediafileattributeSticker
             let displayTextOffset = builder.create(string: displayText)
             
             let packReferenceOffset = packReference.flatMap {
                 return $0.encodeToFlatBuffers(builder: &builder)
             }
             let maskDataOffset = maskData.flatMap { maskData -> Offset in
-                let start = TelegramCore_StickerMaskCoords.startStickerMaskCoords(&builder)
-                TelegramCore_StickerMaskCoords.add(n: maskData.n, &builder)
-                TelegramCore_StickerMaskCoords.add(x: Float32(maskData.x), &builder)
-                TelegramCore_StickerMaskCoords.add(y: Float32(maskData.y), &builder)
-                TelegramCore_StickerMaskCoords.add(zoom: Float32(maskData.zoom), &builder)
-                return TelegramCore_StickerMaskCoords.endStickerMaskCoords(&builder, start: start)
+                let start = FlowgramCore_StickerMaskCoords.startStickerMaskCoords(&builder)
+                FlowgramCore_StickerMaskCoords.add(n: maskData.n, &builder)
+                FlowgramCore_StickerMaskCoords.add(x: Float32(maskData.x), &builder)
+                FlowgramCore_StickerMaskCoords.add(y: Float32(maskData.y), &builder)
+                FlowgramCore_StickerMaskCoords.add(zoom: Float32(maskData.zoom), &builder)
+                return FlowgramCore_StickerMaskCoords.endStickerMaskCoords(&builder, start: start)
             }
-            let start = TelegramCore_TelegramMediaFileAttribute_Sticker.startTelegramMediaFileAttribute_Sticker(&builder)
-            TelegramCore_TelegramMediaFileAttribute_Sticker.add(displayText: displayTextOffset, &builder)
+            let start = FlowgramCore_FlowgramMediaFileAttribute_Sticker.startFlowgramMediaFileAttribute_Sticker(&builder)
+            FlowgramCore_FlowgramMediaFileAttribute_Sticker.add(displayText: displayTextOffset, &builder)
             if let packReferenceOffset {
-                TelegramCore_TelegramMediaFileAttribute_Sticker.add(packReference: packReferenceOffset, &builder)
+                FlowgramCore_FlowgramMediaFileAttribute_Sticker.add(packReference: packReferenceOffset, &builder)
             }
             if let maskDataOffset {
-                TelegramCore_TelegramMediaFileAttribute_Sticker.add(maskData: maskDataOffset, &builder)
+                FlowgramCore_FlowgramMediaFileAttribute_Sticker.add(maskData: maskDataOffset, &builder)
             }
-            offset = TelegramCore_TelegramMediaFileAttribute_Sticker.endTelegramMediaFileAttribute_Sticker(&builder, start: start)
+            offset = FlowgramCore_FlowgramMediaFileAttribute_Sticker.endFlowgramMediaFileAttribute_Sticker(&builder, start: start)
         case let .ImageSize(size):
-            valueType = .telegrammediafileattributeImagesize
-            let start = TelegramCore_TelegramMediaFileAttribute_ImageSize.startTelegramMediaFileAttribute_ImageSize(&builder)
-            TelegramCore_TelegramMediaFileAttribute_ImageSize.add(width: size.width, &builder)
-            TelegramCore_TelegramMediaFileAttribute_ImageSize.add(height: size.height, &builder)
-            offset = TelegramCore_TelegramMediaFileAttribute_ImageSize.endTelegramMediaFileAttribute_ImageSize(&builder, start: start)
+            valueType = .flowgrammediafileattributeImagesize
+            let start = FlowgramCore_FlowgramMediaFileAttribute_ImageSize.startFlowgramMediaFileAttribute_ImageSize(&builder)
+            FlowgramCore_FlowgramMediaFileAttribute_ImageSize.add(width: size.width, &builder)
+            FlowgramCore_FlowgramMediaFileAttribute_ImageSize.add(height: size.height, &builder)
+            offset = FlowgramCore_FlowgramMediaFileAttribute_ImageSize.endFlowgramMediaFileAttribute_ImageSize(&builder, start: start)
         case .Animated:
-            valueType = .telegrammediafileattributeAnimated
-            let start = TelegramCore_TelegramMediaFileAttribute_Animated.startTelegramMediaFileAttribute_Animated(&builder)
-            offset = TelegramCore_TelegramMediaFileAttribute_Animated.endTelegramMediaFileAttribute_Animated(&builder, start: start)
+            valueType = .flowgrammediafileattributeAnimated
+            let start = FlowgramCore_FlowgramMediaFileAttribute_Animated.startFlowgramMediaFileAttribute_Animated(&builder)
+            offset = FlowgramCore_FlowgramMediaFileAttribute_Animated.endFlowgramMediaFileAttribute_Animated(&builder, start: start)
         case let .Video(duration, size, flags, preloadSize, coverTime, videoCodec):
-            valueType = .telegrammediafileattributeVideo
+            valueType = .flowgrammediafileattributeVideo
             let videoCodecOffset = videoCodec.flatMap { builder.create(string: $0) }
-            let start = TelegramCore_TelegramMediaFileAttribute_Video.startTelegramMediaFileAttribute_Video(&builder)
+            let start = FlowgramCore_FlowgramMediaFileAttribute_Video.startFlowgramMediaFileAttribute_Video(&builder)
             
-            TelegramCore_TelegramMediaFileAttribute_Video.add(duration: Float32(duration), &builder)
-            TelegramCore_TelegramMediaFileAttribute_Video.add(width: size.width, &builder)
-            TelegramCore_TelegramMediaFileAttribute_Video.add(height: size.height, &builder)
-            TelegramCore_TelegramMediaFileAttribute_Video.add(flags: flags.rawValue, &builder)
-            TelegramCore_TelegramMediaFileAttribute_Video.add(preloadSize: preloadSize ?? 0, &builder)
-            TelegramCore_TelegramMediaFileAttribute_Video.add(coverTime: Float32(coverTime ?? 0.0), &builder)
+            FlowgramCore_FlowgramMediaFileAttribute_Video.add(duration: Float32(duration), &builder)
+            FlowgramCore_FlowgramMediaFileAttribute_Video.add(width: size.width, &builder)
+            FlowgramCore_FlowgramMediaFileAttribute_Video.add(height: size.height, &builder)
+            FlowgramCore_FlowgramMediaFileAttribute_Video.add(flags: flags.rawValue, &builder)
+            FlowgramCore_FlowgramMediaFileAttribute_Video.add(preloadSize: preloadSize ?? 0, &builder)
+            FlowgramCore_FlowgramMediaFileAttribute_Video.add(coverTime: Float32(coverTime ?? 0.0), &builder)
             if let videoCodecOffset {
-                TelegramCore_TelegramMediaFileAttribute_Video.add(videoCodec: videoCodecOffset, &builder)}
-            offset = TelegramCore_TelegramMediaFileAttribute_Video.endTelegramMediaFileAttribute_Video(&builder, start: start)
+                FlowgramCore_FlowgramMediaFileAttribute_Video.add(videoCodec: videoCodecOffset, &builder)}
+            offset = FlowgramCore_FlowgramMediaFileAttribute_Video.endFlowgramMediaFileAttribute_Video(&builder, start: start)
         case let .Audio(isVoice, duration, title, performer, waveform):
-            valueType = .telegrammediafileattributeAudio
+            valueType = .flowgrammediafileattributeAudio
             let titleOffset = title.flatMap { builder.create(string: $0) }
             let performerOffset = performer.flatMap { builder.create(string: $0) }
             let waveformOffset = waveform.flatMap { builder.createVector(bytes: $0) }
-            let start = TelegramCore_TelegramMediaFileAttribute_Audio.startTelegramMediaFileAttribute_Audio(&builder)
-            TelegramCore_TelegramMediaFileAttribute_Audio.add(isVoice: isVoice, &builder)
-            TelegramCore_TelegramMediaFileAttribute_Audio.add(duration: Int32(duration), &builder)
+            let start = FlowgramCore_FlowgramMediaFileAttribute_Audio.startFlowgramMediaFileAttribute_Audio(&builder)
+            FlowgramCore_FlowgramMediaFileAttribute_Audio.add(isVoice: isVoice, &builder)
+            FlowgramCore_FlowgramMediaFileAttribute_Audio.add(duration: Int32(duration), &builder)
             if let titleOffset {
-                TelegramCore_TelegramMediaFileAttribute_Audio.add(title: titleOffset, &builder)
+                FlowgramCore_FlowgramMediaFileAttribute_Audio.add(title: titleOffset, &builder)
             }
             if let performerOffset {
-                TelegramCore_TelegramMediaFileAttribute_Audio.add(performer: performerOffset, &builder)
+                FlowgramCore_FlowgramMediaFileAttribute_Audio.add(performer: performerOffset, &builder)
             }
             if let waveformOffset {
-                TelegramCore_TelegramMediaFileAttribute_Audio.addVectorOf(waveform: waveformOffset, &builder)
+                FlowgramCore_FlowgramMediaFileAttribute_Audio.addVectorOf(waveform: waveformOffset, &builder)
             }
-            offset = TelegramCore_TelegramMediaFileAttribute_Audio.endTelegramMediaFileAttribute_Audio(&builder, start: start)
+            offset = FlowgramCore_FlowgramMediaFileAttribute_Audio.endFlowgramMediaFileAttribute_Audio(&builder, start: start)
         case .HasLinkedStickers:
-            valueType = .telegrammediafileattributeHaslinkedstickers
-            let start = TelegramCore_TelegramMediaFileAttribute_HasLinkedStickers.startTelegramMediaFileAttribute_HasLinkedStickers(&builder)
-            offset = TelegramCore_TelegramMediaFileAttribute_HasLinkedStickers.endTelegramMediaFileAttribute_HasLinkedStickers(&builder, start: start)
+            valueType = .flowgrammediafileattributeHaslinkedstickers
+            let start = FlowgramCore_FlowgramMediaFileAttribute_HasLinkedStickers.startFlowgramMediaFileAttribute_HasLinkedStickers(&builder)
+            offset = FlowgramCore_FlowgramMediaFileAttribute_HasLinkedStickers.endFlowgramMediaFileAttribute_HasLinkedStickers(&builder, start: start)
         case .hintFileIsLarge:
-            valueType = .telegrammediafileattributeHintfileislarge
-            let start = TelegramCore_TelegramMediaFileAttribute_HintFileIsLarge.startTelegramMediaFileAttribute_HintFileIsLarge(&builder)
-            offset = TelegramCore_TelegramMediaFileAttribute_HintFileIsLarge.endTelegramMediaFileAttribute_HintFileIsLarge(&builder, start: start)
+            valueType = .flowgrammediafileattributeHintfileislarge
+            let start = FlowgramCore_FlowgramMediaFileAttribute_HintFileIsLarge.startFlowgramMediaFileAttribute_HintFileIsLarge(&builder)
+            offset = FlowgramCore_FlowgramMediaFileAttribute_HintFileIsLarge.endFlowgramMediaFileAttribute_HintFileIsLarge(&builder, start: start)
         case .hintIsValidated:
-            valueType = .telegrammediafileattributeHintisvalidated
-            let start = TelegramCore_TelegramMediaFileAttribute_HintIsValidated.startTelegramMediaFileAttribute_HintIsValidated(&builder)
-            offset = TelegramCore_TelegramMediaFileAttribute_HintIsValidated.endTelegramMediaFileAttribute_HintIsValidated(&builder, start: start)
+            valueType = .flowgrammediafileattributeHintisvalidated
+            let start = FlowgramCore_FlowgramMediaFileAttribute_HintIsValidated.startFlowgramMediaFileAttribute_HintIsValidated(&builder)
+            offset = FlowgramCore_FlowgramMediaFileAttribute_HintIsValidated.endFlowgramMediaFileAttribute_HintIsValidated(&builder, start: start)
         case .NoPremium:
-            valueType = .telegrammediafileattributeNopremium
-            let start = TelegramCore_TelegramMediaFileAttribute_NoPremium.startTelegramMediaFileAttribute_NoPremium(&builder)
-            offset = TelegramCore_TelegramMediaFileAttribute_NoPremium.endTelegramMediaFileAttribute_NoPremium(&builder, start: start)
+            valueType = .flowgrammediafileattributeNopremium
+            let start = FlowgramCore_FlowgramMediaFileAttribute_NoPremium.startFlowgramMediaFileAttribute_NoPremium(&builder)
+            offset = FlowgramCore_FlowgramMediaFileAttribute_NoPremium.endFlowgramMediaFileAttribute_NoPremium(&builder, start: start)
         case let .CustomEmoji(isPremium, isSingleColor, alt, packReference):
-            valueType = .telegrammediafileattributeCustomemoji
+            valueType = .flowgrammediafileattributeCustomemoji
             let altOffset = builder.create(string: alt)
             let packReferenceOffset = packReference.flatMap {
                 return $0.encodeToFlatBuffers(builder: &builder)
             }
-            let start = TelegramCore_TelegramMediaFileAttribute_CustomEmoji.startTelegramMediaFileAttribute_CustomEmoji(&builder)
-            TelegramCore_TelegramMediaFileAttribute_CustomEmoji.add(isPremium: isPremium, &builder)
-            TelegramCore_TelegramMediaFileAttribute_CustomEmoji.add(isSingleColor: isSingleColor, &builder)
-            TelegramCore_TelegramMediaFileAttribute_CustomEmoji.add(alt: altOffset, &builder)
+            let start = FlowgramCore_FlowgramMediaFileAttribute_CustomEmoji.startFlowgramMediaFileAttribute_CustomEmoji(&builder)
+            FlowgramCore_FlowgramMediaFileAttribute_CustomEmoji.add(isPremium: isPremium, &builder)
+            FlowgramCore_FlowgramMediaFileAttribute_CustomEmoji.add(isSingleColor: isSingleColor, &builder)
+            FlowgramCore_FlowgramMediaFileAttribute_CustomEmoji.add(alt: altOffset, &builder)
             if let packReferenceOffset {
-                TelegramCore_TelegramMediaFileAttribute_CustomEmoji.add(packReference: packReferenceOffset, &builder)
+                FlowgramCore_FlowgramMediaFileAttribute_CustomEmoji.add(packReference: packReferenceOffset, &builder)
             }
-            offset = TelegramCore_TelegramMediaFileAttribute_CustomEmoji.endTelegramMediaFileAttribute_CustomEmoji(&builder, start: start)
+            offset = FlowgramCore_FlowgramMediaFileAttribute_CustomEmoji.endFlowgramMediaFileAttribute_CustomEmoji(&builder, start: start)
         }
 
-        return TelegramCore_TelegramMediaFileAttribute.createTelegramMediaFileAttribute(&builder, valueType: valueType, valueOffset: offset)
+        return FlowgramCore_FlowgramMediaFileAttribute.createFlowgramMediaFileAttribute(&builder, valueType: valueType, valueOffset: offset)
     }
 }
 
-public enum TelegramMediaFileDecodingError: Error {
+public enum FlowgramMediaFileDecodingError: Error {
     case generic
 }
 
-public final class TelegramMediaFile: Media, Equatable, Codable {
+public final class FlowgramMediaFile: Media, Equatable, Codable {
     public struct Accessor: Equatable {
-        let _wrappedFile: TelegramMediaFile?
-        let _wrapped: TelegramCore_TelegramMediaFile?
+        let _wrappedFile: FlowgramMediaFile?
+        let _wrapped: FlowgramCore_FlowgramMediaFile?
         let _wrappedData: Data?
         
-        public init(_ wrapped: TelegramCore_TelegramMediaFile, _ _wrappedData: Data) {
+        public init(_ wrapped: FlowgramCore_FlowgramMediaFile, _ _wrappedData: Data) {
             self._wrapped = wrapped
             self._wrappedData = _wrappedData
             self._wrappedFile = nil
         }
         
-        public init(_ wrapped: TelegramMediaFile) {
+        public init(_ wrapped: FlowgramMediaFile) {
             self._wrapped = nil
             self._wrappedData = nil
             self._wrappedFile = wrapped
         }
         
-        public func _parse() -> TelegramMediaFile {
+        public func _parse() -> FlowgramMediaFile {
             if let _wrappedFile = self._wrappedFile {
                 return _wrappedFile
             } else {
-                return try! TelegramMediaFile(flatBuffersObject: self._wrapped!)
+                return try! FlowgramMediaFile(flatBuffersObject: self._wrapped!)
             }
         }
         
-        public static func ==(lhs: TelegramMediaFile.Accessor, rhs: TelegramMediaFile.Accessor) -> Bool {
+        public static func ==(lhs: FlowgramMediaFile.Accessor, rhs: FlowgramMediaFile.Accessor) -> Bool {
             if let lhsWrappedFile = lhs._wrappedFile, let rhsWrappedFile = rhs._wrappedFile {
                 return lhsWrappedFile === rhsWrappedFile
             } else if let lhsWrappedData = lhs._wrappedData, let rhsWrappedData = rhs._wrappedData {
@@ -700,16 +700,16 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
     
     public final class VideoThumbnail: Equatable, PostboxCoding {
         public let dimensions: PixelDimensions
-        public let resource: TelegramMediaResource
+        public let resource: FlowgramMediaResource
         
-        public init(dimensions: PixelDimensions, resource: TelegramMediaResource) {
+        public init(dimensions: PixelDimensions, resource: FlowgramMediaResource) {
             self.dimensions = dimensions
             self.resource = resource
         }
         
         public init(decoder: PostboxDecoder) {
             self.dimensions = PixelDimensions(width: decoder.decodeInt32ForKey("w", orElse: 0), height: decoder.decodeInt32ForKey("h", orElse: 0))
-            self.resource = decoder.decodeObjectForKey("r") as! TelegramMediaResource
+            self.resource = decoder.decodeObjectForKey("r") as! FlowgramMediaResource
         }
         
         public func encode(_ encoder: PostboxEncoder) {
@@ -718,21 +718,21 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
             encoder.encodeObject(self.resource, forKey: "r")
         }
         
-        public init(flatBuffersObject: TelegramCore_VideoThumbnail) throws {
+        public init(flatBuffersObject: FlowgramCore_VideoThumbnail) throws {
             self.dimensions = PixelDimensions(width: flatBuffersObject.width, height: flatBuffersObject.height)
-            self.resource = try TelegramMediaResource_parse(flatBuffersObject: flatBuffersObject.resource)
+            self.resource = try FlowgramMediaResource_parse(flatBuffersObject: flatBuffersObject.resource)
         }
         
         public func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
-            let resourceOffset = TelegramMediaResource_serialize(resource: self.resource, flatBuffersBuilder: &builder)!
+            let resourceOffset = FlowgramMediaResource_serialize(resource: self.resource, flatBuffersBuilder: &builder)!
             
-            let start = TelegramCore_VideoThumbnail.startVideoThumbnail(&builder)
+            let start = FlowgramCore_VideoThumbnail.startVideoThumbnail(&builder)
             
-            TelegramCore_VideoThumbnail.add(width: self.dimensions.width, &builder)
-            TelegramCore_VideoThumbnail.add(height: self.dimensions.height, &builder)
-            TelegramCore_VideoThumbnail.add(resource: resourceOffset, &builder)
+            FlowgramCore_VideoThumbnail.add(width: self.dimensions.width, &builder)
+            FlowgramCore_VideoThumbnail.add(height: self.dimensions.height, &builder)
+            FlowgramCore_VideoThumbnail.add(resource: resourceOffset, &builder)
             
-            return TelegramCore_VideoThumbnail.endVideoThumbnail(&builder, start: start)
+            return FlowgramCore_VideoThumbnail.endVideoThumbnail(&builder, start: start)
         }
         
         public static func ==(lhs: VideoThumbnail, rhs: VideoThumbnail) -> Bool {
@@ -751,15 +751,15 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
     
     public let fileId: MediaId
     public let partialReference: PartialMediaReference?
-    public let resource: TelegramMediaResource
-    public let previewRepresentations: [TelegramMediaImageRepresentation]
-    public let videoThumbnails: [TelegramMediaFile.VideoThumbnail]
-    public let videoCover: TelegramMediaImage?
+    public let resource: FlowgramMediaResource
+    public let previewRepresentations: [FlowgramMediaImageRepresentation]
+    public let videoThumbnails: [FlowgramMediaFile.VideoThumbnail]
+    public let videoCover: FlowgramMediaImage?
     public let immediateThumbnailData: Data?
     public let mimeType: String
     public let size: Int64?
-    public let attributes: [TelegramMediaFileAttribute]
-    public let alternativeRepresentations: [TelegramMediaFile]
+    public let attributes: [FlowgramMediaFileAttribute]
+    public let alternativeRepresentations: [FlowgramMediaFile]
     public let peerIds: [PeerId] = []
     
     public var id: MediaId? {
@@ -782,15 +782,15 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
     public init(
         fileId: MediaId,
         partialReference: PartialMediaReference?,
-        resource: TelegramMediaResource,
-        previewRepresentations: [TelegramMediaImageRepresentation],
-        videoThumbnails: [TelegramMediaFile.VideoThumbnail],
-        videoCover: TelegramMediaImage? = nil,
+        resource: FlowgramMediaResource,
+        previewRepresentations: [FlowgramMediaImageRepresentation],
+        videoThumbnails: [FlowgramMediaFile.VideoThumbnail],
+        videoCover: FlowgramMediaImage? = nil,
         immediateThumbnailData: Data?,
         mimeType: String,
         size: Int64?,
-        attributes: [TelegramMediaFileAttribute],
-        alternativeRepresentations: [TelegramMediaFile]
+        attributes: [FlowgramMediaFileAttribute],
+        alternativeRepresentations: [FlowgramMediaFile]
     ) {
         self.fileId = fileId
         self.partialReference = partialReference
@@ -808,10 +808,10 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
     public init(decoder: PostboxDecoder) {
         self.fileId = MediaId(decoder.decodeBytesForKeyNoCopy("i")!)
         self.partialReference = decoder.decodeAnyObjectForKey("prf", decoder: { PartialMediaReference(decoder: $0) }) as? PartialMediaReference
-        self.resource = decoder.decodeObjectForKey("r") as? TelegramMediaResource ?? EmptyMediaResource()
+        self.resource = decoder.decodeObjectForKey("r") as? FlowgramMediaResource ?? EmptyMediaResource()
         self.previewRepresentations = decoder.decodeObjectArrayForKey("pr")
         self.videoThumbnails = decoder.decodeObjectArrayForKey("vr")
-        self.videoCover = decoder.decodeObjectForKey("cv", decoder: { TelegramMediaImage(decoder: $0) }) as? TelegramMediaImage
+        self.videoCover = decoder.decodeObjectForKey("cv", decoder: { FlowgramMediaImage(decoder: $0) }) as? FlowgramMediaImage
         self.immediateThumbnailData = decoder.decodeDataForKey("itd")
         self.mimeType = decoder.decodeStringForKey("mt", orElse: "")
         if let size = decoder.decodeOptionalInt64ForKey("s64") {
@@ -825,7 +825,7 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
         if let altMedia = try? decoder.decodeObjectArrayWithCustomDecoderForKey("arep", decoder: { d in
             return d.decodeRootObject()
         }) {
-            self.alternativeRepresentations = altMedia.compactMap { $0 as? TelegramMediaFile }
+            self.alternativeRepresentations = altMedia.compactMap { $0 as? FlowgramMediaFile }
         } else {
             self.alternativeRepresentations = []
         }
@@ -869,8 +869,8 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let data = try container.decode(Data.self, forKey: .data)
         let postboxDecoder = PostboxDecoder(buffer: MemoryBuffer(data: data))
-        guard let object = postboxDecoder.decodeRootObject() as? TelegramMediaFile else {
-            throw TelegramMediaFileDecodingError.generic
+        guard let object = postboxDecoder.decodeRootObject() as? FlowgramMediaFile else {
+            throw FlowgramMediaFileDecodingError.generic
         }
         self.fileId = object.fileId
         self.partialReference = object.partialReference
@@ -893,32 +893,32 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
         try container.encode(postboxEncoder.makeData(), forKey: .data)
     }
     
-    public init(flatBuffersObject: TelegramCore_TelegramMediaFile) throws {
+    public init(flatBuffersObject: FlowgramCore_FlowgramMediaFile) throws {
         self.fileId = MediaId(namespace: flatBuffersObject.fileId.namespace, id: flatBuffersObject.fileId.id)
         self.partialReference = try flatBuffersObject.partialReference.flatMap { try PartialMediaReference(flatBuffersObject: $0 ) }
-        self.resource = try TelegramMediaResource_parse(flatBuffersObject: flatBuffersObject.resource)
+        self.resource = try FlowgramMediaResource_parse(flatBuffersObject: flatBuffersObject.resource)
         self.previewRepresentations = try (0 ..< flatBuffersObject.previewRepresentationsCount).map { i in
-            return try TelegramMediaImageRepresentation(flatBuffersObject: flatBuffersObject.previewRepresentations(at: i)!)
+            return try FlowgramMediaImageRepresentation(flatBuffersObject: flatBuffersObject.previewRepresentations(at: i)!)
         }
         self.videoThumbnails = try (0 ..< flatBuffersObject.videoThumbnailsCount).map { i in
             return try VideoThumbnail(flatBuffersObject: flatBuffersObject.videoThumbnails(at: i)!)
         }
-        self.videoCover = try flatBuffersObject.videoCover.flatMap { try TelegramMediaImage(flatBuffersObject: $0) }
+        self.videoCover = try flatBuffersObject.videoCover.flatMap { try FlowgramMediaImage(flatBuffersObject: $0) }
         self.immediateThumbnailData = flatBuffersObject.immediateThumbnailData.isEmpty ? nil : Data(flatBuffersObject.immediateThumbnailData)
         self.mimeType = flatBuffersObject.mimeType
         self.size = flatBuffersObject.size == Int64.min ? nil : flatBuffersObject.size
         self.attributes = try (0 ..< flatBuffersObject.attributesCount).map { i in
-            return try TelegramMediaFileAttribute(flatBuffersObject: flatBuffersObject.attributes(at: i)!)
+            return try FlowgramMediaFileAttribute(flatBuffersObject: flatBuffersObject.attributes(at: i)!)
         }
         self.alternativeRepresentations = try (0 ..< flatBuffersObject.alternativeRepresentationsCount).map { i in
-            return try TelegramMediaFile(flatBuffersObject: flatBuffersObject.alternativeRepresentations(at: i)!)
+            return try FlowgramMediaFile(flatBuffersObject: flatBuffersObject.alternativeRepresentations(at: i)!)
         }
     }
     
     func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
         let partialReferenceOffset = self.partialReference.flatMap { $0.encodeToFlatBuffers(builder: &builder) }
         
-        let resourceOffset = TelegramMediaResource_serialize(resource: self.resource, flatBuffersBuilder: &builder)!
+        let resourceOffset = FlowgramMediaResource_serialize(resource: self.resource, flatBuffersBuilder: &builder)!
         
         let previewRepresentationsOffsets = self.previewRepresentations.map { attribute in
             return attribute.encodeToFlatBuffers(builder: &builder)
@@ -946,27 +946,27 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
         }
         let alternativeRepresentationsOffset = builder.createVector(ofOffsets: alternativeRepresentationsOffsets, len: alternativeRepresentationsOffsets.count)
         
-        let start = TelegramCore_TelegramMediaFile.startTelegramMediaFile(&builder)
+        let start = FlowgramCore_FlowgramMediaFile.startFlowgramMediaFile(&builder)
         
-        TelegramCore_TelegramMediaFile.add(fileId: TelegramCore_MediaId(namespace: self.fileId.namespace, id: self.fileId.id), &builder)
+        FlowgramCore_FlowgramMediaFile.add(fileId: FlowgramCore_MediaId(namespace: self.fileId.namespace, id: self.fileId.id), &builder)
         if let partialReferenceOffset {
-            TelegramCore_TelegramMediaFile.add(partialReference: partialReferenceOffset, &builder)
+            FlowgramCore_FlowgramMediaFile.add(partialReference: partialReferenceOffset, &builder)
         }
-        TelegramCore_TelegramMediaFile.add(resource: resourceOffset, &builder)
-        TelegramCore_TelegramMediaFile.addVectorOf(previewRepresentations: previewRepresentationsOffset, &builder)
-        TelegramCore_TelegramMediaFile.addVectorOf(videoThumbnails: videoThumbnailsOffset, &builder)
+        FlowgramCore_FlowgramMediaFile.add(resource: resourceOffset, &builder)
+        FlowgramCore_FlowgramMediaFile.addVectorOf(previewRepresentations: previewRepresentationsOffset, &builder)
+        FlowgramCore_FlowgramMediaFile.addVectorOf(videoThumbnails: videoThumbnailsOffset, &builder)
         if let immediateThumbnailDataOffset {
-            TelegramCore_TelegramMediaFile.addVectorOf(immediateThumbnailData: immediateThumbnailDataOffset, &builder)
+            FlowgramCore_FlowgramMediaFile.addVectorOf(immediateThumbnailData: immediateThumbnailDataOffset, &builder)
         }
         if let videoCoverOffset {
-            TelegramCore_TelegramMediaFile.add(videoCover: videoCoverOffset, &builder)
+            FlowgramCore_FlowgramMediaFile.add(videoCover: videoCoverOffset, &builder)
         }
-        TelegramCore_TelegramMediaFile.add(mimeType: mimeTypeOffset, &builder)
-        TelegramCore_TelegramMediaFile.add(size: self.size ?? Int64.min, &builder)
-        TelegramCore_TelegramMediaFile.addVectorOf(attributes: attributesOffset, &builder)
-        TelegramCore_TelegramMediaFile.addVectorOf(alternativeRepresentations: alternativeRepresentationsOffset, &builder)
+        FlowgramCore_FlowgramMediaFile.add(mimeType: mimeTypeOffset, &builder)
+        FlowgramCore_FlowgramMediaFile.add(size: self.size ?? Int64.min, &builder)
+        FlowgramCore_FlowgramMediaFile.addVectorOf(attributes: attributesOffset, &builder)
+        FlowgramCore_FlowgramMediaFile.addVectorOf(alternativeRepresentations: alternativeRepresentationsOffset, &builder)
         
-        return TelegramCore_TelegramMediaFile.endTelegramMediaFile(&builder, start: start)
+        return FlowgramCore_FlowgramMediaFile.endFlowgramMediaFile(&builder, start: start)
     }
     
     public var fileName: String? {
@@ -1079,7 +1079,7 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
         return false
     }
     
-    public var premiumEffect: TelegramMediaFile.VideoThumbnail? {
+    public var premiumEffect: FlowgramMediaFile.VideoThumbnail? {
         if let effect = self.videoThumbnails.first(where: { thumbnail in
             if let resource = thumbnail.resource as? CloudDocumentSizeMediaResource, resource.sizeSpec == "f" {
                 return true
@@ -1195,7 +1195,7 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
     }
     
     public func isEqual(to other: Media) -> Bool {
-        guard let other = other as? TelegramMediaFile else {
+        guard let other = other as? FlowgramMediaFile else {
             return false
         }
         
@@ -1243,7 +1243,7 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
     }
     
     public func isSemanticallyEqual(to other: Media) -> Bool {
-        guard let other = other as? TelegramMediaFile else {
+        guard let other = other as? FlowgramMediaFile else {
             return false
         }
         
@@ -1292,40 +1292,40 @@ public final class TelegramMediaFile: Media, Equatable, Codable {
         return true
     }
     
-    public func withUpdatedPartialReference(_ partialReference: PartialMediaReference?) -> TelegramMediaFile {
-        return TelegramMediaFile(fileId: self.fileId, partialReference: partialReference, resource: self.resource, previewRepresentations: self.previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: self.videoCover, immediateThumbnailData: self.immediateThumbnailData, mimeType: self.mimeType, size: self.size, attributes: self.attributes, alternativeRepresentations: self.alternativeRepresentations)
+    public func withUpdatedPartialReference(_ partialReference: PartialMediaReference?) -> FlowgramMediaFile {
+        return FlowgramMediaFile(fileId: self.fileId, partialReference: partialReference, resource: self.resource, previewRepresentations: self.previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: self.videoCover, immediateThumbnailData: self.immediateThumbnailData, mimeType: self.mimeType, size: self.size, attributes: self.attributes, alternativeRepresentations: self.alternativeRepresentations)
     }
 
-    public func withUpdatedResource(_ resource: TelegramMediaResource) -> TelegramMediaFile {
-        return TelegramMediaFile(fileId: self.fileId, partialReference: self.partialReference, resource: resource, previewRepresentations: self.previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: self.videoCover, immediateThumbnailData: self.immediateThumbnailData, mimeType: self.mimeType, size: self.size, attributes: self.attributes, alternativeRepresentations: self.alternativeRepresentations)
+    public func withUpdatedResource(_ resource: FlowgramMediaResource) -> FlowgramMediaFile {
+        return FlowgramMediaFile(fileId: self.fileId, partialReference: self.partialReference, resource: resource, previewRepresentations: self.previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: self.videoCover, immediateThumbnailData: self.immediateThumbnailData, mimeType: self.mimeType, size: self.size, attributes: self.attributes, alternativeRepresentations: self.alternativeRepresentations)
     }
     
-    public func withUpdatedSize(_ size: Int64?) -> TelegramMediaFile {
-        return TelegramMediaFile(fileId: self.fileId, partialReference: self.partialReference, resource: self.resource, previewRepresentations: self.previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: self.videoCover, immediateThumbnailData: self.immediateThumbnailData, mimeType: self.mimeType, size: size, attributes: self.attributes, alternativeRepresentations: self.alternativeRepresentations)
+    public func withUpdatedSize(_ size: Int64?) -> FlowgramMediaFile {
+        return FlowgramMediaFile(fileId: self.fileId, partialReference: self.partialReference, resource: self.resource, previewRepresentations: self.previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: self.videoCover, immediateThumbnailData: self.immediateThumbnailData, mimeType: self.mimeType, size: size, attributes: self.attributes, alternativeRepresentations: self.alternativeRepresentations)
     }
     
-    public func withUpdatedPreviewRepresentations(_ previewRepresentations: [TelegramMediaImageRepresentation]) -> TelegramMediaFile {
-        return TelegramMediaFile(fileId: self.fileId, partialReference: self.partialReference, resource: self.resource, previewRepresentations: previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: self.videoCover, immediateThumbnailData: self.immediateThumbnailData, mimeType: self.mimeType, size: self.size, attributes: self.attributes, alternativeRepresentations: self.alternativeRepresentations)
+    public func withUpdatedPreviewRepresentations(_ previewRepresentations: [FlowgramMediaImageRepresentation]) -> FlowgramMediaFile {
+        return FlowgramMediaFile(fileId: self.fileId, partialReference: self.partialReference, resource: self.resource, previewRepresentations: previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: self.videoCover, immediateThumbnailData: self.immediateThumbnailData, mimeType: self.mimeType, size: self.size, attributes: self.attributes, alternativeRepresentations: self.alternativeRepresentations)
     }
     
-    public func withUpdatedAttributes(_ attributes: [TelegramMediaFileAttribute]) -> TelegramMediaFile {
-        return TelegramMediaFile(fileId: self.fileId, partialReference: self.partialReference, resource: self.resource, previewRepresentations: self.previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: self.videoCover, immediateThumbnailData: self.immediateThumbnailData, mimeType: self.mimeType, size: self.size, attributes: attributes, alternativeRepresentations: self.alternativeRepresentations)
+    public func withUpdatedAttributes(_ attributes: [FlowgramMediaFileAttribute]) -> FlowgramMediaFile {
+        return FlowgramMediaFile(fileId: self.fileId, partialReference: self.partialReference, resource: self.resource, previewRepresentations: self.previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: self.videoCover, immediateThumbnailData: self.immediateThumbnailData, mimeType: self.mimeType, size: self.size, attributes: attributes, alternativeRepresentations: self.alternativeRepresentations)
     }
     
-    public func withUpdatedVideoCover(_ videoCover: TelegramMediaImage?) -> TelegramMediaFile {
-        return TelegramMediaFile(fileId: self.fileId, partialReference: self.partialReference, resource: self.resource, previewRepresentations: self.previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: videoCover, immediateThumbnailData: self.immediateThumbnailData, mimeType: self.mimeType, size: self.size, attributes: self.attributes, alternativeRepresentations: self.alternativeRepresentations)
+    public func withUpdatedVideoCover(_ videoCover: FlowgramMediaImage?) -> FlowgramMediaFile {
+        return FlowgramMediaFile(fileId: self.fileId, partialReference: self.partialReference, resource: self.resource, previewRepresentations: self.previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: videoCover, immediateThumbnailData: self.immediateThumbnailData, mimeType: self.mimeType, size: self.size, attributes: self.attributes, alternativeRepresentations: self.alternativeRepresentations)
     }
     
-    public func withUpdatedImmediateThumnailData(_ immediateThumbnailData: Data?) -> TelegramMediaFile {
-        return TelegramMediaFile(fileId: self.fileId, partialReference: self.partialReference, resource: self.resource, previewRepresentations: self.previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: self.videoCover, immediateThumbnailData: immediateThumbnailData, mimeType: self.mimeType, size: self.size, attributes: self.attributes, alternativeRepresentations: self.alternativeRepresentations)
+    public func withUpdatedImmediateThumnailData(_ immediateThumbnailData: Data?) -> FlowgramMediaFile {
+        return FlowgramMediaFile(fileId: self.fileId, partialReference: self.partialReference, resource: self.resource, previewRepresentations: self.previewRepresentations, videoThumbnails: self.videoThumbnails, videoCover: self.videoCover, immediateThumbnailData: immediateThumbnailData, mimeType: self.mimeType, size: self.size, attributes: self.attributes, alternativeRepresentations: self.alternativeRepresentations)
     }
 }
 
-public func ==(lhs: TelegramMediaFile, rhs: TelegramMediaFile) -> Bool {
+public func ==(lhs: FlowgramMediaFile, rhs: FlowgramMediaFile) -> Bool {
     return lhs.isEqual(to: rhs)
 }
 
-public extension TelegramMediaFile.Accessor {
+public extension FlowgramMediaFile.Accessor {
     var fileId: MediaId {
         if let _wrappedFile = self._wrappedFile {
             return _wrappedFile.fileId
@@ -1344,8 +1344,8 @@ public extension TelegramMediaFile.Accessor {
             }
             for i in 0 ..< self._wrapped!.attributesCount {
                 let attribute = self._wrapped!.attributes(at: i)!
-                if attribute.valueType == .telegrammediafileattributeFilename {
-                    if let value = attribute.value(type: TelegramCore_TelegramMediaFileAttribute_FileName.self) {
+                if attribute.valueType == .flowgrammediafileattributeFilename {
+                    if let value = attribute.value(type: FlowgramCore_FlowgramMediaFileAttribute_FileName.self) {
                         return value.fileName
                     }
                 }
@@ -1360,7 +1360,7 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeSticker {
+            if attribute.valueType == .flowgrammediafileattributeSticker {
                 return true
             }
         }
@@ -1373,7 +1373,7 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeSticker {
+            if attribute.valueType == .flowgrammediafileattributeSticker {
                 if self._wrapped!.size != Int64.min, self._wrapped!.size < 300 * 1024 {
                     return !isAnimatedSticker
                 } else if self._wrapped!.size == Int64.min {
@@ -1391,7 +1391,7 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeCustomemoji {
+            if attribute.valueType == .flowgrammediafileattributeCustomemoji {
                 return self._wrapped!.mimeType == "image/webp"
             }
         }
@@ -1404,7 +1404,7 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeVideo {
+            if attribute.valueType == .flowgrammediafileattributeVideo {
                 return true
             }
         }
@@ -1417,9 +1417,9 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeVideo {
-                if let value = attribute.value(type: TelegramCore_TelegramMediaFileAttribute_Video.self) {
-                    return TelegramMediaVideoFlags(rawValue: value.flags).contains(.instantRoundVideo)
+            if attribute.valueType == .flowgrammediafileattributeVideo {
+                if let value = attribute.value(type: FlowgramCore_FlowgramMediaFileAttribute_Video.self) {
+                    return FlowgramMediaVideoFlags(rawValue: value.flags).contains(.instantRoundVideo)
                 }
             }
         }
@@ -1432,8 +1432,8 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeVideo {
-                if let value = attribute.value(type: TelegramCore_TelegramMediaFileAttribute_Video.self) {
+            if attribute.valueType == .flowgrammediafileattributeVideo {
+                if let value = attribute.value(type: FlowgramCore_FlowgramMediaFileAttribute_Video.self) {
                     return value.preloadSize == 0 ? nil : value.preloadSize
                 }
             }
@@ -1447,7 +1447,7 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeAnimated {
+            if attribute.valueType == .flowgrammediafileattributeAnimated {
                 return true
             }
         }
@@ -1470,8 +1470,8 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.videoThumbnailsCount {
             let thumbnail = self._wrapped!.videoThumbnails(at: i)!
-            if thumbnail.resource.valueType == .telegrammediaresourceClouddocumentsizemediaresource {
-                if let value = thumbnail.resource.value(type: TelegramCore_TelegramMediaResource_CloudDocumentSizeMediaResource.self) {
+            if thumbnail.resource.valueType == .flowgrammediaresourceClouddocumentsizemediaresource {
+                if let value = thumbnail.resource.value(type: FlowgramCore_FlowgramMediaResource_CloudDocumentSizeMediaResource.self) {
                     if value.sizeSpec == "f" {
                         return true
                     }
@@ -1487,23 +1487,23 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeNopremium {
+            if attribute.valueType == .flowgrammediafileattributeNopremium {
                 return true
             }
         }
         return false
     }
     
-    var premiumEffect: TelegramMediaFile.VideoThumbnail? {
+    var premiumEffect: FlowgramMediaFile.VideoThumbnail? {
         if let _wrappedFile = self._wrappedFile {
             return _wrappedFile.premiumEffect
         }
         for i in 0 ..< self._wrapped!.videoThumbnailsCount {
             let thumbnail = self._wrapped!.videoThumbnails(at: i)!
-            if thumbnail.resource.valueType == .telegrammediaresourceClouddocumentsizemediaresource {
-                if let value = thumbnail.resource.value(type: TelegramCore_TelegramMediaResource_CloudDocumentSizeMediaResource.self) {
+            if thumbnail.resource.valueType == .flowgrammediaresourceClouddocumentsizemediaresource {
+                if let value = thumbnail.resource.value(type: FlowgramCore_FlowgramMediaResource_CloudDocumentSizeMediaResource.self) {
                     if value.sizeSpec == "f" {
-                        return try! TelegramMediaFile.VideoThumbnail(flatBuffersObject: thumbnail)
+                        return try! FlowgramMediaFile.VideoThumbnail(flatBuffersObject: thumbnail)
                     }
                 }
             }
@@ -1519,10 +1519,10 @@ public extension TelegramMediaFile.Accessor {
             var hasSticker = false
             for i in 0 ..< self._wrapped!.attributesCount {
                 let attribute = self._wrapped!.attributes(at: i)!
-                if attribute.valueType == .telegrammediafileattributeSticker {
+                if attribute.valueType == .flowgrammediafileattributeSticker {
                     hasSticker = true
                     break
-                } else if attribute.valueType == .telegrammediafileattributeCustomemoji {
+                } else if attribute.valueType == .flowgrammediafileattributeCustomemoji {
                     hasSticker = true
                     break
                 }
@@ -1539,7 +1539,7 @@ public extension TelegramMediaFile.Accessor {
         var hasSticker = false
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeCustomemoji {
+            if attribute.valueType == .flowgrammediafileattributeCustomemoji {
                 hasSticker = true
                 break
             }
@@ -1558,8 +1558,8 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeCustomemoji {
-                if let value = attribute.value(type: TelegramCore_TelegramMediaFileAttribute_CustomEmoji.self) {
+            if attribute.valueType == .flowgrammediafileattributeCustomemoji {
+                if let value = attribute.value(type: FlowgramCore_FlowgramMediaFileAttribute_CustomEmoji.self) {
                     return value.alt
                 }
                 break
@@ -1580,8 +1580,8 @@ public extension TelegramMediaFile.Accessor {
         
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeSticker {
-                if let value = attribute.value(type: TelegramCore_TelegramMediaFileAttribute_Sticker.self) {
+            if attribute.valueType == .flowgrammediafileattributeSticker {
+                if let value = attribute.value(type: FlowgramCore_FlowgramMediaFileAttribute_Sticker.self) {
                     return value.displayText
                 }
             }
@@ -1596,8 +1596,8 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeCustomemoji {
-                if let value = attribute.value(type: TelegramCore_TelegramMediaFileAttribute_CustomEmoji.self) {
+            if attribute.valueType == .flowgrammediafileattributeCustomemoji {
+                if let value = attribute.value(type: FlowgramCore_FlowgramMediaFileAttribute_CustomEmoji.self) {
                     let isSingleColor = value.isSingleColor
                     if isSingleColor {
                         return true
@@ -1605,7 +1605,7 @@ public extension TelegramMediaFile.Accessor {
                     
                     if let packReference = value.packReference {
                         if packReference.valueType == .stickerpackreferenceId {
-                            if let value = packReference.value(type: TelegramCore_StickerPackReference_Id.self) {
+                            if let value = packReference.value(type: FlowgramCore_StickerPackReference_Id.self) {
                                 if value.id == 1269403972611866647 {
                                     return true
                                 }
@@ -1636,11 +1636,11 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeCustomemoji {
-                if let value = attribute.value(type: TelegramCore_TelegramMediaFileAttribute_CustomEmoji.self) {
+            if attribute.valueType == .flowgrammediafileattributeCustomemoji {
+                if let value = attribute.value(type: FlowgramCore_FlowgramMediaFileAttribute_CustomEmoji.self) {
                     if let packReference = value.packReference {
                         if packReference.valueType == .stickerpackreferenceId {
-                            if let value = packReference.value(type: TelegramCore_StickerPackReference_Id.self) {
+                            if let value = packReference.value(type: FlowgramCore_StickerPackReference_Id.self) {
                                 if value.id == 773947703670341676 || value.id == 2964141614563343 {
                                     return true
                                 }
@@ -1659,8 +1659,8 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeCustomemoji {
-                if let value = attribute.value(type: TelegramCore_TelegramMediaFileAttribute_CustomEmoji.self) {
+            if attribute.valueType == .flowgrammediafileattributeCustomemoji {
+                if let value = attribute.value(type: FlowgramCore_FlowgramMediaFileAttribute_CustomEmoji.self) {
                     return value.isPremium
                 }
             }
@@ -1676,7 +1676,7 @@ public extension TelegramMediaFile.Accessor {
             var hasSticker = false
             for i in 0 ..< self._wrapped!.attributesCount {
                 let attribute = self._wrapped!.attributes(at: i)!
-                if attribute.valueType == .telegrammediafileattributeCustomemoji {
+                if attribute.valueType == .flowgrammediafileattributeCustomemoji {
                     hasSticker = true
                     break
                 }
@@ -1692,7 +1692,7 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeHaslinkedstickers {
+            if attribute.valueType == .flowgrammediafileattributeHaslinkedstickers {
                 return true
             }
         }
@@ -1709,13 +1709,13 @@ public extension TelegramMediaFile.Accessor {
         
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeAudio {
-                if let value = attribute.value(type: TelegramCore_TelegramMediaFileAttribute_Audio.self) {
+            if attribute.valueType == .flowgrammediafileattributeAudio {
+                if let value = attribute.value(type: FlowgramCore_FlowgramMediaFileAttribute_Audio.self) {
                     if !value.isVoice {
                         hasNonVoiceAudio = true
                     }
                 }
-            } else if attribute.valueType == .telegrammediafileattributeVideo {
+            } else if attribute.valueType == .flowgrammediafileattributeVideo {
                 hasVideo = true
             }
         }
@@ -1728,8 +1728,8 @@ public extension TelegramMediaFile.Accessor {
         }
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeAudio {
-                if let value = attribute.value(type: TelegramCore_TelegramMediaFileAttribute_Audio.self) {
+            if attribute.valueType == .flowgrammediafileattributeAudio {
+                if let value = attribute.value(type: FlowgramCore_FlowgramMediaFileAttribute_Audio.self) {
                     return value.isVoice
                 }
             }
@@ -1744,12 +1744,12 @@ public extension TelegramMediaFile.Accessor {
         
         for i in 0 ..< self._wrapped!.attributesCount {
             let attribute = self._wrapped!.attributes(at: i)!
-            if attribute.valueType == .telegrammediafileattributeVideo {
-                if let value = attribute.value(type: TelegramCore_TelegramMediaFileAttribute_Video.self) {
+            if attribute.valueType == .flowgrammediafileattributeVideo {
+                if let value = attribute.value(type: FlowgramCore_FlowgramMediaFileAttribute_Video.self) {
                     return PixelDimensions(width: value.width, height: value.height)
                 }
-            } else if attribute.valueType == .telegrammediafileattributeImagesize {
-                if let value = attribute.value(type: TelegramCore_TelegramMediaFileAttribute_ImageSize.self) {
+            } else if attribute.valueType == .flowgrammediafileattributeImagesize {
+                if let value = attribute.value(type: FlowgramCore_FlowgramMediaFileAttribute_ImageSize.self) {
                     return PixelDimensions(width: value.width, height: value.height)
                 }
             }

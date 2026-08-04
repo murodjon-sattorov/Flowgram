@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 
@@ -13,7 +13,7 @@ func _internal_updatePeerTitle(account: Account, peerId: PeerId, title: String) 
     let accountPeerId = account.peerId
     return account.postbox.transaction { transaction -> Signal<Void, UpdatePeerTitleError> in
         if let peer = transaction.getPeer(peerId) {
-            if let peer = peer as? TelegramChannel, let inputChannel = apiInputChannel(peer) {
+            if let peer = peer as? FlowgramChannel, let inputChannel = apiInputChannel(peer) {
                 return account.network.request(Api.functions.channels.editTitle(channel: inputChannel, title: title))
                     |> mapError { _ -> UpdatePeerTitleError in
                         return .generic
@@ -28,7 +28,7 @@ func _internal_updatePeerTitle(account: Account, peerId: PeerId, title: String) 
                             }
                         } |> mapError { _ -> UpdatePeerTitleError in }
                     }
-            } else if let peer = peer as? TelegramGroup {
+            } else if let peer = peer as? FlowgramGroup {
                 return account.network.request(Api.functions.messages.editChatTitle(chatId: peer.id.id._internalGetInt64Value(), title: title))
                     |> mapError { _ -> UpdatePeerTitleError in
                         return .generic
@@ -59,7 +59,7 @@ public enum UpdatePeerDescriptionError {
 func _internal_updatePeerDescription(account: Account, peerId: PeerId, description: String?) -> Signal<Void, UpdatePeerDescriptionError> {
     return account.postbox.transaction { transaction -> Signal<Void, UpdatePeerDescriptionError> in
         if let peer = transaction.getPeer(peerId) {
-            if (peer is TelegramChannel || peer is TelegramGroup), let inputPeer = apiInputPeer(peer) {
+            if (peer is FlowgramChannel || peer is FlowgramGroup), let inputPeer = apiInputPeer(peer) {
                 return account.network.request(Api.functions.messages.editChatAbout(peer: inputPeer, about: description ?? ""))
                 |> mapError { _ -> UpdatePeerDescriptionError in
                     return .generic
@@ -97,7 +97,7 @@ public enum UpdatePeerNameColorAndEmojiError {
 func _internal_updatePeerNameColorAndEmoji(account: Account, peerId: EnginePeer.Id, nameColor: PeerNameColor, backgroundEmojiId: Int64?, profileColor: PeerNameColor?, profileBackgroundEmojiId: Int64?) -> Signal<Void, UpdatePeerNameColorAndEmojiError> {
     return account.postbox.transaction { transaction -> Signal<Void, UpdatePeerNameColorAndEmojiError> in
         if let peer = transaction.getPeer(peerId) {
-            if let peer = peer as? TelegramChannel, let inputChannel = apiInputChannel(peer) {
+            if let peer = peer as? FlowgramChannel, let inputChannel = apiInputChannel(peer) {
                 var flagsReplies: Int32 = (1 << 2)
                 if backgroundEmojiId != nil {
                     flagsReplies |= 1 << 0
@@ -171,7 +171,7 @@ func _internal_updatePeerNameColorAndEmoji(account: Account, peerId: EnginePeer.
 func _internal_updatePeerNameColor(account: Account, peerId: EnginePeer.Id, nameColor: PeerNameColor, backgroundEmojiId: Int64?) -> Signal<Void, UpdatePeerNameColorAndEmojiError> {
     return account.postbox.transaction { transaction -> Signal<Void, UpdatePeerNameColorAndEmojiError> in
         if let peer = transaction.getPeer(peerId) {
-            if let peer = peer as? TelegramChannel, let inputChannel = apiInputChannel(peer) {
+            if let peer = peer as? FlowgramChannel, let inputChannel = apiInputChannel(peer) {
                 var flagsReplies: Int32 = (1 << 2)
                 if backgroundEmojiId != nil {
                     flagsReplies |= 1 << 0
@@ -219,7 +219,7 @@ func _internal_updatePeerNameColor(account: Account, peerId: EnginePeer.Id, name
 func _internal_updatePeerProfileColor(account: Account, peerId: EnginePeer.Id, profileColor: PeerNameColor?, profileBackgroundEmojiId: Int64?) -> Signal<Void, UpdatePeerNameColorAndEmojiError> {
     return account.postbox.transaction { transaction -> Signal<Void, UpdatePeerNameColorAndEmojiError> in
         if let peer = transaction.getPeer(peerId) {
-            if let peer = peer as? TelegramChannel, let inputChannel = apiInputChannel(peer) {
+            if let peer = peer as? FlowgramChannel, let inputChannel = apiInputChannel(peer) {
                 var flagsProfile: Int32 = (1 << 1)
                 if profileBackgroundEmojiId != nil {
                     flagsProfile |= 1 << 0
@@ -276,7 +276,7 @@ func _internal_updatePeerEmojiStatus(account: Account, peerId: PeerId, fileId: I
         let updatedStatus = fileId.flatMap {
             PeerEmojiStatus(content: .emoji(fileId: $0), expirationDate: expirationDate)
         }
-        if let peer = transaction.getPeer(peerId) as? TelegramChannel {
+        if let peer = transaction.getPeer(peerId) as? FlowgramChannel {
             updatePeersCustom(transaction: transaction, peers: [peer.withUpdatedEmojiStatus(updatedStatus)], update: { _, updated in updated })
         }
         
@@ -314,8 +314,8 @@ func _internal_updatePeerStarGiftStatus(account: Account, peerId: PeerId, starGi
     if let _ = expirationDate {
         flags |= (1 << 0)
     }
-    var file: TelegramMediaFile?
-    var patternFile: TelegramMediaFile?
+    var file: FlowgramMediaFile?
+    var patternFile: FlowgramMediaFile?
     var innerColor: Int32?
     var outerColor: Int32?
     var patternColor: Int32?
@@ -345,7 +345,7 @@ func _internal_updatePeerStarGiftStatus(account: Account, peerId: PeerId, starGi
     }
     
     return account.postbox.transaction { transaction -> Api.InputChannel? in
-        if let peer = transaction.getPeer(peerId) as? TelegramChannel {
+        if let peer = transaction.getPeer(peerId) as? FlowgramChannel {
             updatePeersCustom(transaction: transaction, peers: [peer.withUpdatedEmojiStatus(emojiStatus)], update: { _, updated in updated })
         }
         return transaction.getPeer(peerId).flatMap(apiInputChannel)

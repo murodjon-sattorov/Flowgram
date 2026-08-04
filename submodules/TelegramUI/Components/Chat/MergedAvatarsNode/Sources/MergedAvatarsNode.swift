@@ -3,14 +3,14 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import AvatarNode
 import AccountContext
 
 private enum PeerAvatarReference: Equatable {
     case letters(EnginePeer.Id, PeerColor?, [String])
-    case image(PeerReference, TelegramMediaImageRepresentation)
+    case image(PeerReference, FlowgramMediaImageRepresentation)
     
     var peerId: EnginePeer.Id {
         switch self {

@@ -2,11 +2,11 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ItemListPeerItem
 import SwiftSignalKit
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import ItemListUI
 
 final class PeerInfoScreenInfoItem: PeerInfoScreenItem {

@@ -3,14 +3,14 @@ import UIKit
 import Display
 import ComponentFlow
 import PagerComponent
-import TelegramPresentationData
-import TelegramCore
+import FlowgramPresentationData
+import FlowgramCore
 import MultiAnimationRenderer
 import AnimationCache
 import AccountContext
 import LottieAnimationCache
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import SwiftSignalKit
 import ShimmerEffect
 import PagerComponent

@@ -1,18 +1,18 @@
 import Foundation
 import UIKit
 import Display
-import TelegramCore
+import FlowgramCore
 import AccountContext
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import InstantPageUI
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import ChatSendMessageActionUI
 
 final class ChatSendMessageRichTextPreview: ChatSendMessageContextScreenRichTextPreview {
     private let context: AccountContext
     private let instantPage: InstantPage
-    private let webpage: TelegramMediaWebpage
+    private let webpage: FlowgramMediaWebpage
     private let pageView: InstantPageV2View
 
     private var cachedBoundingWidth: CGFloat?
@@ -27,7 +27,7 @@ final class ChatSendMessageRichTextPreview: ChatSendMessageContextScreenRichText
         self.context = context
         self.instantPage = instantPage
 
-        let webpage = TelegramMediaWebpage(webpageId: EngineMedia.Id(namespace: 0, id: 0), content: .Loaded(TelegramMediaWebpageLoadedContent(
+        let webpage = FlowgramMediaWebpage(webpageId: EngineMedia.Id(namespace: 0, id: 0), content: .Loaded(FlowgramMediaWebpageLoadedContent(
             url: "",
             displayUrl: "",
             hash: 0,

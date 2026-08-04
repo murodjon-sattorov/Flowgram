@@ -3,12 +3,12 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import ItemListUI
 import PresentationDataUtils
 import AvatarNode
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import AccountContext
 import ChatListSearchItemHeader
 import AnimatedAvatarSetNode
@@ -394,7 +394,7 @@ class CallListCallItemNode: ItemListRevealOptionsItemNode {
             
             for message in item.messages {
                 inner: for media in message.media {
-                    if let action = media as? TelegramMediaAction {
+                    if let action = media as? FlowgramMediaAction {
                         if case let .phoneCall(_, discardReason, duration, video) = action.action {
                             isVideo = video
                             if message.flags.contains(.Incoming) {
@@ -472,7 +472,7 @@ class CallListCallItemNode: ItemListRevealOptionsItemNode {
                         }
                     }
                     titleAttributedString = NSAttributedString(string: peersString, font: titleFont, textColor: titleColor)
-                } else if let user = peer as? TelegramUser {
+                } else if let user = peer as? FlowgramUser {
                     if let firstName = user.firstName, let lastName = user.lastName, !firstName.isEmpty, !lastName.isEmpty {
                         let string = NSMutableAttributedString()
                         string.append(NSAttributedString(string: firstName, font: titleFont, textColor: titleColor))
@@ -489,9 +489,9 @@ class CallListCallItemNode: ItemListRevealOptionsItemNode {
                     } else {
                         titleAttributedString = NSAttributedString(string: item.presentationData.strings.User_DeletedAccount, font: titleFont, textColor: titleColor)
                     }
-                } else if let group = peer as? TelegramGroup {
+                } else if let group = peer as? FlowgramGroup {
                     titleAttributedString = NSAttributedString(string: group.title, font: titleFont, textColor: titleColor)
-                } else if let channel = peer as? TelegramChannel {
+                } else if let channel = peer as? FlowgramChannel {
                     titleAttributedString = NSAttributedString(string: channel.title, font: titleFont, textColor: titleColor)
                 }
                 

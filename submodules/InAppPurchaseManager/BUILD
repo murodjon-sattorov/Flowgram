@@ -11,9 +11,9 @@ swift_library(
     ],
     deps = [
         "//submodules/SSignalKit/SwiftSignalKit:SwiftSignalKit",
-        "//submodules/TelegramCore:TelegramCore",
-        "//submodules/TelegramStringFormatting:TelegramStringFormatting",
-        "//submodules/TelegramUIPreferences:TelegramUIPreferences",
+        "//submodules/FlowgramCore:FlowgramCore",
+        "//submodules/FlowgramStringFormatting:FlowgramStringFormatting",
+        "//submodules/FlowgramUIPreferences:FlowgramUIPreferences",
         "//submodules/PersistentStringHash:PersistentStringHash",
     ],
     visibility = [

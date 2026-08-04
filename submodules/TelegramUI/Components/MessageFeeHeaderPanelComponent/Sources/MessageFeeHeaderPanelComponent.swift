@@ -1,12 +1,12 @@
 import Foundation
 import UIKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import ComponentDisplayAdapters
 import AccountContext
 import PresentationDataUtils
-import TelegramCore
+import FlowgramCore
 
 public final class MessageFeeHeaderPanelComponent: Component {
     public struct Info: Equatable {

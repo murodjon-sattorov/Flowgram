@@ -3,11 +3,11 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AppBundle
 import ContextUI
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import AvatarNode
 import AccountContext
 import UndoUI

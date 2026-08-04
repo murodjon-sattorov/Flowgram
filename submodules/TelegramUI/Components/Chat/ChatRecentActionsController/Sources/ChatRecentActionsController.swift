@@ -1,10 +1,10 @@
 import Foundation
 import UIKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramBaseController
+import FlowgramPresentationData
+import FlowgramBaseController
 import AccountContext
 import AlertUI
 import PresentationDataUtils
@@ -13,7 +13,7 @@ import ChatNavigationButton
 import CounterControllerTitleView
 import AdminUserActionsSheet
 
-public final class ChatRecentActionsController: TelegramBaseController {
+public final class ChatRecentActionsController: FlowgramBaseController {
     private var controllerNode: ChatRecentActionsControllerNode {
         return self.displayNode as! ChatRecentActionsControllerNode
     }

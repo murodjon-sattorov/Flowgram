@@ -1,8 +1,8 @@
 include "StickerPackReference.fbs";
 
-namespace TelegramCore;
+namespace FlowgramCore;
 
-table TelegramMediaFileAttribute_FileName {
+table FlowgramMediaFileAttribute_FileName {
     fileName:string (id: 0, required);
 }
 
@@ -13,21 +13,21 @@ table StickerMaskCoords {
     zoom:float32 (id: 3);
 }
 
-table TelegramMediaFileAttribute_Sticker {
+table FlowgramMediaFileAttribute_Sticker {
     displayText:string (id: 0, required);
     packReference:StickerPackReference (id: 1);
     maskData:StickerMaskCoords (id: 2);
 }
 
-table TelegramMediaFileAttribute_ImageSize {
+table FlowgramMediaFileAttribute_ImageSize {
     width:int32 (id: 0);
     height:int32 (id: 1);
 }
 
-table TelegramMediaFileAttribute_Animated {
+table FlowgramMediaFileAttribute_Animated {
 }
 
-table TelegramMediaFileAttribute_Video {
+table FlowgramMediaFileAttribute_Video {
     duration:float32 (id: 0);
     width:int32 (id: 1);
     height:int32 (id: 2);
@@ -37,7 +37,7 @@ table TelegramMediaFileAttribute_Video {
     videoCodec:string (id: 6);
 }
 
-table TelegramMediaFileAttribute_Audio {
+table FlowgramMediaFileAttribute_Audio {
     isVoice:bool (id: 0);
     duration:int32 (id: 1);
     title:string (id: 2);
@@ -45,41 +45,41 @@ table TelegramMediaFileAttribute_Audio {
     waveform:[ubyte] (id: 4);
 }
 
-table TelegramMediaFileAttribute_HasLinkedStickers {
+table FlowgramMediaFileAttribute_HasLinkedStickers {
 }
 
-table TelegramMediaFileAttribute_HintFileIsLarge {
+table FlowgramMediaFileAttribute_HintFileIsLarge {
 }
 
-table TelegramMediaFileAttribute_HintIsValidated {
+table FlowgramMediaFileAttribute_HintIsValidated {
 }
 
-table TelegramMediaFileAttribute_NoPremium {
+table FlowgramMediaFileAttribute_NoPremium {
 }
 
-table TelegramMediaFileAttribute_CustomEmoji {
+table FlowgramMediaFileAttribute_CustomEmoji {
     isPremium:bool (id: 0);
     isSingleColor:bool (id: 1);
     alt:string (id: 2, required);
     packReference:StickerPackReference (id: 3);
 }
 
-union TelegramMediaFileAttribute_Value {
-    TelegramMediaFileAttribute_FileName,
-    TelegramMediaFileAttribute_Sticker,
-    TelegramMediaFileAttribute_ImageSize,
-    TelegramMediaFileAttribute_Animated,
-    TelegramMediaFileAttribute_Video,
-    TelegramMediaFileAttribute_Audio,
-    TelegramMediaFileAttribute_HasLinkedStickers,
-    TelegramMediaFileAttribute_HintFileIsLarge,
-    TelegramMediaFileAttribute_HintIsValidated,
-    TelegramMediaFileAttribute_NoPremium,
-    TelegramMediaFileAttribute_CustomEmoji
+union FlowgramMediaFileAttribute_Value {
+    FlowgramMediaFileAttribute_FileName,
+    FlowgramMediaFileAttribute_Sticker,
+    FlowgramMediaFileAttribute_ImageSize,
+    FlowgramMediaFileAttribute_Animated,
+    FlowgramMediaFileAttribute_Video,
+    FlowgramMediaFileAttribute_Audio,
+    FlowgramMediaFileAttribute_HasLinkedStickers,
+    FlowgramMediaFileAttribute_HintFileIsLarge,
+    FlowgramMediaFileAttribute_HintIsValidated,
+    FlowgramMediaFileAttribute_NoPremium,
+    FlowgramMediaFileAttribute_CustomEmoji
 }
 
-table TelegramMediaFileAttribute {
-    value:TelegramMediaFileAttribute_Value (id: 1, required);
+table FlowgramMediaFileAttribute {
+    value:FlowgramMediaFileAttribute_Value (id: 1, required);
 }
 
-root_type TelegramMediaFileAttribute;
+root_type FlowgramMediaFileAttribute;

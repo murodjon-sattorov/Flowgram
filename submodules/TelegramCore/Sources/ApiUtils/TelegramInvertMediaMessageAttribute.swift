@@ -1,7 +1,7 @@
 
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 public class InvertMediaMessageAttribute: MessageAttribute, Equatable {
     public let associatedPeerIds: [PeerId] = []

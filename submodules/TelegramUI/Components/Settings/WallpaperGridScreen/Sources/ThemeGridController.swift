@@ -2,11 +2,11 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import LegacyComponents
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import OverlayStatusController
 import AccountContext
 import SearchUI
@@ -25,7 +25,7 @@ public enum WallpaperSelectionResult {
 public final class ThemeGridController: ViewController {
     public enum Mode {
         case generic
-        case peer(EnginePeer, [TelegramTheme], TelegramWallpaper?, Int?, Int?)
+        case peer(EnginePeer, [FlowgramTheme], FlowgramWallpaper?, Int?, Int?)
     }
     private var controllerNode: ThemeGridControllerNode {
         return self.displayNode as! ThemeGridControllerNode
@@ -425,7 +425,7 @@ public final class ThemeGridController: ViewController {
         }
     }
     
-    private func shareWallpapers(_ wallpapers: [TelegramWallpaper]) {
+    private func shareWallpapers(_ wallpapers: [FlowgramWallpaper]) {
         var string: String = ""
         for wallpaper in wallpapers {
             var item: String?

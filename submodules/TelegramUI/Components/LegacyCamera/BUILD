@@ -15,7 +15,7 @@ swift_library(
         "//submodules/AsyncDisplayKit:AsyncDisplayKit",
         "//submodules/LegacyComponents",
         "//submodules/Display",
-        "//submodules/TelegramCore",
+        "//submodules/FlowgramCore",
         "//submodules/AccountContext",
         "//submodules/ShareController",
         "//submodules/LegacyUI",

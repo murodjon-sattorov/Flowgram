@@ -16,13 +16,13 @@ public struct VerificationStatus: Codable, Equatable, Hashable {
     /// Identifier of the custom emoji to be shown as verification sign provided by a bot for the user; 0 if none
     public let botVerificationIconCustomEmojiId: TdInt64
 
-    /// True, if the chat or the user is marked as fake by Telegram
+    /// True, if the chat or the user is marked as fake by Flowgram
     public let isFake: Bool
 
-    /// True, if the chat or the user is marked as scam by Telegram
+    /// True, if the chat or the user is marked as scam by Flowgram
     public let isScam: Bool
 
-    /// True, if the chat or the user is verified by Telegram
+    /// True, if the chat or the user is verified by Flowgram
     public let isVerified: Bool
 
 

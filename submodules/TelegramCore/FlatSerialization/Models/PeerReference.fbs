@@ -1,4 +1,4 @@
-namespace TelegramCore;
+namespace FlowgramCore;
 
 table PeerReference_User {
     id:int64 (id: 0);

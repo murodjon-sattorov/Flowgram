@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import EncryptionKeyVisualization
-import TelegramCore
+import FlowgramCore
 import AccountContext
 
 final class PeerInfoScreenDisclosureEncryptionKeyItem: PeerInfoScreenItem {

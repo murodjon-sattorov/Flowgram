@@ -1,6 +1,6 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 
 public struct MessageMediaEditingOptions: OptionSet {
     public var rawValue: Int32

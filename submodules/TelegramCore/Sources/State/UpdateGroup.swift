@@ -1,5 +1,5 @@
 import Foundation
-import TelegramApi
+import FlowgramApi
 import Postbox
 
 enum UpdateGroup {

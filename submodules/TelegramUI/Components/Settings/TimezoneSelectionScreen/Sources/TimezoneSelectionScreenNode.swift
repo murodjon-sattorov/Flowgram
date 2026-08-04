@@ -2,16 +2,16 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import MergeLists
 import ItemListUI
 import PresentationDataUtils
 import AccountContext
 import SearchBarNode
 import SearchUI
-import TelegramUIPreferences
+import FlowgramUIPreferences
 import ComponentFlow
 import BalancedTextComponent
 

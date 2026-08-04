@@ -13,9 +13,9 @@ swift_library(
         "//submodules/AsyncDisplayKit",
         "//submodules/Display",
         "//submodules/ComponentFlow",
-        "//submodules/TelegramPresentationData",
-        "//submodules/TelegramUI/Components/AlertComponent",
-        "//submodules/TelegramUI/Components/Gifts/TableComponent",
+        "//submodules/FlowgramPresentationData",
+        "//submodules/FlowgramUI/Components/AlertComponent",
+        "//submodules/FlowgramUI/Components/Gifts/TableComponent",
     ],
     visibility = [
         "//visibility:public",

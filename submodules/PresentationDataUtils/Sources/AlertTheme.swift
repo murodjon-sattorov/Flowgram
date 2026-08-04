@@ -3,7 +3,7 @@ import Display
 import AlertUI
 import AccountContext
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AlertComponent
 
 public func textAlertController(

@@ -1,10 +1,10 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import Display
 import AsyncDisplayKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import ChatPresentationInterfaceState
 import ComponentFlow
 import MultilineTextComponent
@@ -2035,7 +2035,7 @@ public final class ChatSideTopicsPanel: Component {
                             var items: [ContextMenuItem] = []
                             
                             let threadInfo = await component.context.engine.data.get(
-                                TelegramEngine.EngineData.Item.Messages.ThreadInfo(peerId: peerId, threadId: topicId)
+                                FlowgramEngine.EngineData.Item.Messages.ThreadInfo(peerId: peerId, threadId: topicId)
                             ).get()
                             
                             if let threadInfo, threadInfo.isMessageFeeRemoved {

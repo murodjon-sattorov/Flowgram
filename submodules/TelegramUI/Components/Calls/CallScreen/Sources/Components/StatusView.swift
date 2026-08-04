@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramPresentationData
+import FlowgramPresentationData
 
 private func addRoundedRectPath(context: CGContext, rect: CGRect, radius: CGFloat) {
     context.saveGState()

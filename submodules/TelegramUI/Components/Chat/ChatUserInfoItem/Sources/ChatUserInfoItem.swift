@@ -3,8 +3,8 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import TextFormat
 import UrlEscaping
 import PhotoResources
@@ -13,7 +13,7 @@ import WallpaperBackgroundNode
 import ChatControllerInteraction
 import ChatMessageBubbleContentNode
 import CountrySelectionUI
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import MergedAvatarsNode
 import TextNodeWithEntities
 

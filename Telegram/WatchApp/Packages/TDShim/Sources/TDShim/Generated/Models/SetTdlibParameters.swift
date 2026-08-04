@@ -13,10 +13,10 @@ import Foundation
 /// Sets the parameters for TDLib initialization. Works only when the current authorization state is authorizationStateWaitTdlibParameters
 public struct SetTdlibParameters: Codable, Equatable, Hashable {
 
-    /// Application identifier hash for Telegram API access, which can be obtained at https://my.telegram.org
+    /// Application identifier hash for Flowgram API access, which can be obtained at https://my.telegram.org
     public let apiHash: String?
 
-    /// Application identifier for Telegram API access, which can be obtained at https://my.telegram.org
+    /// Application identifier for Flowgram API access, which can be obtained at https://my.telegram.org
     public let apiId: Int?
 
     /// Application version; must be non-empty
@@ -52,7 +52,7 @@ public struct SetTdlibParameters: Codable, Equatable, Hashable {
     /// Pass true to enable support for secret chats
     public let useSecretChats: Bool?
 
-    /// Pass true to use Telegram test environment instead of the production environment
+    /// Pass true to use Flowgram test environment instead of the production environment
     public let useTestDc: Bool?
 
 

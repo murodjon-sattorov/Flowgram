@@ -1,20 +1,20 @@
 import Foundation
 import UIKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import ComponentDisplayAdapters
 import AppBundle
 import ViewControllerComponent
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import MultilineTextComponent
 import ButtonComponent
 import BundleIconComponent
 import Markdown
 import PresentationDataUtils
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ContextUI
 import AvatarNode
 import PlainButtonComponent
@@ -1222,7 +1222,7 @@ private final class JoinAffiliateProgramScreenComponent: Component {
                             bold: MarkdownAttributeSet(font: Font.semibold(13.0), textColor: environment.theme.list.itemSecondaryTextColor),
                             link: MarkdownAttributeSet(font: Font.regular(13.0), textColor: environment.theme.list.itemAccentColor),
                             linkAttribute: { contents in
-                                return (TelegramTextAttributes.URL, contents)
+                                return (FlowgramTextAttributes.URL, contents)
                             }
                         )
                     ),
@@ -1230,8 +1230,8 @@ private final class JoinAffiliateProgramScreenComponent: Component {
                     maximumNumberOfLines: 0,
                     highlightColor: environment.theme.list.itemAccentColor.withAlphaComponent(0.2),
                     highlightAction: { attributes in
-                        if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                            return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                        if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                            return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                         } else {
                             return nil
                         }

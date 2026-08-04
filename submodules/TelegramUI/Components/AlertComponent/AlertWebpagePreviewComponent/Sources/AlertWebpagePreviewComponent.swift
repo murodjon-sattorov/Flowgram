@@ -3,9 +3,9 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import ComponentFlow
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import TextFormat
 import AccountContext
 import WebsiteType
@@ -33,13 +33,13 @@ public final class AlertWebpagePreviewComponent: Component {
     
     let context: AccountContext
     let presentationData: PresentationData
-    let webpage: TelegramMediaWebpage
+    let webpage: FlowgramMediaWebpage
     let peer: EnginePeer?
     
     public init(
         context: AccountContext,
         presentationData: PresentationData,
-        webpage: TelegramMediaWebpage,
+        webpage: FlowgramMediaWebpage,
         peer: EnginePeer? = nil
     ) {
         self.context = context
@@ -270,7 +270,7 @@ public final class AlertWebpagePreviewComponent: Component {
                 self.controllerInteractionContext = component.context
             }
             
-            let author = TelegramUser(id: EnginePeer.Id(namespace: Namespaces.Peer.CloudUser, id: ._internalFromInt64Value(0)), accessHash: nil, firstName: "", lastName: "", username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: .preset(.blue), backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
+            let author = FlowgramUser(id: EnginePeer.Id(namespace: Namespaces.Peer.CloudUser, id: ._internalFromInt64Value(0)), accessHash: nil, firstName: "", lastName: "", username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: nil, usernames: [], storiesHidden: nil, nameColor: .preset(.blue), backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
             let message = EngineRawMessage(
                 stableId: 0,
                 stableVersion: 0,
@@ -384,7 +384,7 @@ private func makeAlertWebpagePreviewContent(
     automaticDownloadSettings: MediaAutoDownloadSettings,
     associatedData: ChatMessageItemAssociatedData,
     message: EngineRawMessage,
-    webpage: TelegramMediaWebpageLoadedContent
+    webpage: FlowgramMediaWebpageLoadedContent
 ) -> AlertWebpagePreviewContent {
     var result = AlertWebpagePreviewContent()
     let type = websiteType(of: webpage.websiteName)
@@ -460,8 +460,8 @@ private func makeAlertWebpagePreviewContent(
             result.mediaAndFlags = ([media], [])
         }
     case "telegram_theme":
-        var file: TelegramMediaFile?
-        var settings: TelegramThemeSettings?
+        var file: FlowgramMediaFile?
+        var settings: FlowgramThemeSettings?
         var isSupported = false
         
         for attribute in webpage.attributes {
@@ -504,7 +504,7 @@ private func makeAlertWebpagePreviewContent(
             }
         }
     default:
-        if var file = mainMedia as? TelegramMediaFile, webpage.type != "telegram_theme" {
+        if var file = mainMedia as? FlowgramMediaFile, webpage.type != "telegram_theme" {
             if webpage.imageIsVideoCover, let image = webpage.image {
                 file = file.withUpdatedVideoCover(image)
             }
@@ -532,7 +532,7 @@ private func makeAlertWebpagePreviewContent(
             } else {
                 result.mediaAndFlags = ([file], [])
             }
-        } else if let image = mainMedia as? TelegramMediaImage {
+        } else if let image = mainMedia as? FlowgramMediaImage {
             if let type = webpage.type, ["photo", "video", "embed", "gif", "document", "telegram_album"].contains(type) {
                 var flags = ChatMessageAttachedContentNodeMediaFlags()
                 if webpage.instantPage != nil, let largest = largestImageRepresentation(image.representations) {
@@ -546,7 +546,7 @@ private func makeAlertWebpagePreviewContent(
             } else if largestImageRepresentation(image.representations)?.dimensions != nil {
                 result.mediaAndFlags = ([image], [])
             }
-        } else if let story = mainMedia as? TelegramMediaStory {
+        } else if let story = mainMedia as? FlowgramMediaStory {
             result.mediaAndFlags = ([story], [.preferMediaBeforeText, .titleBeforeMedia])
         }
     }

@@ -7,13 +7,13 @@ import AccountContext
 import SheetComponent
 import ButtonComponent
 import PlainButtonComponent
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import MultilineTextComponent
 import BalancedTextComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import AvatarNode
-import TelegramPresentationData
+import FlowgramPresentationData
 import PhoneNumberFormat
 import BundleIconComponent
 import UndoUI
@@ -655,9 +655,9 @@ public class CollectibleItemInfoScreen: ViewControllerComponentContainer {
     fileprivate enum ResolvedSubject {
         struct Username {
             var username: String
-            var info: TelegramCollectibleItemInfo
+            var info: FlowgramCollectibleItemInfo
             
-            init(username: String, info: TelegramCollectibleItemInfo) {
+            init(username: String, info: FlowgramCollectibleItemInfo) {
                 self.username = username
                 self.info = info
             }
@@ -665,9 +665,9 @@ public class CollectibleItemInfoScreen: ViewControllerComponentContainer {
         
         struct PhoneNumber {
             var phoneNumber: String
-            var info: TelegramCollectibleItemInfo
+            var info: FlowgramCollectibleItemInfo
             
-            init(phoneNumber: String, info: TelegramCollectibleItemInfo) {
+            init(phoneNumber: String, info: FlowgramCollectibleItemInfo) {
                 self.phoneNumber = phoneNumber
                 self.info = info
             }
@@ -686,7 +686,7 @@ public class CollectibleItemInfoScreen: ViewControllerComponentContainer {
             self.subject = subject
         }
         
-        public var collectibleItemInfo: TelegramCollectibleItemInfo {
+        public var collectibleItemInfo: FlowgramCollectibleItemInfo {
             switch self.subject {
             case let .username(username):
                 return username.info
@@ -716,7 +716,7 @@ public class CollectibleItemInfoScreen: ViewControllerComponentContainer {
         case let .username(username):
             return combineLatest(
                 context.engine.data.get(
-                    TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                    FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
                 ),
                 context.engine.peers.getCollectibleUsernameInfo(username: username)
             )
@@ -732,7 +732,7 @@ public class CollectibleItemInfoScreen: ViewControllerComponentContainer {
         case let .phoneNumber(phoneNumber):
             return combineLatest(
                 context.engine.data.get(
-                    TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                    FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
                 ),
                 context.engine.peers.getCollectiblePhoneNumberInfo(phoneNumber: phoneNumber)
             )

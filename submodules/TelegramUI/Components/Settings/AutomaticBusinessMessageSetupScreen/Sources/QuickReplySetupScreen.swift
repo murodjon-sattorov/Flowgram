@@ -4,9 +4,9 @@ import Photos
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramCore
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import PresentationDataUtils
 import AccountContext
 import ComponentFlow
@@ -1368,7 +1368,7 @@ public final class QuickReplySetupScreen: ViewControllerComponentContainer, Atta
     public static func initialData(context: AccountContext) -> Signal<QuickReplySetupScreenInitialData, NoError> {
         return combineLatest(
             context.engine.data.get(
-                TelegramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId)
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: context.account.peerId)
             ),
             context.engine.accountData.shortcutMessageList(onlyRemote: false)
             |> take(1)

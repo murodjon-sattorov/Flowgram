@@ -2,15 +2,15 @@ import AsyncDisplayKit
 import AVFoundation
 import UIKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import PresentationDataUtils
 import AccountContext
 import ContextUI
 import PhotoResources
 import RadialStatusNode
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import GridMessageSelectionNode
 import UniversalMediaPlayer
 import ListMessageItem
@@ -20,8 +20,8 @@ import ShimmerEffect
 import QuartzCore
 import DirectMediaImageCache
 import ComponentFlow
-import TelegramNotices
-import TelegramUIPreferences
+import FlowgramNotices
+import FlowgramUIPreferences
 import CheckNode
 import AppBundle
 import InvisibleInkDustNode
@@ -855,9 +855,9 @@ private final class ItemLayer: CALayer, SparseItemGridLayer {
             } else {
                 if let layer = displayItem.layer as? ItemLayer {
                     var selectedMedia: EngineRawMedia?
-                    if let image = item.story.media._asMedia() as? TelegramMediaImage {
+                    if let image = item.story.media._asMedia() as? FlowgramMediaImage {
                         selectedMedia = image
-                    } else if let file = item.story.media._asMedia() as? TelegramMediaFile {
+                    } else if let file = item.story.media._asMedia() as? FlowgramMediaFile {
                         selectedMedia = file
                     }
                     
@@ -1211,9 +1211,9 @@ private final class SparseItemGridBindingImpl: SparseItemGridBinding {
             layer.updateHasSpoiler(hasSpoiler: hasSpoiler)
             
             var selectedMedia: EngineRawMedia?
-            if let image = story.media._asMedia() as? TelegramMediaImage {
+            if let image = story.media._asMedia() as? FlowgramMediaImage {
                 selectedMedia = image
-            } else if let file = story.media._asMedia() as? TelegramMediaFile {
+            } else if let file = story.media._asMedia() as? FlowgramMediaFile {
                 selectedMedia = file
             }
             
@@ -1345,7 +1345,7 @@ private final class SparseItemGridBindingImpl: SparseItemGridBinding {
         
         var duration: Int32?
         var isMin: Bool = false
-        if let file = selectedMedia as? TelegramMediaFile, !file.isAnimated {
+        if let file = selectedMedia as? FlowgramMediaFile, !file.isAnimated {
             if let durationValue = file.duration {
                 duration = Int32(durationValue)
             }
@@ -1522,7 +1522,7 @@ public final class PeerInfoStoryPaneNode: ASDisplayNode, PeerInfoPaneNode, ASScr
     }
     
     private struct MapInfoData: Equatable {
-        var location: TelegramMediaMap
+        var location: FlowgramMediaMap
         var address: String?
         var distance: Double?
         var drivingTime: ExpectedTravelTime
@@ -1530,7 +1530,7 @@ public final class PeerInfoStoryPaneNode: ASDisplayNode, PeerInfoPaneNode, ASScr
         var hasEta: Bool
         
         init(
-            location: TelegramMediaMap,
+            location: FlowgramMediaMap,
             address: String?,
             distance: Double?,
             drivingTime: ExpectedTravelTime,
@@ -2409,7 +2409,7 @@ public final class PeerInfoStoryPaneNode: ASDisplayNode, PeerInfoPaneNode, ASScr
                 let subjectLocation = CLLocation(latitude: locationCoordinate.latitude, longitude: locationCoordinate.longitude)
                 let distance = userLocation.flatMap { subjectLocation.distance(from: $0) }
                 
-                let locationMap = TelegramMediaMap(latitude: locationCoordinate.latitude, longitude: locationCoordinate.longitude, heading: nil, accuracyRadius: nil, venue: nil, address: venue.address, liveBroadcastingTimeout: nil, liveProximityNotificationRadius: nil)
+                let locationMap = FlowgramMediaMap(latitude: locationCoordinate.latitude, longitude: locationCoordinate.longitude, heading: nil, accuracyRadius: nil, venue: nil, address: venue.address, liveBroadcastingTimeout: nil, liveProximityNotificationRadius: nil)
                 
                 let mapInfoData = MapInfoData(
                     location: locationMap,
@@ -2555,9 +2555,9 @@ public final class PeerInfoStoryPaneNode: ASDisplayNode, PeerInfoPaneNode, ASScr
                                 var imageSignal: Signal<UIImage?, NoError>?
                                 
                                 var selectedMedia: EngineRawMedia?
-                                if let image = story.media._asMedia() as? TelegramMediaImage {
+                                if let image = story.media._asMedia() as? FlowgramMediaImage {
                                     selectedMedia = image
-                                } else if let file = story.media._asMedia() as? TelegramMediaFile {
+                                } else if let file = story.media._asMedia() as? FlowgramMediaFile {
                                     selectedMedia = file
                                 }
                                 
@@ -2693,7 +2693,7 @@ public final class PeerInfoStoryPaneNode: ASDisplayNode, PeerInfoPaneNode, ASScr
                         return
                     }
                     let _ = (self.context.engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
                     )
                     |> deliverOnMainQueue).startStandalone(next: { [weak self] peer in
                         guard let self, let peer else {
@@ -2758,7 +2758,7 @@ public final class PeerInfoStoryPaneNode: ASDisplayNode, PeerInfoPaneNode, ASScr
                     }
                     
                     let _ = (self.context.engine.data.get(
-                        TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                        FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
                     )
                     |> deliverOnMainQueue).startStandalone(next: { [weak self] peer in
                         guard let self else {
@@ -2769,7 +2769,7 @@ public final class PeerInfoStoryPaneNode: ASDisplayNode, PeerInfoPaneNode, ASScr
                         }
                         
                         let shareController = self.context.sharedContext.makeShareController(context: self.context, params: ShareControllerParams(
-                            subject: .media(.story(peer: peerReference, id: item.id, media: TelegramMediaStory(storyId: EngineStoryId(peerId: peer.id, id: item.id), isMention: false)), nil),
+                            subject: .media(.story(peer: peerReference, id: item.id, media: FlowgramMediaStory(storyId: EngineStoryId(peerId: peer.id, id: item.id), isMention: false)), nil),
                             externalShare: false
                         ))
                         self.parentController?.present(shareController, in: .window(.root))
@@ -5349,7 +5349,7 @@ public final class PeerInfoStoryPaneNode: ASDisplayNode, PeerInfoPaneNode, ASScr
             }
             
             guard let peer = await self.context.engine.data.get(
-                TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
+                FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId)
             ).get() else {
                 return
             }
@@ -5377,7 +5377,7 @@ public final class PeerInfoStoryPaneNode: ASDisplayNode, PeerInfoPaneNode, ASScr
                     }
                     let _ = (self.context.engine.data.get(
                         EngineDataList(
-                            peerIds.map(TelegramEngine.EngineData.Item.Peer.Peer.init)
+                            peerIds.map(FlowgramEngine.EngineData.Item.Peer.Peer.init)
                         )
                     )
                     |> deliverOnMainQueue).startStandalone(next: { [weak self] peerList in
@@ -5407,7 +5407,7 @@ public final class PeerInfoStoryPaneNode: ASDisplayNode, PeerInfoPaneNode, ASScr
 
                         self.parentController?.present(UndoOverlayController(presentationData: presentationData, content: .forward(savedMessages: savedMessages, text: text), elevatedLayout: false, animateInAsReplacement: true, action: { [weak self] action in
                             if savedMessages, let self, action == .info {
-                                let _ = (self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: self.context.account.peerId))
+                                let _ = (self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: self.context.account.peerId))
                                 |> deliverOnMainQueue).start(next: { [weak self] peer in
                                     guard let self, let peer else {
                                         return

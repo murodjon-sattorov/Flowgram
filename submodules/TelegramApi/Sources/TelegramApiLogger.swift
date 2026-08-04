@@ -1,11 +1,11 @@
 import Foundation
 
-private var telegramApiLogger: (String) -> Void = { _ in }
+private var flowgramApiLogger: (String) -> Void = { _ in }
 
-public func setTelegramApiLogger(_ f: @escaping (String) -> Void) {
-    telegramApiLogger = f
+public func setFlowgramApiLogger(_ f: @escaping (String) -> Void) {
+    flowgramApiLogger = f
 }
 
-func telegramApiLog(_ what: @autoclosure () -> String) {
-    telegramApiLogger(what())
+func flowgramApiLog(_ what: @autoclosure () -> String) {
+    flowgramApiLogger(what())
 }

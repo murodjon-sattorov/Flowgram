@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramNotices
-import TelegramPresentationData
+import FlowgramNotices
+import FlowgramPresentationData
 import ActivityIndicator
 import ChatPresentationInterfaceState
 import ChatInputPanelNode

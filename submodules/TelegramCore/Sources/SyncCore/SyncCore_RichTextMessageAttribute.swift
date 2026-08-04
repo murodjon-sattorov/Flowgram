@@ -1,6 +1,6 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 public class RichTextMessageAttribute: MessageAttribute, Equatable {
     public let instantPage: InstantPage
@@ -44,12 +44,12 @@ extension RichTextMessageAttribute {
         case let .richMessage(richMessage):
             var media: [MediaId: Media] = [:]
             for photo in richMessage.photos {
-                if let image = telegramMediaImageFromApiPhoto(photo), let id = image.id {
+                if let image = flowgramMediaImageFromApiPhoto(photo), let id = image.id {
                     media[id] = image
                 }
             }
             for file in richMessage.documents {
-                if let file = telegramMediaFileFromApiDocument(file, altDocuments: []), let id = file.id {
+                if let file = flowgramMediaFileFromApiDocument(file, altDocuments: []), let id = file.id {
                     media[id] = file
                 }
             }

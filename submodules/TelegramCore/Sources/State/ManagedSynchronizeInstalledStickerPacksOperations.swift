@@ -1,7 +1,7 @@
 import Foundation
 import Postbox
 import SwiftSignalKit
-import TelegramApi
+import FlowgramApi
 import MtProtoKit
 
 private final class ManagedSynchronizeInstalledStickerPacksOperationsHelper {
@@ -187,7 +187,7 @@ private func fetchStickerPack(network: Network, info: StickerPackCollectionInfo)
             }
             
             for apiDocument in documents {
-                if let file = telegramMediaFileFromApiDocument(apiDocument, altDocuments: []), let id = file.id {
+                if let file = flowgramMediaFileFromApiDocument(apiDocument, altDocuments: []), let id = file.id {
                     let fileIndexKeys: [MemoryBuffer]
                     if let indexKeys = indexKeysByFile[id] {
                         fileIndexKeys = indexKeys
@@ -424,9 +424,9 @@ private func synchronizeInstalledStickerPacks(transaction: Transaction, postbox:
 func debugFetchAllStickers(account: Account) -> Signal<Never, NoError> {
     let orderedItemListCollectionIds: [Int32] = [Namespaces.OrderedItemList.CloudSavedStickers]
     let namespaces: [ItemCollectionId.Namespace] = [Namespaces.ItemCollection.CloudStickerPacks]
-    let stickerItems: Signal<[TelegramMediaFile], NoError> = account.postbox.itemCollectionsView(orderedItemListCollectionIds: orderedItemListCollectionIds, namespaces: namespaces, aroundIndex: nil, count: 10000000)
-    |> map { view -> [TelegramMediaFile] in
-        var files: [TelegramMediaFile] = []
+    let stickerItems: Signal<[FlowgramMediaFile], NoError> = account.postbox.itemCollectionsView(orderedItemListCollectionIds: orderedItemListCollectionIds, namespaces: namespaces, aroundIndex: nil, count: 10000000)
+    |> map { view -> [FlowgramMediaFile] in
+        var files: [FlowgramMediaFile] = []
         for entry in view.entries {
             guard let item = entry.item as? StickerPackItem else {
                 continue

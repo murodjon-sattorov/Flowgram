@@ -3,10 +3,10 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import LocalizedPeerData
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import TextFormat
 import Markdown
 import ChatPresentationInterfaceState
@@ -63,9 +63,9 @@ private enum ChatReportPeerTitleButton: Equatable {
 
 private func peerButtons(_ state: ChatPresentationInterfaceState) -> [ChatReportPeerTitleButton] {
     var buttons: [ChatReportPeerTitleButton] = []
-    if let _ = state.renderedPeer?.chatMainPeer as? TelegramUser, state.isManagedBot {
+    if let _ = state.renderedPeer?.chatMainPeer as? FlowgramUser, state.isManagedBot {
         buttons.append(.setPhoto)
-    } else if let peer = state.renderedPeer?.chatMainPeer as? TelegramUser, let contactStatus = state.contactStatus, let peerStatusSettings = contactStatus.peerStatusSettings {
+    } else if let peer = state.renderedPeer?.chatMainPeer as? FlowgramUser, let contactStatus = state.contactStatus, let peerStatusSettings = contactStatus.peerStatusSettings {
         if peerStatusSettings.contains(.autoArchived) {
             if peerStatusSettings.contains(.canBlock) || peerStatusSettings.contains(.canReport) {
                 if peer.isDeleted {
@@ -106,7 +106,7 @@ private func peerButtons(_ state: ChatPresentationInterfaceState) -> [ChatReport
             }
         }
     } else if let peer = state.renderedPeer?.chatMainPeer {
-        if let channel = peer as? TelegramChannel, channel.isForumOrMonoForum {
+        if let channel = peer as? FlowgramChannel, channel.isForumOrMonoForum {
             if let threadData = state.threadData {
                 if threadData.isClosed {
                     var canManage = false
@@ -183,7 +183,7 @@ private final class ChatInfoTitlePanelInviteInfoNode: ASDisplayNode {
         return result
     }
     
-    func update(width: CGFloat, theme: PresentationTheme, strings: PresentationStrings, wallpaper: TelegramWallpaper, chatPeer: EnginePeer, invitedBy: EnginePeer, transition: ContainedViewLayoutTransition) -> CGFloat {
+    func update(width: CGFloat, theme: PresentationTheme, strings: PresentationStrings, wallpaper: FlowgramWallpaper, chatPeer: EnginePeer, invitedBy: EnginePeer, transition: ContainedViewLayoutTransition) -> CGFloat {
         let primaryTextColor = serviceMessageColorComponents(theme: theme, wallpaper: wallpaper).primaryText
 
         if self.theme !== theme {
@@ -270,7 +270,7 @@ final class ChatReportPeerTitlePanelNode: ChatTitleAccessoryPanelNode {
     
     private var emojiStatusPackDisposable = MetaDisposable()
     private var emojiStatusFileId: Int64?
-    private var emojiStatusFileAndPackTitle = Promise<(TelegramMediaFile, LoadedStickerPack)?>()
+    private var emojiStatusFileAndPackTitle = Promise<(FlowgramMediaFile, LoadedStickerPack)?>()
     
     private var tapGestureRecognizer: UITapGestureRecognizer?
     
@@ -516,12 +516,12 @@ final class ChatReportPeerTitlePanelNode: ChatTitleAccessoryPanelNode {
         }
         
         var emojiStatus: PeerEmojiStatus?
-        if let user = interfaceState.renderedPeer?.peer as? TelegramUser, let emojiStatusValue = user.emojiStatus {
+        if let user = interfaceState.renderedPeer?.peer as? FlowgramUser, let emojiStatusValue = user.emojiStatus {
             if user.isFake || user.isScam { 
             } else {
                 emojiStatus = emojiStatusValue
             }
-        } else if let channel = interfaceState.renderedPeer?.peer as? TelegramChannel, let emojiStatusValue = channel.emojiStatus {
+        } else if let channel = interfaceState.renderedPeer?.peer as? FlowgramChannel, let emojiStatusValue = channel.emojiStatus {
             if channel.isFake || channel.isScam {
             } else {
                 emojiStatus = emojiStatusValue
@@ -546,7 +546,7 @@ final class ChatReportPeerTitlePanelNode: ChatTitleAccessoryPanelNode {
                                         return false
                                     }
                                 }
-                                |> mapToSignal { result -> Signal<(TelegramMediaFile, LoadedStickerPack)?, NoError> in
+                                |> mapToSignal { result -> Signal<(FlowgramMediaFile, LoadedStickerPack)?, NoError> in
                                     if case let .result(_, items, _) = result {
                                         return .single(items.first.flatMap { ($0.file._parse(), result) })
                                     } else {
@@ -579,14 +579,14 @@ final class ChatReportPeerTitlePanelNode: ChatTitleAccessoryPanelNode {
                 emojiStatusTextNode.textAlignment = .center
                 emojiStatusTextNode.linkHighlightInset = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: -8.0)
                 emojiStatusTextNode.highlightAttributeAction = { attributes in
-                    if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] {
-                        return NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)
+                    if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] {
+                        return NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)
                     } else {
                         return nil
                     }
                 }
                 emojiStatusTextNode.tapAttributeAction = { [weak self] attributes, _ in
-                    if let _ = attributes[NSAttributedString.Key(rawValue: TelegramTextAttributes.URL)] as? String {
+                    if let _ = attributes[NSAttributedString.Key(rawValue: FlowgramTextAttributes.URL)] as? String {
                         self?.openPremiumEmojiStatusDemo()
                     }
                 }
@@ -600,7 +600,7 @@ final class ChatReportPeerTitlePanelNode: ChatTitleAccessoryPanelNode {
             
             let plainText = interfaceState.strings.Chat_PanelCustomStatusShortInfo("#").string
             let markdownAttributes = MarkdownAttributes(body: MarkdownAttributeSet(font: Font.regular(12.0), textColor: interfaceState.theme.rootController.navigationBar.secondaryTextColor), bold: MarkdownAttributeSet(font: Font.semibold(12.0), textColor: interfaceState.theme.rootController.navigationBar.secondaryTextColor), link: MarkdownAttributeSet(font: Font.regular(12.0), textColor: interfaceState.theme.rootController.navigationBar.accentTextColor), linkAttribute: { contents in
-                return (TelegramTextAttributes.URL, contents)
+                return (FlowgramTextAttributes.URL, contents)
             })
             let attributedString = parseMarkdownIntoAttributedString(plainText, attributes: markdownAttributes, textAlignment: .center).mutableCopy() as! NSMutableAttributedString
             if let range = attributedString.string.range(of: ">"), let chevronImage = self.cachedChevronImage?.0 {

@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import SwiftSignalKit
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import ComponentFlow
 import ComponentDisplayAdapters
 import AccountContext
@@ -12,9 +12,9 @@ import BalancedTextComponent
 import ButtonComponent
 import BundleIconComponent
 import Markdown
-import TelegramCore
+import FlowgramCore
 import AvatarNode
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import AnimatedAvatarSetNode
 import UndoUI
 import PresentationDataUtils
@@ -511,7 +511,7 @@ private final class JoinSubjectScreenComponent: Component {
                     transition: transition,
                     component: AnyComponent(AvatarComponent(
                         context: component.context,
-                        peer: EnginePeer.legacyGroup(TelegramGroup(
+                        peer: EnginePeer.legacyGroup(FlowgramGroup(
                             id: EnginePeer.Id(namespace: Namespaces.Peer.CloudGroup, id: EnginePeer.Id.Id._internalFromInt64Value(1)),
                             title: group.title,
                             photo: group.image.flatMap { image in

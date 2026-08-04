@@ -1,4 +1,4 @@
-namespace TelegramCore;
+namespace FlowgramCore;
 
 table DeviceContactPhoneNumberData {
     label:string (id: 0, required);

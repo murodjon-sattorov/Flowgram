@@ -2,8 +2,8 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import ChatMessageSelectionInputPanelNode
 import ChatPresentationInterfaceState
 import AccountContext

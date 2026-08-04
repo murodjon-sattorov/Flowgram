@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
 import LocalizedPeerData
 import ChatPresentationInterfaceState
@@ -57,7 +57,7 @@ final class SecretChatHandshakeStatusInputPanelNode: ChatInputPanelNode {
         
         var text: String?
         
-        if let renderedPeer = interfaceState.renderedPeer, let peer = renderedPeer.peer as? TelegramSecretChat, let userPeer = renderedPeer.peers[peer.regularPeerId] {
+        if let renderedPeer = interfaceState.renderedPeer, let peer = renderedPeer.peer as? FlowgramSecretChat, let userPeer = renderedPeer.peers[peer.regularPeerId] {
             switch peer.embeddedState {
             case .handshake:
                 switch peer.role {

@@ -3,7 +3,7 @@ import UIKit
 import Postbox
 import SSignalKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import LegacyComponents
 import FFMpegBinding
 import LocalMediaResources

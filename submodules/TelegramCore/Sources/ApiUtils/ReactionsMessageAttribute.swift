@@ -1,6 +1,6 @@
 import Foundation
 import Postbox
-import TelegramApi
+import FlowgramApi
 
 extension ReactionsMessageAttribute {
     func withUpdatedResults(_ reactions: Api.MessageReactions) -> ReactionsMessageAttribute {
@@ -110,7 +110,7 @@ public func mergedMessageReactionsAndPeers(accountPeerId: EnginePeer.Id, account
                 return nil
             }
         }
-        if let channel = message.peers[message.id.peerId] as? TelegramChannel, case .broadcast = channel.info {
+        if let channel = message.peers[message.id.peerId] as? FlowgramChannel, case .broadcast = channel.info {
             recentPeers.removeAll()
         }
     }

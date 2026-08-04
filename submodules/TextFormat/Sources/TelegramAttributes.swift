@@ -1,7 +1,7 @@
 import Foundation
-import TelegramCore
+import FlowgramCore
 
-public final class TelegramHashtag {
+public final class FlowgramHashtag {
     public let peerName: String?
     public let hashtag: String
     
@@ -11,7 +11,7 @@ public final class TelegramHashtag {
     }
 }
 
-public final class TelegramPeerMention {
+public final class FlowgramPeerMention {
     public let peerId: EnginePeer.Id
     public let mention: String
     
@@ -21,7 +21,7 @@ public final class TelegramPeerMention {
     }
 }
 
-public final class TelegramTimecode {
+public final class FlowgramTimecode {
     public let time: Double
     public let text: String
     
@@ -31,18 +31,18 @@ public final class TelegramTimecode {
     }
 }
 
-public struct TelegramTextAttributes {
+public struct FlowgramTextAttributes {
     public static let URL = "UrlAttributeT"
-    public static let PeerMention = "TelegramPeerMention"
-    public static let PeerTextMention = "TelegramPeerTextMention"
-    public static let BotCommand = "TelegramBotCommand"
-    public static let Hashtag = "TelegramHashtag"
-    public static let BankCard = "TelegramBankCard"
-    public static let Timecode = "TelegramTimecode"
-    public static let BlockQuote = "TelegramBlockQuote"
-    public static let Pre = "TelegramPre"
-    public static let Spoiler = "TelegramSpoiler"
-    public static let Code = "TelegramCode"
-    public static let Button = "TelegramButton"
-    public static let Date = "TelegramDate"
+    public static let PeerMention = "FlowgramPeerMention"
+    public static let PeerTextMention = "FlowgramPeerTextMention"
+    public static let BotCommand = "FlowgramBotCommand"
+    public static let Hashtag = "FlowgramHashtag"
+    public static let BankCard = "FlowgramBankCard"
+    public static let Timecode = "FlowgramTimecode"
+    public static let BlockQuote = "FlowgramBlockQuote"
+    public static let Pre = "FlowgramPre"
+    public static let Spoiler = "FlowgramSpoiler"
+    public static let Code = "FlowgramCode"
+    public static let Button = "FlowgramButton"
+    public static let Date = "FlowgramDate"
 }

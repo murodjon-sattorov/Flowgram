@@ -3,11 +3,11 @@ import Postbox
 import FlatBuffers
 import FlatSerialization
 
-public enum TelegramMediaImageReferenceDecodingError: Error {
+public enum FlowgramMediaImageReferenceDecodingError: Error {
     case generic
 }
 
-public enum TelegramMediaImageReference: PostboxCoding, Equatable {
+public enum FlowgramMediaImageReference: PostboxCoding, Equatable {
     enum CodingKeys: String, CodingKey {
         case data
     }
@@ -42,8 +42,8 @@ public enum TelegramMediaImageReference: PostboxCoding, Equatable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let data = try container.decode(Data.self, forKey: .data)
         let postboxDecoder = PostboxDecoder(buffer: MemoryBuffer(data: data))
-        guard let object = postboxDecoder.decodeRootObject() as? TelegramMediaImageReference else {
-            throw TelegramMediaImageReferenceDecodingError.generic
+        guard let object = postboxDecoder.decodeRootObject() as? FlowgramMediaImageReference else {
+            throw FlowgramMediaImageReferenceDecodingError.generic
         }
         self = object
     }
@@ -56,7 +56,7 @@ public enum TelegramMediaImageReference: PostboxCoding, Equatable {
         try container.encode(postboxEncoder.makeData(), forKey: .data)
     }
     
-    public init(flatBuffersObject: TelegramCore_TelegramMediaImageReference) throws {
+    public init(flatBuffersObject: FlowgramCore_FlowgramMediaImageReference) throws {
         self = .cloud(
             imageId: flatBuffersObject.imageId,
             accessHash: flatBuffersObject.accessHash,
@@ -69,19 +69,19 @@ public enum TelegramMediaImageReference: PostboxCoding, Equatable {
         case let .cloud(imageId, accessHash, fileReference):
             let fileReferenceOffset = fileReference.flatMap { builder.createVector(bytes: $0) }
             
-            let start = TelegramCore_TelegramMediaImageReference.startTelegramMediaImageReference(&builder)
+            let start = FlowgramCore_FlowgramMediaImageReference.startFlowgramMediaImageReference(&builder)
             
-            TelegramCore_TelegramMediaImageReference.add(imageId: imageId, &builder)
-            TelegramCore_TelegramMediaImageReference.add(accessHash: accessHash, &builder)
+            FlowgramCore_FlowgramMediaImageReference.add(imageId: imageId, &builder)
+            FlowgramCore_FlowgramMediaImageReference.add(accessHash: accessHash, &builder)
             if let fileReferenceOffset {
-                TelegramCore_TelegramMediaImageReference.addVectorOf(fileReference: fileReferenceOffset, &builder)
+                FlowgramCore_FlowgramMediaImageReference.addVectorOf(fileReference: fileReferenceOffset, &builder)
             }
             
-            return TelegramCore_TelegramMediaImageReference.endTelegramMediaImageReference(&builder, start: start)
+            return FlowgramCore_FlowgramMediaImageReference.endFlowgramMediaImageReference(&builder, start: start)
         }
     }
     
-    public static func ==(lhs: TelegramMediaImageReference, rhs: TelegramMediaImageReference) -> Bool {
+    public static func ==(lhs: FlowgramMediaImageReference, rhs: FlowgramMediaImageReference) -> Bool {
         switch lhs {
             case let .cloud(imageId, accessHash, fileReference):
                 if case .cloud(imageId, accessHash, fileReference) = rhs {
@@ -93,32 +93,32 @@ public enum TelegramMediaImageReference: PostboxCoding, Equatable {
     }
 }
 
-public struct TelegramMediaImageFlags: OptionSet {
+public struct FlowgramMediaImageFlags: OptionSet {
     public var rawValue: Int32
     
     public init(rawValue: Int32) {
         self.rawValue = rawValue
     }
     
-    public static let hasStickers = TelegramMediaImageFlags(rawValue: 1 << 0)
-    public static let isLivePhoto = TelegramMediaImageFlags(rawValue: 1 << 1)
+    public static let hasStickers = FlowgramMediaImageFlags(rawValue: 1 << 0)
+    public static let isLivePhoto = FlowgramMediaImageFlags(rawValue: 1 << 1)
 }
 
-public enum TelegramMediaImageDecodingError: Error {
+public enum FlowgramMediaImageDecodingError: Error {
     case generic
 }
 
-public final class TelegramMediaImage: Media, Equatable, Codable {
+public final class FlowgramMediaImage: Media, Equatable, Codable {
     enum CodingKeys: String, CodingKey {
         case data
     }
     
     public final class VideoRepresentation: Equatable, PostboxCoding {
         public let dimensions: PixelDimensions
-        public let resource: TelegramMediaResource
+        public let resource: FlowgramMediaResource
         public let startTimestamp: Double?
         
-        public init(dimensions: PixelDimensions, resource: TelegramMediaResource, startTimestamp: Double?) {
+        public init(dimensions: PixelDimensions, resource: FlowgramMediaResource, startTimestamp: Double?) {
             self.dimensions = dimensions
             self.resource = resource
             self.startTimestamp = startTimestamp
@@ -126,7 +126,7 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
         
         public init(decoder: PostboxDecoder) {
             self.dimensions = PixelDimensions(width: decoder.decodeInt32ForKey("w", orElse: 0), height: decoder.decodeInt32ForKey("h", orElse: 0))
-            self.resource = decoder.decodeObjectForKey("r") as! TelegramMediaResource
+            self.resource = decoder.decodeObjectForKey("r") as! FlowgramMediaResource
             self.startTimestamp = decoder.decodeOptionalDoubleForKey("s").flatMap({ Double(Float32($0)) })
         }
         
@@ -141,9 +141,9 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
             }
         }
         
-        public init(flatBuffersObject: TelegramCore_VideoRepresentation) throws {
+        public init(flatBuffersObject: FlowgramCore_VideoRepresentation) throws {
             self.dimensions = PixelDimensions(width: flatBuffersObject.width, height: flatBuffersObject.height)
-            self.resource = try TelegramMediaResource_parse(flatBuffersObject: flatBuffersObject.resource)
+            self.resource = try FlowgramMediaResource_parse(flatBuffersObject: flatBuffersObject.resource)
             if flatBuffersObject.startTimestamp != -1.0 {
                 self.startTimestamp = Double(flatBuffersObject.startTimestamp)
             } else {
@@ -152,16 +152,16 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
         }
         
         public func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
-            let resourceOffset = TelegramMediaResource_serialize(resource: self.resource, flatBuffersBuilder: &builder)!
+            let resourceOffset = FlowgramMediaResource_serialize(resource: self.resource, flatBuffersBuilder: &builder)!
             
-            let start = TelegramCore_VideoRepresentation.startVideoRepresentation(&builder)
+            let start = FlowgramCore_VideoRepresentation.startVideoRepresentation(&builder)
             
-            TelegramCore_VideoRepresentation.add(width: self.dimensions.width, &builder)
-            TelegramCore_VideoRepresentation.add(height: self.dimensions.height, &builder)
-            TelegramCore_VideoRepresentation.add(resource: resourceOffset, &builder)
-            TelegramCore_VideoRepresentation.add(startTimestamp: Float32(self.startTimestamp ?? -1.0), &builder)
+            FlowgramCore_VideoRepresentation.add(width: self.dimensions.width, &builder)
+            FlowgramCore_VideoRepresentation.add(height: self.dimensions.height, &builder)
+            FlowgramCore_VideoRepresentation.add(resource: resourceOffset, &builder)
+            FlowgramCore_VideoRepresentation.add(startTimestamp: Float32(self.startTimestamp ?? -1.0), &builder)
             
-            return TelegramCore_VideoRepresentation.endVideoRepresentation(&builder, start: start)
+            return FlowgramCore_VideoRepresentation.endVideoRepresentation(&builder, start: start)
         }
         
         public static func ==(lhs: VideoRepresentation, rhs: VideoRepresentation) -> Bool {
@@ -216,15 +216,15 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
             encoder.encodeInt32Array(self.backgroundColors, forKey: "b")
         }
         
-        init(flatBuffersObject: TelegramCore_EmojiMarkup) throws {
+        init(flatBuffersObject: FlowgramCore_EmojiMarkup) throws {
             switch flatBuffersObject.contentType {
             case .emojimarkupContentEmoji:
-                guard let value = flatBuffersObject.content(type: TelegramCore_EmojiMarkup_Content_Emoji.self) else {
+                guard let value = flatBuffersObject.content(type: FlowgramCore_EmojiMarkup_Content_Emoji.self) else {
                     throw FlatBuffersError.missingRequiredField()
                 }
                 self.content = .emoji(fileId: value.fileId)
             case .emojimarkupContentSticker:
-                guard let value = flatBuffersObject.content(type: TelegramCore_EmojiMarkup_Content_Sticker.self) else {
+                guard let value = flatBuffersObject.content(type: FlowgramCore_EmojiMarkup_Content_Sticker.self) else {
                     throw FlatBuffersError.missingRequiredField()
                 }
                 self.content = .sticker(packReference: try StickerPackReference(flatBuffersObject: value.packReference), fileId: value.fileId)
@@ -237,29 +237,29 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
         
         func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
             let contentOffset: Offset
-            let contentType: TelegramCore_EmojiMarkup_Content
+            let contentType: FlowgramCore_EmojiMarkup_Content
             switch self.content {
             case let .emoji(fileId):
                 contentType = .emojimarkupContentEmoji
-                let start = TelegramCore_EmojiMarkup_Content_Emoji.startEmojiMarkup_Content_Emoji(&builder)
-                TelegramCore_EmojiMarkup_Content_Emoji.add(fileId: fileId, &builder)
-                contentOffset = TelegramCore_EmojiMarkup_Content_Emoji.endEmojiMarkup_Content_Emoji(&builder, start: start)
+                let start = FlowgramCore_EmojiMarkup_Content_Emoji.startEmojiMarkup_Content_Emoji(&builder)
+                FlowgramCore_EmojiMarkup_Content_Emoji.add(fileId: fileId, &builder)
+                contentOffset = FlowgramCore_EmojiMarkup_Content_Emoji.endEmojiMarkup_Content_Emoji(&builder, start: start)
             case let .sticker(packReference, fileId):
                 contentType = .emojimarkupContentSticker
                 let packReferenceOffset = packReference.encodeToFlatBuffers(builder: &builder)
-                let start = TelegramCore_EmojiMarkup_Content_Sticker.startEmojiMarkup_Content_Sticker(&builder)
-                TelegramCore_EmojiMarkup_Content_Sticker.add(packReference: packReferenceOffset, &builder)
-                TelegramCore_EmojiMarkup_Content_Sticker.add(fileId: fileId, &builder)
-                contentOffset = TelegramCore_EmojiMarkup_Content_Sticker.endEmojiMarkup_Content_Sticker(&builder, start: start)
+                let start = FlowgramCore_EmojiMarkup_Content_Sticker.startEmojiMarkup_Content_Sticker(&builder)
+                FlowgramCore_EmojiMarkup_Content_Sticker.add(packReference: packReferenceOffset, &builder)
+                FlowgramCore_EmojiMarkup_Content_Sticker.add(fileId: fileId, &builder)
+                contentOffset = FlowgramCore_EmojiMarkup_Content_Sticker.endEmojiMarkup_Content_Sticker(&builder, start: start)
             }
             
             let backgroundColorsOffset = builder.createVector(self.backgroundColors)
             
-            let start = TelegramCore_EmojiMarkup.startEmojiMarkup(&builder)
-            TelegramCore_EmojiMarkup.add(contentType: contentType, &builder)
-            TelegramCore_EmojiMarkup.add(content: contentOffset, &builder)
-            TelegramCore_EmojiMarkup.addVectorOf(backgroundColors: backgroundColorsOffset, &builder)
-            return TelegramCore_EmojiMarkup.endEmojiMarkup(&builder, start: start)
+            let start = FlowgramCore_EmojiMarkup.startEmojiMarkup(&builder)
+            FlowgramCore_EmojiMarkup.add(contentType: contentType, &builder)
+            FlowgramCore_EmojiMarkup.add(content: contentOffset, &builder)
+            FlowgramCore_EmojiMarkup.addVectorOf(backgroundColors: backgroundColorsOffset, &builder)
+            return FlowgramCore_EmojiMarkup.endEmojiMarkup(&builder, start: start)
         }
         
         public static func ==(lhs: EmojiMarkup, rhs: EmojiMarkup) -> Bool {
@@ -275,21 +275,21 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
     
     
     public let imageId: MediaId
-    public let representations: [TelegramMediaImageRepresentation]
-    public let videoRepresentations: [TelegramMediaImage.VideoRepresentation]
+    public let representations: [FlowgramMediaImageRepresentation]
+    public let videoRepresentations: [FlowgramMediaImage.VideoRepresentation]
     public let immediateThumbnailData: Data?
-    public let emojiMarkup: TelegramMediaImage.EmojiMarkup?
-    public let reference: TelegramMediaImageReference?
+    public let emojiMarkup: FlowgramMediaImage.EmojiMarkup?
+    public let reference: FlowgramMediaImageReference?
     public let partialReference: PartialMediaReference?
     public let peerIds: [PeerId] = []
-    public let flags: TelegramMediaImageFlags
-    public let video: TelegramMediaFile?
+    public let flags: FlowgramMediaImageFlags
+    public let video: FlowgramMediaFile?
     
     public var id: MediaId? {
         return self.imageId
     }
     
-    public init(imageId: MediaId, representations: [TelegramMediaImageRepresentation], videoRepresentations: [TelegramMediaImage.VideoRepresentation] = [], immediateThumbnailData: Data?, emojiMarkup: TelegramMediaImage.EmojiMarkup? = nil, reference: TelegramMediaImageReference?, partialReference: PartialMediaReference?, flags: TelegramMediaImageFlags, video: TelegramMediaFile? = nil) {
+    public init(imageId: MediaId, representations: [FlowgramMediaImageRepresentation], videoRepresentations: [FlowgramMediaImage.VideoRepresentation] = [], immediateThumbnailData: Data?, emojiMarkup: FlowgramMediaImage.EmojiMarkup? = nil, reference: FlowgramMediaImageReference?, partialReference: PartialMediaReference?, flags: FlowgramMediaImageFlags, video: FlowgramMediaFile? = nil) {
         self.imageId = imageId
         self.representations = representations
         self.videoRepresentations = videoRepresentations
@@ -306,11 +306,11 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
         self.representations = decoder.decodeObjectArrayForKey("r")
         self.videoRepresentations = decoder.decodeObjectArrayForKey("vr")
         self.immediateThumbnailData = decoder.decodeDataForKey("itd")
-        self.emojiMarkup = decoder.decodeObjectForKey("em", decoder: { TelegramMediaImage.EmojiMarkup(decoder: $0) }) as? TelegramMediaImage.EmojiMarkup
-        self.reference = decoder.decodeObjectForKey("rf", decoder: { TelegramMediaImageReference(decoder: $0) }) as? TelegramMediaImageReference
+        self.emojiMarkup = decoder.decodeObjectForKey("em", decoder: { FlowgramMediaImage.EmojiMarkup(decoder: $0) }) as? FlowgramMediaImage.EmojiMarkup
+        self.reference = decoder.decodeObjectForKey("rf", decoder: { FlowgramMediaImageReference(decoder: $0) }) as? FlowgramMediaImageReference
         self.partialReference = decoder.decodeAnyObjectForKey("prf", decoder: { PartialMediaReference(decoder: $0) }) as? PartialMediaReference
-        self.flags = TelegramMediaImageFlags(rawValue: decoder.decodeInt32ForKey("fl", orElse: 0))
-        self.video = decoder.decodeObjectForKey("vid", decoder: { TelegramMediaFile(decoder: $0) }) as? TelegramMediaFile
+        self.flags = FlowgramMediaImageFlags(rawValue: decoder.decodeInt32ForKey("fl", orElse: 0))
+        self.video = decoder.decodeObjectForKey("vid", decoder: { FlowgramMediaFile(decoder: $0) }) as? FlowgramMediaFile
     }
     
     public func encode(_ encoder: PostboxEncoder) {
@@ -351,8 +351,8 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let data = try container.decode(Data.self, forKey: .data)
         let postboxDecoder = PostboxDecoder(buffer: MemoryBuffer(data: data))
-        guard let object = postboxDecoder.decodeRootObject() as? TelegramMediaImage else {
-            throw TelegramMediaImageDecodingError.generic
+        guard let object = postboxDecoder.decodeRootObject() as? FlowgramMediaImage else {
+            throw FlowgramMediaImageDecodingError.generic
         }
         self.imageId = object.imageId
         self.representations = object.representations
@@ -373,20 +373,20 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
         try container.encode(postboxEncoder.makeData(), forKey: .data)
     }
     
-    public init(flatBuffersObject: TelegramCore_TelegramMediaImage) throws {
+    public init(flatBuffersObject: FlowgramCore_FlowgramMediaImage) throws {
         self.imageId = MediaId(namespace: flatBuffersObject.imageId.namespace, id: flatBuffersObject.imageId.id)
         self.representations = try (0 ..< flatBuffersObject.representationsCount).map { i in
-            return try TelegramMediaImageRepresentation(flatBuffersObject: flatBuffersObject.representations(at: i)!)
+            return try FlowgramMediaImageRepresentation(flatBuffersObject: flatBuffersObject.representations(at: i)!)
         }
         self.videoRepresentations = try (0 ..< flatBuffersObject.videoRepresentationsCount).map { i in
-            return try TelegramMediaImage.VideoRepresentation(flatBuffersObject: flatBuffersObject.videoRepresentations(at: i)!)
+            return try FlowgramMediaImage.VideoRepresentation(flatBuffersObject: flatBuffersObject.videoRepresentations(at: i)!)
         }
         self.immediateThumbnailData = flatBuffersObject.immediateThumbnailData.isEmpty ? nil : Data(flatBuffersObject.immediateThumbnailData)
         self.emojiMarkup = try flatBuffersObject.emojiMarkup.flatMap { try EmojiMarkup(flatBuffersObject: $0) }
-        self.reference = try flatBuffersObject.reference.flatMap { try TelegramMediaImageReference(flatBuffersObject: $0) }
+        self.reference = try flatBuffersObject.reference.flatMap { try FlowgramMediaImageReference(flatBuffersObject: $0) }
         self.partialReference = try flatBuffersObject.partialReference.flatMap { try PartialMediaReference(flatBuffersObject: $0) }
-        self.flags = TelegramMediaImageFlags(rawValue: flatBuffersObject.flags)
-        self.video = try flatBuffersObject.video.flatMap { try TelegramMediaFile(flatBuffersObject: $0) }
+        self.flags = FlowgramMediaImageFlags(rawValue: flatBuffersObject.flags)
+        self.video = try flatBuffersObject.video.flatMap { try FlowgramMediaFile(flatBuffersObject: $0) }
     }
     
     public func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
@@ -406,32 +406,32 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
         let partialReferenceOffset = self.partialReference.flatMap { $0.encodeToFlatBuffers(builder: &builder) }
         let videoOffset = self.video.flatMap { $0.encodeToFlatBuffers(builder: &builder) }
         
-        let start = TelegramCore_TelegramMediaImage.startTelegramMediaImage(&builder)
+        let start = FlowgramCore_FlowgramMediaImage.startFlowgramMediaImage(&builder)
         
-        TelegramCore_TelegramMediaImage.add(imageId: TelegramCore_MediaId(namespace: self.imageId.namespace, id: self.imageId.id), &builder)
-        TelegramCore_TelegramMediaImage.addVectorOf(representations: representationsOffset, &builder)
-        TelegramCore_TelegramMediaImage.addVectorOf(videoRepresentations: videoRepresentationsOffset, &builder)
+        FlowgramCore_FlowgramMediaImage.add(imageId: FlowgramCore_MediaId(namespace: self.imageId.namespace, id: self.imageId.id), &builder)
+        FlowgramCore_FlowgramMediaImage.addVectorOf(representations: representationsOffset, &builder)
+        FlowgramCore_FlowgramMediaImage.addVectorOf(videoRepresentations: videoRepresentationsOffset, &builder)
         if let immediateThumbnailDataOffset {
-            TelegramCore_TelegramMediaImage.addVectorOf(immediateThumbnailData: immediateThumbnailDataOffset, &builder)
+            FlowgramCore_FlowgramMediaImage.addVectorOf(immediateThumbnailData: immediateThumbnailDataOffset, &builder)
         }
         if let emojiMarkupOffset {
-            TelegramCore_TelegramMediaImage.add(emojiMarkup: emojiMarkupOffset, &builder)
+            FlowgramCore_FlowgramMediaImage.add(emojiMarkup: emojiMarkupOffset, &builder)
         }
         if let referenceOffset {
-            TelegramCore_TelegramMediaImage.add(reference: referenceOffset, &builder)
+            FlowgramCore_FlowgramMediaImage.add(reference: referenceOffset, &builder)
         }
         if let partialReferenceOffset {
-            TelegramCore_TelegramMediaImage.add(partialReference: partialReferenceOffset, &builder)
+            FlowgramCore_FlowgramMediaImage.add(partialReference: partialReferenceOffset, &builder)
         }
-        TelegramCore_TelegramMediaImage.add(flags: self.flags.rawValue, &builder)
+        FlowgramCore_FlowgramMediaImage.add(flags: self.flags.rawValue, &builder)
         if let videoOffset {
-            TelegramCore_TelegramMediaImage.add(video: videoOffset, &builder)
+            FlowgramCore_FlowgramMediaImage.add(video: videoOffset, &builder)
         }
         
-        return TelegramCore_TelegramMediaImage.endTelegramMediaImage(&builder, start: start)
+        return FlowgramCore_FlowgramMediaImage.endFlowgramMediaImage(&builder, start: start)
     }
     
-    public func representationForDisplayAtSize(_ size: PixelDimensions) -> TelegramMediaImageRepresentation? {
+    public func representationForDisplayAtSize(_ size: PixelDimensions) -> FlowgramMediaImageRepresentation? {
         if self.representations.count == 0 {
             return nil
         } else {
@@ -459,7 +459,7 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
     }
     
     public func isEqual(to other: Media) -> Bool {
-        if let other = other as? TelegramMediaImage {
+        if let other = other as? FlowgramMediaImage {
             if other.imageId != self.imageId {
                 return false
             }
@@ -490,7 +490,7 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
     }
     
     public func isSemanticallyEqual(to other: Media) -> Bool {
-        if let other = other as? TelegramMediaImage {
+        if let other = other as? FlowgramMediaImage {
             if other.imageId != self.imageId {
                 return false
             }
@@ -520,16 +520,16 @@ public final class TelegramMediaImage: Media, Equatable, Codable {
         return false
     }
     
-    public static func ==(lhs: TelegramMediaImage, rhs: TelegramMediaImage) -> Bool {
+    public static func ==(lhs: FlowgramMediaImage, rhs: FlowgramMediaImage) -> Bool {
         return lhs.isEqual(to: rhs)
     }
     
-    public func withUpdatedPartialReference(_ partialReference: PartialMediaReference?) -> TelegramMediaImage {
-        return TelegramMediaImage(imageId: self.imageId, representations: self.representations, videoRepresentations: self.videoRepresentations, immediateThumbnailData: self.immediateThumbnailData, reference: self.reference, partialReference: partialReference, flags: self.flags, video: self.video)
+    public func withUpdatedPartialReference(_ partialReference: PartialMediaReference?) -> FlowgramMediaImage {
+        return FlowgramMediaImage(imageId: self.imageId, representations: self.representations, videoRepresentations: self.videoRepresentations, immediateThumbnailData: self.immediateThumbnailData, reference: self.reference, partialReference: partialReference, flags: self.flags, video: self.video)
     }
 }
 
-public final class TelegramMediaImageRepresentation: PostboxCoding, Equatable, CustomStringConvertible {
+public final class FlowgramMediaImageRepresentation: PostboxCoding, Equatable, CustomStringConvertible {
     public enum TypeHint: Int32 {
         case generic
         case animated
@@ -537,7 +537,7 @@ public final class TelegramMediaImageRepresentation: PostboxCoding, Equatable, C
     }
     
     public let dimensions: PixelDimensions
-    public let resource: TelegramMediaResource
+    public let resource: FlowgramMediaResource
     public let progressiveSizes: [Int32]
     public let immediateThumbnailData: Data?
     public let hasVideo: Bool
@@ -546,7 +546,7 @@ public final class TelegramMediaImageRepresentation: PostboxCoding, Equatable, C
     
     public init(
         dimensions: PixelDimensions,
-        resource: TelegramMediaResource,
+        resource: FlowgramMediaResource,
         progressiveSizes: [Int32],
         immediateThumbnailData: Data?,
         hasVideo: Bool = false,
@@ -564,7 +564,7 @@ public final class TelegramMediaImageRepresentation: PostboxCoding, Equatable, C
     
     public init(decoder: PostboxDecoder) {
         self.dimensions = PixelDimensions(width: decoder.decodeInt32ForKey("dx", orElse: 0), height: decoder.decodeInt32ForKey("dy", orElse: 0))
-        self.resource = decoder.decodeObjectForKey("r") as? TelegramMediaResource ?? EmptyMediaResource()
+        self.resource = decoder.decodeObjectForKey("r") as? FlowgramMediaResource ?? EmptyMediaResource()
         self.progressiveSizes = decoder.decodeInt32ArrayForKey("ps")
         self.immediateThumbnailData = decoder.decodeDataForKey("th")
         self.hasVideo = decoder.decodeBoolForKey("hv", orElse: false)
@@ -587,9 +587,9 @@ public final class TelegramMediaImageRepresentation: PostboxCoding, Equatable, C
         encoder.encodeInt32(self.typeHint.rawValue, forKey: "th")
     }
     
-    public init(flatBuffersObject: TelegramCore_TelegramMediaImageRepresentation) throws {
+    public init(flatBuffersObject: FlowgramCore_FlowgramMediaImageRepresentation) throws {
         self.dimensions = PixelDimensions(width: flatBuffersObject.width, height: flatBuffersObject.height)
-        self.resource = try TelegramMediaResource_parse(flatBuffersObject: flatBuffersObject.resource)
+        self.resource = try FlowgramMediaResource_parse(flatBuffersObject: flatBuffersObject.resource)
         self.progressiveSizes = flatBuffersObject.progressiveSizes
         self.immediateThumbnailData = flatBuffersObject.immediateThumbnailData.isEmpty ? nil : Data(flatBuffersObject.immediateThumbnailData)
         self.hasVideo = flatBuffersObject.hasVideo
@@ -606,23 +606,23 @@ public final class TelegramMediaImageRepresentation: PostboxCoding, Equatable, C
     }
     
     func encodeToFlatBuffers(builder: inout FlatBufferBuilder) -> Offset {
-        let resourceOffset = TelegramMediaResource_serialize(resource: self.resource, flatBuffersBuilder: &builder)!
+        let resourceOffset = FlowgramMediaResource_serialize(resource: self.resource, flatBuffersBuilder: &builder)!
         let progressiveSizesOffset = builder.createVector(self.progressiveSizes)
         let immediateThumbnailDataOffset = self.immediateThumbnailData.flatMap { builder.createVector(bytes: $0) }
         
-        let start = TelegramCore_TelegramMediaImageRepresentation.startTelegramMediaImageRepresentation(&builder)
+        let start = FlowgramCore_FlowgramMediaImageRepresentation.startFlowgramMediaImageRepresentation(&builder)
         
-        TelegramCore_TelegramMediaImageRepresentation.add(width: self.dimensions.width, &builder)
-        TelegramCore_TelegramMediaImageRepresentation.add(height: self.dimensions.height, &builder)
-        TelegramCore_TelegramMediaImageRepresentation.add(resource: resourceOffset, &builder)
-        TelegramCore_TelegramMediaImageRepresentation.addVectorOf(progressiveSizes: progressiveSizesOffset, &builder)
+        FlowgramCore_FlowgramMediaImageRepresentation.add(width: self.dimensions.width, &builder)
+        FlowgramCore_FlowgramMediaImageRepresentation.add(height: self.dimensions.height, &builder)
+        FlowgramCore_FlowgramMediaImageRepresentation.add(resource: resourceOffset, &builder)
+        FlowgramCore_FlowgramMediaImageRepresentation.addVectorOf(progressiveSizes: progressiveSizesOffset, &builder)
         if let immediateThumbnailDataOffset {
-            TelegramCore_TelegramMediaImageRepresentation.addVectorOf(immediateThumbnailData: immediateThumbnailDataOffset, &builder)
+            FlowgramCore_FlowgramMediaImageRepresentation.addVectorOf(immediateThumbnailData: immediateThumbnailDataOffset, &builder)
         }
-        TelegramCore_TelegramMediaImageRepresentation.add(hasVideo: self.hasVideo, &builder)
-        TelegramCore_TelegramMediaImageRepresentation.add(isPersonal: self.isPersonal, &builder)
+        FlowgramCore_FlowgramMediaImageRepresentation.add(hasVideo: self.hasVideo, &builder)
+        FlowgramCore_FlowgramMediaImageRepresentation.add(isPersonal: self.isPersonal, &builder)
         
-        let mappedTypeHint: TelegramCore_TelegramMediaImageRepresentation_TypeHint
+        let mappedTypeHint: FlowgramCore_FlowgramMediaImageRepresentation_TypeHint
         switch self.typeHint {
         case .generic:
             mappedTypeHint = .generic
@@ -631,16 +631,16 @@ public final class TelegramMediaImageRepresentation: PostboxCoding, Equatable, C
         case .video:
             mappedTypeHint = .video
         }
-        TelegramCore_TelegramMediaImageRepresentation.add(typeHint: mappedTypeHint, &builder)
+        FlowgramCore_FlowgramMediaImageRepresentation.add(typeHint: mappedTypeHint, &builder)
         
-        return TelegramCore_TelegramMediaImageRepresentation.endTelegramMediaImageRepresentation(&builder, start: start)
+        return FlowgramCore_FlowgramMediaImageRepresentation.endFlowgramMediaImageRepresentation(&builder, start: start)
     }
     
     public var description: String {
         return "(\(Int(dimensions.width))x\(Int(dimensions.height)))"
     }
     
-    public func isSemanticallyEqual(to other: TelegramMediaImageRepresentation) -> Bool {
+    public func isSemanticallyEqual(to other: FlowgramMediaImageRepresentation) -> Bool {
         if self.dimensions != other.dimensions {
             return false
         }
@@ -666,7 +666,7 @@ public final class TelegramMediaImageRepresentation: PostboxCoding, Equatable, C
     }
 }
 
-public func ==(lhs: TelegramMediaImageRepresentation, rhs: TelegramMediaImageRepresentation) -> Bool {
+public func ==(lhs: FlowgramMediaImageRepresentation, rhs: FlowgramMediaImageRepresentation) -> Bool {
     if lhs.dimensions != rhs.dimensions {
         return false
     }

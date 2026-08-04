@@ -1,6 +1,6 @@
 import Foundation
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 
 public extension DataSizeStringFormatting {
     init(presentationData: PresentationData) {

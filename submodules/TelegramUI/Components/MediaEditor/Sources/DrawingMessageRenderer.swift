@@ -3,20 +3,20 @@ import UIKit
 import AsyncDisplayKit
 import Display
 import SwiftSignalKit
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import AccountContext
 import WallpaperBackgroundNode
 
 public final class DrawingWallpaperRenderer {
     private let context: AccountContext
-    private let dayWallpaper: TelegramWallpaper?
-    private let nightWallpaper: TelegramWallpaper?
+    private let dayWallpaper: FlowgramWallpaper?
+    private let nightWallpaper: FlowgramWallpaper?
     
     private let wallpaperBackgroundNode: WallpaperBackgroundNode
     private let darkWallpaperBackgroundNode: WallpaperBackgroundNode
     
-    public init (context: AccountContext, dayWallpaper: TelegramWallpaper?, nightWallpaper: TelegramWallpaper?) {
+    public init (context: AccountContext, dayWallpaper: FlowgramWallpaper?, nightWallpaper: FlowgramWallpaper?) {
         self.context = context
         self.dayWallpaper = dayWallpaper
         self.nightWallpaper = nightWallpaper

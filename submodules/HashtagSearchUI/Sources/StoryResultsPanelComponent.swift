@@ -1,8 +1,8 @@
 import Foundation
 import Display
 import ComponentFlow
-import TelegramCore
-import TelegramPresentationData
+import FlowgramCore
+import FlowgramPresentationData
 import MultilineTextComponent
 import BundleIconComponent
 import StorySetIndicatorComponent

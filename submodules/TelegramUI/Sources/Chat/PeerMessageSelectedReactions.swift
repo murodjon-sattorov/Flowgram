@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import AccountContext
 
 func peerMessageSelectedReactions(context: AccountContext, message: EngineMessage) -> Signal<(reactions: Set<MessageReaction.Reaction>, files: Set<EngineMedia.Id>), NoError> {

@@ -62,10 +62,10 @@ swift_library(
         "//submodules/AppBundle",
         "//submodules/GZip",
         "//submodules/LegacyComponents",
-        "//submodules/TelegramPresentationData",
+        "//submodules/FlowgramPresentationData",
         "//submodules/Components/MultilineTextComponent:MultilineTextComponent",
-        "//submodules/TelegramUI/Components/Premium/PremiumStarComponent",
-        "//submodules/TelegramUI/Components/Utils/AnimatableProperty",
+        "//submodules/FlowgramUI/Components/Premium/PremiumStarComponent",
+        "//submodules/FlowgramUI/Components/Utils/AnimatableProperty",
     ],
     visibility = [
         "//visibility:public",

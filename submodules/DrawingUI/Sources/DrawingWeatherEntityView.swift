@@ -4,12 +4,12 @@ import Display
 import ComponentFlow
 import SwiftSignalKit
 import AccountContext
-import TelegramCore
+import FlowgramCore
 import AnimatedStickerNode
-import TelegramAnimatedStickerNode
+import FlowgramAnimatedStickerNode
 import StickerResources
 import MediaEditor
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import LottieComponent
 import LottieComponentResourceContent
 

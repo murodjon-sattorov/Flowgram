@@ -3,13 +3,13 @@ import UIKit
 import Display
 import AsyncDisplayKit
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import ChatMessageBubbleContentNode
 import ChatMessageItemCommon
 import ChatMessageAttachedContentNode
 
 public final class ChatMessageGameBubbleContentNode: ChatMessageBubbleContentNode {
-    private var game: TelegramMediaGame?
+    private var game: FlowgramMediaGame?
     
     private let contentNode: ChatMessageAttachedContentNode
     
@@ -47,11 +47,11 @@ public final class ChatMessageGameBubbleContentNode: ChatMessageBubbleContentNod
         let contentNodeLayout = self.contentNode.asyncLayout()
         
         return { item, layoutConstants, preparePosition, _, constrainedSize, _ in
-            var game: TelegramMediaGame?
+            var game: FlowgramMediaGame?
             var messageEntities: [MessageTextEntity]?
             
             for media in item.message.media {
-                if let media = media as? TelegramMediaGame {
+                if let media = media as? FlowgramMediaGame {
                     game = media
                     break
                 }

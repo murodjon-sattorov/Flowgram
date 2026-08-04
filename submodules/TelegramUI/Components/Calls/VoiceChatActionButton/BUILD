@@ -69,7 +69,7 @@ swift_library(
         "//submodules/AppBundle",
         "//submodules/ManagedAnimationNode",
         "//submodules/AnimationUI",
-        "//submodules/TelegramUI/Components/Calls/CallScreen",
+        "//submodules/FlowgramUI/Components/Calls/CallScreen",
     ],
     visibility = [
         "//visibility:public",

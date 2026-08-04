@@ -2,10 +2,10 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
-import TelegramUIPreferences
+import FlowgramPresentationData
+import FlowgramUIPreferences
 import PresentationDataUtils
 import AccountContext
 @preconcurrency import WebKit
@@ -153,7 +153,7 @@ final class WebView: WKWebView {
     }
     
     func sendEvent(name: String, data: String?) {
-        let script = "window.Telegram.TelegramGameProxy && window.Telegram.TelegramGameProxy.receiveEvent && window.Telegram.TelegramGameProxy.receiveEvent(\"\(name)\", \(data ?? "null"))"
+        let script = "window.Flowgram.FlowgramGameProxy && window.Flowgram.FlowgramGameProxy.receiveEvent && window.Flowgram.FlowgramGameProxy.receiveEvent(\"\(name)\", \(data ?? "null"))"
         self.evaluateJavaScript(script, completionHandler: { _, _ in
         })
     }
@@ -288,7 +288,7 @@ final class BrowserWebContent: UIView, BrowserContent, WKNavigationDelegate, WKU
         if context.sharedContext.immediateExperimentalUISettings.enablePWA {
             if #available(iOS 17.0, *) {
                 if let parsedUrl = URL(string: url), let host = parsedUrl.host {
-                    let rootPath = context.sharedContext.applicationBindings.containerPath + "/telegram-data"
+                    let rootPath = context.sharedContext.applicationBindings.containerPath + "/flowgram-data"
                     let pwaPath = rootPath + "/pwa"
                     let uuidPath = pwaPath + "/uuid_\(host)"
                     let uuid: UUID
@@ -564,7 +564,7 @@ final class BrowserWebContent: UIView, BrowserContent, WKNavigationDelegate, WKU
         
         let fontFamily = state.isSerif ? "'Georgia, serif'" : "null"
         let textSizeAdjust = state.size != 100 ? "'\(state.size)%'" : "null"
-        let js = "\(setupFontFunctions) setTelegramFontOverrides(\(fontFamily), \(textSizeAdjust))";
+        let js = "\(setupFontFunctions) setFlowgramFontOverrides(\(fontFamily), \(textSizeAdjust))";
         self.webView.evaluateJavaScript(js) { _, _ in }
     }
     
@@ -937,7 +937,7 @@ final class BrowserWebContent: UIView, BrowserContent, WKNavigationDelegate, WKU
             }
         } else {
             if let url = navigationAction.request.url?.absoluteString {
-                if (navigationAction.targetFrame == nil || navigationAction.targetFrame?.isMainFrame == true) && (isTelegramMeLink(url) || url.hasPrefix("tg://")) && !url.contains("/auth/push?") && !self._state.url.contains("/auth/push?") {
+                if (navigationAction.targetFrame == nil || navigationAction.targetFrame?.isMainFrame == true) && (isFlowgramMeLink(url) || url.hasPrefix("tg://")) && !url.contains("/auth/push?") && !self._state.url.contains("/auth/push?") {
                     decisionHandler(.cancel, preferences)
                     if !url.contains("domain=oauth") {
                         self.minimize()
@@ -987,7 +987,7 @@ final class BrowserWebContent: UIView, BrowserContent, WKNavigationDelegate, WKU
     
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
         if let url = navigationAction.request.url?.absoluteString {
-            if (navigationAction.targetFrame == nil || navigationAction.targetFrame?.isMainFrame == true) && (isTelegramMeLink(url) || isTelegraPhLink(url) || url.hasPrefix("tg://")) {
+            if (navigationAction.targetFrame == nil || navigationAction.targetFrame?.isMainFrame == true) && (isFlowgramMeLink(url) || isTelegraPhLink(url) || url.hasPrefix("tg://")) {
                 decisionHandler(.cancel)
                 self.minimize()
                 self.openAppUrl(url)
@@ -1115,7 +1115,7 @@ final class BrowserWebContent: UIView, BrowserContent, WKNavigationDelegate, WKU
     
     private let isLoaded = ValuePromise<Bool>(false)
     private var instantPageDisposable = MetaDisposable()
-    private var instantPage: TelegramMediaWebpage?
+    private var instantPage: FlowgramMediaWebpage?
     private var instantPageResources: [Any]?
     
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
@@ -1179,7 +1179,7 @@ final class BrowserWebContent: UIView, BrowserContent, WKNavigationDelegate, WKU
                                 }
                                 self.instantPage = webPage
                                 self.instantPageResources = resources
-                                let _ = (updatedRemoteWebpage(postbox: self.context.account.postbox, network: self.context.account.network, accountPeerId: self.context.account.peerId, webPage: WebpageReference(TelegramMediaWebpage(webpageId: EngineMedia.Id(namespace: 0, id: 0), content: .Loaded(TelegramMediaWebpageLoadedContent(url: self._state.url, displayUrl: "", hash: 0, type: nil, websiteName: nil, title: nil, text: nil, embedUrl: nil, embedType: nil, embedSize: nil, duration: nil, author: nil, isMediaLargeByDefault: nil, imageIsVideoCover: false, image: nil, file: nil, story: nil, attributes: [], instantPage: nil)))))
+                                let _ = (updatedRemoteWebpage(postbox: self.context.account.postbox, network: self.context.account.network, accountPeerId: self.context.account.peerId, webPage: WebpageReference(FlowgramMediaWebpage(webpageId: EngineMedia.Id(namespace: 0, id: 0), content: .Loaded(FlowgramMediaWebpageLoadedContent(url: self._state.url, displayUrl: "", hash: 0, type: nil, websiteName: nil, title: nil, text: nil, embedUrl: nil, embedType: nil, embedSize: nil, duration: nil, author: nil, isMediaLargeByDefault: nil, imageIsVideoCover: false, image: nil, file: nil, story: nil, attributes: [], instantPage: nil)))))
                                 |> deliverOnMainQueue).start(next: { [weak self] webPage in
                                     guard let self, let webPage, case let .Loaded(result) = webPage.content, let _ = result.instantPage else {
                                         return
@@ -1380,7 +1380,7 @@ final class BrowserWebContent: UIView, BrowserContent, WKNavigationDelegate, WKU
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
         if navigationAction.targetFrame == nil {
             if let url = navigationAction.request.url?.absoluteString {
-                if isTelegramMeLink(url) || isTelegraPhLink(url) || url.hasPrefix("tg://") {
+                if isFlowgramMeLink(url) || isTelegraPhLink(url) || url.hasPrefix("tg://") {
                     self.minimize()
                     self.openAppUrl(url)
                 } else {
@@ -1668,15 +1668,15 @@ final class BrowserWebContent: UIView, BrowserContent, WKNavigationDelegate, WKU
                     self.updateState { $0.withUpdatedFavicon(favicon) }
                     
                     if addToRecentsWhenReady {
-                        var image: TelegramMediaImage?
+                        var image: FlowgramMediaImage?
                         
                         if let favicon, let imageData = favicon.pngData() {
                             let resource = LocalFileMediaResource(fileId: Int64.random(in: Int64.min ... Int64.max))
                             self.context.engine.resources.storeResourceData(id: EngineMediaResource.Id(resource.id), data: imageData)
-                            image = TelegramMediaImage(
+                            image = FlowgramMediaImage(
                                 imageId: EngineMedia.Id(namespace: Namespaces.Media.LocalImage, id: Int64.random(in: Int64.min ... Int64.max)),
                                 representations: [
-                                    TelegramMediaImageRepresentation(
+                                    FlowgramMediaImageRepresentation(
                                         dimensions: PixelDimensions(width: Int32(favicon.size.width), height: Int32(favicon.size.height)),
                                         resource: resource,
                                         progressiveSizes: [],
@@ -1692,7 +1692,7 @@ final class BrowserWebContent: UIView, BrowserContent, WKNavigationDelegate, WKU
                             )
                         }
                         
-                        let webPage = TelegramMediaWebpage(webpageId: EngineMedia.Id(namespace: 0, id: 0), content: .Loaded(TelegramMediaWebpageLoadedContent(
+                        let webPage = FlowgramMediaWebpage(webpageId: EngineMedia.Id(namespace: 0, id: 0), content: .Loaded(FlowgramMediaWebpageLoadedContent(
                             url: self._state.url,
                             displayUrl: self._state.url,
                             hash: 0,
@@ -1859,9 +1859,9 @@ private final class ErrorComponent: CombinedComponent {
 
 let setupFontFunctions = """
 (function() {
-  const styleId = 'telegram-font-overrides';
+  const styleId = 'flowgram-font-overrides';
 
-  function setTelegramFontOverrides(font, textSizeAdjust) {
+  function setFlowgramFontOverrides(font, textSizeAdjust) {
     let style = document.getElementById(styleId);
 
     if (!style) {
@@ -1889,7 +1889,7 @@ let setupFontFunctions = """
       style.parentNode.removeChild(style);
     }
   }
-  window.setTelegramFontOverrides = setTelegramFontOverrides;
+  window.setFlowgramFontOverrides = setFlowgramFontOverrides;
 })();
 """
 
@@ -1987,7 +1987,7 @@ let setupTouchObservers =
 
     document.addEventListener('touchmove', function(event) {
         if (checkForCssChanges(touchedElement)) {
-            TelegramWebviewProxy.postEvent("cancellingTouch", {})
+            FlowgramWebviewProxy.postEvent("cancellingTouch", {})
             console.log('CSS properties changed during touchmove');
         }
     }, { passive: true });
@@ -1999,11 +1999,11 @@ let setupTouchObservers =
 })();
 """
 
-private let eventProxySource = "var TelegramWebviewProxyProto = function() {}; " +
-    "TelegramWebviewProxyProto.prototype.postEvent = function(eventName, eventData) { " +
+private let eventProxySource = "var FlowgramWebviewProxyProto = function() {}; " +
+    "FlowgramWebviewProxyProto.prototype.postEvent = function(eventName, eventData) { " +
     "window.webkit.messageHandlers.performAction.postMessage({'eventName': eventName, 'eventData': eventData}); " +
     "}; " +
-"var TelegramWebviewProxy = new TelegramWebviewProxyProto();"
+"var FlowgramWebviewProxy = new FlowgramWebviewProxyProto();"
 
 @available(iOS 16.0, *)
 final class BrowserSearchOptions: UITextSearchOptions {

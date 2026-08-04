@@ -1,8 +1,8 @@
 import Foundation
 import UIKit
-import TelegramCore
+import FlowgramCore
 import Display
-import TelegramPresentationData
+import FlowgramPresentationData
 import TextFormat
 import Markdown
 
@@ -32,7 +32,7 @@ public func authorizationCurrentOptionText(_ type: SentAuthorizationCodeType, ph
         if let regex = try? NSRegularExpression(pattern: "\\*", options: []) {
             let matches = regex.matches(in: mutableString.string, options: [], range: NSMakeRange(0, mutableString.length))
             if let first = matches.first {
-                mutableString.addAttribute(NSAttributedString.Key(rawValue: TelegramTextAttributes.Spoiler), value: true, range: NSRange(location: first.range.location, length: matches.count))
+                mutableString.addAttribute(NSAttributedString.Key(rawValue: FlowgramTextAttributes.Spoiler), value: true, range: NSRange(location: first.range.location, length: matches.count))
             }
         }
 

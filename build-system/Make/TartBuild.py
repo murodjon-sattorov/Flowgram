@@ -29,7 +29,7 @@ class TartVMManager:
         
     def create_vm(self, session_id: str, image: str, mount_directories: Dict[str, str]) -> Dict:
         """Create a new ephemeral VM for the session"""
-        vm_name = f"telegrambuild-{session_id}"
+        vm_name = f"flowgrambuild-{session_id}"
         
         # Check if we already have a running VM (limit: 1)
         for session_id in self.active_vms.keys():
@@ -560,27 +560,27 @@ def remote_build_tart(macos_version, bazel_cache_host, configuration, build_inpu
 
     with TartBuild().session(macos_version=macos_version, xcode_version=xcode_version, mount_directories=mount_directories) as session:
         print('Uploading data to VM...')
-        session.upload_directory(local_path=build_input_data_path, remote_path="telegram-build-input")
+        session.upload_directory(local_path=build_input_data_path, remote_path="flowgram-build-input")
         
         source_exclude_patterns = [
             ".git/",
             "/bazel-bin/",
             "/bazel-out/",
             "/bazel-testlogs/",
-            "/bazel-telegram-ios/",
+            "/bazel-flowgram-ios/",
             "/buildbox/",
             "/build/",
             ".build/"
         ]
-        session.upload_directory(local_path=base_dir, remote_path="/Users/Shared/telegram-ios", exclude_patterns=source_exclude_patterns)
+        session.upload_directory(local_path=base_dir, remote_path="/Users/Shared/flowgram-ios", exclude_patterns=source_exclude_patterns)
 
         guest_build_sh = '''
             set -x
             set -e
 
-            cd /Users/Shared/telegram-ios
+            cd /Users/Shared/flowgram-ios
 
-            python3 build-system/Make/ImportCertificates.py --path $HOME/telegram-build-input/certs
+            python3 build-system/Make/ImportCertificates.py --path $HOME/flowgram-build-input/certs
         '''
 
         if bazel_cache_host is not None:
@@ -607,30 +607,30 @@ def remote_build_tart(macos_version, bazel_cache_host, configuration, build_inpu
         #guest_build_sh += '--lock \\'
         guest_build_sh += '--buildNumber={} \\'.format(build_number)
         guest_build_sh += '--configuration={} \\'.format(configuration)
-        guest_build_sh += '--configurationPath=$HOME/telegram-build-input/configuration.json \\'
-        guest_build_sh += '--codesigningInformationPath=$HOME/telegram-build-input \\'
-        guest_build_sh += '--outputBuildArtifactsPath=/Users/Shared/telegram-ios/build/artifacts \\'
+        guest_build_sh += '--configurationPath=$HOME/flowgram-build-input/configuration.json \\'
+        guest_build_sh += '--codesigningInformationPath=$HOME/flowgram-build-input \\'
+        guest_build_sh += '--outputBuildArtifactsPath=/Users/Shared/flowgram-ios/build/artifacts \\'
 
         guest_build_file_path = tempfile.mktemp()
         with open(guest_build_file_path, 'w+') as file:
             file.write(guest_build_sh)
-        session.upload_file(local_path=guest_build_file_path, remote_path='guest-build-telegram.sh')
+        session.upload_file(local_path=guest_build_file_path, remote_path='guest-build-flowgram.sh')
         os.unlink(guest_build_file_path)
 
         print('Executing remote build...')
 
-        session.run(command='bash -l guest-build-telegram.sh')
+        session.run(command='bash -l guest-build-flowgram.sh')
 
         print('Retrieving build artifacts...')
 
         artifacts_path=f'{base_dir}/build/artifacts'
         if os.path.exists(artifacts_path):
             shutil.rmtree(artifacts_path)
-        session.download_directory(remote_path='/Users/Shared/telegram-ios/build/artifacts', local_path=artifacts_path)
+        session.download_directory(remote_path='/Users/Shared/flowgram-ios/build/artifacts', local_path=artifacts_path)
 
-        if os.path.exists(artifacts_path + '/Telegram.ipa'):
+        if os.path.exists(artifacts_path + '/Flowgram.ipa'):
             print('Artifacts have been stored at {}'.format(artifacts_path))
             sys.exit(0)
         else:
-            print('Telegram.ipa not found')
+            print('Flowgram.ipa not found')
             sys.exit(1)

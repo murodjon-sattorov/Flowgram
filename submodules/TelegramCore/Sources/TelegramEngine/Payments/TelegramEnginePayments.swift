@@ -2,7 +2,7 @@ import Foundation
 import SwiftSignalKit
 import Postbox
 
-public extension TelegramEngine {
+public extension FlowgramEngine {
     final class Payments {
         private let account: Account
         
@@ -14,7 +14,7 @@ public extension TelegramEngine {
             return _internal_getBankCardInfo(account: self.account, cardNumber: cardNumber)
         }
         
-        public func fetchBotPaymentInvoice(source: BotPaymentInvoiceSource) -> Signal<TelegramMediaInvoice, BotPaymentFormRequestError> {
+        public func fetchBotPaymentInvoice(source: BotPaymentInvoiceSource) -> Signal<FlowgramMediaInvoice, BotPaymentFormRequestError> {
             return _internal_fetchBotPaymentInvoice(postbox: self.account.postbox, network: self.account.network, source: source)
         }
         
@@ -195,7 +195,7 @@ public extension TelegramEngine {
     }
 }
 
-public extension TelegramEngineUnauthorized {
+public extension FlowgramEngineUnauthorized {
     final class Payments {
         private let account: UnauthorizedAccount
 

@@ -2,11 +2,11 @@ import Foundation
 import UIKit
 import Display
 import ComponentFlow
-import TelegramCore
+import FlowgramCore
 import AccountContext
 import ViewControllerComponent
 import ResizableSheetComponent
-import TelegramPresentationData
+import FlowgramPresentationData
 import PresentationDataUtils
 import MultilineTextComponent
 import ButtonComponent

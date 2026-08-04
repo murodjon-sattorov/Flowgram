@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import Display
 import AsyncDisplayKit
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import ContactListUI
 import CallListUI
@@ -70,7 +70,7 @@ private class DetailsChatPlaceholderNode: ASDisplayNode, NavigationDetailsPlaceh
     }
 }
 
-public final class TelegramRootController: NavigationController, TelegramRootControllerInterface {
+public final class FlowgramRootController: NavigationController, FlowgramRootControllerInterface {
     private let context: AccountContext
     
     public var rootTabController: TabBarController?
@@ -499,7 +499,7 @@ public final class TelegramRootController: NavigationController, TelegramRootCon
                              }
                              externalState.storyTarget = target
                              
-                             let _ = (self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: targetPeerId))
+                             let _ = (self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: targetPeerId))
                              |> deliverOnMainQueue).startStandalone(next: { [weak self] peer in
                                 guard let self, let peer else {
                                     return
@@ -708,7 +708,7 @@ public final class TelegramRootController: NavigationController, TelegramRootCon
                             let digest = EngineMemoryBuffer(data: data.md5Digest())
                             adjustments = VideoMediaResourceAdjustments(data: data, digest: digest, isStory: true)
                             
-                            let resource: TelegramMediaResource
+                            let resource: FlowgramMediaResource
                             switch content {
                             case let .imageFile(path):
                                 resource = LocalFileVideoMediaResource(randomId: Int64.random(in: .min ... .max), path: path, adjustments: adjustments)

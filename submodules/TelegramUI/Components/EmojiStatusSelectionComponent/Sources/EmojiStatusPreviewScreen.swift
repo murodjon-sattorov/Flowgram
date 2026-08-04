@@ -2,14 +2,14 @@ import Foundation
 import UIKit
 import Display
 import SwiftSignalKit
-import TelegramCore
+import FlowgramCore
 import ComponentFlow
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import ComponentDisplayAdapters
 import MultilineTextComponent
 import EmojiStatusComponent
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import PresentationDataUtils
 import ChatTimerScreen
 import SheetComponent

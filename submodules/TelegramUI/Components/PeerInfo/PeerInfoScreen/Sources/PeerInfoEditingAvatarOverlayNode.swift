@@ -1,11 +1,11 @@
 import Foundation
 import UIKit
 import AsyncDisplayKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import Display
 import RadialStatusNode
-import TelegramCore
+import FlowgramCore
 import PeerInfoAvatarListNode
 import AvatarNode
 import SwiftSignalKit
@@ -18,7 +18,7 @@ final class PeerInfoEditingAvatarOverlayNode: ASDisplayNode {
     private let iconNode: ASImageNode
     private var statusNode: RadialStatusNode
     
-    private var currentRepresentation: TelegramMediaImageRepresentation?
+    private var currentRepresentation: FlowgramMediaImageRepresentation?
     
     init(context: AccountContext) {
         self.context = context

@@ -2,16 +2,16 @@ import Foundation
 import UIKit
 import AsyncDisplayKit
 import Display
-import TelegramCore
+import FlowgramCore
 import SwiftSignalKit
-import TelegramPresentationData
+import FlowgramPresentationData
 import AccountContext
 import ContextUI
-import TelegramStringFormatting
+import FlowgramStringFormatting
 import ShimmerEffect
 import ComponentFlow
-import TelegramNotices
-import TelegramUIPreferences
+import FlowgramNotices
+import FlowgramUIPreferences
 import AppBundle
 import PeerInfoPaneNode
 import ChatListUI
@@ -294,7 +294,7 @@ public final class PeerInfoChatListPaneNode: ASDisplayNode, PeerInfoPaneNode, AS
             guard let self else {
                 return
             }
-            let _ = (self.context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId))
+            let _ = (self.context.engine.data.get(FlowgramEngine.EngineData.Item.Peer.Peer(id: peerId))
             |> deliverOnMainQueue).start(next: { [weak self] peer in
                 guard let self, let peer else {
                     return
